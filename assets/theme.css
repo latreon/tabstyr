@@ -295,14 +295,12 @@ h2.label {
 .btn-primary {
   /* Vivid accent fill, shared with segmented controls and switches so every
      filled accent control reads as one system. White text clears AA. */
-  background: var(--accent-gradient);
+  background: var(--accent-grad-strong);
   color: var(--on-accent);
   font-weight: 700;
-  box-shadow: 0 4px 16px var(--accent-muted);
 }
 .btn-primary:hover:not(:disabled) {
   filter: brightness(1.06) saturate(1.05);
-  box-shadow: 0 8px 26px var(--accent-muted);
   transform: translateY(-1px);
 }
 .btn-primary:active:not(:disabled) {

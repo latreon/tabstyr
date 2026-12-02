@@ -340,7 +340,7 @@ async function togglePause() {
 }
 .cta {
   flex: 1;
-  background: var(--accent-gradient);
+  background: var(--accent-grad-strong);
   color: var(--on-accent);
   border: none;
   border-radius: var(--radius-sm);
@@ -349,12 +349,11 @@ async function togglePause() {
   font-weight: 700;
   cursor: pointer;
   font-family: inherit;
-  transition: filter 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+  transition: filter 140ms ease, transform 140ms ease;
 }
 .cta:hover {
   filter: brightness(1.12);
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px var(--accent-muted);
 }
 .cta:active { transform: translateY(0); }
 .cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

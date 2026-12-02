@@ -566,7 +566,7 @@ onBeforeUnmount(() => {
   padding: 5px 12px;
   border-radius: 8px;
   border: none;
-  background: var(--accent-gradient);
+  background: var(--accent-grad-strong);
   color: var(--on-accent);
   font: inherit;
   font-size: 12px;
