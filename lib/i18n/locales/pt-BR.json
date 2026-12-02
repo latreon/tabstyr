@@ -317,7 +317,6 @@
     "wiped": "Todos os dados apagados",
     "wipeFailed": "Falha ao apagar",
     "confirmWipeAria": "Confirmar exclusão de todos os dados",
-    "languageAuto": "Automático",
     "idleHint": "O rastreamento pausa após esse tempo sem mouse ou teclado. Aumente se você lê sem rolar.",
     "backupNote": "Os backups JSON incluem os títulos das abas abertas. Criptografe o backup se os títulos puderem ser sensíveis.",
     "uninstallHint": "Desinstalar o TabStyr apaga todos os dados armazenados aqui — os navegadores não mantêm os dados de extensões. Exporte um backup acima caso você possa reinstalar ou trocar de dispositivo.",
