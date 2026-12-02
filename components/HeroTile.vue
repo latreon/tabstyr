@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { formatDuration } from '@/lib/time';
+import { dateKey, formatDuration } from '@/lib/time';
 import { buildTrend } from '@/lib/trend';
 import type { DailyStat } from '@/lib/types';
 
@@ -13,6 +13,8 @@ const props = defineProps<{
   stats: DailyStat[];
   /** Shared dashboard clock — see the note on `sparkArea`. */
   now: number;
+  dateLabel?: string;
+  selectedDay?: string;
 }>();
 
 const { t } = useI18n();
@@ -33,7 +35,9 @@ const sparkArea = computed(() => {
   // `now` comes in as a prop for the same reason TrendChart takes one: a bare
   // Date.now() here is not a reactive dependency, so the sparkline's "today" drifted
   // out of step with every other tile (which all read the shared dashboard clock).
-  const points = buildTrend(props.stats, 'day', props.now);
+  const [year, month, day] = (props.selectedDay ?? dateKey(props.now)).split('-').map(Number) as [number, number, number];
+  const selectedDate = new Date(year, month - 1, day, 12);
+  const points = buildTrend(props.stats, 'day', selectedDate.getTime());
   const max = Math.max(1, ...points.map((p) => p.seconds));
   const span = Math.max(1, points.length - 1); // guard against a 1-point trend (0/0 → NaN)
   const coords = points.map(
@@ -45,7 +49,7 @@ const sparkArea = computed(() => {
 
 <template>
   <div class="tile hero-tile">
-    <h2 class="label">{{ t('hero.todayActive') }}</h2>
+    <h2 class="label">{{ dateLabel ?? t('hero.todayActive') }}</h2>
     <span class="hero-value gradient-text">{{ formatDuration(todaySeconds) }}</span>
     <template v-if="hasActivity">
       <span v-if="deltaPct !== null" class="hero-delta" :class="deltaPct > 0 ? 'up' : 'down'">

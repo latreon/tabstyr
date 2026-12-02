@@ -95,6 +95,10 @@ export function useStats() {
   const todaySeconds = computed(() => todayStats.value.reduce((sum, s) => sum + s.seconds, 0));
   const todayAudioSeconds = computed(() => todayStats.value.reduce((sum, s) => sum + s.audioSeconds, 0));
 
+  const selectedDayStats = computed(() => activeStats.value.filter((stat) => stat.date === selectedDay.value));
+  const selectedDaySeconds = computed(() => selectedDayStats.value.reduce((sum, stat) => sum + stat.seconds, 0));
+  const selectedDayAudioSeconds = computed(() => selectedDayStats.value.reduce((sum, stat) => sum + stat.audioSeconds, 0));
+
   // Prior 7 days, averaged over days that actually have data (not a flat ÷7).
   // Drop rows with no active time (e.g. background-audio-only) so an audio-only day
   // isn't counted as an "active day" and doesn't dilute the average.
@@ -106,6 +110,16 @@ export function useStats() {
   const weeklyAvgSeconds = computed(() => {
     const total = weekStats.value.reduce((sum, s) => sum + s.seconds, 0);
     return weeklyActiveDays.value ? total / weeklyActiveDays.value : 0;
+  });
+
+  const selectedDayWeekStats = computed(() => {
+    const days = new Set(Array.from({ length: 7 }, (_, i) => addDays(selectedDay.value, -(i + 1))));
+    return activeStats.value.filter((stat) => days.has(stat.date) && stat.seconds > 0);
+  });
+  const selectedDayWeeklyActiveDays = computed(() => new Set(selectedDayWeekStats.value.map((stat) => stat.date)).size);
+  const selectedDayWeeklyAvgSeconds = computed(() => {
+    const total = selectedDayWeekStats.value.reduce((sum, stat) => sum + stat.seconds, 0);
+    return selectedDayWeeklyActiveDays.value ? total / selectedDayWeeklyActiveDays.value : 0;
   });
 
   const dayByDomain = computed(() => {
@@ -401,6 +415,7 @@ export function useStats() {
     stats, activeStats, tabRows, staleTabs, staleTabItems, openTabsList, openTabCount, settings, heatmap, recentSessions,
     loading, loadError, storageWarning, todayKey, selectedDay, firstDay,
     todaySeconds, todayAudioSeconds, weeklyAvgSeconds, weeklyActiveDays,
+    selectedDaySeconds, selectedDayAudioSeconds, selectedDayWeeklyAvgSeconds, selectedDayWeeklyActiveDays,
     dayByDomain, dayByCategory, productivity, dayProductivity, insights, overrides, categoryRules, customCategories, categoryProductivity, focusTarget, categoryBudgets, excludedDomains, showOnboarding,
     load, closeTab, closeTabs, snoozeTab, setCategoryOverride, setCategoryProductivity, setCustomProductivity, setCategoryBudget, addCategoryRule, removeCategoryRule, dismissOnboarding,
   };

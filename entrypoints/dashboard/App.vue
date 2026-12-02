@@ -250,12 +250,14 @@ onBeforeUnmount(() => {
       </div>
       <section class="bento" :aria-label="t('dashboard.statsAria')">
       <HeroTile
-        :today-seconds="s.todaySeconds.value"
-        :weekly-avg-seconds="s.weeklyAvgSeconds.value"
-        :weekly-active-days="s.weeklyActiveDays.value"
-        :today-audio-seconds="s.todayAudioSeconds.value"
+        :today-seconds="s.selectedDaySeconds.value"
+        :weekly-avg-seconds="s.selectedDayWeeklyAvgSeconds.value"
+        :weekly-active-days="s.selectedDayWeeklyActiveDays.value"
+        :today-audio-seconds="s.selectedDayAudioSeconds.value"
         :stats="s.activeStats.value"
         :now="loadedNow"
+        :date-label="dayLabel"
+        :selected-day="s.selectedDay.value"
       />
       <StatTile
         :label="t('stat.openTabs')"
