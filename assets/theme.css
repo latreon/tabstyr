@@ -280,6 +280,9 @@ h2.label {
   font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1;
+  /* Trim the font's extra space above caps and below the baseline, which made the
+     label sit high. Browsers without support keep the old look. */
+  text-box: trim-both cap alphabetic;
   white-space: nowrap;
   cursor: pointer;
   transition: transform 180ms ease, box-shadow 220ms ease,
@@ -294,14 +297,12 @@ h2.label {
 .btn-primary {
   /* Vivid accent fill, shared with segmented controls and switches so every
      filled accent control reads as one system. White text clears AA. */
-  background: var(--accent-gradient);
+  background: var(--accent-grad-strong);
   color: var(--on-accent);
   font-weight: 700;
-  box-shadow: 0 4px 16px var(--accent-muted);
 }
 .btn-primary:hover:not(:disabled) {
   filter: brightness(1.06) saturate(1.05);
-  box-shadow: 0 8px 26px var(--accent-muted);
   transform: translateY(-1px);
 }
 .btn-primary:active:not(:disabled) {

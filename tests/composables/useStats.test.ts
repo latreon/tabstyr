@@ -86,6 +86,22 @@ describe('useStats active-time derivations', () => {
     expect(s.weeklyAvgSeconds.value).toBe(3600);
   });
 
+  test('the selected-day totals and average follow the picked day, not today', async () => {
+    const picked = addDays(TODAY, -2);
+    const s = await loaded([
+      { date: TODAY, domain: 'a.com', seconds: 9000, audioSeconds: 0 },
+      { date: picked, domain: 'a.com', seconds: 1200, audioSeconds: 300 },
+      { date: addDays(picked, -1), domain: 'a.com', seconds: 3600, audioSeconds: 0 },
+      { date: addDays(picked, -3), domain: 'b.com', seconds: 1800, audioSeconds: 0 },
+      { date: addDays(picked, -8), domain: 'a.com', seconds: 7200, audioSeconds: 0 },
+    ]);
+    s.selectedDay.value = picked;
+    expect(s.selectedDaySeconds.value).toBe(900);
+    expect(s.selectedDayAudioSeconds.value).toBe(300);
+    expect(s.selectedDayWeeklyActiveDays.value).toBe(2);
+    expect(s.selectedDayWeeklyAvgSeconds.value).toBe(2700); // (3600 + 1800) / 2, the day 8 back is outside the week
+  });
+
   test('dayByCategory groups through the user\'s overrides', async () => {
     await saveSettings({ categoryOverrides: { 'a.com': 'Finance' } });
     const s = await loaded([{ date: TODAY, domain: 'a.com', seconds: 600, audioSeconds: 0 }]);

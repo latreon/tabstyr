@@ -26,10 +26,10 @@ async function mounted() {
 }
 
 describe('ThemeToggle', () => {
-  test('shows the monitor glyph and an explicit label while on the system default', async () => {
+  test('shows the resolved system theme and an explicit label while on the system default', async () => {
     const w = await mounted();
-    // 'system' → the monitor icon (a <rect> only appears in that variant).
-    expect(w.find('svg rect').exists()).toBe(true);
+    // 'system' with a light OS → the sun icon, never a separate "system" icon.
+    expect(w.find('svg circle').exists()).toBe(true);
     expect(w.get('button').attributes('aria-label')).not.toBe('');
     // Tooltip text and the accessible name stay in sync.
     expect(w.get('button').attributes('data-tip')).toBe(w.get('button').attributes('aria-label'));
@@ -52,6 +52,14 @@ describe('ThemeToggle', () => {
       // The document attribute is written after the save resolves, so wait for both.
       expect(document.documentElement.dataset.theme).toBe('light');
     });
+  });
+
+  test('the first click on the system default switches away from what the OS shows', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: () => {}, removeEventListener: () => {} }));
+    const w = await mounted();
+    await vi.waitFor(() => expect(document.documentElement.dataset.theme).toBe('dark'));
+    await w.get('button').trigger('click');
+    await vi.waitFor(() => expect(document.documentElement.dataset.theme).toBe('light'));
   });
 
   test('the icon is decorative — the button carries the accessible name', async () => {
