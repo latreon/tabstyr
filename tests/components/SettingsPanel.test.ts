@@ -183,9 +183,9 @@ describe('SettingsPanel controls', () => {
   }
 
   test.each([
-    ['pause tracking', 0, { trackingPaused: true }],
-    ['count audio', 1, { audioEnabled: false }],
-    ['notifications', 2, { notificationsEnabled: false }],
+    ['pause tracking', 1, { trackingPaused: true }],
+    ['count audio', 2, { audioEnabled: false }],
+    ['notifications', 3, { notificationsEnabled: false }],
   ] as const)('the %s switch saves its setting', async (_name, index, expected) => {
     await mountPanel();
     await wrapper!.findAll('[role="switch"]')[index]!.trigger('click');

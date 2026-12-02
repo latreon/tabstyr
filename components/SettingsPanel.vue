@@ -45,6 +45,7 @@ const staleDays = ref(3);
 const idleSeconds = ref(180);
 const audioEnabled = ref(true);
 const notificationsEnabled = ref(true);
+const autoTidy = ref(false);
 const trackingPaused = ref(false);
 // SelectBox works over string values; converted to/from the numeric setting
 // (days, 0 = off) at the read/write boundary.
@@ -86,6 +87,7 @@ onMounted(async () => {
   idleSeconds.value = s.idleSeconds;
   audioEnabled.value = s.audioEnabled;
   notificationsEnabled.value = s.notificationsEnabled;
+  autoTidy.value = s.autoTidy;
   trackingPaused.value = s.trackingPaused;
   autoExportDays.value = String(s.autoExportDays);
   sessionAlertMinutes.value = s.sessionAlertMinutes;
@@ -123,6 +125,7 @@ async function persistSettings() {
       idleSeconds: idleSeconds.value,
       audioEnabled: audioEnabled.value,
       notificationsEnabled: notificationsEnabled.value,
+      autoTidy: autoTidy.value,
       trackingPaused: trackingPaused.value,
       autoExportDays: Number(autoExportDays.value),
       sessionAlertMinutes: sessionAlertMinutes.value,
@@ -137,7 +140,7 @@ async function persistSettings() {
   }
 }
 
-watch([staleDays, idleSeconds, audioEnabled, notificationsEnabled, trackingPaused, autoExportDays, sessionAlertMinutes, focusTarget], () => {
+watch([staleDays, idleSeconds, audioEnabled, notificationsEnabled, autoTidy, trackingPaused, autoExportDays, sessionAlertMinutes, focusTarget], () => {
   if (!loaded.value) return;
   clearTimeout(saveTimer);
   saveTimer = setTimeout(persistSettings, 400);
@@ -479,6 +482,11 @@ async function confirmWipe() {
       <span class="field-label">{{ t('settings.staleDays') }}</span>
       <NumberStepper v-model="staleDays" :min="1" :max="60" :label="t('settings.staleDays')" />
     </div>
+    <div class="field check">
+      <span class="field-label">{{ t('settings.autoTidy') }}</span>
+      <ToggleSwitch v-model="autoTidy" :label="t('settings.autoTidy')" />
+    </div>
+    <p class="field-hint">{{ t('settings.autoTidyHint') }}</p>
     <div class="field">
       <span class="field-label">{{ t('settings.idleSeconds') }}</span>
       <NumberStepper v-model="idleSeconds" :min="15" :max="600" :step="15" :label="t('settings.idleSeconds')" />

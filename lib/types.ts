@@ -55,6 +55,13 @@ export interface TabMeta {
   snoozedUntil?: number;
 }
 
+/** A tab that auto-tidy closed, kept for the Tidied reopen list. */
+export interface TidiedTab {
+  url: string;
+  title: string;
+  closedAt: number;
+}
+
 export type ThemeSetting = 'system' | 'dark' | 'light';
 
 export interface Settings {
@@ -122,4 +129,6 @@ export interface Settings {
    * tracked separately in storage.local (internal state, not a preference).
    */
   autoExportDays: number;
+  /** Close stale tabs once a day. Off by default. Never closes pinned, playing, active or grouped tabs. */
+  autoTidy: boolean;
 }
