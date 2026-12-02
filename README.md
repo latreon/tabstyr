@@ -89,6 +89,8 @@ network requests. Your data lives in your browser's database and never leaves it
   modal listing those tabs alphabetically, each with its favicon, domain, and
   last-active time. Jump to any tab, close one, or close them all — every close
   shows an **Undo** toast that reopens the tabs in their original window.
+  When the same page is open more than once, **Close duplicates** keeps the most
+  recently used copy and closes the rest.
 - **What did I work on?** — pick any day and copy a clean site list for standups
   or invoices, or export the day as CSV or a PNG report card.
 - **Compact layout** — today's view comes first; **Trends and patterns** and

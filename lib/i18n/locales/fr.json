@@ -101,6 +101,7 @@
     "close": "Fermer l’onglet",
     "closeAll": "Tout fermer",
     "closeAllStale": "Fermer tous les inactifs",
+    "closeDuplicates": "Fermer {count} doublon | Fermer {count} doublons",
     "empty": "Aucun onglet ouvert.",
     "emptyStale": "Aucun onglet inactif — tout est en ordre.",
     "neverActive": "jamais activé",

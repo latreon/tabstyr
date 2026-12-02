@@ -101,6 +101,7 @@
     "close": "Fechar aba",
     "closeAll": "Fechar todas",
     "closeAllStale": "Fechar todas as obsoletas",
+    "closeDuplicates": "Fechar {count} duplicada | Fechar {count} duplicadas",
     "empty": "Nenhuma aba aberta.",
     "emptyStale": "Nenhuma aba obsoleta — tudo organizado.",
     "neverActive": "nunca focada",

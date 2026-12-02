@@ -101,6 +101,7 @@
     "close": "Tab schließen",
     "closeAll": "Alle schließen",
     "closeAllStale": "Alle veralteten schließen",
+    "closeDuplicates": "{count} Duplikat schließen | {count} Duplikate schließen",
     "empty": "Keine offenen Tabs.",
     "emptyStale": "Keine veralteten Tabs – schön aufgeräumt.",
     "neverActive": "nie fokussiert",
