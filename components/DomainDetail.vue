@@ -165,6 +165,7 @@ onUnmounted(() => {
             :key="p.key"
             class="bar-col"
             tabindex="0"
+            role="img"
             :aria-label="`${p.label} — ${formatDuration(p.seconds)}`"
             @mouseenter="showTip($event, p.label, p.seconds)"
             @mouseleave="hideTip"
@@ -251,7 +252,7 @@ onUnmounted(() => {
 }
 .open {
   margin-left: auto;
-  background: var(--accent-gradient);
+  background: var(--accent-grad-strong);
   color: var(--on-accent);
   border: none;
   border-radius: var(--radius-sm);

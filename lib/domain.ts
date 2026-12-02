@@ -83,6 +83,11 @@ export function pageOf(url: string): string {
     if (u.protocol === 'http:' || u.protocol === 'https:') {
       return `${u.protocol}//${u.host}${redactPath(u.pathname)}${redactPath(hashRoute(u.hash))}`;
     }
+    // Blob documents have no stable page path. Keep only their web origin so the
+    // generated blob ID never reaches stored sessions or exports.
+    if (u.protocol === 'blob:' && (u.origin.startsWith('http://') || u.origin.startsWith('https://'))) {
+      return `${u.origin}/`;
+    }
     return url;
   } catch {
     return url;
@@ -110,6 +115,9 @@ export function domainOf(url: string): string {
   try {
     const u = new URL(url);
     if (u.protocol === 'http:' || u.protocol === 'https:') return u.hostname;
+    if (u.protocol === 'blob:' && (u.origin.startsWith('http://') || u.origin.startsWith('https://'))) {
+      return new URL(u.origin).hostname;
+    }
     return u.protocol.replace(':', '');
   } catch {
     return 'other';

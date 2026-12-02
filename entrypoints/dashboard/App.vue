@@ -250,12 +250,14 @@ onBeforeUnmount(() => {
       </div>
       <section class="bento" :aria-label="t('dashboard.statsAria')">
       <HeroTile
-        :today-seconds="s.todaySeconds.value"
-        :weekly-avg-seconds="s.weeklyAvgSeconds.value"
-        :weekly-active-days="s.weeklyActiveDays.value"
-        :today-audio-seconds="s.todayAudioSeconds.value"
+        :today-seconds="s.selectedDaySeconds.value"
+        :weekly-avg-seconds="s.selectedDayWeeklyAvgSeconds.value"
+        :weekly-active-days="s.selectedDayWeeklyActiveDays.value"
+        :today-audio-seconds="s.selectedDayAudioSeconds.value"
         :stats="s.activeStats.value"
         :now="loadedNow"
+        :date-label="dayLabel"
+        :selected-day="s.selectedDay.value"
       />
       <StatTile
         :label="t('stat.openTabs')"
@@ -431,11 +433,12 @@ onBeforeUnmount(() => {
   margin-left: auto;
   border-right: 2px solid var(--text-3);
   border-bottom: 2px solid var(--text-3);
-  transform: rotate(45deg);
+  /* The rotated box tip sits off its centre. The shift centres the visible arrow. */
+  transform: translateY(-3px) rotate(45deg);
   transition: transform 160ms ease-out;
 }
 .group[open] > .group-summary::after {
-  transform: rotate(-135deg);
+  transform: translateY(3px) rotate(-135deg);
 }
 .group[open] > .group-summary {
   margin-bottom: var(--space);
@@ -563,7 +566,7 @@ onBeforeUnmount(() => {
   padding: 5px 12px;
   border-radius: 8px;
   border: none;
-  background: var(--accent-gradient);
+  background: var(--accent-grad-strong);
   color: var(--on-accent);
   font: inherit;
   font-size: 12px;

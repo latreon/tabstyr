@@ -118,7 +118,7 @@ async function togglePause() {
     <header class="head">
       <span class="brand"><RingLogo :size="18" /> TabStyr</span>
       <span class="counts">
-        {{ t('popup.tabs', { count: tabCount }) }}
+        {{ t('popup.tabs', { count: tabCount }, tabCount) }}
         <template v-if="staleCount"> · <span class="stale-count">{{ t('popup.stale', { count: staleCount }) }}</span></template>
       </span>
       <button
@@ -162,7 +162,7 @@ async function togglePause() {
 
       <ul v-if="topDomains.length" class="sites" :aria-label="t('popup.topSitesAria')">
         <li v-for="d in topDomains" :key="d.domain">
-          <button class="site-row" :aria-label="t('popup.openAria', { domain: displayDomain(d.domain), time: formatDuration(d.seconds) })" @click="openDomain(d.domain)">
+          <button class="site-row" :title="t('popup.openAria', { domain: displayDomain(d.domain), time: formatDuration(d.seconds) })" @click="openDomain(d.domain)">
             <FaviconChip :domain="d.domain" />
             <span class="site-main">
               <span class="site-line">
@@ -340,7 +340,7 @@ async function togglePause() {
 }
 .cta {
   flex: 1;
-  background: var(--accent-gradient);
+  background: var(--accent-grad-strong);
   color: var(--on-accent);
   border: none;
   border-radius: var(--radius-sm);
@@ -349,12 +349,11 @@ async function togglePause() {
   font-weight: 700;
   cursor: pointer;
   font-family: inherit;
-  transition: filter 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+  transition: filter 140ms ease, transform 140ms ease;
 }
 .cta:hover {
   filter: brightness(1.12);
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px var(--accent-muted);
 }
 .cta:active { transform: translateY(0); }
 .cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

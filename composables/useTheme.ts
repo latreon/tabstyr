@@ -8,17 +8,17 @@ export function resolveTheme(setting: ThemeSetting, systemPrefersDark: boolean):
   return setting;
 }
 
-// "system" is the implicit default (when unset); the toggle only flips dark/light.
-const CYCLE: ThemeSetting[] = ['dark', 'light'];
-
-// Module-scope ref so all useTheme() instances share state
+// Module-scope refs so all useTheme() instances share state. "system" stays the
+// stored default until the user picks, but the UI only ever shows dark or light.
 const setting = ref<ThemeSetting>('system');
+const resolved = ref<'dark' | 'light'>(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
 export function useTheme() {
   const media = window.matchMedia('(prefers-color-scheme: dark)');
 
   function apply() {
-    document.documentElement.dataset.theme = resolveTheme(setting.value, media.matches);
+    resolved.value = resolveTheme(setting.value, media.matches);
+    document.documentElement.dataset.theme = resolved.value;
     cacheTheme(setting.value); // keep the sync pre-paint mirror current
   }
 
@@ -34,7 +34,7 @@ export function useTheme() {
   }
 
   async function cycle() {
-    setting.value = CYCLE[(CYCLE.indexOf(setting.value) + 1) % CYCLE.length]!;
+    setting.value = resolved.value === 'dark' ? 'light' : 'dark';
     // Apply in-session regardless; a storage failure shouldn't break the toggle.
     await persist(setting.value);
     apply();
@@ -55,5 +55,5 @@ export function useTheme() {
   });
   onUnmounted(() => media.removeEventListener('change', apply));
 
-  return { setting, cycle, set };
+  return { setting, resolved, cycle, set };
 }

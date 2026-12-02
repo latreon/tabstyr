@@ -71,6 +71,8 @@
   --warn-border: #fed7aa;
   --positive: #15803d; /* green-700 — AA (>=4.5:1) as small delta text on white */
   --negative: #dc2626;
+  /* Solid red behind white text. --negative is lighter in dark mode, too light for that. */
+  --negative-solid: #dc2626;
   --shadow: 0 1px 2px rgba(17, 18, 38, 0.04), 0 12px 32px -14px rgba(17, 18, 38, 0.16);
   --row-hover: #eef0f7;
   --bar-track: #e7e9f1;
@@ -278,6 +280,9 @@ h2.label {
   font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1;
+  /* Trim the font's extra space above caps and below the baseline, which made the
+     label sit high. Browsers without support keep the old look. */
+  text-box: trim-both cap alphabetic;
   white-space: nowrap;
   cursor: pointer;
   transition: transform 180ms ease, box-shadow 220ms ease,
@@ -292,14 +297,12 @@ h2.label {
 .btn-primary {
   /* Vivid accent fill, shared with segmented controls and switches so every
      filled accent control reads as one system. White text clears AA. */
-  background: var(--accent-gradient);
+  background: var(--accent-grad-strong);
   color: var(--on-accent);
   font-weight: 700;
-  box-shadow: 0 4px 16px var(--accent-muted);
 }
 .btn-primary:hover:not(:disabled) {
   filter: brightness(1.06) saturate(1.05);
-  box-shadow: 0 8px 26px var(--accent-muted);
   transform: translateY(-1px);
 }
 .btn-primary:active:not(:disabled) {
@@ -330,7 +333,7 @@ h2.label {
 
 /* Danger (solid) — the final destructive confirm inside a modal. */
 .btn-danger-solid {
-  background: var(--negative);
+  background: var(--negative-solid);
   color: var(--on-accent);
 }
 .btn-danger-solid:hover:not(:disabled) { filter: brightness(1.06); }

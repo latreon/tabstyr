@@ -33,7 +33,7 @@ onUnmounted(() => {
         <button ref="closeBtn" class="close" :aria-label="t('domainDetail.close')" @click="emit('close')">✕</button>
       </header>
 
-      <div class="content">
+      <div class="content" tabindex="0">
         <p><strong>{{ t('privacy.intro1') }}</strong> {{ t('privacy.intro2') }}</p>
 
         <h3>{{ t('privacy.storesTitle') }}</h3>
@@ -62,6 +62,9 @@ onUnmounted(() => {
             <tr><td><code>alarms</code></td><td>{{ t('privacy.permAlarms') }}</td></tr>
             <tr><td><code>notifications</code></td><td>{{ t('privacy.permNotifications') }}</td></tr>
             <tr><td><code>favicon</code> (Chromium)</td><td>{{ t('privacy.permFavicon') }}</td></tr>
+            <tr><td><code>webNavigation</code></td><td>{{ t('privacy.permWebNavigation') }}</td></tr>
+            <tr><td><code>downloads</code></td><td>{{ t('privacy.permDownloads') }}</td></tr>
+            <tr><td><code>unlimitedStorage</code> (Chromium)</td><td>{{ t('privacy.permUnlimitedStorage') }}</td></tr>
           </tbody>
         </table>
         <p>{{ t('privacy.noHost') }}</p>
@@ -124,6 +127,10 @@ onUnmounted(() => {
   height: 30px;
   cursor: pointer;
   font-size: var(--text-sm);
+}
+.content:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .close:focus-visible {
   outline: 2px solid var(--accent);

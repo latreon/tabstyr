@@ -134,7 +134,7 @@ function hideTip() {
   font-family: inherit;
 }
 .toggle button.active {
-  background: var(--accent-gradient);
+  background: var(--accent-grad-strong);
   color: var(--on-accent);
   border-color: transparent;
   font-weight: 700;
