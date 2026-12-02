@@ -66,6 +66,9 @@ network requests. Your data lives in your browser's database and never leaves it
 - **Never-track sites** — sites on this list (and their subdomains) never start a
   session. Paste a full address or type a domain. Stopping tracking keeps time
   already recorded; **Wipe all data** removes it.
+- **Continuous-session alert** — a nudge after a set number of minutes straight on
+  one distracting site (0 turns it off). Productive and neutral sites are never
+  interrupted.
 
 ### Dashboard
 - **Daily breakdown** — pick any of the last 90 days with ‹ date ›, or click a day
@@ -79,6 +82,12 @@ network requests. Your data lives in your browser's database and never leaves it
 - **By category** — Work, Dev, Finance, Social, Media, News, Shopping, Other.
   **Click any site's category dot to re-classify it instantly** (a quick colored
   picker); the change applies everywhere.
+- **Category rules** — any address containing your text goes to the category you
+  pick, for sites the built-in list doesn't know yet.
+- **Custom categories** — add your own categories with a name, color, and focus
+  type, then assign sites or rules to them.
+- **Daily budgets** — set a minute limit per category; the dashboard marks
+  categories that go over, and one gentle notification fires per day.
 - **Focus** — your own productive-vs-distracting split: you choose which categories
   count and set the target. A daily streak shows for today.
 - **Top sites** with a per-domain detail view (its own trend, sessions, share,
@@ -108,6 +117,8 @@ network requests. Your data lives in your browser's database and never leaves it
 - **Encrypted backup** — optional passphrase-protected export (AES-256-GCM,
   PBKDF2-SHA-256), all in-browser via the Web Crypto API.
 - **Restore / import** — load a JSON or encrypted backup on this or another device.
+  **Merge** combines the backup with your current data (no wipe), to sync a
+  second device; **Replace** overwrites everything.
 - **One-click wipe** of all stored data.
 - **90-day rolling window** for raw sessions & daily totals, pruned automatically —
   with a compact per-domain **monthly roll-up** (no URLs) kept for up to 60 months
