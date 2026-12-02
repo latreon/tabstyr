@@ -174,7 +174,11 @@
     "month": "月",
     "periodAria": "对比周期",
     "noChange": "无变化",
-    "vsBefore": "对比之前的 {time}"
+    "vsBefore": "对比之前的 {time}",
+    "writeWeek": "写下我的一周",
+    "writing": "正在撰写…",
+    "recapFailed": "无法生成回顾，请稍后再试。",
+    "recapHint": "由浏览器内置 AI 在你的设备上撰写，任何数据都不会离开你的电脑。"
   },
   "worklog": {
     "title": "我做了什么工作？",

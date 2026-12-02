@@ -174,7 +174,11 @@
     "month": "Mois",
     "periodAria": "Période de comparaison",
     "noChange": "aucun changement",
-    "vsBefore": "vs {time} avant"
+    "vsBefore": "vs {time} avant",
+    "writeWeek": "Écrire ma semaine",
+    "writing": "Écriture…",
+    "recapFailed": "Impossible d’écrire le résumé. Réessayez plus tard.",
+    "recapHint": "Écrit sur votre appareil par l’IA intégrée du navigateur. Rien ne quitte votre ordinateur."
   },
   "worklog": {
     "title": "Sur quoi ai-je travaillé ?",

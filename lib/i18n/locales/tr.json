@@ -174,7 +174,11 @@
     "month": "Ay",
     "periodAria": "Karşılaştırma dönemi",
     "noChange": "değişiklik yok",
-    "vsBefore": "önceki {time} göre"
+    "vsBefore": "önceki {time} göre",
+    "writeWeek": "Haftamı yaz",
+    "writing": "Yazılıyor…",
+    "recapFailed": "Özet yazılamadı. Daha sonra tekrar dene.",
+    "recapHint": "Tarayıcının yerleşik yapay zekâsı tarafından cihazında yazılır. Hiçbir şey bilgisayarından çıkmaz."
   },
   "worklog": {
     "title": "Ne üzerinde çalıştım?",

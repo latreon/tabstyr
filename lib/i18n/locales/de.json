@@ -174,7 +174,11 @@
     "month": "Monat",
     "periodAria": "Vergleichszeitraum",
     "noChange": "keine Änderung",
-    "vsBefore": "vs. {time} davor"
+    "vsBefore": "vs. {time} davor",
+    "writeWeek": "Meine Woche schreiben",
+    "writing": "Wird geschrieben…",
+    "recapFailed": "Die Zusammenfassung konnte nicht geschrieben werden. Versuch es später noch einmal.",
+    "recapHint": "Wird auf deinem Gerät von der eingebauten KI des Browsers geschrieben. Nichts verlässt deinen Computer."
   },
   "worklog": {
     "title": "Woran habe ich gearbeitet?",
