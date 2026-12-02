@@ -76,7 +76,7 @@ network requests. Your data lives in your browser's database and never leaves it
 - **This week vs last week** — period comparison (week or month) broken down by
   category, with per-category deltas.
 - **Activity heatmap** — which hours of which days you browse most.
-- **By category** — Work, Dev, Finance, Social, Media, News, Shopping, Other.
+- **By category** — Work, Dev, AI, Finance, Social, Media, News, Shopping, Other.
   **Click any site's category dot to re-classify it instantly** (a quick colored
   picker); the change applies everywhere.
 - **Focus** — your own productive-vs-distracting split: you choose which categories
