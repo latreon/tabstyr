@@ -98,7 +98,7 @@ async function submit() {
   try {
     const res = await fetch(FORMSPREE_ENDPOINT, {
       method: 'POST',
-      headers: { Accept: 'application/json' },
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
       body: JSON.stringify({
         category: category.value,
         message: message.value.trim(),
