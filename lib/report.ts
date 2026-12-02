@@ -108,3 +108,32 @@ export function reportCsv(report: ReportData): string {
   rows.push(['TOTAL', '', whole(report.totalSeconds), hm(report.totalSeconds)].map(csvField).join(','));
   return rows.join('\r\n');
 }
+
+/**
+ * Timesheet as CSV: one row per day and category over [from, to]. Expects stats that
+ * already carry page-rule rows (useStats.categoryStats), so a project set up as a
+ * custom category with site or page rules gets its own rows.
+ */
+export function timesheetCsv(
+  stats: DailyStat[],
+  from: string,
+  to: string,
+  overrides: Record<string, CategoryId> = {},
+  rules: readonly CategoryRule[] = [],
+): string {
+  const secondsByDayCategory = new Map<string, number>();
+  let totalSeconds = 0;
+  for (const stat of stats) {
+    if (stat.date < from || stat.date > to || stat.seconds <= 0) continue;
+    const key = `${stat.date}|${categorize(stat.domain, overrides, rules)}`;
+    secondsByDayCategory.set(key, (secondsByDayCategory.get(key) ?? 0) + stat.seconds);
+    totalSeconds += stat.seconds;
+  }
+  const rows = [['date', 'category', 'active_seconds', 'active_hm'].join(',')];
+  for (const [key, seconds] of [...secondsByDayCategory].sort(([a], [b]) => a.localeCompare(b))) {
+    const [date, category] = key.split('|') as [string, string];
+    rows.push([date, csvField(category), Math.round(seconds), hm(seconds)].join(','));
+  }
+  rows.push(['TOTAL', '', Math.round(totalSeconds), hm(totalSeconds)].map(csvField).join(','));
+  return rows.join('\r\n');
+}

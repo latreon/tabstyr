@@ -194,7 +194,9 @@
     "bySite": "Por site",
     "moreSites": "+{count} outros sites",
     "csv": "CSV",
-    "png": "Imagem"
+    "png": "Imagem",
+    "timesheet": "Folha de horas",
+    "timesheetHint": "Baixa o tempo desta semana por dia e categoria em CSV. Crie uma categoria por projeto para faturar por projeto."
   },
   "tabTable": {
     "title": "Abas abertas por tempo",

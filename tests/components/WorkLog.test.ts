@@ -18,9 +18,9 @@ const STATS: DailyStat[] = [
   { date: YESTERDAY, domain: 'notion.so', seconds: 600, audioSeconds: 0 },
 ];
 
-function worklog(props: Partial<{ stats: DailyStat[]; now: number }> = {}) {
+function worklog(props: Partial<{ stats: DailyStat[]; categoryStats: DailyStat[]; now: number }> = {}) {
   return mount(WorkLog, {
-    props: { stats: STATS, overrides: {}, rules: [], custom: [], now: NOW, ...props },
+    props: { stats: STATS, categoryStats: STATS, overrides: {}, rules: [], custom: [], now: NOW, ...props },
   });
 }
 
@@ -50,10 +50,10 @@ describe('WorkLog', () => {
     expect((next(w).element as HTMLButtonElement).disabled).toBe(false);
   });
 
-  test('a day with nothing tracked says so, with copy and both exports disabled', async () => {
-    const w = worklog({ stats: [] });
-    const actions = w.findAll('.btn'); // Copy / CSV / Image — the DatePicker is not one
-    expect(actions.length).toBe(3);
+  test('a day with nothing tracked says so, with copy and every export disabled', async () => {
+    const w = worklog({ stats: [], categoryStats: [] });
+    const actions = w.findAll('.btn'); // Copy / CSV / Timesheet / Image — the DatePicker is not one
+    expect(actions.length).toBe(4);
     for (const b of actions) expect((b.element as HTMLButtonElement).disabled).toBe(true);
     expect(w.text()).not.toContain('github.com');
     expect(w.find('.sites').exists()).toBe(false);

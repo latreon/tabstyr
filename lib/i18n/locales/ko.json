@@ -194,7 +194,9 @@
     "bySite": "사이트별",
     "moreSites": "+{count}개 사이트 더",
     "csv": "CSV",
-    "png": "이미지"
+    "png": "이미지",
+    "timesheet": "타임시트",
+    "timesheetHint": "이번 주 시간을 날짜·카테고리별 CSV로 내려받습니다. 프로젝트마다 카테고리를 만들면 프로젝트별로 청구할 수 있습니다."
   },
   "tabTable": {
     "title": "시간별 열린 탭",

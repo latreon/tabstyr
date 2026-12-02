@@ -194,7 +194,9 @@
     "bySite": "按站点",
     "moreSites": "+{count} 个更多站点",
     "csv": "CSV",
-    "png": "图片"
+    "png": "图片",
+    "timesheet": "工时表",
+    "timesheetHint": "以 CSV 下载本周按日期和类别统计的时间。为每个项目创建一个类别，即可按项目计费。"
   },
   "tabTable": {
     "title": "按时间排列的打开标签页",

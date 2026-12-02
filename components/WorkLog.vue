@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { HISTORY_DAYS } from '@/composables/useStats';
 import { buildWorkLog, workLogText } from '@/lib/worklog';
-import { buildReport, reportCsv } from '@/lib/report';
+import { buildReport, reportCsv, timesheetCsv } from '@/lib/report';
 import { renderReportCard, canvasToImageBlob, ensureCardFont, REPORT_MAX_ROWS, type ReportCardContent } from '@/lib/report-card';
 import { downloadBlob, downloadCsv } from '@/lib/export';
 import { allCategoryIds, categoryColor, categoryLabel, type CategoryId, type CategoryRule, type CustomCategory } from '@/lib/categories';
@@ -16,6 +16,7 @@ import CategoryPicker from '@/components/CategoryPicker.vue';
 
 const props = defineProps<{
   stats: DailyStat[];
+  categoryStats: DailyStat[];
   overrides: Record<string, CategoryId>;
   rules?: CategoryRule[];
   custom?: CustomCategory[];
@@ -73,6 +74,15 @@ function exportCsv() {
   downloadCsv(`tabstyr-report-${selected.value}.csv`, reportCsv(report.value));
 }
 
+// The Monday-to-Sunday week around the selected day.
+const weekStart = computed(() => addDays(selected.value, -((new Date(`${selected.value}T00:00:00`).getDay() + 6) % 7)));
+const weekEnd = computed(() => addDays(weekStart.value, 6));
+const hasWeekTime = computed(() => props.categoryStats.some((stat) => stat.date >= weekStart.value && stat.date <= weekEnd.value && stat.seconds > 0));
+
+function exportTimesheet() {
+  downloadCsv(`tabstyr-timesheet-${weekStart.value}.csv`, timesheetCsv(props.categoryStats, weekStart.value, weekEnd.value, props.overrides, props.rules ?? []));
+}
+
 async function exportPng() {
   if (exporting.value || !report.value.totalSeconds) return;
   exporting.value = true;
@@ -123,6 +133,7 @@ async function exportPng() {
         <DayNav v-model="selected" :min="minDate" :max="today" />
         <button class="btn btn-ghost btn-sm" :disabled="!log.total" @click="copy">{{ copied ? t('worklog.copied') : t('worklog.copy') }}</button>
         <button class="btn btn-ghost btn-sm" :disabled="!log.total" @click="exportCsv">{{ t('worklog.csv') }}</button>
+        <button class="btn btn-ghost btn-sm" :disabled="!hasWeekTime" :title="t('worklog.timesheetHint')" @click="exportTimesheet">{{ t('worklog.timesheet') }}</button>
         <button class="btn btn-ghost btn-sm" :disabled="!log.total || exporting" @click="exportPng">{{ t('worklog.png') }}</button>
       </div>
     </div>
