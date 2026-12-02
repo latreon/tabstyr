@@ -8,12 +8,18 @@ import FaviconChip from '@/components/FaviconChip.vue';
 const props = defineProps<{
   domains: Array<{ domain: string; seconds: number; audioSeconds: number }>;
   dateLabel?: string; // set when showing a past day instead of today
+  /** Daily site budgets in minutes, keyed by domain. */
+  budgets?: Record<string, number>;
 }>();
 const emit = defineEmits<{ select: [domain: string] }>();
 const { t } = useI18n();
 
 const top = computed(() => props.domains.slice(0, 6));
 // Scale to active + audio so the two stacked segments fit the track.
+const isOverBudget = (domain: string, seconds: number): boolean => {
+  const minutes = props.budgets?.[domain];
+  return !!minutes && seconds >= minutes * 60;
+};
 const max = computed(() => Math.max(1, ...top.value.map((d) => d.seconds + d.audioSeconds)));
 </script>
 
@@ -56,6 +62,7 @@ const max = computed(() => Math.max(1, ...top.value.map((d) => d.seconds + d.aud
       <span class="time">
         {{ formatDuration(d.seconds) }}
         <em v-if="d.audioSeconds" class="audio">♪ {{ formatDuration(d.audioSeconds) }}</em>
+        <em v-if="isOverBudget(d.domain, d.seconds)" class="over" :title="t('category.budgetTitle', { budget: budgets![d.domain]! })">{{ t('category.overBudget') }}</em>
       </span>
     </button>
   </div>
@@ -106,5 +113,10 @@ const max = computed(() => Math.max(1, ...top.value.map((d) => d.seconds + d.aud
   font-style: normal;
   font-weight: 400;
   margin-top: 2px;
+}
+.over {
+  color: var(--warn);
+  font-style: normal;
+  font-weight: 700;
 }
 </style>

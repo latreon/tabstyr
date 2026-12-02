@@ -144,6 +144,7 @@ export function useStats() {
   const categoryBudgets = computed<Partial<Record<CategoryId, number>>>(
     () => settings.value?.categoryBudgets ?? {},
   );
+  const siteBudgets = computed<Record<string, number>>(() => settings.value?.siteBudgets ?? {});
   const excludedDomains = computed<string[]>(() => settings.value?.excludedDomains ?? []);
   // Show the first-run intro only once settings have loaded and it isn't dismissed.
   const showOnboarding = computed(() => !!settings.value && !settings.value.onboarded);
@@ -256,6 +257,14 @@ export function useStats() {
     if (minutes && minutes > 0) next[category] = minutes;
     else delete next[category];
     await save({ categoryBudgets: next });
+  }
+
+  /** Set/clear a site's daily budget in minutes. null/0 removes it. */
+  async function setSiteBudget(domain: string, minutes: number | null): Promise<void> {
+    const next = { ...siteBudgets.value };
+    if (minutes && minutes > 0) next[domain] = minutes;
+    else delete next[domain];
+    await save({ siteBudgets: next });
   }
 
   async function addCategoryRule(pattern: string, category: CategoryId): Promise<void> {
@@ -416,7 +425,7 @@ export function useStats() {
     loading, loadError, storageWarning, todayKey, selectedDay, firstDay,
     todaySeconds, todayAudioSeconds, weeklyAvgSeconds, weeklyActiveDays,
     selectedDaySeconds, selectedDayAudioSeconds, selectedDayWeeklyAvgSeconds, selectedDayWeeklyActiveDays,
-    dayByDomain, dayByCategory, productivity, dayProductivity, insights, overrides, categoryRules, customCategories, categoryProductivity, focusTarget, categoryBudgets, excludedDomains, showOnboarding,
-    load, closeTab, closeTabs, snoozeTab, setCategoryOverride, setCategoryProductivity, setCustomProductivity, setCategoryBudget, addCategoryRule, removeCategoryRule, dismissOnboarding,
+    dayByDomain, dayByCategory, productivity, dayProductivity, insights, overrides, categoryRules, customCategories, categoryProductivity, focusTarget, categoryBudgets, siteBudgets, excludedDomains, showOnboarding,
+    load, closeTab, closeTabs, snoozeTab, setCategoryOverride, setCategoryProductivity, setCustomProductivity, setCategoryBudget, setSiteBudget, addCategoryRule, removeCategoryRule, dismissOnboarding,
   };
 }

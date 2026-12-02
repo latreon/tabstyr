@@ -87,6 +87,8 @@ export interface Settings {
    * Absent/zero = no budget. Analytics-only — never blocks a site.
    */
   categoryBudgets: Partial<Record<import('./categories').CategoryId, number>>;
+  /** Optional per-site daily time budgets in MINUTES, keyed by domain. Same nudge rules as categoryBudgets. */
+  siteBudgets: Record<string, number>;
   /** Whether the first-run onboarding intro has been dismissed. */
   onboarded: boolean;
   /** Whether the once-a-day stale-tab reminder notification is shown. */

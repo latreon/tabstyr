@@ -7,7 +7,7 @@ import { staleNotification, storageFullNotification, budgetNotification, session
 import { getSettings, invalidateSettings } from '@/lib/settings';
 import { categorize, categoryProductivityOf, groupByCategory } from '@/lib/categories';
 import { activeSeconds } from '@/lib/metrics';
-import { exceededBudgets, shouldNotifyBudget } from '@/lib/budgets';
+import { exceededBudgets, exceededSiteBudgets, shouldNotifyBudget } from '@/lib/budgets';
 import * as repo from '@/lib/db/repo';
 import { isQuotaError } from '@/lib/db/errors';
 import { addDays, dateKey } from '@/lib/time';
@@ -357,6 +357,32 @@ export default defineBackground(() => {
     await browser.storage.local.set({ budgetNotifyState: { lastDate: today, ids: exceeded } });
   }
 
+  // Per-site budgets: one nudge per site per day, tracked apart from the category nudge.
+  async function checkSiteBudgets(now: number): Promise<void> {
+    const settings = await getSettings();
+    if (!settings.notificationsEnabled || !browser.notifications) return;
+    if (Object.keys(settings.siteBudgets).length === 0) return;
+    const today = dateKey(now);
+    const stats = await repo.getStatsRange(today, today);
+    const domains = stats.map((stat) => ({ domain: stat.domain, seconds: activeSeconds(stat) }));
+    const exceeded = exceededSiteBudgets(domains, settings.siteBudgets);
+    if (!exceeded.length) return;
+    const { siteBudgetNotifyState } = await browser.storage.local.get('siteBudgetNotifyState');
+    const previous = siteBudgetNotifyState as { lastDate: string; domains: string[] } | undefined;
+    const notifiedToday = previous?.lastDate === today ? previous.domains : [];
+    const newDomains = exceeded.filter((domain) => !notifiedToday.includes(domain));
+    if (!newDomains.length) return;
+    for (const domain of newDomains) {
+      await browser.notifications.create(`tab-time-site-budget-${domain}`, {
+        type: 'basic',
+        iconUrl: browser.runtime.getURL('/icon/128.png'),
+        title: 'TabStyr',
+        message: budgetNotification(settings.language, domain),
+      });
+    }
+    await browser.storage.local.set({ siteBudgetNotifyState: { lastDate: today, domains: [...notifiedToday, ...newDomains] } });
+  }
+
   // Continuous-session nudge: fires (at most once per uninterrupted visit) once the
   // currently-focused domain — if classified 'distracting' — has been continuously
   // in view for `sessionAlertMinutes`. Runs every heartbeat (not the coarser badge
@@ -694,6 +720,7 @@ export default defineBackground(() => {
       // Cheap and no-op when no budgets are set, so it runs every heartbeat rather
       // than on a cadence that a restarted worker would never reach.
       await checkBudgets(now);
+      await checkSiteBudgets(now);
       // Badge is days-granularity — refresh at most every BADGE_REFRESH_MS.
       await updateBadgeThrottled(now);
     } else if (alarm.name === 'daily') {
@@ -731,9 +758,12 @@ export default defineBackground(() => {
   }));
 
   browser.notifications?.onClicked?.addListener((notificationId) => {
-    // The budget nudge and the continuous-session nudge both open the dashboard to
-    // the focus section; stale/other open the stale-tab manager (the historical default).
-    const hash = notificationId === 'tab-time-budget' || notificationId === 'tab-time-session' ? '#focus' : '#stale';
+    // Budget nudges (category and site) and the continuous-session nudge open the
+    // dashboard to the focus section; stale/other open the stale-tab manager (the historical default).
+    const isFocusNudge = notificationId === 'tab-time-budget'
+      || notificationId === 'tab-time-session'
+      || notificationId.startsWith('tab-time-site-budget-');
+    const hash = isFocusNudge ? '#focus' : '#stale';
     void browser.tabs.create({ url: browser.runtime.getURL(`/dashboard.html${hash}`) });
   });
 

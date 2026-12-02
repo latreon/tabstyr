@@ -278,7 +278,7 @@ onBeforeUnmount(() => {
       <!-- By category fills the space below Open tabs / Stale tabs, beside the tall hero -->
       <CategoryChart :slices="s.dayByCategory.value" :budgets="s.categoryBudgets.value" :custom="s.customCategories.value" :date-label="dayLabel" />
       <!-- Top sites + Focus for the selected day -->
-      <TopSitesChart :domains="s.dayByDomain.value" :date-label="dayLabel" @select="openDetail" />
+      <TopSitesChart :domains="s.dayByDomain.value" :budgets="s.siteBudgets.value" :date-label="dayLabel" @select="openDetail" />
       <ProductivityTile id="focus" :summary="s.dayProductivity.value" :date-label="dayLabel" />
       <!-- full-width rows -->
       <WorkLog :stats="s.activeStats.value" :overrides="s.overrides.value" :rules="s.categoryRules.value" :custom="s.customCategories.value" :now="loadedNow" @select="openDetail" @set-category="s.setCategoryOverride" />
@@ -317,8 +317,10 @@ onBeforeUnmount(() => {
     :overrides="s.overrides.value"
     :rules="s.categoryRules.value"
     :custom="s.customCategories.value"
+    :budget="s.siteBudgets.value[selected.domain]"
     @close="selected = null"
     @set-category="s.setCategoryOverride"
+    @set-budget="s.setSiteBudget"
   />
 
   <PrivacyDialog v-if="showPrivacy" @close="showPrivacy = false" />

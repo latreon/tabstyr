@@ -13,6 +13,7 @@ import type { DailyStat, Session } from '@/lib/types';
 import FaviconChip from '@/components/FaviconChip.vue';
 // import HeatmapTile from '@/components/HeatmapTile.vue'; // Activity heatmap hidden in the site modal (commented out, not removed)
 import SelectBox from '@/components/ui/SelectBox.vue';
+import NumberStepper from '@/components/ui/NumberStepper.vue';
 import { useFocusTrap } from '@/composables/useFocusTrap';
 
 const props = defineProps<{
@@ -23,11 +24,19 @@ const props = defineProps<{
   overrides: Record<string, CategoryId>;
   rules?: CategoryRule[];
   custom?: CustomCategory[];
+  /** Daily budget for this site in minutes; 0 or absent means none. */
+  budget?: number;
 }>();
-const emit = defineEmits<{ close: []; setCategory: [domain: string, category: CategoryId] }>();
+const emit = defineEmits<{
+  close: [];
+  setCategory: [domain: string, category: CategoryId];
+  setBudget: [domain: string, minutes: number | null];
+}>();
 
 const { t } = useI18n();
 const CATEGORY_OPTIONS = computed(() => allCategoryIds(props.custom).map((c) => ({ value: c, label: categoryLabel(c, t) })));
+const MAX_BUDGET_MINUTES = 24 * 60;
+const handleBudgetChange = (minutes: number) => emit('setBudget', props.domain, minutes > 0 ? minutes : null);
 const currentCategory = computed(() => categorize(props.domain, props.overrides, props.rules ?? []));
 
 const closeBtn = ref<HTMLButtonElement | null>(null);
@@ -148,6 +157,18 @@ onUnmounted(() => {
           :label="t('domainDetail.category')"
           @update:model-value="emit('setCategory', domain, $event as CategoryId)"
         />
+        <span class="cat-label">{{ t('domainDetail.budget') }}</span>
+        <span class="budget">
+          <NumberStepper
+            :model-value="budget ?? 0"
+            :min="0"
+            :max="MAX_BUDGET_MINUTES"
+            :step="15"
+            :label="t('settings.budgetForAria', { category: displayDomain(domain) })"
+            @update:model-value="handleBudgetChange"
+          />
+          <span class="budget-unit">{{ budget ? t('settings.budgetUnit') : t('settings.budgetOff') }}</span>
+        </span>
       </div>
 
       <div class="stat-grid">
@@ -279,12 +300,23 @@ onUnmounted(() => {
 }
 .cat-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-3);
 }
 .cat-label {
   font-size: var(--text-sm);
   color: var(--text-2);
+}
+.budget {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.budget-unit {
+  min-width: 1.6em; /* reserve room so "off" → "m" doesn't shift the stepper */
+  font-size: var(--text-xs);
+  color: var(--text-3);
 }
 .stat-grid {
   display: grid;

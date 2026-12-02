@@ -47,6 +47,17 @@ export function exceededBudgets(
   return out;
 }
 
+/** Domains whose active time today has reached their site budget, in budget key order. */
+export function exceededSiteBudgets(
+  domains: Array<{ domain: string; seconds: number }>,
+  budgets: Record<string, number>,
+): string[] {
+  const secondsByDomain = new Map(domains.map((d) => [d.domain, d.seconds]));
+  return Object.entries(budgets)
+    .filter(([domain, minutes]) => minutes > 0 && (secondsByDomain.get(domain) ?? 0) >= minutes * SECONDS_PER_MINUTE)
+    .map(([domain]) => domain);
+}
+
 /**
  * Whether to fire the once-a-day budget nudge: at least one category is over budget
  * and we haven't already notified today. Budgets reset each calendar day, so — unlike

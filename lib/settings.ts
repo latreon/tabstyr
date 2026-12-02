@@ -36,6 +36,7 @@ export const DEFAULT_SETTINGS: Settings = {
   categoryProductivity: { ...CATEGORY_PRODUCTIVITY },
   focusTarget: 50,
   categoryBudgets: {},
+  siteBudgets: {},
   onboarded: false,
   notificationsEnabled: true,
   // 30 min: long enough to not nag over a quick check, short enough to catch a
@@ -160,6 +161,19 @@ function sanitizeBudgets(
   return out;
 }
 
+const MAX_SITE_BUDGETS = 200;
+function sanitizeSiteBudgets(raw: unknown): Record<string, number> {
+  if (!raw || typeof raw !== 'object') return {};
+  const out: Record<string, number> = {};
+  for (const [key, v] of Object.entries(raw as Record<string, unknown>)) {
+    const domain = key.trim().toLowerCase().slice(0, 253);
+    if (!domain || !isNum(v) || v <= 0) continue;
+    out[domain] = clamp(Math.round(v), 1, MAX_BUDGET_MINUTES);
+    if (Object.keys(out).length >= MAX_SITE_BUDGETS) break;
+  }
+  return out;
+}
+
 function coerce(raw: unknown): Partial<Settings> {
   if (!raw || typeof raw !== 'object') return {};
   const r = raw as Record<string, unknown>;
@@ -182,6 +196,7 @@ function coerce(raw: unknown): Partial<Settings> {
     categoryProductivity: sanitizeProductivity(r.categoryProductivity),
     ...(isNum(r.focusTarget) && { focusTarget: clamp(Math.round(r.focusTarget), 10, 90) }),
     categoryBudgets: sanitizeBudgets(r.categoryBudgets, isValid),
+    siteBudgets: sanitizeSiteBudgets(r.siteBudgets),
     ...(typeof r.onboarded === 'boolean' && { onboarded: r.onboarded }),
     ...(typeof r.notificationsEnabled === 'boolean' && { notificationsEnabled: r.notificationsEnabled }),
     ...(isNum(r.sessionAlertMinutes) && { sessionAlertMinutes: clamp(Math.round(r.sessionAlertMinutes), 0, MAX_SESSION_ALERT_MINUTES) }),

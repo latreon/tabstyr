@@ -79,6 +79,8 @@ network requests. Your data lives in your browser's database and never leaves it
 - **By category** — Work, Dev, Finance, Social, Media, News, Shopping, Other.
   **Click any site's category dot to re-classify it instantly** (a quick colored
   picker); the change applies everywhere.
+- **Per-site daily budgets** — set a daily limit for any site in its detail view.
+  It shows "over" in Top sites and sends one gentle nudge a day. Never blocks.
 - **Focus** — your own productive-vs-distracting split: you choose which categories
   count and set the target. A daily streak shows for today.
 - **Top sites** with a per-domain detail view (its own trend, sessions, share,
