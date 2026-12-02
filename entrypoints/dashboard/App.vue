@@ -433,11 +433,12 @@ onBeforeUnmount(() => {
   margin-left: auto;
   border-right: 2px solid var(--text-3);
   border-bottom: 2px solid var(--text-3);
-  transform: rotate(45deg);
+  /* The rotated box tip sits off its centre. The shift centres the visible arrow. */
+  transform: translateY(-3px) rotate(45deg);
   transition: transform 160ms ease-out;
 }
 .group[open] > .group-summary::after {
-  transform: rotate(-135deg);
+  transform: translateY(3px) rotate(-135deg);
 }
 .group[open] > .group-summary {
   margin-bottom: var(--space);

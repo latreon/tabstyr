@@ -46,9 +46,10 @@ function step(days: number) {
   font-size: 18px;
   line-height: 1;
   transition: transform 160ms ease-out;
+  transform: translateY(-1px);
 }
 .nav:active:not(:disabled) {
-  transform: scale(0.96);
+  transform: translateY(-1px) scale(0.96);
 }
 .nav:disabled {
   opacity: 0.35;

@@ -278,6 +278,9 @@ h2.label {
   font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1;
+  /* Trim the font's extra space above caps and below the baseline, which made the
+     label sit high. Browsers without support keep the old look. */
+  text-box: trim-both cap alphabetic;
   white-space: nowrap;
   cursor: pointer;
   transition: transform 180ms ease, box-shadow 220ms ease,
