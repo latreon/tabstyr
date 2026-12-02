@@ -54,6 +54,14 @@ describe('ThemeToggle', () => {
     });
   });
 
+  test('the first click on the system default switches away from what the OS shows', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: () => {}, removeEventListener: () => {} }));
+    const w = await mounted();
+    await vi.waitFor(() => expect(document.documentElement.dataset.theme).toBe('dark'));
+    await w.get('button').trigger('click');
+    await vi.waitFor(() => expect(document.documentElement.dataset.theme).toBe('light'));
+  });
+
   test('the icon is decorative — the button carries the accessible name', async () => {
     const w = await mounted();
     expect(w.get('svg').attributes('aria-hidden')).toBe('true');

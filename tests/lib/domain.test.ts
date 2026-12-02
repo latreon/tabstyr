@@ -16,6 +16,11 @@ describe('domainOf', () => {
     expect(domainOf('data:text/plain,hello')).toBe('data');
   });
 
+  test('files a blob url under the web host that made it', () => {
+    expect(domainOf('blob:https://docs.example.com/4f1c2b7e-uuid')).toBe('docs.example.com');
+    expect(domainOf('blob:null/4f1c2b7e-uuid')).toBe('blob');
+  });
+
   test('returns "other" for invalid urls', () => {
     expect(domainOf('')).toBe('other');
     expect(domainOf('not a url')).toBe('other');
@@ -101,6 +106,11 @@ describe('pageOf', () => {
 
   test('collapses query-only variants of one page to the same key', () => {
     expect(pageOf('https://a.com/p?a=1')).toBe(pageOf('https://a.com/p?a=2'));
+  });
+
+  test('keeps only the web origin of a blob url, never its generated id', () => {
+    expect(pageOf('blob:https://docs.example.com/4f1c2b7e-uuid')).toBe('https://docs.example.com/');
+    expect(pageOf('blob:null/4f1c2b7e-uuid')).toBe('blob:null/4f1c2b7e-uuid');
   });
 
   test('returns non-web / invalid urls unchanged', () => {
