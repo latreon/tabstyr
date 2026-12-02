@@ -289,8 +289,8 @@ onBeforeUnmount(() => {
         <section class="bento" :aria-label="t('dashboard.trendsGroup')">
           <InsightsTile :insights="s.insights.value" />
           <TrendChart :stats="s.activeStats.value" :now="loadedNow" :selected-day="s.selectedDay.value" @select-day="showDay" />
-          <FocusTrend :stats="s.activeStats.value" :overrides="s.overrides.value" :rules="s.categoryRules.value" :productivity="s.categoryProductivity.value" :custom="s.customCategories.value" :now="loadedNow" :target="s.productivity.value.focusTarget" />
-          <ComparisonTile :stats="s.activeStats.value" :today-key="s.todayKey.value" :overrides="s.overrides.value" :rules="s.categoryRules.value" :custom="s.customCategories.value" />
+          <FocusTrend :stats="s.categoryStats.value" :overrides="s.overrides.value" :rules="s.categoryRules.value" :productivity="s.categoryProductivity.value" :custom="s.customCategories.value" :now="loadedNow" :target="s.productivity.value.focusTarget" />
+          <ComparisonTile :stats="s.categoryStats.value" :today-key="s.todayKey.value" :overrides="s.overrides.value" :rules="s.categoryRules.value" :custom="s.customCategories.value" />
           <HeatmapTile :data="s.heatmap.value" />
         </section>
       </details>
@@ -319,6 +319,7 @@ onBeforeUnmount(() => {
     :custom="s.customCategories.value"
     @close="selected = null"
     @set-category="s.setCategoryOverride"
+    @set-page-category="s.addCategoryRule"
   />
 
   <PrivacyDialog v-if="showPrivacy" @close="showPrivacy = false" />

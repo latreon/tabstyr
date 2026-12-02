@@ -6,7 +6,7 @@ import { findStale } from '@/lib/tracker/stale';
 import { broadcastSettingsChanged, getSettings, saveSettings } from '@/lib/settings';
 import { addDays, dateKey } from '@/lib/time';
 import { buildHourlyHeatmap, type HeatmapData } from '@/lib/heatmap';
-import { groupByCategory, CATEGORY_PRODUCTIVITY, type Category, type CategoryId, type CategoryRule, type CustomCategory, type Productivity } from '@/lib/categories';
+import { groupByCategory, splitByPageRules, CATEGORY_PRODUCTIVITY, type Category, type CategoryId, type CategoryRule, type CustomCategory, type Productivity } from '@/lib/categories';
 import { activeSeconds } from '@/lib/metrics';
 import { summarizeProductivity } from '@/lib/productivity';
 import { buildComparison } from '@/lib/comparison';
@@ -149,13 +149,16 @@ export function useStats() {
   const showOnboarding = computed(() => !!settings.value && !settings.value.onboarded);
 
   // The selected day's time grouped into categories (Work/Dev/Social/…), respecting overrides + user rules.
+  // Active stats with page-rule time moved into its own rows. Feeds category and focus math only.
+  const categoryStats = computed(() => splitByPageRules(activeStats.value, recentSessions.value, categoryRules.value));
+
   const dayByCategory = computed(() =>
-    groupByCategory(dayByDomain.value, overrides.value, categoryRules.value),
+    groupByCategory(categoryStats.value.filter((stat) => stat.date === selectedDay.value && stat.seconds > 0), overrides.value, categoryRules.value),
   );
 
   // Focus %, productive/distracting split, and the current focus streak.
   const productivity = computed(() =>
-    summarizeProductivity(activeStats.value, todayKey.value, overrides.value, categoryRules.value, focusTarget.value, categoryProductivity.value, customCategories.value),
+    summarizeProductivity(categoryStats.value, todayKey.value, overrides.value, categoryRules.value, focusTarget.value, categoryProductivity.value, customCategories.value),
   );
 
   // Short "insight" lines derived from data already computed above (heatmap, a
@@ -165,7 +168,7 @@ export function useStats() {
     const judged = p.productiveSeconds + p.distractingSeconds;
     return buildInsights({
       heatmap: heatmap.value,
-      week: buildComparison(activeStats.value, todayKey.value, 'week', overrides.value, categoryRules.value),
+      week: buildComparison(categoryStats.value, todayKey.value, 'week', overrides.value, categoryRules.value),
       streakDays: p.streakDays,
       todayFocusPct: judged > 0 ? p.todayFocusPct : null,
       focusTarget: p.focusTarget,
@@ -173,7 +176,7 @@ export function useStats() {
   });
 
   const dayProductivity = computed(() =>
-    summarizeProductivity(activeStats.value, selectedDay.value, overrides.value, categoryRules.value, focusTarget.value, categoryProductivity.value, customCategories.value),
+    summarizeProductivity(categoryStats.value, selectedDay.value, overrides.value, categoryRules.value, focusTarget.value, categoryProductivity.value, customCategories.value),
   );
 
   // "Open tabs by time" — one row per DOMAIN that has an open tab, showing that
@@ -412,7 +415,7 @@ export function useStats() {
   }
 
   return {
-    stats, activeStats, tabRows, staleTabs, staleTabItems, openTabsList, openTabCount, settings, heatmap, recentSessions,
+    stats, activeStats, categoryStats, tabRows, staleTabs, staleTabItems, openTabsList, openTabCount, settings, heatmap, recentSessions,
     loading, loadError, storageWarning, todayKey, selectedDay, firstDay,
     todaySeconds, todayAudioSeconds, weeklyAvgSeconds, weeklyActiveDays,
     selectedDaySeconds, selectedDayAudioSeconds, selectedDayWeeklyAvgSeconds, selectedDayWeeklyActiveDays,

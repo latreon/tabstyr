@@ -248,7 +248,7 @@
     "saved": "Einstellungen gespeichert",
     "saveFailed": "Einstellungen konnten nicht gespeichert werden",
     "customRules": "Eigene Kategorieregeln",
-    "rulesHint": "Die meisten beliebten Seiten werden automatisch erkannt. Füge nur dann eine Regel hinzu, wenn wir eine noch nicht klassifizieren: jede Adresse, die deinen Text enthält, kommt in diese Kategorie (wird vor den eingebauten Regeln geprüft).",
+    "rulesHint": "Die meisten beliebten Seiten werden automatisch erkannt. Füge nur dann eine Regel hinzu, wenn wir eine noch nicht klassifizieren: jede Adresse, die deinen Text enthält, kommt in diese Kategorie (wird vor den eingebauten Regeln geprüft). Füge einen Pfad hinzu, etwa youtube.com/shorts, um nur diese Seiten einzuordnen.",
     "noCustomRules": "Noch keine eigenen Regeln.",
     "rulePlaceholder": "z. B. yandex",
     "add": "Hinzufügen",

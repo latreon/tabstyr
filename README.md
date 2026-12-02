@@ -79,6 +79,9 @@ network requests. Your data lives in your browser's database and never leaves it
 - **By category** — Work, Dev, Finance, Social, Media, News, Shopping, Other.
   **Click any site's category dot to re-classify it instantly** (a quick colored
   picker); the change applies everywhere.
+- **Page rules** — give one part of a site its own category, like
+  `youtube.com/shorts`. Set it from the dot next to a page in the site's detail
+  view. Applies to the last 90 days, where page history is kept.
 - **Focus** — your own productive-vs-distracting split: you choose which categories
   count and set the target. A daily streak shows for today.
 - **Top sites** with a per-domain detail view (its own trend, sessions, share,

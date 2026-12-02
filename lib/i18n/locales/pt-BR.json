@@ -248,7 +248,7 @@
     "saved": "Configurações salvas",
     "saveFailed": "Não foi possível salvar as configurações",
     "customRules": "Regras de categoria personalizadas",
-    "rulesHint": "A maioria dos sites populares é reconhecida automaticamente. Adicione uma regra apenas para um que ainda não classificamos: qualquer endereço que contenha seu texto vai para essa categoria (verificado antes das regras integradas).",
+    "rulesHint": "A maioria dos sites populares é reconhecida automaticamente. Adicione uma regra apenas para um que ainda não classificamos: qualquer endereço que contenha seu texto vai para essa categoria (verificado antes das regras integradas). Adicione um caminho, como youtube.com/shorts, para classificar só essas páginas.",
     "noCustomRules": "Ainda não há regras personalizadas.",
     "rulePlaceholder": "ex. yandex",
     "add": "Adicionar",

@@ -248,7 +248,7 @@
     "saved": "Paramètres enregistrés",
     "saveFailed": "Impossible d'enregistrer les paramètres",
     "customRules": "Règles de catégorie personnalisées",
-    "rulesHint": "La plupart des sites populaires sont reconnus automatiquement. Ajoutez une règle uniquement pour un site que nous ne classons pas encore : toute adresse contenant votre texte est placée dans cette catégorie (vérifiée avant les règles intégrées).",
+    "rulesHint": "La plupart des sites populaires sont reconnus automatiquement. Ajoutez une règle uniquement pour un site que nous ne classons pas encore : toute adresse contenant votre texte est placée dans cette catégorie (vérifiée avant les règles intégrées). Ajoutez un chemin, comme youtube.com/shorts, pour classer seulement ces pages.",
     "noCustomRules": "Aucune règle personnalisée pour l'instant.",
     "rulePlaceholder": "ex. yandex",
     "add": "Ajouter",

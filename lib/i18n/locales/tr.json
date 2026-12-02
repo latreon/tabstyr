@@ -248,7 +248,7 @@
     "saved": "Ayarlar kaydedildi",
     "saveFailed": "Ayarlar kaydedilemedi",
     "customRules": "Özel kategori kuralları",
-    "rulesHint": "Çoğu popüler site otomatik olarak tanınır. Yalnızca henüz sınıflandırmadığımız bir site için kural ekleyin: metninizi içeren her adres o kategoriye gider (yerleşik kurallardan önce kontrol edilir).",
+    "rulesHint": "Çoğu popüler site otomatik olarak tanınır. Yalnızca henüz sınıflandırmadığımız bir site için kural ekleyin: metninizi içeren her adres o kategoriye gider (yerleşik kurallardan önce kontrol edilir). Yalnızca o sayfaları ayırmak için youtube.com/shorts gibi bir yol ekleyin.",
     "noCustomRules": "Henüz özel kural yok.",
     "rulePlaceholder": "örn. yandex",
     "add": "Ekle",
