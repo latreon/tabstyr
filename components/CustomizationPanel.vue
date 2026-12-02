@@ -319,7 +319,7 @@ async function removeExcludedDomain(domain: string) {
       </div>
 
       <ul v-if="excludedSites.length" class="rule-list">
-        <li v-for="d in excludedSites" :key="d" class="rule">
+        <li v-for="d in excludedSites" :key="d" class="rule excluded-rule">
           <code class="rule-pattern">{{ d }}</code>
           <button class="row-del" :aria-label="t('settings.removeExcludedAria', { domain: d })" @click="removeExcludedDomain(d)">✕</button>
         </li>
@@ -474,6 +474,19 @@ button:focus-visible {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.excluded-rule {
+  width: fit-content;
+  gap: 10px;
+  padding: 5px 6px 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.excluded-rule .rule-pattern {
+  max-width: 200px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
 .rule-arrow {
   color: var(--text-3);
 }
@@ -498,8 +511,8 @@ button:focus-visible {
   border: 1px solid var(--border);
   color: var(--text-3);
   border-radius: 6px;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   padding: 0;
   font-size: var(--text-xs);
   cursor: pointer;
