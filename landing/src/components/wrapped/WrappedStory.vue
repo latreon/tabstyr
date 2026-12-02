@@ -256,7 +256,7 @@ const rootStyle = computed(() => ({ '--w-a': persona.value.accentA, '--w-b': per
             <p v-if="current?.title" class="title">
               <SiteIcon v-if="current?.chip" :domain="current.chip.domain" :label="current.title ?? ''" :color="current.chip.color" :size="40" />
               <span v-else-if="current?.dot" class="title-dot" :style="{ background: current.dot }" aria-hidden="true" />
-              {{ current.title }}
+              <span><template v-for="(part, partIndex) in current.title.split('.')" :key="partIndex">{{ partIndex ? '.' : '' }}<wbr v-if="partIndex">{{ part }}</template></span>
             </p>
             <p v-if="current?.kind === 'num'" class="big"><CountUp :value="current.value ?? 0" :format="current.format" /></p>
             <p v-if="current?.caption" class="caption">{{ current.caption }}</p>
@@ -326,7 +326,7 @@ const rootStyle = computed(() => ({ '--w-a': persona.value.accentA, '--w-b': per
 .title {
   font-family: var(--font-display);
   font-size: clamp(28px, 6vw, 42px); font-weight: 700; letter-spacing: -0.01em; margin: 0;
-  overflow-wrap: anywhere; display: inline-flex; align-items: center; gap: 10px;
+  overflow-wrap: break-word; display: inline-flex; align-items: center; gap: 10px;
 }
 .title-dot { width: 18px; height: 18px; border-radius: 50%; flex: none; }
 .big {
