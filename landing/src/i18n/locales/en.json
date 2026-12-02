@@ -1,7 +1,7 @@
 {
   "newsletter": {
     "title": "Get updates",
-    "sub": "New features and store launches — a short note now and then. No spam, unsubscribe anytime.",
+    "sub": "New features and store launches — a short note now and then. Your email goes to the maker through Formspree. No spam, unsubscribe anytime.",
     "placeholder": "you@example.com",
     "button": "Subscribe",
     "sending": "Subscribing…",
