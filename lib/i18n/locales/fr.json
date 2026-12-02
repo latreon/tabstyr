@@ -328,6 +328,8 @@
     "autoExportMonthly": "Mensuel",
     "notifications": "Rappels d'onglets inactifs",
     "notificationsHint": "Une notification par jour lorsque des onglets restent inactifs au-delà du seuil.",
+    "weeklySummary": "Bilan hebdomadaire",
+    "weeklySummaryHint": "Le lundi, une notification avec le temps actif de la semaine passée, l’évolution par rapport à la précédente et votre site principal.",
     "sessionAlert": "Alerte de session continue (min)",
     "sessionAlertHint": "Un rappel discret après ce nombre de minutes d'affilée sur un site de catégorie distrayante (0 = désactivé). Les sites productifs et neutres ne sont jamais interrompus.",
     "showIntro": "Revoir l'introduction",
@@ -383,7 +385,8 @@
   "notification": {
     "stale": "{count} onglets inactifs depuis plus de {days} jours",
     "budget": "Budget quotidien atteint : {category}",
-    "sessionAlert": "Vous êtes sur {domain} depuis {minutes}+ min"
+    "sessionAlert": "Vous êtes sur {domain} depuis {minutes}+ min",
+    "weeklySummary": "La semaine dernière : {total} actif, {change} par rapport à la semaine précédente. Site principal : {domain}"
   },
   "productivity": {
     "productive": "Productif",

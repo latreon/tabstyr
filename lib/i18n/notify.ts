@@ -61,6 +61,21 @@ const SESSION_ALERT: Record<string, string> & { en: string } = {
   'zh-CN': '你已在 {domain} 停留 {minutes}+ 分钟',
 };
 
+// Keep in sync with each locale's `notification.weeklySummary`. {change} is a signed percent.
+const WEEKLY_SUMMARY: Record<string, string> & { en: string } = {
+  en: 'Last week: {total} active, {change} vs the week before. Top site: {domain}',
+  es: 'La semana pasada: {total} activo, {change} frente a la semana anterior. Sitio principal: {domain}',
+  de: 'Letzte Woche: {total} aktiv, {change} gegenüber der Vorwoche. Top-Seite: {domain}',
+  fr: 'La semaine dernière : {total} actif, {change} par rapport à la semaine précédente. Site principal : {domain}',
+  it: 'La settimana scorsa: {total} attivo, {change} rispetto alla settimana precedente. Sito principale: {domain}',
+  'pt-BR': 'Semana passada: {total} ativo, {change} em relação à semana anterior. Site principal: {domain}',
+  ru: 'Прошлая неделя: {total} активно, {change} к предыдущей неделе. Главный сайт: {domain}',
+  tr: 'Geçen hafta: {total} aktif, önceki haftaya göre {change}. En çok: {domain}',
+  ja: '先週: アクティブ {total}、前週比 {change}。トップサイト: {domain}',
+  ko: '지난주: 활동 {total}, 전주 대비 {change}. 최다 사이트: {domain}',
+  'zh-CN': '上周：活跃 {total}，较前一周 {change}。最常访问：{domain}',
+};
+
 // Localized category names for the SW (which has no vue-i18n). Small, single-word
 // strings — same rationale as STALE/STORAGE_FULL: inline rather than bundle the
 // full catalogs. Keep in sync with each locale's `categories.*`.
@@ -115,4 +130,9 @@ export function budgetNotification(languagePref: string | undefined, category: s
 /** Localized continuous-session nudge, e.g. "You've been on reddit.com for 30+ min". */
 export function sessionAlertNotification(languagePref: string | undefined, domain: string, minutes: number): string {
   return interpolate(SESSION_ALERT[resolve(languagePref)] ?? SESSION_ALERT.en, { domain, minutes });
+}
+
+/** Localized Monday recap, e.g. "Last week: 12h 4m active, +8% vs the week before. Top site: github.com". */
+export function weeklySummaryNotification(languagePref: string | undefined, total: string, change: string, domain: string): string {
+  return interpolate(WEEKLY_SUMMARY[resolve(languagePref)] ?? WEEKLY_SUMMARY.en, { total, change, domain });
 }

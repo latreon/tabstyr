@@ -328,6 +328,8 @@
     "autoExportMonthly": "Mensile",
     "notifications": "Promemoria schede inattive",
     "notificationsHint": "Una notifica al giorno quando le schede restano inutilizzate oltre la soglia.",
+    "weeklySummary": "Riepilogo settimanale",
+    "weeklySummaryHint": "Il lunedì, una notifica con il tempo attivo della settimana scorsa, la variazione rispetto alla precedente e il tuo sito principale.",
     "sessionAlert": "Avviso sessione continua (min)",
     "sessionAlertHint": "Un promemoria gentile dopo questi minuti consecutivi su un sito di categoria distraente (0 = disattivato). I siti produttivi e neutri non vengono mai interrotti.",
     "showIntro": "Rivedi l'introduzione",
@@ -383,7 +385,8 @@
   "notification": {
     "stale": "{count} schede non toccate da {days}+ giorni",
     "budget": "Budget giornaliero raggiunto: {category}",
-    "sessionAlert": "Sei su {domain} da {minutes}+ min"
+    "sessionAlert": "Sei su {domain} da {minutes}+ min",
+    "weeklySummary": "La settimana scorsa: {total} attivo, {change} rispetto alla settimana precedente. Sito principale: {domain}"
   },
   "productivity": {
     "productive": "Produttivo",

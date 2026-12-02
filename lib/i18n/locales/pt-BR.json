@@ -328,6 +328,8 @@
     "autoExportMonthly": "Mensal",
     "notifications": "Lembretes de abas inativas",
     "notificationsHint": "Uma notificação por dia quando há abas sem uso além do limite.",
+    "weeklySummary": "Resumo semanal",
+    "weeklySummaryHint": "Às segundas, uma notificação com o tempo ativo da semana passada, a variação em relação à anterior e seu site principal.",
     "sessionAlert": "Alerta de sessão contínua (min)",
     "sessionAlertHint": "Um lembrete gentil após esses minutos seguidos em um site de categoria distraidora (0 = desativado). Sites produtivos e neutros nunca são interrompidos.",
     "showIntro": "Ver introdução novamente",
@@ -383,7 +385,8 @@
   "notification": {
     "stale": "{count} abas sem uso por {days}+ dias",
     "budget": "Limite diário atingido: {category}",
-    "sessionAlert": "Você está em {domain} há {minutes}+ min"
+    "sessionAlert": "Você está em {domain} há {minutes}+ min",
+    "weeklySummary": "Semana passada: {total} ativo, {change} em relação à semana anterior. Site principal: {domain}"
   },
   "productivity": {
     "productive": "Produtivo",

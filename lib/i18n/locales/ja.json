@@ -328,6 +328,8 @@
     "autoExportMonthly": "毎月",
     "notifications": "未使用タブの通知",
     "notificationsHint": "タブがしきい値を超えて放置されたときに1日1回通知します。",
+    "weeklySummary": "週間まとめ",
+    "weeklySummaryHint": "毎週月曜日に、先週のアクティブ時間、前週からの変化、トップサイトを通知します。",
     "sessionAlert": "連続セッション通知（分）",
     "sessionAlertHint": "気が散るカテゴリーのサイトをこの分数連続で見ていると、そっと通知します（0で無効）。生産的・中立のサイトが中断されることはありません。",
     "showIntro": "イントロをもう一度表示",
@@ -383,7 +385,8 @@
   "notification": {
     "stale": "{count} 個のタブが {days} 日以上未使用です",
     "budget": "本日の上限に到達: {category}",
-    "sessionAlert": "{domain} を {minutes} 分以上見ています"
+    "sessionAlert": "{domain} を {minutes} 分以上見ています",
+    "weeklySummary": "先週: アクティブ {total}、前週比 {change}。トップサイト: {domain}"
   },
   "productivity": {
     "productive": "生産的",

@@ -3,21 +3,22 @@ import { TrackerEngine } from '@/lib/tracker/engine';
 import { rollup } from '@/lib/tracker/aggregate';
 import { findStale, rematchTabMeta, shouldNotify } from '@/lib/tracker/stale';
 import { advanceSessionAlertState, shouldNotifySessionAlert, type SessionAlertState } from '@/lib/tracker/session-alert';
-import { staleNotification, storageFullNotification, budgetNotification, sessionAlertNotification } from '@/lib/i18n/notify';
+import { staleNotification, storageFullNotification, budgetNotification, sessionAlertNotification, weeklySummaryNotification } from '@/lib/i18n/notify';
 import { getSettings, invalidateSettings } from '@/lib/settings';
 import { categorize, categoryProductivityOf, groupByCategory } from '@/lib/categories';
 import { activeSeconds } from '@/lib/metrics';
 import { exceededBudgets, shouldNotifyBudget } from '@/lib/budgets';
 import * as repo from '@/lib/db/repo';
 import { isQuotaError } from '@/lib/db/errors';
-import { addDays, dateKey } from '@/lib/time';
+import { addDays, dateKey, formatDuration } from '@/lib/time';
+import { buildComparison } from '@/lib/comparison';
 import { monthKeyBefore } from '@/lib/monthly';
 import { toJsonBackup } from '@/lib/export';
 import { domainOf, isWebDomain, pageOf } from '@/lib/domain';
 import { isExcludedDomain } from '@/lib/excluded-domains';
 import { UNINSTALL_FEEDBACK_URL } from '@/lib/links';
 import { recordInstallDate } from '@/lib/review-prompt';
-import type { ClosedSession, EngineState, Session } from '@/lib/types';
+import type { ClosedSession, EngineState, Session, Settings } from '@/lib/types';
 
 // Firefox MV2 builds expose browserAction; Chromium MV3 exposes action.
 const actionApi = browser.action ?? (browser as unknown as { browserAction: typeof browser.action }).browserAction;
@@ -457,7 +458,36 @@ export default defineBackground(() => {
         notifyState: { lastDate: today, ids: stale.map((m) => m.tabId) },
       });
     }
+    await sendWeeklySummary(now, settings);
     await updateBadge();
+  }
+
+  // Monday recap: the 7 days ending yesterday against the 7 days before, at most once per Monday.
+  async function sendWeeklySummary(now: number, settings: Settings): Promise<void> {
+    if (!settings.weeklySummary || !settings.notificationsEnabled || !browser.notifications || new Date(now).getDay() !== 1) return;
+    const today = dateKey(now);
+    const { weeklySummaryDate } = await browser.storage.local.get('weeklySummaryDate');
+    if (weeklySummaryDate === today) return;
+    const yesterday = addDays(today, -1);
+    const stats = (await repo.getStatsRange(addDays(yesterday, -13), yesterday))
+      .filter((stat) => isWebDomain(stat.domain))
+      .map((stat) => ({ ...stat, seconds: activeSeconds(stat), audioSeconds: 0 }));
+    const comparison = buildComparison(stats, yesterday, 'week', settings.categoryOverrides, settings.categoryRules);
+    const firstDay = addDays(yesterday, -6);
+    const secondsByDomain = new Map<string, number>();
+    for (const stat of stats) {
+      if (stat.date >= firstDay) secondsByDomain.set(stat.domain, (secondsByDomain.get(stat.domain) ?? 0) + stat.seconds);
+    }
+    const topDomain = [...secondsByDomain].sort((a, b) => b[1] - a[1])[0]?.[0];
+    // Skips the first week, which has no earlier week to compare with.
+    if (comparison.deltaPct === null || !topDomain) return;
+    await browser.notifications.create('tab-time-weekly', {
+      type: 'basic',
+      iconUrl: browser.runtime.getURL('/icon/128.png'),
+      title: 'TabStyr',
+      message: weeklySummaryNotification(settings.language, formatDuration(comparison.currentSeconds), `${comparison.deltaPct > 0 ? '+' : ''}${comparison.deltaPct}%`, topDomain),
+    });
+    await browser.storage.local.set({ weeklySummaryDate: today });
   }
 
   // --- tracking events ---

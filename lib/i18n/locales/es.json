@@ -328,6 +328,8 @@
     "autoExportMonthly": "Mensual",
     "notifications": "Recordatorios de pestañas inactivas",
     "notificationsHint": "Una notificación al día cuando hay pestañas sin tocar más allá del umbral.",
+    "weeklySummary": "Resumen semanal",
+    "weeklySummaryHint": "Los lunes, una notificación con el tiempo activo de la semana pasada, el cambio frente a la anterior y tu sitio principal.",
     "sessionAlert": "Alerta de sesión continua (min)",
     "sessionAlertHint": "Un aviso suave tras este número de minutos seguidos en un sitio de categoría distractora (0 = desactivado). Los sitios productivos y neutros nunca se interrumpen.",
     "showIntro": "Mostrar la introducción otra vez",
@@ -383,7 +385,8 @@
   "notification": {
     "stale": "{count} pestañas sin tocar durante más de {days} días",
     "budget": "Presupuesto diario alcanzado: {category}",
-    "sessionAlert": "Llevas {minutes}+ min en {domain}"
+    "sessionAlert": "Llevas {minutes}+ min en {domain}",
+    "weeklySummary": "La semana pasada: {total} activo, {change} frente a la semana anterior. Sitio principal: {domain}"
   },
   "productivity": {
     "productive": "Productivo",

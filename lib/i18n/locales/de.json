@@ -328,6 +328,8 @@
     "autoExportMonthly": "Monatlich",
     "notifications": "Erinnerungen an alte Tabs",
     "notificationsHint": "Eine tägliche Benachrichtigung, wenn Tabs länger als die Schwelle unberührt bleiben.",
+    "weeklySummary": "Wochenrückblick",
+    "weeklySummaryHint": "Montags eine Benachrichtigung mit der aktiven Zeit der letzten Woche, der Änderung zur Vorwoche und deiner Top-Seite.",
     "sessionAlert": "Dauer-Sitzungshinweis (Min.)",
     "sessionAlertHint": "Ein sanfter Hinweis nach so vielen Minuten am Stück auf einer ablenkenden Website (0 = aus). Produktive und neutrale Seiten werden nie unterbrochen.",
     "showIntro": "Einführung erneut anzeigen",
@@ -383,7 +385,8 @@
   "notification": {
     "stale": "{count} Tabs seit über {days} Tagen unberührt",
     "budget": "Tagesbudget erreicht: {category}",
-    "sessionAlert": "Du bist seit {minutes}+ Min. auf {domain}"
+    "sessionAlert": "Du bist seit {minutes}+ Min. auf {domain}",
+    "weeklySummary": "Letzte Woche: {total} aktiv, {change} gegenüber der Vorwoche. Top-Seite: {domain}"
   },
   "productivity": {
     "productive": "Produktiv",
