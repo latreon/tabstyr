@@ -108,6 +108,8 @@ network requests. Your data lives in your browser's database and never leaves it
 - **Encrypted backup** — optional passphrase-protected export (AES-256-GCM,
   PBKDF2-SHA-256), all in-browser via the Web Crypto API.
 - **Restore / import** — load a JSON or encrypted backup on this or another device.
+- **Folder sync** (Chrome, Edge) — pick a folder your cloud drive syncs. Each
+  device saves its own encrypted file there and merges the others. No server.
 - **One-click wipe** of all stored data.
 - **90-day rolling window** for raw sessions & daily totals, pruned automatically —
   with a compact per-domain **monthly roll-up** (no URLs) kept for up to 60 months
