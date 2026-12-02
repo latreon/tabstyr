@@ -36,7 +36,7 @@ test('the manifest asks only for the expected permissions and no host access', a
   );
   expect(manifest.host_permissions ?? []).toEqual([]);
   expect(manifest.content_scripts ?? []).toEqual([]);
-  expect(manifest.optional_permissions ?? []).toEqual([]);
+  expect(manifest.optional_permissions ?? []).toEqual(['tabGroups']);
 });
 
 test('the install date is recorded once', async ({ context }) => {

@@ -45,6 +45,8 @@ export default defineConfig({
         // runs low. It shows no install warning there; Firefox would prompt for it.
         ...(chromium ? ['favicon', 'unlimitedStorage'] : []),
       ],
+      // Asked only when the user clicks "Group by category" in the open tabs list.
+      ...(chromium ? { optional_permissions: ['tabGroups'] } : {}),
       action: { default_title: 'TabStyr' },
       // Explicit, auditable CSP for extension pages. Tightens the secure MV3
       // default: no remote scripts/eval, connect-src 'none' (the extension makes

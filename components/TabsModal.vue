@@ -90,6 +90,8 @@ onUnmounted(() => {
           {{ isStale ? t('tabs.closeAllStale') : t('tabs.closeAll') }}
         </button>
 
+        <slot />
+
         <ul v-if="items.length" class="list">
           <li v-for="item in sortedItems" :key="item.tabId" class="row">
             <FaviconChip :domain="item.domain" />
