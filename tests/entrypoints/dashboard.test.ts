@@ -27,6 +27,7 @@ beforeEach(() => {
   invalidateSettings();
   localStorage.clear();
   history.replaceState(null, '', '/dashboard.html');
+  vi.spyOn(fakeBrowser.runtime, 'getManifest').mockReturnValue({ manifest_version: 3, name: 'TabStyr', version: '0.0.0' });
 });
 
 afterEach(() => {

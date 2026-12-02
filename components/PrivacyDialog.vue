@@ -1,11 +1,37 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { browser } from 'wxt/browser';
 import RingLogo from '@/components/RingLogo.vue';
 import { useFocusTrap } from '@/composables/useFocusTrap';
 
 const emit = defineEmits<{ close: [] }>();
 const { t } = useI18n();
+
+// Read from the manifest so each browser build lists exactly what it asks for.
+const PURPOSE_KEYS: Record<string, string> = {
+  tabs: 'privacy.permTabs',
+  storage: 'privacy.permStorage',
+  idle: 'privacy.permIdle',
+  alarms: 'privacy.permAlarms',
+  notifications: 'privacy.permNotifications',
+  webNavigation: 'privacy.permWebNavigation',
+  downloads: 'privacy.permDownloads',
+  favicon: 'privacy.permFavicon',
+  unlimitedStorage: 'privacy.permUnlimitedStorage',
+  tabGroups: 'privacy.permTabGroups',
+  sidePanel: 'privacy.permSidePanel',
+};
+const manifest = browser.runtime.getManifest();
+const permissions = computed(() =>
+  [
+    ...(manifest.permissions ?? []).map((name) => ({ name: String(name), isOptional: false })),
+    ...(manifest.optional_permissions ?? []).map((name) => ({ name: String(name), isOptional: true })),
+  ].map((permission) => {
+    const purposeKey = PURPOSE_KEYS[permission.name];
+    return { ...permission, purpose: purposeKey ? t(purposeKey) : '' };
+  }),
+);
 
 const panel = ref<HTMLElement | null>(null);
 const closeBtn = ref<HTMLButtonElement | null>(null);
@@ -52,19 +78,22 @@ onUnmounted(() => {
           <li>{{ t('privacy.not3') }}</li>
         </ul>
 
+        <h3>{{ t('privacy.accuracyTitle') }}</h3>
+        <ul>
+          <li>{{ t('privacy.accuracy1') }}</li>
+          <li>{{ t('privacy.accuracy2') }}</li>
+          <li>{{ t('privacy.accuracy3') }}</li>
+          <li>{{ t('privacy.accuracy4') }}</li>
+        </ul>
+
         <h3>{{ t('privacy.permsTitle') }}</h3>
         <table>
           <thead><tr><th>{{ t('privacy.permCol1') }}</th><th>{{ t('privacy.permCol2') }}</th></tr></thead>
           <tbody>
-            <tr><td><code>tabs</code></td><td>{{ t('privacy.permTabs') }}</td></tr>
-            <tr><td><code>storage</code></td><td>{{ t('privacy.permStorage') }}</td></tr>
-            <tr><td><code>idle</code></td><td>{{ t('privacy.permIdle') }}</td></tr>
-            <tr><td><code>alarms</code></td><td>{{ t('privacy.permAlarms') }}</td></tr>
-            <tr><td><code>notifications</code></td><td>{{ t('privacy.permNotifications') }}</td></tr>
-            <tr><td><code>favicon</code> (Chromium)</td><td>{{ t('privacy.permFavicon') }}</td></tr>
-            <tr><td><code>webNavigation</code></td><td>{{ t('privacy.permWebNavigation') }}</td></tr>
-            <tr><td><code>downloads</code></td><td>{{ t('privacy.permDownloads') }}</td></tr>
-            <tr><td><code>unlimitedStorage</code> (Chromium)</td><td>{{ t('privacy.permUnlimitedStorage') }}</td></tr>
+            <tr v-for="permission in permissions" :key="permission.name">
+              <td><code>{{ permission.name }}</code><template v-if="permission.isOptional"> ({{ t('privacy.optional') }})</template></td>
+              <td>{{ permission.purpose }}</td>
+            </tr>
           </tbody>
         </table>
         <p>{{ t('privacy.noHost') }}</p>
