@@ -249,7 +249,7 @@
     "saved": "Ajustes guardados",
     "saveFailed": "No se pudieron guardar los ajustes",
     "customRules": "Reglas de categoría personalizadas",
-    "rulesHint": "La mayoría de los sitios populares se reconocen automáticamente. Añade una regla solo para uno que aún no clasifiquemos: cualquier dirección que contenga tu texto irá a esa categoría (se comprueba antes que las reglas integradas).",
+    "rulesHint": "La mayoría de los sitios populares se reconocen automáticamente. Añade una regla solo para uno que aún no clasifiquemos: cualquier dirección que contenga tu texto irá a esa categoría (se comprueba antes que las reglas integradas). Añade una ruta, como youtube.com/shorts, para clasificar solo esas páginas.",
     "noCustomRules": "Aún no hay reglas personalizadas.",
     "rulePlaceholder": "p. ej. yandex",
     "add": "Añadir",

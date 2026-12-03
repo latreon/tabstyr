@@ -249,7 +249,7 @@
     "saved": "Settings saved",
     "saveFailed": "Could not save settings",
     "customRules": "Custom category rules",
-    "rulesHint": "Most popular sites are recognized automatically. Add a rule only for one we don't classify yet: any address containing your text goes to that category (checked before the built-in rules).",
+    "rulesHint": "Most popular sites are recognized automatically. Add a rule only for one we don't classify yet: any address containing your text goes to that category (checked before the built-in rules). Add a path, like youtube.com/shorts, to sort only those pages.",
     "noCustomRules": "No custom rules yet.",
     "rulePlaceholder": "e.g. yandex",
     "add": "Add",

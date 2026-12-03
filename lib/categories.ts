@@ -1,4 +1,5 @@
-import { isLocalDevHost } from './domain';
+import { isLocalDevHost, pagePath } from './domain';
+import { dateKey } from './time';
 
 export const CATEGORIES = ['Work', 'Dev', 'AI', 'Finance', 'Social', 'Media', 'News', 'Shopping', 'Other'] as const;
 export type Category = (typeof CATEGORIES)[number];
@@ -191,13 +192,47 @@ const RULES: ReadonlyArray<readonly [Category, readonly string[]]> = [
   ]],
 ];
 
-/** Apply user rules (substring, case-insensitive, first match). */
+/** Apply user rules (substring, case-insensitive, first match). Page rules (with a "/") win over site rules. */
 function matchUserRule(domain: string, rules: readonly CategoryRule[]): CategoryId | undefined {
-  for (const r of rules) {
+  const matches = (r: CategoryRule): boolean => {
     const p = r.pattern.trim().toLowerCase();
-    if (p && domain.includes(p)) return r.category;
+    return !!p && domain.includes(p);
+  };
+  return (rules.find((r) => r.pattern.includes('/') && matches(r)) ?? rules.find(matches))?.category;
+}
+
+/**
+ * Move time spent on pages that match a page rule (pattern with a "/") into its own
+ * `domain/path` row, so category totals follow the rule. Works only where raw
+ * sessions exist (the last 90 days).
+ */
+export function splitByPageRules<T extends { date: string; domain: string; seconds: number; audioSeconds: number }>(
+  stats: T[],
+  sessions: ReadonlyArray<{ url: string; domain: string; start: number; end: number }>,
+  rules: readonly CategoryRule[],
+): T[] {
+  const pageRules = rules.filter((r) => r.pattern.includes('/'));
+  if (!pageRules.length) return stats;
+  const movedSeconds = new Map<string, number>(); // "date|domain|page" -> seconds
+  for (const s of sessions) {
+    const page = s.domain + pagePath(s.url).toLowerCase();
+    if (!pageRules.some((r) => page.includes(r.pattern))) continue;
+    const key = `${dateKey(s.start)}|${s.domain}|${page}`;
+    movedSeconds.set(key, (movedSeconds.get(key) ?? 0) + (s.end - s.start) / 1000);
   }
-  return undefined;
+  if (!movedSeconds.size) return stats;
+  const rows = stats.map((s) => ({ ...s }));
+  for (const [key, seconds] of movedSeconds) {
+    const [date, domain, page] = key.split('|') as [string, string, string];
+    const source = rows.find((row) => row.date === date && row.domain === domain);
+    if (!source) continue;
+    // Never move more than the stored day total, as sessions can run past midnight.
+    const moved = Math.min(Math.round(seconds), source.seconds);
+    if (moved <= 0) continue;
+    source.seconds -= moved;
+    rows.push({ ...source, domain: page, seconds: moved, audioSeconds: 0 });
+  }
+  return rows;
 }
 
 /**

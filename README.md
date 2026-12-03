@@ -84,6 +84,9 @@ network requests. Your data lives in your browser's database and never leaves it
   picker); the change applies everywhere.
 - **Category rules** — any address containing your text goes to the category you
   pick, for sites the built-in list doesn't know yet.
+- **Page rules** — give one part of a site its own category, like
+  `youtube.com/shorts`. Set it from the dot next to a page in the site's detail
+  view. Applies to the last 90 days, where page history is kept.
 - **Custom categories** — add your own categories with a name, color, and focus
   type, then assign sites or rules to them.
 - **Daily budgets** — set a minute limit per category; the dashboard marks

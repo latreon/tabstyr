@@ -13,6 +13,7 @@ import type { DailyStat, Session } from '@/lib/types';
 import FaviconChip from '@/components/FaviconChip.vue';
 // import HeatmapTile from '@/components/HeatmapTile.vue'; // Activity heatmap hidden in the site modal (commented out, not removed)
 import SelectBox from '@/components/ui/SelectBox.vue';
+import CategoryPicker from '@/components/CategoryPicker.vue';
 import { useFocusTrap } from '@/composables/useFocusTrap';
 
 const props = defineProps<{
@@ -24,7 +25,11 @@ const props = defineProps<{
   rules?: CategoryRule[];
   custom?: CustomCategory[];
 }>();
-const emit = defineEmits<{ close: []; setCategory: [domain: string, category: CategoryId] }>();
+const emit = defineEmits<{
+  close: [];
+  setCategory: [domain: string, category: CategoryId];
+  setPageCategory: [pattern: string, category: CategoryId];
+}>();
 
 const { t } = useI18n();
 const CATEGORY_OPTIONS = computed(() => allCategoryIds(props.custom).map((c) => ({ value: c, label: categoryLabel(c, t) })));
@@ -70,6 +75,10 @@ const subPages = computed(() => topSubPages(domainSessions.value));
 const hasSubPages = computed(() => subPages.value.pages.length > 1);
 const subPageMax = computed(() => Math.max(1, ...subPages.value.pages.map((p) => p.seconds)));
 const pageLabel = (path: string) => (path === '/' ? t('domainDetail.homePath') : path);
+const pagePattern = (path: string) => `${props.domain}${path}`.toLowerCase();
+// A page follows its site's category until a page rule matches it.
+const pageCategory = (path: string) =>
+  props.rules?.find((rule) => rule.pattern.includes('/') && pagePattern(path).includes(rule.pattern))?.category ?? currentCategory.value;
 
 const trend = computed(() => buildTrend(domainStats.value, 'day', props.now));
 const trendMax = computed(() => Math.max(1, ...trend.value.map((p) => p.seconds)));
@@ -186,6 +195,14 @@ onUnmounted(() => {
         <span class="label">{{ t('domainDetail.topPages') }}</span>
         <ul class="pages">
           <li v-for="p in subPages.pages" :key="p.path" class="page-row">
+            <!-- The site root has no page rule: its pattern would match every page. -->
+            <span v-if="p.path === '/'" aria-hidden="true" />
+            <CategoryPicker
+              v-else
+              :current="pageCategory(p.path)"
+              :custom="custom"
+              @select="(category) => emit('setPageCategory', pagePattern(p.path), category)"
+            />
             <button
               v-if="isWebDomain(domain)"
               type="button"
@@ -368,7 +385,9 @@ onUnmounted(() => {
      the SAME width down the list — otherwise a per-row grid sizes the auto time
      column to each row's own text, and the bar tracks end at ragged x positions. */
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(60px, 90px) max-content;
+  grid-template-columns: max-content minmax(0, 1fr) minmax(60px, 90px) max-content;
+  /* Same height as the category picker, so the Home row without one is not shorter. */
+  grid-auto-rows: 24px;
   align-items: center;
   gap: 6px 10px;
 }
