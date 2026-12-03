@@ -3,6 +3,7 @@ import { SCHEMA_VERSION } from './export';
 import { mergeSessions } from './merge';
 import { getSettings, saveSettings } from './settings';
 import { domainOf, isWebDomain, pageOf } from './domain';
+import { isCalendarDate } from './time';
 import type { DailyStat, MonthlyStat, Session, Settings, TabMeta } from './types';
 
 export interface ParsedBackup {
@@ -34,7 +35,6 @@ export const MAX_BACKUP_BYTES = 64 * 1024 * 1024;
 // Value sanity bounds. Imported data is untrusted: impossible values (negative
 // durations, end<start, audio>total, far-future timestamps) would silently
 // corrupt dashboard math, so drop any record that violates them.
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MONTH_RE = /^\d{4}-\d{2}$/;
 const MAX_TS = 4_102_444_800_000; // ~year 2100 (ms) — anything beyond is bogus
 const MAX_DURATION_MS = 24 * 60 * 60_000; // a single session can't exceed a day
@@ -48,12 +48,7 @@ const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFin
 const isStr = (v: unknown): v is string => typeof v === 'string';
 const isBoundedStr = (v: unknown, max: number): v is string => isStr(v) && v.length <= max;
 const isTs = (v: unknown): v is number => isNum(v) && v > 0 && v < MAX_TS;
-const isDateKey = (v: unknown): v is string => {
-  if (!isBoundedStr(v, 10) || !DATE_RE.test(v)) return false;
-  const [y, m, d] = v.split('-').map(Number) as [number, number, number];
-  const actual = new Date(y, m - 1, d);
-  return actual.getFullYear() === y && actual.getMonth() === m - 1 && actual.getDate() === d;
-};
+const isDateKey = (v: unknown): v is string => isBoundedStr(v, 10) && isCalendarDate(v);
 const isMonthKey = (v: unknown): v is string => {
   if (!isBoundedStr(v, 7) || !MONTH_RE.test(v)) return false;
   const [y, m] = v.split('-').map(Number) as [number, number];

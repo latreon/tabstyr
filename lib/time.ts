@@ -51,6 +51,14 @@ export function dateKey(ts: number): string {
   return `${d.getFullYear()}-${mm}-${dd}`;
 }
 
+/** Whether `key` is a YYYY-MM-DD string naming a real calendar day (no 2024-02-30). */
+export function isCalendarDate(key: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return false;
+  const [y, m, d] = key.split('-').map(Number) as [number, number, number];
+  const date = new Date(y, m - 1, d);
+  return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d;
+}
+
 /** `key` must be a valid local YYYY-MM-DD string. */
 export function addDays(key: string, days: number): string {
   const [y, m, d] = key.split('-').map(Number) as [number, number, number];

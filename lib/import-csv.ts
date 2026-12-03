@@ -1,4 +1,5 @@
 import { domainOf, isWebDomain } from './domain';
+import { isCalendarDate } from './time';
 import type { DailyStat } from './types';
 
 // Tolerant CSV importer for seeding day-1 data from another time tracker (e.g. a
@@ -124,7 +125,7 @@ function parseDurationCell(raw: string, unit: number): number | null {
 
 /** Normalize a cell to a YYYY-MM-DD local date key, or null if unparseable. */
 function toDateKey(raw: string): string | null {
-  if (DATE_RE.test(raw)) return raw;
+  if (DATE_RE.test(raw)) return isCalendarDate(raw) ? raw : null;
   const t = Date.parse(raw);
   if (!Number.isFinite(t)) return null;
   const d = new Date(t);

@@ -41,10 +41,10 @@ describe('parseCsvImport', () => {
 
   test('drops bad dates, zero/negative and non-numeric durations', () => {
     const r = parseCsvImport(
-      ['date,domain,seconds', 'not-a-date,a.com,60', '2026-06-10,a.com,0', '2026-06-10,a.com,-5', '2026-06-10,a.com,x'].join('\n'),
+      ['date,domain,seconds', 'not-a-date,a.com,60', '2024-02-30,a.com,60', '2024-13-45,a.com,60', '2026-06-10,a.com,0', '2026-06-10,a.com,-5', '2026-06-10,a.com,x'].join('\n'),
     );
     expect(r.imported).toBe(0);
-    expect(r.skipped).toBe(4);
+    expect(r.skipped).toBe(6);
   });
 
   test('accepts MM/DD/YYYY dates and normalizes to YYYY-MM-DD', () => {
