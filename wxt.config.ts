@@ -39,6 +39,8 @@ export default defineConfig({
         // Optional scheduled backup export (off by default) saves a JSON file to
         // the browser's normal downloads location — no server, no upload.
         'downloads',
+        // Right-click "Never track this site". Shows no install warning.
+        'contextMenus',
         // `favicon` exists only on Chromium. Firefox & Safari fall back to the
         // letter-chip in FaviconChip.vue, so requesting it there would be invalid.
         // `unlimitedStorage` stops Chromium from evicting the history when the disk

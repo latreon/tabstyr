@@ -60,6 +60,7 @@
     "optional": "opcional",
     "permTabGroups": "Agrupar pestañas abiertas por categoría y mostrar el tiempo por grupo",
     "permSidePanel": "Mostrar la vista del popup en el panel lateral del navegador",
+    "permContextMenus": "Añadir «No registrar nunca este sitio» al menú del clic derecho",
     "noHost": "Sin permisos de host: la extensión no puede acceder al contenido de las páginas.",
     "controlTitle": "Tu control",
     "control1Label": "Exporta",

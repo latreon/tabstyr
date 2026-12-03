@@ -60,6 +60,7 @@
     "optional": "可选",
     "permTabGroups": "按类别分组已打开的标签页，并显示每个标签组的时间",
     "permSidePanel": "在浏览器侧边栏中显示弹出窗口视图",
+    "permContextMenus": "在右键菜单中添加“不再记录此网站”",
     "noHost": "没有主机权限——扩展无法访问页面内容。",
     "controlTitle": "由你掌控",
     "control1Label": "导出",

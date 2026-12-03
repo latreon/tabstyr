@@ -60,6 +60,7 @@
     "optional": "isteğe bağlı",
     "permTabGroups": "Açık sekmeleri kategoriye göre gruplar ve sekme grubu başına süreyi gösterir",
     "permSidePanel": "Açılır pencere görünümünü tarayıcının yan panelinde gösterir",
+    "permContextMenus": "Sağ tık menüsüne \"Bu siteyi asla izleme\" ekler",
     "noHost": "Ana bilgisayar izni yok — uzantı sayfa içeriğine erişemez.",
     "controlTitle": "Kontrol sizde",
     "control1Label": "Dışa aktarın",

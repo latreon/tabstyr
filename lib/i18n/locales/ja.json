@@ -60,6 +60,7 @@
     "optional": "任意",
     "permTabGroups": "開いているタブをカテゴリ別にグループ化し、グループごとの時間を表示",
     "permSidePanel": "ポップアップの表示をブラウザのサイドパネルに表示",
+    "permContextMenus": "右クリックメニューに「このサイトを記録しない」を追加",
     "noHost": "ホスト権限なし — 拡張機能はページの内容にアクセスできません。",
     "controlTitle": "あなたの管理",
     "control1Label": "エクスポート",

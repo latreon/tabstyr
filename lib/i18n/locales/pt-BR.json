@@ -60,6 +60,7 @@
     "optional": "opcional",
     "permTabGroups": "Agrupar abas abertas por categoria e mostrar o tempo por grupo",
     "permSidePanel": "Mostrar a visão do popup no painel lateral do navegador",
+    "permContextMenus": "Adicionar “Nunca rastrear este site” ao menu do botão direito",
     "noHost": "Sem permissões de host — a extensão não pode acessar o conteúdo das páginas.",
     "controlTitle": "Seu controle",
     "control1Label": "Exporte",

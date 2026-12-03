@@ -60,6 +60,7 @@
     "optional": "facoltativo",
     "permTabGroups": "Raggruppare le schede aperte per categoria e mostrare il tempo per gruppo",
     "permSidePanel": "Mostrare la vista del popup nel pannello laterale del browser",
+    "permContextMenus": "Aggiungere «Non monitorare mai questo sito» al menu del tasto destro",
     "noHost": "Nessuna autorizzazione host — l'estensione non può accedere al contenuto delle pagine.",
     "controlTitle": "Il tuo controllo",
     "control1Label": "Esporta",

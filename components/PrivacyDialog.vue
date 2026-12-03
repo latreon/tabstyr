@@ -21,6 +21,7 @@ const PURPOSE_KEYS: Record<string, string> = {
   unlimitedStorage: 'privacy.permUnlimitedStorage',
   tabGroups: 'privacy.permTabGroups',
   sidePanel: 'privacy.permSidePanel',
+  contextMenus: 'privacy.permContextMenus',
 };
 const manifest = browser.runtime.getManifest();
 const permissions = computed(() =>
