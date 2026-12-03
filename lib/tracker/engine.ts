@@ -87,8 +87,9 @@ export class TrackerEngine {
     // switch fires BOTH windows.onFocusChanged and tabs.onActivated for the same
     // tab, milliseconds apart. Closing + reopening here would drop the just-opened
     // sub-second slice (MIN_SESSION_MS) and lose that time on every such switch.
-    // Keep the open session running; only refresh the media flag.
-    if (this.focused && this.focused.tabId === tabId && this.focused.url === page) {
+    // Keep the open session running; only refresh the media flag. A page whose
+    // site was just excluded falls through and stops counting.
+    if (this.focused && this.focused.tabId === tabId && this.focused.url === page && !excluded) {
       this.focused.audible = audible;
       return [];
     }
