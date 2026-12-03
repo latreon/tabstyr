@@ -382,6 +382,148 @@ describe('SettingsPanel controls', () => {
     });
   });
 
+  describe('folder sync', () => {
+    const SYNC_PASS = 'correct horse battery';
+    const otherDeviceBackup = () =>
+      toJsonBackup(
+        { dailyStats: [{ date: '2026-06-16', domain: 'other.com', seconds: 60, audioSeconds: 0 }], monthlyStats: [], sessions: [], tabMeta: [], settings: DEFAULT_SETTINGS },
+        Date.now(),
+      );
+
+    function fakeFolder(files: Record<string, string | File>) {
+      const written: Record<string, string> = {};
+      const folder = {
+        async *values() {
+          for (const [name, content] of Object.entries(files)) {
+            const file = typeof content === 'string' ? new File([content], name) : content;
+            yield { kind: 'file', name, getFile: async () => file };
+          }
+          yield { kind: 'directory', name: 'tabstyr-sync-subfolder' };
+        },
+        getFileHandle: async (name: string) => ({
+          createWritable: async () => ({
+            write: async (text: string) => {
+              written[name] = text;
+            },
+            close: async () => {},
+          }),
+        }),
+      };
+      return { folder, written };
+    }
+
+    async function openAndSubmit(pass: string) {
+      await button('settings.folderSync').trigger('click');
+      await wrapper!.find('.enc-form input[type="password"]').setValue(pass);
+      await wrapper!.find('.enc-form').trigger('submit');
+    }
+
+    beforeEach(() => {
+      localStorage.clear();
+    });
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    test('the sync button is hidden when the browser has no directory picker', async () => {
+      await mountPanel();
+      expect('showDirectoryPicker' in window).toBe(false);
+      expect(wrapper!.findAll('button').some((b) => b.text() === tr('settings.folderSync'))).toBe(false);
+    });
+
+    test('a short passphrase shows an error and never opens the folder picker', async () => {
+      const picker = vi.fn();
+      vi.stubGlobal('showDirectoryPicker', picker);
+      await mountPanel();
+      await openAndSubmit('short');
+      expect(wrapper!.find('.enc-form [role="alert"]').text()).toBe(tr('settings.passTooShort', { min: MIN_PASSPHRASE }));
+      expect(picker).not.toHaveBeenCalled();
+    });
+
+    test('closing the folder picker is not an error', async () => {
+      vi.stubGlobal('showDirectoryPicker', vi.fn().mockRejectedValue(new DOMException('closed', 'AbortError')));
+      const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+      await mountPanel();
+      await openAndSubmit(SYNC_PASS);
+      await flush();
+      expect(wrapper!.find('.enc-form [role="alert"]').exists()).toBe(false);
+      expect(consoleError).not.toHaveBeenCalled();
+      expect(wrapper!.find('.enc-form').exists()).toBe(true);
+    });
+
+    test('a failing folder shows the sync error and keeps the form open', async () => {
+      vi.stubGlobal('showDirectoryPicker', vi.fn().mockRejectedValue(new Error('disk gone')));
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      await mountPanel();
+      await openAndSubmit(SYNC_PASS);
+      await vi.waitFor(() => expect(wrapper!.find('.enc-form [role="alert"]').exists()).toBe(true));
+      expect(wrapper!.find('.enc-form [role="alert"]').text()).toBe(tr('settings.folderSyncFailed'));
+    });
+
+    test('a sync file over the size limit is refused and nothing is written', async () => {
+      const huge = new File(['{}'], 'tabstyr-sync-big.enc.json');
+      Object.defineProperty(huge, 'size', { value: MAX_BACKUP_BYTES + 1 });
+      const { folder, written } = fakeFolder({ 'tabstyr-sync-big.enc.json': huge });
+      vi.stubGlobal('showDirectoryPicker', vi.fn().mockResolvedValue(folder));
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      await mountPanel();
+      await openAndSubmit(SYNC_PASS);
+      await vi.waitFor(() => expect(wrapper!.find('.enc-form [role="alert"]').exists()).toBe(true));
+      expect(wrapper!.find('.enc-form [role="alert"]').text()).toBe(tr('settings.folderSyncFailed'));
+      expect(written).toEqual({});
+    });
+
+    test('merges other devices, skips its own file, then writes its own encrypted file', async () => {
+      localStorage.setItem('tabstyr-sync-device', 'this-device');
+      await repo.applyDailyStatsMax([{ date: '2026-06-01', domain: 'mine.com', seconds: 60, audioSeconds: 0 }]);
+      const { folder, written } = fakeFolder({
+        'tabstyr-sync-other-device.enc.json': await encryptToEnvelope(otherDeviceBackup(), SYNC_PASS),
+        'tabstyr-sync-this-device.enc.json': 'old content of this device, must be skipped',
+        'notes.txt': 'not a sync file',
+      });
+      const picker = vi.fn().mockResolvedValue(folder);
+      vi.stubGlobal('showDirectoryPicker', picker);
+      await mountPanel();
+      await openAndSubmit(SYNC_PASS);
+      await vi.waitFor(() => expect(wrapper!.find('.toast').exists()).toBe(true), { timeout: 15_000 });
+
+      expect(picker).toHaveBeenCalledWith({ id: 'tabstyr-sync', mode: 'readwrite' });
+      expect((await repo.getAllDailyStats()).map((s) => s.domain).sort()).toEqual(['mine.com', 'other.com']);
+      expect(Object.keys(written)).toEqual(['tabstyr-sync-this-device.enc.json']);
+      const own = parseBackup(await decryptFromEnvelope(written['tabstyr-sync-this-device.enc.json']!, SYNC_PASS));
+      expect(own.dailyStats.map((s) => s.domain).sort()).toEqual(['mine.com', 'other.com']);
+      expect(toast()).toBe(i18n.global.t('settings.folderSynced', { count: 1 }, 1));
+      expect(wrapper!.emitted('changed')).toBeTruthy();
+      expect(wrapper!.find('.enc-form').exists()).toBe(false);
+    }, 30_000);
+
+    test('the first sync creates a device id and reuses it on the next sync', async () => {
+      const first = fakeFolder({});
+      vi.stubGlobal('showDirectoryPicker', vi.fn().mockResolvedValue(first.folder));
+      await mountPanel();
+      await openAndSubmit(SYNC_PASS);
+      await vi.waitFor(() => expect(Object.keys(first.written)).toHaveLength(1), { timeout: 15_000 });
+
+      const deviceId = localStorage.getItem('tabstyr-sync-device');
+      expect(deviceId).toBeTruthy();
+      expect(Object.keys(first.written)[0]).toBe(`tabstyr-sync-${deviceId}.enc.json`);
+      await vi.waitFor(() => expect(wrapper!.find('.toast').exists()).toBe(true));
+
+      await openAndSubmit(SYNC_PASS);
+      await vi.waitFor(() => expect(wrapper!.find('.enc-form').exists()).toBe(false), { timeout: 15_000 });
+      expect(localStorage.getItem('tabstyr-sync-device')).toBe(deviceId);
+    }, 30_000);
+
+    test('Cancel closes the sync form', async () => {
+      vi.stubGlobal('showDirectoryPicker', vi.fn());
+      await mountPanel();
+      await button('settings.folderSync').trigger('click');
+      expect(wrapper!.find('.enc-form').exists()).toBe(true);
+      await wrapper!.find('.enc-form .cancel-link').trigger('click');
+      expect(wrapper!.find('.enc-form').exists()).toBe(false);
+    });
+  });
+
   test('a failed wipe keeps the dialog open and shows the error toast', async () => {
     await mountPanel();
     vi.spyOn(browser.runtime, 'sendMessage').mockRejectedValue(new Error('worker gone'));

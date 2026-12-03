@@ -1,6 +1,6 @@
 import * as repo from './db/repo';
-import { SCHEMA_VERSION } from './export';
-import { mergeSessions } from './merge';
+import { SCHEMA_VERSION, toJsonBackup } from './export';
+import { mergeBackup, mergeSessions, mergeSettingsMaps } from './merge';
 import { getSettings, saveSettings } from './settings';
 import { domainOf, isWebDomain, pageOf } from './domain';
 import type { DailyStat, MonthlyStat, Session, Settings, TabMeta } from './types';
@@ -220,4 +220,40 @@ export async function restoreBackup(parsed: ParsedBackup): Promise<RestoreResult
     sessions: sessions.length,
     tabMeta: data.tabMeta.length,
   };
+}
+
+/** The full local dataset as a JSON backup string. */
+export async function buildBackupJson(): Promise<string> {
+  const [dailyStats, monthlyStats, sessions, tabMeta, settings] = await Promise.all([
+    repo.getAllDailyStats(),
+    repo.getAllMonthlyStats(),
+    repo.getAllSessions(),
+    repo.getAllTabMeta(),
+    getSettings(),
+  ]);
+  return toJsonBackup({ dailyStats, monthlyStats, sessions, tabMeta, settings }, Date.now());
+}
+
+/**
+ * Combine a backup with the existing data instead of replacing it. Additive and
+ * idempotent (see lib/merge). Local open-tab metadata is kept as-is. Returns the
+ * merged session count.
+ */
+export async function mergeBackupIntoLocal(parsed: ParsedBackup): Promise<number> {
+  // Strip Vue proxies (structured clone can't clone them), same as restoreBackup.
+  const data: ParsedBackup = JSON.parse(JSON.stringify(parsed));
+  const [localSessions, localDaily, localMonthly, localTabMeta] = await Promise.all([
+    repo.getAllSessions(),
+    repo.getAllDailyStats(),
+    repo.getAllMonthlyStats(),
+    repo.getAllTabMeta(),
+  ]);
+  const merged = mergeBackup(
+    { sessions: localSessions, dailyStats: localDaily, monthlyStats: localMonthly },
+    { sessions: data.sessions, dailyStats: data.dailyStats, monthlyStats: data.monthlyStats },
+  );
+  // One atomic transaction (reuses restore's clear+write); local tabMeta preserved.
+  await repo.restoreAll(merged.sessions, merged.dailyStats, localTabMeta, merged.monthlyStats);
+  await saveSettings(mergeSettingsMaps(await getSettings(), data.settings) as Partial<Settings>);
+  return merged.sessions.length;
 }

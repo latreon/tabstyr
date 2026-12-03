@@ -11,12 +11,10 @@ import * as repo from '@/lib/db/repo';
 import { downloadFile, toJsonBackup } from '@/lib/export';
 import { encryptToEnvelope, isEncryptedEnvelope, decryptFromEnvelope, MIN_PASSPHRASE } from '@/lib/crypto';
 import { WRAPPED_URL } from '@/lib/links';
-import { parseBackup, restoreBackup, MAX_BACKUP_BYTES, type ParsedBackup } from '@/lib/restore';
-import { mergeBackup, mergeSettingsMaps } from '@/lib/merge';
+import { buildBackupJson, mergeBackupIntoLocal, parseBackup, restoreBackup, MAX_BACKUP_BYTES, type ParsedBackup } from '@/lib/restore';
 import { parseCsvImport } from '@/lib/import-csv';
 import { dateKey } from '@/lib/time';
 import { getDateLocale } from '@/lib/locale';
-import type { Settings } from '@/lib/types';
 import SelectBox from '@/components/ui/SelectBox.vue';
 import ToggleSwitch from '@/components/ui/ToggleSwitch.vue';
 import NumberStepper from '@/components/ui/NumberStepper.vue';
@@ -193,17 +191,6 @@ const encPass = ref('');
 const encPass2 = ref('');
 const encError = ref('');
 
-async function buildBackupJson(): Promise<string> {
-  const [dailyStats, monthlyStats, sessions, tabMeta, settings] = await Promise.all([
-    repo.getAllDailyStats(),
-    repo.getAllMonthlyStats(),
-    repo.getAllSessions(),
-    repo.getAllTabMeta(),
-    getSettings(),
-  ]);
-  return toJsonBackup({ dailyStats, monthlyStats, sessions, tabMeta, settings }, Date.now());
-}
-
 async function exportEncrypted() {
   encError.value = '';
   if (encPass.value.length < MIN_PASSPHRASE) {
@@ -341,36 +328,76 @@ onBeforeUnmount(() => {
   encPass.value = '';
   encPass2.value = '';
   restorePass.value = '';
+  syncPass.value = '';
   restoreRaw.value = null;
   clearTimeout(toastTimer);
   clearTimeout(saveTimer);
 });
 
-// Sync/merge: combine the imported backup with existing data instead of replacing.
-// Additive and idempotent (see lib/merge). Local open-tab metadata is kept as-is.
+// --- Folder sync (Chromium only, Firefox and Safari have no directory picker) ---
+// Each device writes its own encrypted file to a folder the user syncs with any
+// cloud drive, then merges every other device's file into local data.
+const SYNC_FILE_PREFIX = 'tabstyr-sync-';
+const SYNC_DEVICE_KEY = 'tabstyr-sync-device';
+const canFolderSync = 'showDirectoryPicker' in window;
+const showSync = ref(false);
+const syncPass = ref('');
+const syncError = ref('');
+const isSyncing = ref(false);
+
+async function handleFolderSync() {
+  syncError.value = '';
+  if (syncPass.value.length < MIN_PASSPHRASE) {
+    syncError.value = t('settings.passTooShort');
+    return;
+  }
+  if (isSyncing.value) return;
+  isSyncing.value = true;
+  try {
+    const picker = (window as unknown as { showDirectoryPicker(options: object): Promise<FileSystemDirectoryHandle> }).showDirectoryPicker;
+    const folder = await picker({ id: 'tabstyr-sync', mode: 'readwrite' });
+    let deviceId = localStorage.getItem(SYNC_DEVICE_KEY);
+    if (!deviceId) {
+      deviceId = crypto.randomUUID();
+      localStorage.setItem(SYNC_DEVICE_KEY, deviceId);
+    }
+    const ownFileName = `${SYNC_FILE_PREFIX}${deviceId}.enc.json`;
+    let otherDevices = 0;
+    for await (const entry of (folder as unknown as { values(): AsyncIterable<FileSystemHandle> }).values()) {
+      if (entry.kind !== 'file' || !entry.name.startsWith(SYNC_FILE_PREFIX) || entry.name === ownFileName) continue;
+      const file = await (entry as FileSystemFileHandle).getFile();
+      if (file.size > MAX_BACKUP_BYTES) throw new Error('sync file too large');
+      await mergeBackupIntoLocal(parseBackup(await decryptFromEnvelope(await file.text(), syncPass.value)));
+      otherDevices++;
+    }
+    const writable = await (await folder.getFileHandle(ownFileName, { create: true })).createWritable();
+    await writable.write(await encryptToEnvelope(await buildBackupJson(), syncPass.value));
+    await writable.close();
+    syncPass.value = '';
+    showSync.value = false;
+    await broadcastSettingsChanged();
+    emit('changed');
+    showToast(t('settings.folderSynced', { count: otherDevices }, otherDevices));
+  } catch (error) {
+    // Closing the folder picker is not an error.
+    if ((error as DOMException).name !== 'AbortError') {
+      console.error('[settings] folder sync failed', error);
+      syncError.value = t('settings.folderSyncFailed');
+    }
+  } finally {
+    isSyncing.value = false;
+  }
+}
+
 async function confirmMerge() {
   if (!pendingRestore.value || restoring.value) return;
   restoring.value = true;
   try {
-    // Strip Vue proxies (structured clone can't clone them) — same as restoreBackup.
-    const data: ParsedBackup = JSON.parse(JSON.stringify(pendingRestore.value));
-    const [localSessions, localDaily, localMonthly, localTabMeta] = await Promise.all([
-      repo.getAllSessions(),
-      repo.getAllDailyStats(),
-      repo.getAllMonthlyStats(),
-      repo.getAllTabMeta(),
-    ]);
-    const merged = mergeBackup(
-      { sessions: localSessions, dailyStats: localDaily, monthlyStats: localMonthly },
-      { sessions: data.sessions, dailyStats: data.dailyStats, monthlyStats: data.monthlyStats },
-    );
-    // One atomic transaction (reuses restore's clear+write); local tabMeta preserved.
-    await repo.restoreAll(merged.sessions, merged.dailyStats, localTabMeta, merged.monthlyStats);
-    await saveSettings(mergeSettingsMaps(await getSettings(), data.settings) as Partial<Settings>);
+    const sessionCount = await mergeBackupIntoLocal(pendingRestore.value);
     pendingRestore.value = null;
     await broadcastSettingsChanged();
     emit('changed');
-    showToast(t('settings.merged', { sessions: merged.sessions.length }));
+    showToast(t('settings.merged', { sessions: sessionCount }));
   } catch (e) {
     console.error('[settings] merge failed', e);
     showToast(t('settings.restoreFailed'));
@@ -562,6 +589,19 @@ async function confirmWipe() {
         <p v-if="restoreError" class="rule-error" role="alert">{{ restoreError }}</p>
       </form>
       <p v-else-if="restoreError" class="rule-error" role="alert">{{ restoreError }}</p>
+
+      <template v-if="canFolderSync">
+        <button class="btn btn-ghost btn-sm btn-block" :disabled="isSyncing" :aria-expanded="showSync" @click="showSync = !showSync">{{ t('settings.folderSync') }}</button>
+        <form v-if="showSync" class="enc-form" @submit.prevent="handleFolderSync">
+          <p class="rules-hint">{{ t('settings.folderSyncHint') }}</p>
+          <input v-model="syncPass" type="password" class="rule-input" :placeholder="t('settings.passphrase')" :aria-label="t('settings.passphrase')" autocomplete="off" />
+          <div class="enc-actions">
+            <button type="submit" class="btn btn-primary btn-sm" :disabled="isSyncing">{{ t('settings.chooseFolder') }}</button>
+            <button type="button" class="cancel-link" @click="showSync = false">{{ t('settings.cancel') }}</button>
+          </div>
+          <p v-if="syncError" class="rule-error" role="alert">{{ syncError }}</p>
+        </form>
+      </template>
     </div>
 
     <!-- Restore confirmation (destructive) -->
