@@ -386,6 +386,8 @@ onUnmounted(() => {
      column to each row's own text, and the bar tracks end at ragged x positions. */
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr) minmax(60px, 90px) max-content;
+  /* Same height as the category picker, so the Home row without one is not shorter. */
+  grid-auto-rows: 24px;
   align-items: center;
   gap: 6px 10px;
 }
