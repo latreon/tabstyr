@@ -78,6 +78,8 @@ network requests. Your data lives in your browser's database and never leaves it
 - **Trend** — day, week, and month views.
 - **This week vs last week** — period comparison (week or month) broken down by
   category, with per-category deltas.
+- **Write my week** — in Chrome with built-in AI, writes a short recap of your
+  week on your device. Nothing is sent anywhere.
 - **Activity heatmap** — which hours of which days you browse most.
 - **By category** — Work, Dev, AI, Finance, Social, Media, News, Shopping, Other.
   **Click any site's category dot to re-classify it instantly** (a quick colored

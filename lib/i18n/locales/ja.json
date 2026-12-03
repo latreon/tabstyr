@@ -184,7 +184,11 @@
     "month": "月",
     "periodAria": "比較期間",
     "noChange": "変化なし",
-    "vsBefore": "以前の{time}との比較"
+    "vsBefore": "以前の{time}との比較",
+    "writeWeek": "今週をまとめる",
+    "writing": "作成中…",
+    "recapFailed": "まとめを作成できませんでした。後でもう一度お試しください。",
+    "recapHint": "ブラウザ内蔵のAIがデバイス上で作成します。データはパソコンの外に出ません。"
   },
   "worklog": {
     "title": "何に取り組んだ？",

@@ -184,7 +184,11 @@
     "month": "Mese",
     "periodAria": "Periodo di confronto",
     "noChange": "nessuna variazione",
-    "vsBefore": "vs {time} prima"
+    "vsBefore": "vs {time} prima",
+    "writeWeek": "Scrivi la mia settimana",
+    "writing": "Scrittura…",
+    "recapFailed": "Impossibile scrivere il riepilogo. Riprova più tardi.",
+    "recapHint": "Scritto sul tuo dispositivo dall’IA integrata del browser. Niente lascia il tuo computer."
   },
   "worklog": {
     "title": "A cosa ho lavorato?",

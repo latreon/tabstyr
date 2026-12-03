@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { buildComparison, type ComparePeriod } from '@/lib/comparison';
 import { categoryColor, categoryLabel, type CategoryId, type CategoryRule, type CustomCategory } from '@/lib/categories';
@@ -14,7 +14,7 @@ const props = defineProps<{
   custom?: CustomCategory[];
 }>();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const period = ref<ComparePeriod>('week');
 // Category row the pointer is over — highlights the row and its label.
 const hovered = ref<string | null>(null);
@@ -34,6 +34,50 @@ const maxCat = computed(() => Math.max(1, ...cmp.value.categories.map((c) => c.c
 
 // "more time" is treated as positive (engagement) to match HeroTile's delta.
 const dir = (pct: number | null) => (pct === null ? '' : pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat');
+
+// Chrome's built-in Prompt API. Missing in Firefox and Safari, where the button stays hidden.
+interface LanguageModelApi {
+  availability(options: object): Promise<'unavailable' | 'downloadable' | 'downloading' | 'available'>;
+  create(options: object): Promise<{ prompt(input: string): Promise<string>; destroy(): void }>;
+}
+const languageModel = (globalThis as { LanguageModel?: LanguageModelApi }).LanguageModel;
+// The model writes only these languages, so other locales get English.
+const recapOptions = computed(() => ({
+  expectedOutputs: [{ type: 'text', languages: [['es', 'ja'].includes(locale.value) ? locale.value : 'en'] }],
+}));
+const canWriteRecap = ref(false);
+const isWriting = ref(false);
+const recap = ref('');
+const hasRecapFailed = ref(false);
+
+onMounted(async () => {
+  canWriteRecap.value = !!languageModel && (await languageModel.availability(recapOptions.value).catch(() => 'unavailable')) !== 'unavailable';
+});
+
+async function handleWriteWeek() {
+  if (!languageModel) return;
+  isWriting.value = true;
+  hasRecapFailed.value = false;
+  const week = cmp.value;
+  const change = week.deltaPct === null ? '' : ` (${week.deltaPct > 0 ? '+' : ''}${week.deltaPct}% vs the week before)`;
+  const categories = week.categories
+    .filter((category) => category.current > 0)
+    .map((category) => `${categoryLabel(category.category, t)}: ${formatDuration(category.current)}${category.deltaPct ? ` (${category.deltaPct > 0 ? '+' : ''}${category.deltaPct}%)` : ''}`)
+    .join('; ');
+  try {
+    const session = await languageModel.create(recapOptions.value);
+    recap.value = (
+      await session.prompt(
+        `Write a short, friendly recap of my browsing week in 2 or 3 sentences of plain text, addressed to me. Do not invent facts. Active time this week: ${formatDuration(week.currentSeconds)}${change}. By category: ${categories}.`,
+      )
+    ).trim();
+    session.destroy();
+  } catch {
+    hasRecapFailed.value = true;
+  } finally {
+    isWriting.value = false;
+  }
+}
 </script>
 
 <template>
@@ -90,6 +134,15 @@ const dir = (pct: number | null) => (pct === null ? '' : pct > 0 ? 'up' : pct < 
           </span>
         </li>
       </ul>
+
+      <div v-if="canWriteRecap && period === 'week'" class="recap">
+        <button type="button" class="btn btn-ghost btn-sm" :disabled="isWriting" :title="t('comparison.recapHint')" @click="handleWriteWeek">
+          {{ isWriting ? t('comparison.writing') : t('comparison.writeWeek') }}
+        </button>
+        <p v-if="recap || hasRecapFailed" class="recap-text" aria-live="polite">
+          {{ hasRecapFailed ? t('comparison.recapFailed') : recap }}
+        </p>
+      </div>
     </template>
   </div>
 </template>
@@ -177,6 +230,18 @@ const dir = (pct: number | null) => (pct === null ? '' : pct > 0 ? 'up' : pct < 
 .prev {
   font-size: 12px;
   color: var(--text-3);
+}
+.recap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-2);
+}
+.recap-text {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--text-2);
 }
 .rows {
   list-style: none;

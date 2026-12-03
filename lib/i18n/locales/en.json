@@ -184,7 +184,11 @@
     "month": "Month",
     "periodAria": "Comparison period",
     "noChange": "no change",
-    "vsBefore": "vs {time} before"
+    "vsBefore": "vs {time} before",
+    "writeWeek": "Write my week",
+    "writing": "Writing…",
+    "recapFailed": "Couldn't write the recap. Try again later.",
+    "recapHint": "Written on your device by the browser's built-in AI. Nothing leaves your computer."
   },
   "worklog": {
     "title": "What did I work on?",
