@@ -9,6 +9,7 @@ import {
   categoryColor,
   categoryLabel,
   categoryProductivityOf,
+  splitByPageRules,
   type CustomCategory,
 } from '@/lib/categories';
 
@@ -208,5 +209,56 @@ describe('categorize — overlapping and modern tokens', () => {
 
   test('a user override still beats every built-in token', () => {
     expect(categorize('chatgpt.com', { 'chatgpt.com': 'Social' })).toBe('Social');
+  });
+});
+
+describe('page rules', () => {
+  const start = new Date(2026, 5, 11, 10, 0).getTime();
+  const date = '2026-06-11';
+  const visit = (url: string, seconds: number) => ({
+    url,
+    domain: 'a.com',
+    start,
+    end: start + seconds * 1000,
+  });
+  const stats = [{ date, domain: 'a.com', seconds: 600, audioSeconds: 30 }];
+
+  test('a page rule beats a site rule for that page, the site rule still covers the rest', () => {
+    const rules = [
+      { pattern: 'a.com', category: 'Work' },
+      { pattern: 'a.com/feed', category: 'Social' },
+    ];
+    expect(categorize('a.com/feed', {}, rules)).toBe('Social');
+    expect(categorize('a.com', {}, rules)).toBe('Work');
+  });
+
+  test('moves time on matching pages into their own domain/path row', () => {
+    const rows = splitByPageRules(
+      stats,
+      [visit('https://a.com/Feed', 100), visit('https://a.com/Feed', 50), visit('https://a.com/other', 200)],
+      [{ pattern: 'a.com/feed', category: 'Social' }],
+    );
+    expect(rows).toEqual([
+      { date, domain: 'a.com', seconds: 450, audioSeconds: 30 },
+      { date, domain: 'a.com/feed', seconds: 150, audioSeconds: 0 },
+    ]);
+    expect(stats[0]!.seconds).toBe(600);
+  });
+
+  test('returns the stats untouched without page rules or matching sessions', () => {
+    const site = [{ pattern: 'a.com', category: 'Work' }];
+    expect(splitByPageRules(stats, [visit('https://a.com/feed', 100)], site)).toBe(stats);
+    const page = [{ pattern: 'a.com/feed', category: 'Social' }];
+    expect(splitByPageRules(stats, [visit('https://a.com/other', 100)], page)).toBe(stats);
+  });
+
+  test('never moves more than the stored day total and skips days without a row', () => {
+    const page = [{ pattern: 'a.com/feed', category: 'Social' }];
+    const rows = splitByPageRules(stats, [visit('https://a.com/feed', 5000)], page);
+    expect(rows.find((row) => row.domain === 'a.com')!.seconds).toBe(0);
+    expect(rows.find((row) => row.domain === 'a.com/feed')!.seconds).toBe(600);
+    expect(splitByPageRules([], [visit('https://a.com/feed', 100)], page)).toEqual([]);
+    const empty = [{ date, domain: 'a.com', seconds: 0, audioSeconds: 0 }];
+    expect(splitByPageRules(empty, [visit('https://a.com/feed', 100)], page)).toEqual(empty);
   });
 });
