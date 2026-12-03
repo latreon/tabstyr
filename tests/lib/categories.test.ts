@@ -215,11 +215,12 @@ describe('categorize — overlapping and modern tokens', () => {
 describe('page rules', () => {
   const start = new Date(2026, 5, 11, 10, 0).getTime();
   const date = '2026-06-11';
-  const visit = (url: string, seconds: number) => ({
+  const visit = (url: string, seconds: number, audio = false) => ({
     url,
     domain: 'a.com',
     start,
     end: start + seconds * 1000,
+    audio,
   });
   const stats = [{ date, domain: 'a.com', seconds: 600, audioSeconds: 30 }];
 
@@ -243,6 +244,20 @@ describe('page rules', () => {
       { date, domain: 'a.com/feed', seconds: 150, audioSeconds: 0 },
     ]);
     expect(stats[0]!.seconds).toBe(600);
+  });
+
+  test('leaves background audio on matching pages in the site row', () => {
+    const rows = splitByPageRules(
+      stats,
+      [visit('https://a.com/feed', 100, true), visit('https://a.com/other', 100)],
+      [{ pattern: 'a.com/feed', category: 'Social' }],
+    );
+    expect(rows).toBe(stats);
+  });
+
+  test('keeps a "|" in the page path', () => {
+    const rows = splitByPageRules(stats, [visit('https://a.com/feed#/a|b', 50)], [{ pattern: 'a.com/feed', category: 'Social' }]);
+    expect(rows.map((row) => row.domain)).toEqual(['a.com', 'a.com/feed#/a|b']);
   });
 
   test('returns the stats untouched without page rules or matching sessions', () => {
