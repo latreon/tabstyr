@@ -194,7 +194,9 @@
     "bySite": "Par site",
     "moreSites": "+{count} autres sites",
     "csv": "CSV",
-    "png": "Image"
+    "png": "Image",
+    "timesheet": "Feuille de temps",
+    "timesheetHint": "Télécharge le temps de cette semaine par jour et par catégorie en CSV. Créez une catégorie par projet pour facturer par projet."
   },
   "tabTable": {
     "title": "Onglets ouverts par temps",

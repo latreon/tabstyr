@@ -194,7 +194,9 @@
     "bySite": "By site",
     "moreSites": "+{count} more sites",
     "csv": "CSV",
-    "png": "Image"
+    "png": "Image",
+    "timesheet": "Timesheet",
+    "timesheetHint": "Download this week's time per day and category as CSV. Make a custom category per project to bill by project."
   },
   "tabTable": {
     "title": "Open tabs by time",

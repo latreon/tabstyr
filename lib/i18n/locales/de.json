@@ -194,7 +194,9 @@
     "bySite": "Nach Website",
     "moreSites": "+{count} weitere Websites",
     "csv": "CSV",
-    "png": "Bild"
+    "png": "Bild",
+    "timesheet": "Stundenzettel",
+    "timesheetHint": "Lädt die Zeit dieser Woche pro Tag und Kategorie als CSV herunter. Lege pro Projekt eine eigene Kategorie an, um nach Projekt abzurechnen."
   },
   "tabTable": {
     "title": "Offene Tabs nach Zeit",

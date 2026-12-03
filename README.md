@@ -94,6 +94,8 @@ network requests. Your data lives in your browser's database and never leaves it
   shows an **Undo** toast that reopens the tabs in their original window.
 - **What did I work on?** — pick any day and copy a clean site list for standups
   or invoices, or export the day as CSV or a PNG report card.
+- **Timesheet** — download the week (Monday to Sunday) as CSV with time per day and
+  category. Make a custom category per project, with site or page rules, to bill by project.
 - **Compact layout** — today's view comes first; **Trends and patterns** and
   **Tabs, categories and settings** are collapsible groups that remember whether
   you left them open.

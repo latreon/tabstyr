@@ -281,7 +281,7 @@ onBeforeUnmount(() => {
       <TopSitesChart :domains="s.dayByDomain.value" :date-label="dayLabel" @select="openDetail" />
       <ProductivityTile id="focus" :summary="s.dayProductivity.value" :date-label="dayLabel" />
       <!-- full-width rows -->
-      <WorkLog :stats="s.activeStats.value" :overrides="s.overrides.value" :rules="s.categoryRules.value" :custom="s.customCategories.value" :now="loadedNow" @select="openDetail" @set-category="s.setCategoryOverride" />
+      <WorkLog :stats="s.activeStats.value" :category-stats="s.categoryStats.value" :overrides="s.overrides.value" :rules="s.categoryRules.value" :custom="s.customCategories.value" :now="loadedNow" @select="openDetail" @set-category="s.setCategoryOverride" />
       </section>
 
       <details class="group" :open="openGroups.trends" @toggle="handleGroupToggle('trends', $event)">

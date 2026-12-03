@@ -194,7 +194,9 @@
     "bySite": "Per sito",
     "moreSites": "+{count} altri siti",
     "csv": "CSV",
-    "png": "Immagine"
+    "png": "Immagine",
+    "timesheet": "Foglio ore",
+    "timesheetHint": "Scarica il tempo di questa settimana per giorno e categoria in CSV. Crea una categoria per ogni progetto per fatturare per progetto."
   },
   "tabTable": {
     "title": "Schede aperte per tempo",

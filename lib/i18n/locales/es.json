@@ -194,7 +194,9 @@
     "bySite": "Por sitio",
     "moreSites": "+{count} sitios más",
     "csv": "CSV",
-    "png": "Imagen"
+    "png": "Imagen",
+    "timesheet": "Hoja de horas",
+    "timesheetHint": "Descarga el tiempo de esta semana por día y categoría en CSV. Crea una categoría propia por proyecto para facturar por proyecto."
   },
   "tabTable": {
     "title": "Pestañas abiertas por tiempo",

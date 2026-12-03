@@ -194,7 +194,9 @@
     "bySite": "Siteye göre",
     "moreSites": "+{count} site daha",
     "csv": "CSV",
-    "png": "Görsel"
+    "png": "Görsel",
+    "timesheet": "Zaman çizelgesi",
+    "timesheetHint": "Bu haftanın süresini gün ve kategoriye göre CSV olarak indirir. Projeye göre faturalamak için her proje için bir kategori oluştur."
   },
   "tabTable": {
     "title": "Zamana göre açık sekmeler",
