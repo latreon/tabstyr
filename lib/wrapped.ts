@@ -140,6 +140,7 @@ const CHRONOTYPE_DOMINANCE = 0.34;
 const PERSONA_BY_CATEGORY: Record<Category, PersonaId> = {
   Dev: 'builder',
   Work: 'operator',
+  AI: 'operator',
   Social: 'socialite',
   Media: 'binger',
   News: 'analyst',
