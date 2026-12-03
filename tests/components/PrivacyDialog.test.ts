@@ -1,5 +1,6 @@
-import { afterEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { mount, type VueWrapper } from '@vue/test-utils';
+import { browser, type Browser } from 'wxt/browser';
 import PrivacyDialog from '@/components/PrivacyDialog.vue';
 
 // The privacy overlay is the extension's central promise to the user, deep-linked
@@ -7,6 +8,16 @@ import PrivacyDialog from '@/components/PrivacyDialog.vue';
 // the background inerting matter as much as the copy.
 
 let open: VueWrapper[] = [];
+
+beforeEach(() => {
+  vi.spyOn(browser.runtime, 'getManifest').mockReturnValue({
+    manifest_version: 3,
+    name: 'TabStyr',
+    version: '0.0.0',
+    permissions: ['tabs', 'storage', 'idle'],
+    optional_permissions: ['tabGroups'],
+  });
+});
 
 // The dialog teleports to <body>, so its markup is queried through the document
 // rather than the wrapper. Every mount is unmounted in afterEach because
@@ -99,9 +110,10 @@ describe('PrivacyDialog permission table', () => {
   test.each([
     ['chrome', 3],
     ['firefox', 2],
-  ] as const)('lists every permission the %s manifest requests', async (browser, manifestVersion) => {
+  ] as const)('lists every permission the %s manifest requests', async (browserName, manifestVersion) => {
     const { default: config } = await import('@/wxt.config');
-    const manifest = (config.manifest as (env: { browser: string; manifestVersion: number }) => { permissions: string[] })({ browser, manifestVersion });
+    const manifest = (config.manifest as (env: { browser: string; manifestVersion: number }) => { permissions: string[] })({ browser: browserName, manifestVersion });
+    vi.spyOn(browser.runtime, 'getManifest').mockReturnValue({ manifest_version: manifestVersion, name: 'TabStyr', version: '0.0.0', ...manifest } as Browser.runtime.Manifest);
     mountDialog();
 
     const listed = [...panel().querySelectorAll('td code')].map((code) => code.textContent);
