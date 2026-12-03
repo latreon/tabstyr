@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { displayDomain } from '@/lib/domain';
+import { browser } from 'wxt/browser';
+import { displayDomain, domainOf } from '@/lib/domain';
+import type { TidiedTab } from '@/lib/types';
 import type { TabListItem } from '@/composables/useStats';
 import FaviconChip from '@/components/FaviconChip.vue';
 import { useFocusTrap } from '@/composables/useFocusTrap';
@@ -52,13 +54,25 @@ function lastActiveLabel(ts: number): string {
   return t('tabs.daysAgo', { count: Math.floor(hrs / 24) });
 }
 
+// Tabs that auto-tidy closed, newest first. Reopening one removes it from the list.
+const tidied = ref<TidiedTab[]>([]);
+async function reopenTidied(tab: TidiedTab) {
+  tidied.value = tidied.value.filter((item) => item !== tab);
+  await browser.tabs.create({ url: tab.url, active: false });
+  await browser.storage.local.set({ tidiedTabs: tidied.value.map((item) => ({ ...item })) });
+}
+
 function onKey(e: KeyboardEvent) {
   if (e.key === 'Escape') emit('close');
 }
-onMounted(() => {
+onMounted(async () => {
   document.addEventListener('keydown', onKey);
   // Scroll lock is ref-counted in useFocusTrap.
   closeBtn.value?.focus();
+  if (isStale.value) {
+    const { tidiedTabs } = await browser.storage.local.get('tidiedTabs');
+    tidied.value = (tidiedTabs as TidiedTab[] | undefined) ?? [];
+  }
 });
 onUnmounted(() => {
   document.removeEventListener('keydown', onKey);
@@ -114,6 +128,25 @@ onUnmounted(() => {
         </ul>
 
         <p v-else class="empty">{{ isStale ? t('tabs.emptyStale') : t('tabs.empty') }}</p>
+
+        <section v-if="tidied.length" class="tidied" :aria-label="t('tabs.tidiedTitle')">
+          <h3 class="tidied-title">{{ t('tabs.tidiedTitle') }}</h3>
+          <ul class="list">
+            <li v-for="tab in tidied" :key="`${tab.url}-${tab.closedAt}`" class="row">
+              <FaviconChip :domain="domainOf(tab.url)" />
+              <button
+                type="button"
+                class="row-main"
+                :aria-label="t('tabs.reopenTab', { title: tab.title })"
+                @click="reopenTidied(tab)"
+              >
+                <span class="row-title">{{ tab.title }}</span>
+                <span class="row-domain">{{ displayDomain(domainOf(tab.url)) }}</span>
+              </button>
+              <span class="row-time" aria-hidden="true">{{ t('tabs.reopen') }}</span>
+            </li>
+          </ul>
+        </section>
       </div>
     </div>
   </Teleport>
@@ -294,6 +327,17 @@ onUnmounted(() => {
   border-color: var(--warn);
   color: var(--warn);
   background: var(--warn-bg, transparent);
+}
+.tidied {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tidied-title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-2);
 }
 .empty {
   margin: var(--sp-2) 0;

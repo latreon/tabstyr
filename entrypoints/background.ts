@@ -17,7 +17,7 @@ import { domainOf, isWebDomain, pageOf } from '@/lib/domain';
 import { isExcludedDomain } from '@/lib/excluded-domains';
 import { UNINSTALL_FEEDBACK_URL } from '@/lib/links';
 import { recordInstallDate } from '@/lib/review-prompt';
-import type { ClosedSession, EngineState, Session } from '@/lib/types';
+import type { ClosedSession, EngineState, Session, TidiedTab } from '@/lib/types';
 
 // Firefox MV2 builds expose browserAction; Chromium MV3 exposes action.
 const actionApi = browser.action ?? (browser as unknown as { browserAction: typeof browser.action }).browserAction;
@@ -41,6 +41,7 @@ const BADGE_REFRESH_MS = 10 * 60_000;
 // already truncates for display; this bounds storage + export). Well under the
 // importer's 2048 ceiling.
 const TITLE_MAX = 256;
+const MAX_TIDIED_TABS = 50;
 
 // storage.session is MV3-era (Chrome 102+, Firefox 115+, Safari 16.4+). Where it's
 // absent (older Safari, etc.) `browser.storage.session` is undefined and a direct
@@ -440,7 +441,22 @@ export default defineBackground(() => {
       browser.tabs.query({}),
     ]);
     const liveIds = new Set(tabs.flatMap((t) => (t.id ? [t.id] : [])));
-    const stale = findStale(metas.filter((m) => liveIds.has(m.tabId)), now, settings.staleDays);
+    let stale = findStale(metas.filter((m) => liveIds.has(m.tabId)), now, settings.staleDays);
+
+    if (settings.autoTidy) {
+      const tabById = new Map(tabs.map((tab) => [tab.id, tab]));
+      const tidy = stale.filter((meta) => {
+        const tab = tabById.get(meta.tabId);
+        return tab && !tab.pinned && !tab.audible && !tab.active && (tab.groupId ?? -1) < 0;
+      });
+      if (tidy.length) {
+        await browser.tabs.remove(tidy.map((meta) => meta.tabId)).catch(() => undefined);
+        const { tidiedTabs } = await browser.storage.local.get('tidiedTabs');
+        const closed: TidiedTab[] = tidy.map((meta) => ({ url: meta.url, title: meta.title, closedAt: now }));
+        await browser.storage.local.set({ tidiedTabs: [...closed, ...((tidiedTabs as TidiedTab[] | undefined) ?? [])].slice(0, MAX_TIDIED_TABS) });
+        stale = stale.filter((meta) => !tidy.includes(meta));
+      }
+    }
 
     const { notifyState } = await browser.storage.local.get('notifyState');
     const prev = (notifyState as { lastDate: string; ids: number[] }) ?? { lastDate: '', ids: [] };

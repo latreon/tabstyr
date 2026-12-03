@@ -236,6 +236,67 @@ describe('background: daily maintenance', () => {
   });
 });
 
+describe('background: auto-tidy', () => {
+  async function seedStaleTab(url: string, props: Browser.tabs.CreateProperties = {}) {
+    const tab = await fakeBrowser.tabs.create({ url, active: false, ...props });
+    // fake-browser defaults groupId to 0 (a real group); real ungrouped tabs report -1.
+    await fakeBrowser.tabs.update(tab.id!, { groupId: -1 } as never);
+    const lastActiveAt = Date.now() - 4 * DAY_MS;
+    await repo.upsertTabMeta({ tabId: tab.id!, key: url, url, title: `Title ${url}`, lastActiveAt, createdAt: lastActiveAt });
+    return tab;
+  }
+  const runDaily = () => fakeBrowser.alarms.onAlarm.trigger({ name: 'daily', scheduledTime: Date.now() });
+
+  test('closes stale tabs and remembers them for reopening', async () => {
+    await saveSettings({ staleDays: 3, autoTidy: true });
+    const stale = await seedStaleTab('https://stale.com/');
+
+    background.main();
+    await runDaily();
+
+    await vi.waitFor(async () => {
+      expect((await fakeBrowser.tabs.query({})).some((tab) => tab.id === stale.id)).toBe(false);
+    });
+    const { tidiedTabs } = await fakeBrowser.storage.local.get('tidiedTabs');
+    expect(tidiedTabs).toEqual([
+      { url: 'https://stale.com/', title: 'Title https://stale.com/', closedAt: expect.any(Number) },
+    ]);
+  });
+
+  test('keeps pinned, audible and grouped stale tabs open', async () => {
+    await saveSettings({ staleDays: 3, autoTidy: true });
+    const pinned = await seedStaleTab('https://pinned.com/', { pinned: true });
+    const audible = await seedStaleTab('https://audible.com/');
+    const grouped = await seedStaleTab('https://grouped.com/');
+    await fakeBrowser.tabs.update(audible.id!, { audible: true } as never);
+    await fakeBrowser.tabs.update(grouped.id!, { groupId: 5 } as never);
+    const closable = await seedStaleTab('https://closable.com/');
+
+    background.main();
+    await runDaily();
+
+    await vi.waitFor(async () => {
+      expect((await fakeBrowser.tabs.query({})).some((tab) => tab.id === closable.id)).toBe(false);
+    });
+    const openIds = (await fakeBrowser.tabs.query({})).map((tab) => tab.id);
+    expect(openIds).toEqual(expect.arrayContaining([pinned.id, audible.id, grouped.id]));
+    const { tidiedTabs } = await fakeBrowser.storage.local.get('tidiedTabs');
+    expect(tidiedTabs).toHaveLength(1);
+  });
+
+  test('does nothing when auto-tidy is off', async () => {
+    await saveSettings({ staleDays: 3, autoTidy: false });
+    const stale = await seedStaleTab('https://stale.com/');
+
+    background.main();
+    await runDaily();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    expect((await fakeBrowser.tabs.query({})).some((tab) => tab.id === stale.id)).toBe(true);
+    expect((await fakeBrowser.storage.local.get('tidiedTabs')).tidiedTabs).toBeUndefined();
+  });
+});
+
 describe('background: scheduled export', () => {
   test('does nothing when autoExportDays is 0 (the default)', async () => {
     const download = vi.spyOn(fakeBrowser.downloads, 'download').mockResolvedValue(undefined);
