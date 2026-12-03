@@ -2,5 +2,13 @@
   "extDescription": {
     "message": "Private Einblicke in deine Surfzeit: aktive Zeit pro Website, Trends, Heatmaps, Fokus und Hinweise auf alte Tabs. Alles lokal.",
     "description": "Store and extension description, at most 132 characters."
+  },
+  "commandTogglePause": {
+    "message": "Erfassung pausieren oder fortsetzen",
+    "description": "Keyboard shortcut name in the browser's extension shortcuts page."
+  },
+  "commandOpenDashboard": {
+    "message": "Dashboard öffnen",
+    "description": "Keyboard shortcut name in the browser's extension shortcuts page."
   }
 }

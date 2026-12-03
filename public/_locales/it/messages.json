@@ -2,5 +2,13 @@
   "extDescription": {
     "message": "Statistiche private di navigazione: tempo attivo per sito, tendenze, heatmap, concentrazione e schede inattive. Tutto in locale.",
     "description": "Store and extension description, at most 132 characters."
+  },
+  "commandTogglePause": {
+    "message": "Metti in pausa o riprendi il monitoraggio",
+    "description": "Keyboard shortcut name in the browser's extension shortcuts page."
+  },
+  "commandOpenDashboard": {
+    "message": "Apri la dashboard",
+    "description": "Keyboard shortcut name in the browser's extension shortcuts page."
   }
 }

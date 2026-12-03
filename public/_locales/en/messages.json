@@ -2,5 +2,13 @@
   "extDescription": {
     "message": "Private browsing-time insights — active time per site, trends, heatmaps, focus, and stale-tab nudges. All local.",
     "description": "Store and extension description, at most 132 characters."
+  },
+  "commandTogglePause": {
+    "message": "Pause or resume tracking",
+    "description": "Keyboard shortcut name in the browser's extension shortcuts page."
+  },
+  "commandOpenDashboard": {
+    "message": "Open the dashboard",
+    "description": "Keyboard shortcut name in the browser's extension shortcuts page."
   }
 }

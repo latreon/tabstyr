@@ -2,5 +2,13 @@
   "extDescription": {
     "message": "Приватная статистика: активное время на сайтах, тренды, тепловые карты, фокус и напоминания о старых вкладках. Всё локально.",
     "description": "Store and extension description, at most 132 characters."
+  },
+  "commandTogglePause": {
+    "message": "Приостановить или возобновить отслеживание",
+    "description": "Keyboard shortcut name in the browser's extension shortcuts page."
+  },
+  "commandOpenDashboard": {
+    "message": "Открыть панель",
+    "description": "Keyboard shortcut name in the browser's extension shortcuts page."
   }
 }
