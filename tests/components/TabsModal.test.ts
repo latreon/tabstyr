@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test } from 'vitest';
-import { mount, type VueWrapper } from '@vue/test-utils';
+import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
+import { fakeBrowser } from 'wxt/testing/fake-browser';
 import TabsModal from '@/components/TabsModal.vue';
 import type { TabListItem } from '@/composables/useStats';
 
@@ -107,5 +108,43 @@ describe('TabsModal rendering and events', () => {
     w.unmount();
     wrapper = null;
     expect(document.body.style.overflow).toBe('');
+  });
+});
+
+
+describe('TabsModal auto-tidied tabs', () => {
+  const TIDIED = [
+    { url: 'https://old.com/a', title: 'Old A', closedAt: NOW - HOUR },
+    { url: 'https://old.com/b', title: 'Old B', closedAt: NOW - 2 * HOUR },
+  ];
+
+  test('lists tabs auto-tidy closed, only in stale mode', async () => {
+    fakeBrowser.reset();
+    await fakeBrowser.storage.local.set({ tidiedTabs: TIDIED });
+    makeWrapper('stale', STALE);
+    await flushPromises();
+    expect(texts('.tidied .row-title')).toEqual(['Old A', 'Old B']);
+
+    wrapper?.unmount();
+    makeWrapper('open');
+    await flushPromises();
+    expect(document.querySelector('.tidied')).toBeNull();
+  });
+
+  test('reopening a tidied tab opens it in the background and removes it from the list and storage', async () => {
+    fakeBrowser.reset();
+    await fakeBrowser.storage.local.set({ tidiedTabs: TIDIED });
+    makeWrapper('stale', STALE);
+    await flushPromises();
+
+    click(el('.tidied .row-main'));
+    await flushPromises();
+
+    const tabs = await fakeBrowser.tabs.query({});
+    const reopened = tabs.find((tab) => tab.url === 'https://old.com/a');
+    expect(reopened?.active).toBe(false);
+    expect(texts('.tidied .row-title')).toEqual(['Old B']);
+    const { tidiedTabs } = await fakeBrowser.storage.local.get('tidiedTabs');
+    expect(tidiedTabs).toEqual([TIDIED[1]]);
   });
 });
