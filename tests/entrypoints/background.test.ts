@@ -163,6 +163,52 @@ describe('background: heartbeat side-checks survive worker restarts', () => {
     expect(Object.keys(await fakeBrowser.notifications.getAll())).not.toContain('tab-time-budget');
   });
 
+  describe('site budgets', () => {
+    const siteNotifications = async () =>
+      Object.keys(await fakeBrowser.notifications.getAll()).filter((id) => id.startsWith('tab-time-site-budget-'));
+
+    test('nudges once per over-budget site and skips sites under budget', async () => {
+      await saveSettings({ notificationsEnabled: true, siteBudgets: { 'reddit.com': 1, 'a.com': 60 } });
+      await repo.applyDailyStatsMax([
+        { date: dateKey(Date.now()), domain: 'reddit.com', seconds: 120, audioSeconds: 0 },
+        { date: dateKey(Date.now()), domain: 'a.com', seconds: 120, audioSeconds: 0 },
+      ]);
+
+      background.main();
+      await fakeBrowser.alarms.onAlarm.trigger({ name: 'heartbeat', scheduledTime: Date.now() });
+      await vi.waitFor(async () => expect(await siteNotifications()).toEqual(['tab-time-site-budget-reddit.com']));
+
+      await fakeBrowser.notifications.clear('tab-time-site-budget-reddit.com');
+      await fakeBrowser.alarms.onAlarm.trigger({ name: 'heartbeat', scheduledTime: Date.now() });
+      await new Promise((r) => setTimeout(r, 20));
+      expect(await siteNotifications()).toEqual([]);
+    });
+
+    test('a site that crosses its budget later the same day still gets its own nudge', async () => {
+      await saveSettings({ notificationsEnabled: true, siteBudgets: { 'reddit.com': 1, 'x.com': 1 } });
+      const today = dateKey(Date.now());
+      await repo.applyDailyStatsMax([{ date: today, domain: 'reddit.com', seconds: 120, audioSeconds: 0 }]);
+
+      background.main();
+      await fakeBrowser.alarms.onAlarm.trigger({ name: 'heartbeat', scheduledTime: Date.now() });
+      await vi.waitFor(async () => expect(await siteNotifications()).toEqual(['tab-time-site-budget-reddit.com']));
+
+      await repo.applyDailyStatsMax([{ date: today, domain: 'x.com', seconds: 120, audioSeconds: 0 }]);
+      await fakeBrowser.alarms.onAlarm.trigger({ name: 'heartbeat', scheduledTime: Date.now() });
+      await vi.waitFor(async () => expect(await siteNotifications()).toContain('tab-time-site-budget-x.com'));
+    });
+
+    test('no site nudge when notifications are off', async () => {
+      await saveSettings({ notificationsEnabled: false, siteBudgets: { 'reddit.com': 1 } });
+      await repo.applyDailyStatsMax([{ date: dateKey(Date.now()), domain: 'reddit.com', seconds: 120, audioSeconds: 0 }]);
+
+      background.main();
+      await fakeBrowser.alarms.onAlarm.trigger({ name: 'heartbeat', scheduledTime: Date.now() });
+      await new Promise((r) => setTimeout(r, 20));
+      expect(await siteNotifications()).toEqual([]);
+    });
+  });
+
   test('the badge refresh throttle is persisted, not per-worker', async () => {
     const setBadge = vi.spyOn(fakeBrowser.action, 'setBadgeText');
     background.main();

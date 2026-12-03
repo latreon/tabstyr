@@ -108,6 +108,23 @@ describe('settings', () => {
     expect((b as Record<string, unknown>).NotACategory).toBeUndefined(); // unknown dropped
   });
 
+  test('siteBudgets normalises domains, clamps minutes and drops junk', async () => {
+    await fakeBrowser.storage.local.set({
+      settings: { siteBudgets: { ' Reddit.com ': 30, 'x.com': 5000, 'a.com': 0, 'b.com': -1, 'c.com': 'x', '  ': 10 } },
+    });
+    expect((await getSettings()).siteBudgets).toEqual({ 'reddit.com': 30, 'x.com': 1440 });
+  });
+
+  test('siteBudgets keeps at most 200 sites and ignores a non-object value', async () => {
+    const many = Object.fromEntries(Array.from({ length: 250 }, (_, index) => [`site${index}.com`, 10]));
+    await fakeBrowser.storage.local.set({ settings: { siteBudgets: many } });
+    expect(Object.keys((await getSettings()).siteBudgets)).toHaveLength(200);
+
+    invalidateSettings();
+    await fakeBrowser.storage.local.set({ settings: { siteBudgets: 'nope' } });
+    expect((await getSettings()).siteBudgets).toEqual({});
+  });
+
   test('categoryBudgets round-trips a saved budget', async () => {
     await saveSettings({ categoryBudgets: { Social: 45 } });
     expect((await getSettings()).categoryBudgets).toEqual({ Social: 45 });

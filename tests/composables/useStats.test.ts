@@ -187,6 +187,20 @@ describe('useStats tab lists', () => {
   });
 });
 
+describe('useStats site budgets', () => {
+  test('setSiteBudget stores a budget and null or 0 removes it', async () => {
+    const s = useStats();
+    await s.load();
+    await s.setSiteBudget('reddit.com', 30);
+    await s.setSiteBudget('x.com', 15);
+    expect(s.siteBudgets.value).toEqual({ 'reddit.com': 30, 'x.com': 15 });
+
+    await s.setSiteBudget('reddit.com', null);
+    await s.setSiteBudget('x.com', 0);
+    expect(s.siteBudgets.value).toEqual({});
+  });
+});
+
 describe('useStats load robustness', () => {
   test('a failed load surfaces an error flag and clears the spinner', async () => {
     vi.spyOn(repo, 'getStatsRange').mockRejectedValue(new Error('db down'));

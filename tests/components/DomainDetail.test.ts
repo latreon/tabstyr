@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test } from 'vitest';
 import { mount, type VueWrapper } from '@vue/test-utils';
 import DomainDetail from '@/components/DomainDetail.vue';
+import NumberStepper from '@/components/ui/NumberStepper.vue';
 import { CATEGORY_PRODUCTIVITY } from '@/lib/categories';
 import type { DailyStat, Session } from '@/lib/types';
 
@@ -43,6 +44,19 @@ function metrics(): Record<string, string> {
   }
   return out;
 }
+
+describe('DomainDetail site budget', () => {
+  test('emits setBudget with the domain and minutes, and null when cleared to 0', () => {
+    const detail = makeWrapper([stat()], []);
+    const stepper = detail.findComponent(NumberStepper);
+    stepper.vm.$emit('update:model-value', 45);
+    stepper.vm.$emit('update:model-value', 0);
+    expect(detail.emitted('setBudget')).toEqual([
+      ['a.com', 45],
+      ['a.com', null],
+    ]);
+  });
+});
 
 describe('DomainDetail visit metrics', () => {
   test('averages over the VISITS, not the daily-stats total ÷ visit count', () => {

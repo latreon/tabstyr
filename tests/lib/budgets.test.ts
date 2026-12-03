@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { activeCategorySeconds, budgetProgress, exceededBudgets, shouldNotifyBudget } from '@/lib/budgets';
+import { activeCategorySeconds, budgetProgress, exceededBudgets, exceededSiteBudgets, shouldNotifyBudget } from '@/lib/budgets';
 import type { CategorySlice } from '@/lib/categories';
 
 const slice = (category: CategorySlice['category'], seconds: number, audioSeconds = 0): CategorySlice => ({
@@ -64,6 +64,21 @@ describe('exceededBudgets', () => {
   test('built-ins come first, then custom categories', () => {
     const slices = [slice('Gaming', 3600), slice('Media', 3600), slice('Social', 3600)];
     expect(exceededBudgets(slices, { Gaming: 1, Media: 1, Social: 1 })).toEqual(['Social', 'Media', 'Gaming']);
+  });
+});
+
+describe('exceededSiteBudgets', () => {
+  test('flags sites at or past their budget in budget key order', () => {
+    const domains = [
+      { domain: 'a.com', seconds: 1800 },
+      { domain: 'b.com', seconds: 600 },
+      { domain: 'c.com', seconds: 7200 },
+    ];
+    expect(exceededSiteBudgets(domains, { 'c.com': 60, 'b.com': 30, 'a.com': 30 })).toEqual(['c.com', 'a.com']);
+  });
+
+  test('ignores sites without time today and non-positive budgets', () => {
+    expect(exceededSiteBudgets([{ domain: 'a.com', seconds: 3600 }], { 'missing.com': 1, 'a.com': 0 })).toEqual([]);
   });
 });
 
