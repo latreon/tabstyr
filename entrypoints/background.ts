@@ -3,7 +3,7 @@ import { TrackerEngine } from '@/lib/tracker/engine';
 import { rollup } from '@/lib/tracker/aggregate';
 import { findStale, rematchTabMeta, shouldNotify } from '@/lib/tracker/stale';
 import { advanceSessionAlertState, shouldNotifySessionAlert, type SessionAlertState } from '@/lib/tracker/session-alert';
-import { staleNotification, storageFullNotification, budgetNotification, sessionAlertNotification } from '@/lib/i18n/notify';
+import { staleNotification, storageFullNotification, budgetNotification, sessionAlertNotification, neverTrackMenuTitle } from '@/lib/i18n/notify';
 import { getSettings, invalidateSettings, saveSettings } from '@/lib/settings';
 import { categorize, categoryProductivityOf, groupByCategory } from '@/lib/categories';
 import { activeSeconds } from '@/lib/metrics';
@@ -13,7 +13,7 @@ import { isQuotaError } from '@/lib/db/errors';
 import { addDays, dateKey } from '@/lib/time';
 import { monthKeyBefore } from '@/lib/monthly';
 import { toJsonBackup } from '@/lib/export';
-import { domainOf, isWebDomain, pageOf } from '@/lib/domain';
+import { displayDomain, domainOf, isWebDomain, pageOf } from '@/lib/domain';
 import { isExcludedDomain } from '@/lib/excluded-domains';
 import { UNINSTALL_FEEDBACK_URL } from '@/lib/links';
 import { recordInstallDate } from '@/lib/review-prompt';
@@ -783,6 +783,32 @@ export default defineBackground(() => {
     closed.push(...(await syncAudioSessions(eng, now)));
     await persist(eng, closed);
     await updateBadge();
+    await browser.contextMenus?.update(NEVER_TRACK_MENU_ID, { title: neverTrackMenuTitle(settings.language) });
+  }
+
+  // Right-click "Never track this site": adds the page's site to the excluded sites,
+  // the same entry Settings makes, and stops counting it at once. Menus outlive the
+  // worker, so recreate it on each start instead of adding a duplicate.
+  const NEVER_TRACK_MENU_ID = 'never-track-site';
+  if (browser.contextMenus) {
+    void browser.contextMenus.removeAll().then(async () => {
+      const settings = await getSettings();
+      browser.contextMenus.create({
+        id: NEVER_TRACK_MENU_ID,
+        title: neverTrackMenuTitle(settings.language),
+        contexts: ['page'],
+        documentUrlPatterns: ['http://*/*', 'https://*/*'],
+      });
+    });
+    browser.contextMenus.onClicked.addListener(guard(async (info, tab) => {
+      if (info.menuItemId !== NEVER_TRACK_MENU_ID || tab?.incognito) return;
+      const domain = displayDomain(domainOf(info.pageUrl ?? tab?.url ?? ''));
+      if (!isWebDomain(domain)) return;
+      const settings = await getSettings();
+      if (isExcludedDomain(domain, settings.excludedDomains)) return;
+      await saveSettings({ excludedDomains: [...settings.excludedDomains, domain] });
+      await applySettings();
+    }));
   }
 
   // Keyboard shortcuts declared as manifest `commands`. Users can rebind them in the browser.

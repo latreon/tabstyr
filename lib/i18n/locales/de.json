@@ -60,6 +60,7 @@
     "optional": "optional",
     "permTabGroups": "Offene Tabs nach Kategorie gruppieren und die Zeit pro Tab-Gruppe zeigen",
     "permSidePanel": "Die Popup-Ansicht in der Seitenleiste des Browsers zeigen",
+    "permContextMenus": "„Diese Seite nie erfassen“ zum Rechtsklick-Menü hinzufügen",
     "noHost": "Keine Host-Berechtigungen — die Erweiterung kann nicht auf Seiteninhalte zugreifen.",
     "controlTitle": "Deine Kontrolle",
     "control1Label": "Exportiere",

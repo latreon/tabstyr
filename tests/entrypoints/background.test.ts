@@ -43,6 +43,18 @@ function stubCommands() {
   });
 }
 
+// Same gap: fake-browser has no in-memory `contextMenus`. Keep the click
+// listener so tests can pick the menu item.
+let clickMenu: (info: { menuItemId: string; pageUrl?: string }, tab?: { incognito?: boolean; url?: string }) => Promise<void>;
+function stubContextMenus() {
+  vi.spyOn(fakeBrowser.contextMenus, 'removeAll').mockResolvedValue();
+  vi.spyOn(fakeBrowser.contextMenus, 'create').mockReturnValue('never-track-site');
+  vi.spyOn(fakeBrowser.contextMenus, 'update').mockResolvedValue();
+  vi.spyOn(fakeBrowser.contextMenus.onClicked, 'addListener').mockImplementation((listener) => {
+    clickMenu = listener as unknown as typeof clickMenu;
+  });
+}
+
 // isInFocusedWindow() asks `browser.windows.getLastFocused()` for the
 // currently-focused window. fake-browser's window-focus bookkeeping only
 // updates via `windows.create({ focused: true })`, which can't reproduce "this
@@ -67,6 +79,7 @@ beforeEach(() => {
   stubIdleApi();
   stubOnReplaced();
   stubCommands();
+  stubContextMenus();
 });
 
 afterEach(() => {
@@ -777,6 +790,38 @@ describe('background: browser events', () => {
       await pressShortcut('open-dashboard');
       const tabs = await fakeBrowser.tabs.query({});
       expect(tabs.map((tab) => tab.url)).toContain(fakeBrowser.runtime.getURL('/dashboard.html'));
+    });
+  });
+
+  describe('never-track menu', () => {
+    test('adds a translated menu item for web pages', async () => {
+      await saveSettings({ language: 'de' });
+      background.main();
+      await vi.waitFor(() => {
+        expect(fakeBrowser.contextMenus.create).toHaveBeenCalledWith(
+          expect.objectContaining({ id: 'never-track-site', title: 'Diese Seite nie erfassen', contexts: ['page'] }),
+        );
+      });
+    });
+
+    test('excludes the site without www and stops counting it', async () => {
+      const { tab, clock } = await startTracking('https://www.reddit.com/r/all');
+      stubActiveTab(tab);
+      clock.mockReturnValue(START + 2 * MIN);
+      await clickMenu({ menuItemId: 'never-track-site', pageUrl: 'https://www.reddit.com/r/all' }, tab);
+      expect((await getSettings()).excludedDomains).toEqual(['reddit.com']);
+      const excludedMs = await trackedMs();
+
+      clock.mockReturnValue(START + 5 * MIN);
+      await heartbeat();
+      expect(await trackedMs()).toBe(excludedMs);
+    });
+
+    test('ignores private windows and pages that are not sites', async () => {
+      background.main();
+      await clickMenu({ menuItemId: 'never-track-site', pageUrl: 'https://reddit.com/' }, { incognito: true });
+      await clickMenu({ menuItemId: 'never-track-site', pageUrl: 'file:///notes.txt' }, {});
+      expect((await getSettings()).excludedDomains).toEqual([]);
     });
   });
 

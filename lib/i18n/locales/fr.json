@@ -60,6 +60,7 @@
     "optional": "facultative",
     "permTabGroups": "Regrouper les onglets ouverts par catégorie et afficher le temps par groupe",
     "permSidePanel": "Afficher la vue du popup dans le panneau latéral du navigateur",
+    "permContextMenus": "Ajouter « Ne jamais suivre ce site » au menu du clic droit",
     "noHost": "Aucune autorisation d'hôte — l'extension ne peut pas accéder au contenu des pages.",
     "controlTitle": "Votre contrôle",
     "control1Label": "Exportez",

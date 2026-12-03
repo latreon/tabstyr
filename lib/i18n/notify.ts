@@ -15,6 +15,19 @@ const STALE: Record<string, string> & { en: string } = {
   ko: '{count}개 탭이 {days}일 이상 사용되지 않음',
   'zh-CN': '{count} 个标签页已 {days} 天以上未使用',
 };
+const NEVER_TRACK: Record<string, string> & { en: string } = {
+  en: 'Never track this site',
+  es: 'No registrar nunca este sitio',
+  de: 'Diese Seite nie erfassen',
+  fr: 'Ne jamais suivre ce site',
+  it: 'Non monitorare mai questo sito',
+  'pt-BR': 'Nunca rastrear este site',
+  ru: 'Никогда не отслеживать этот сайт',
+  tr: 'Bu siteyi asla izleme',
+  ja: 'このサイトを記録しない',
+  ko: '이 사이트는 기록하지 않기',
+  'zh-CN': '不再记录此网站',
+};
 // Keep in sync with each locale's `notification.storageFull`.
 const STORAGE_FULL: Record<string, string> & { en: string } = {
   en: 'Storage is full — tracking paused. Open TabStyr to export a backup, then clear old data.',
@@ -95,6 +108,11 @@ function interpolate(template: string, params: Record<string, string | number>):
 /** Localized stale-tab notification message for a stored language preference. */
 export function staleNotification(languagePref: string | undefined, count: number, days: number): string {
   return interpolate(STALE[resolve(languagePref)] ?? STALE.en, { count, days });
+}
+
+/** Localized right-click menu item that adds the page's site to the excluded sites. */
+export function neverTrackMenuTitle(languagePref: string | undefined): string {
+  return NEVER_TRACK[resolve(languagePref)] ?? NEVER_TRACK.en;
 }
 
 /** Localized "storage full" notification message for a stored language preference. */

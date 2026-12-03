@@ -60,6 +60,7 @@
     "optional": "선택",
     "permTabGroups": "열린 탭을 카테고리별로 묶고 탭 그룹별 시간을 표시",
     "permSidePanel": "팝업 화면을 브라우저 사이드 패널에 표시",
+    "permContextMenus": "마우스 오른쪽 메뉴에 \"이 사이트는 기록하지 않기\" 추가",
     "noHost": "호스트 권한 없음 — 확장 프로그램은 페이지 내용에 접근할 수 없습니다.",
     "controlTitle": "사용자 제어",
     "control1Label": "내보내기",
