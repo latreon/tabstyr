@@ -34,8 +34,8 @@ const deltaPct = computed(() => {
 });
 const maxSeconds = computed(() => Math.max(1, ...topDomains.value.map((d) => d.seconds)));
 
-async function load() {
-  loading.value = true;
+async function load({ silent = false } = {}) {
+  if (!silent) loading.value = true;
   loadError.value = false;
   try {
     await locale.load();
@@ -88,7 +88,11 @@ async function load() {
   }
 }
 
-onMounted(load);
+onMounted(() => {
+  void load();
+  // The side panel stays open, so it refreshes quietly. The popup closes long before this fires.
+  setInterval(() => void load({ silent: true }), 30_000);
+});
 
 function openDashboard(hash = '') {
   void browser.tabs.create({ url: browser.runtime.getURL(`/dashboard.html${hash}`) });

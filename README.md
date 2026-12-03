@@ -113,6 +113,8 @@ network requests. Your data lives in your browser's database and never leaves it
 - Today's active total, top sites with favicons, and the stale-tab count. The
   stale count is a button that opens the dashboard's stale-tab manager directly.
 - A **pause / resume** button next to the theme toggle.
+- The same view as a **side panel** (Chrome, Edge) or **sidebar** (Firefox) that stays
+  open next to the page and refreshes every 30 seconds.
 
 ### Data
 - **Export** — full JSON backup (restorable), plus any single day's work log as CSV
@@ -212,6 +214,7 @@ as an overlay (no new tab, no page navigation).
 |---|---|
 | `tabs` | Know the active tab's URL/title to attribute time to the right site |
 | `storage` | Save your stats and settings locally |
+| `sidePanel` | Chromium only: show the popup view in the browser's side panel |
 | `idle` | Pause tracking when you're away so totals stay accurate |
 | `alarms` | Periodic checkpoints + the once-daily maintenance task |
 | `notifications` | Optional reminders: stale tabs, daily category limits, long sessions, and a storage-full warning |
