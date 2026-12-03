@@ -744,7 +744,7 @@ describe('background: browser events', () => {
   describe('continuous-session alert', () => {
     async function browseFor(url: string, minutes: number) {
       const { clock } = await startTracking(url);
-      for (let m = 1; m <= minutes; m += 10) {
+      for (let m = 1; m <= minutes; m += 1) {
         clock.mockReturnValue(START + m * MIN);
         await heartbeat();
       }
