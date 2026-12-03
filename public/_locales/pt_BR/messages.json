@@ -2,5 +2,13 @@
   "extDescription": {
     "message": "Estatísticas privadas de navegação: tempo ativo por site, tendências, mapas de calor, foco e abas antigas. Tudo local.",
     "description": "Store and extension description, at most 132 characters."
+  },
+  "commandTogglePause": {
+    "message": "Pausar ou retomar o rastreamento",
+    "description": "Keyboard shortcut name in the browser's extension shortcuts page."
+  },
+  "commandOpenDashboard": {
+    "message": "Abrir o painel",
+    "description": "Keyboard shortcut name in the browser's extension shortcuts page."
   }
 }

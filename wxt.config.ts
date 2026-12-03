@@ -46,6 +46,11 @@ export default defineConfig({
         ...(chromium ? ['favicon', 'unlimitedStorage'] : []),
       ],
       action: { default_title: 'TabStyr' },
+      // Rebindable in the browser's extension shortcuts page.
+      commands: {
+        'toggle-pause': { suggested_key: { default: 'Alt+Shift+P' }, description: '__MSG_commandTogglePause__' },
+        'open-dashboard': { suggested_key: { default: 'Alt+Shift+D' }, description: '__MSG_commandOpenDashboard__' },
+      },
       // Explicit, auditable CSP for extension pages. Tightens the secure MV3
       // default: no remote scripts/eval, connect-src 'none' (the extension makes
       // zero network requests), img-src limited to same-origin (the

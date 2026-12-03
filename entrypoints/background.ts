@@ -4,7 +4,7 @@ import { rollup } from '@/lib/tracker/aggregate';
 import { findStale, rematchTabMeta, shouldNotify } from '@/lib/tracker/stale';
 import { advanceSessionAlertState, shouldNotifySessionAlert, type SessionAlertState } from '@/lib/tracker/session-alert';
 import { staleNotification, storageFullNotification, budgetNotification, sessionAlertNotification } from '@/lib/i18n/notify';
-import { getSettings, invalidateSettings } from '@/lib/settings';
+import { getSettings, invalidateSettings, saveSettings } from '@/lib/settings';
 import { categorize, categoryProductivityOf, groupByCategory } from '@/lib/categories';
 import { activeSeconds } from '@/lib/metrics';
 import { exceededBudgets, shouldNotifyBudget } from '@/lib/budgets';
@@ -756,6 +756,46 @@ export default defineBackground(() => {
       });
   });
 
+  // Apply freshly saved settings right away: idle timeout, pause/resume, audio.
+  async function applySettings(): Promise<void> {
+    invalidateSettings(); // settings were just written elsewhere — drop stale cache
+    const settings = await getSettings();
+    browser.idle?.setDetectionInterval?.(settings.idleSeconds);
+    const eng = await getEngine();
+    const now = Date.now();
+    let closed: ClosedSession[] = [];
+    if (settings.trackingPaused) {
+      // Stop counting the instant the user pauses, rather than waiting for a
+      // tab switch or the next heartbeat to notice.
+      closed = eng.handleBlur(now);
+    } else {
+      // Resuming: re-focus whatever tab is actually active right now so
+      // un-pausing while staying on the same tab starts counting immediately
+      // instead of waiting for the next tab switch. A no-op if the engine was
+      // already tracking this exact tab+page (handleFocus's same-tab guard).
+      const [tab] = await browser.tabs.query({ active: true, lastFocusedWindow: true });
+      if (tab?.id && tab.url && !tab.incognito) {
+        closed = eng.handleFocus(tab.id, tab.url, now, !!tab.audible, isExcludedDomain(domainOf(tab.url), settings.excludedDomains));
+        await touchTab(tab.id, now, tab);
+      }
+    }
+    // Apply audio on/off immediately rather than waiting for the next heartbeat.
+    closed.push(...(await syncAudioSessions(eng, now)));
+    await persist(eng, closed);
+    await updateBadge();
+  }
+
+  // Keyboard shortcuts declared as manifest `commands`. Users can rebind them in the browser.
+  browser.commands?.onCommand.addListener(guard(async (command: string) => {
+    if (command === 'toggle-pause') {
+      const settings = await getSettings();
+      await saveSettings({ trackingPaused: !settings.trackingPaused });
+      await applySettings();
+    } else if (command === 'open-dashboard') {
+      await browser.tabs.create({ url: browser.runtime.getURL('/dashboard.html') });
+    }
+  }));
+
   // Adaptation: onMessage listener receives (message: unknown, sender: MessageSender).
   // The async variant (OnMessageListenerAsync) matches this shape and returns Promise<unknown>.
   // We narrow the message type inline instead of declaring the param as { type?: string }.
@@ -765,31 +805,7 @@ export default defineBackground(() => {
     if ((sender as { id?: string })?.id !== browser.runtime.id) return;
     const msg = message as { type?: string } | null | undefined;
     if (msg?.type === 'settings-changed') {
-      invalidateSettings(); // the dashboard just wrote new settings — drop stale cache
-      const settings = await getSettings();
-      browser.idle?.setDetectionInterval?.(settings.idleSeconds);
-      const eng = await getEngine();
-      const now = Date.now();
-      let closed: ClosedSession[] = [];
-      if (settings.trackingPaused) {
-        // Stop counting the instant the user pauses, rather than waiting for a
-        // tab switch or the next heartbeat to notice.
-        closed = eng.handleBlur(now);
-      } else {
-        // Resuming: re-focus whatever tab is actually active right now so
-        // un-pausing while staying on the same tab starts counting immediately
-        // instead of waiting for the next tab switch. A no-op if the engine was
-        // already tracking this exact tab+page (handleFocus's same-tab guard).
-        const [tab] = await browser.tabs.query({ active: true, lastFocusedWindow: true });
-        if (tab?.id && tab.url && !tab.incognito) {
-          closed = eng.handleFocus(tab.id, tab.url, now, !!tab.audible, isExcludedDomain(domainOf(tab.url), settings.excludedDomains));
-          await touchTab(tab.id, now, tab);
-        }
-      }
-      // Apply audio on/off immediately rather than waiting for the next heartbeat.
-      closed.push(...(await syncAudioSessions(eng, now)));
-      await persist(eng, closed);
-      await updateBadge();
+      await applySettings();
     } else if (msg?.type === 'wipe-data') {
       await repo.wipeAll();
       await sessionStore.remove('engineState');

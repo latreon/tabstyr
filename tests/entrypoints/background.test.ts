@@ -5,7 +5,7 @@ import type { Browser } from 'wxt/browser';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import { resetDBConnection } from '@/lib/db/db';
 import * as repo from '@/lib/db/repo';
-import { invalidateSettings, saveSettings } from '@/lib/settings';
+import { getSettings, invalidateSettings, saveSettings } from '@/lib/settings';
 import { dateKey } from '@/lib/time';
 import background from '@/entrypoints/background';
 
@@ -34,6 +34,15 @@ function stubOnReplaced() {
   return vi.spyOn(fakeBrowser.tabs.onReplaced, 'addListener').mockImplementation(() => {});
 }
 
+// Same gap: fake-browser never implemented `commands.onCommand`. Keep the
+// listener so tests can press a keyboard shortcut.
+let pressShortcut: (command: string) => Promise<void>;
+function stubCommands() {
+  vi.spyOn(fakeBrowser.commands.onCommand, 'addListener').mockImplementation((listener) => {
+    pressShortcut = listener as unknown as (command: string) => Promise<void>;
+  });
+}
+
 // isInFocusedWindow() asks `browser.windows.getLastFocused()` for the
 // currently-focused window. fake-browser's window-focus bookkeeping only
 // updates via `windows.create({ focused: true })`, which can't reproduce "this
@@ -57,6 +66,7 @@ beforeEach(() => {
   stubUninstallUrl();
   stubIdleApi();
   stubOnReplaced();
+  stubCommands();
 });
 
 afterEach(() => {
@@ -738,6 +748,35 @@ describe('background: browser events', () => {
       await fakeBrowser.runtime.onMessage.trigger({ type: 'settings-changed' }, { id: fakeBrowser.runtime.id }, () => {});
 
       expect(fakeBrowser.idle.setDetectionInterval).toHaveBeenLastCalledWith(300);
+    });
+  });
+
+  describe('keyboard shortcuts', () => {
+    test('toggle-pause pauses and resumes tracking', async () => {
+      const { tab, clock } = await startTracking();
+      stubActiveTab(tab);
+      clock.mockReturnValue(START + 2 * MIN);
+      await pressShortcut('toggle-pause');
+      expect((await getSettings()).trackingPaused).toBe(true);
+      const pausedMs = await trackedMs();
+      expect(pausedMs).toBeGreaterThanOrEqual(2 * MIN);
+
+      clock.mockReturnValue(START + 5 * MIN);
+      await heartbeat();
+      expect(await trackedMs()).toBe(pausedMs);
+
+      await pressShortcut('toggle-pause');
+      expect((await getSettings()).trackingPaused).toBe(false);
+      clock.mockReturnValue(START + 7 * MIN);
+      await heartbeat();
+      expect(await trackedMs()).toBeGreaterThan(pausedMs);
+    });
+
+    test('open-dashboard opens the dashboard in a new tab', async () => {
+      background.main();
+      await pressShortcut('open-dashboard');
+      const tabs = await fakeBrowser.tabs.query({});
+      expect(tabs.map((tab) => tab.url)).toContain(fakeBrowser.runtime.getURL('/dashboard.html'));
     });
   });
 
