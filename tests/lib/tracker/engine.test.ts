@@ -45,6 +45,15 @@ describe('TrackerEngine focus/blur', () => {
     const next = e.handleFocus(2, 'https://b.com', T0 + 60_000);
     expect(next[0]!.end - next[0]!.start).toBe(60_000);
   });
+
+  test('re-focus of the same tab+page after its site was excluded stops counting', () => {
+    const e = new TrackerEngine();
+    e.handleFocus(1, 'https://a.com/x', T0);
+    const closed = e.handleFocus(1, 'https://a.com/x', T0 + 60_000, false, true);
+    expect(closed).toHaveLength(1);
+    expect(closed[0]!.end - closed[0]!.start).toBe(60_000);
+    expect(e.getState().focused).toBeNull();
+  });
 });
 
 describe('TrackerEngine idle', () => {
