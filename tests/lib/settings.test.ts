@@ -79,7 +79,7 @@ describe('settings', () => {
     expect(s.categoryProductivity.Social).toBe('productive'); // valid override kept
     expect((s.categoryProductivity as Record<string, unknown>).NotACategory).toBeUndefined();
     expect(Object.keys(s.categoryProductivity).sort()).toEqual(
-      ['Dev', 'Finance', 'Media', 'News', 'Other', 'Shopping', 'Social', 'Work'].sort(),
+      ['AI', 'Dev', 'Finance', 'Media', 'News', 'Other', 'Shopping', 'Social', 'Work'].sort(),
     );
   });
 

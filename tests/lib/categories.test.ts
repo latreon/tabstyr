@@ -189,9 +189,9 @@ describe('categorize — overlapping and modern tokens', () => {
     expect(categorize('amazon.co.uk')).toBe('Shopping');
   });
 
-  test('AI assistants count as Work rather than falling into Other', () => {
+  test('AI assistants get their own AI category', () => {
     for (const d of ['chatgpt.com', 'chat.openai.com', 'claude.ai', 'gemini.google.com', 'copilot.microsoft.com']) {
-      expect(categorize(d)).toBe('Work');
+      expect(categorize(d)).toBe('AI');
     }
   });
 

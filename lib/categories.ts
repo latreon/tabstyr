@@ -1,7 +1,7 @@
 import { isLocalDevHost, pagePath } from './domain';
 import { dateKey } from './time';
 
-export const CATEGORIES = ['Work', 'Dev', 'Finance', 'Social', 'Media', 'News', 'Shopping', 'Other'] as const;
+export const CATEGORIES = ['Work', 'Dev', 'AI', 'Finance', 'Social', 'Media', 'News', 'Shopping', 'Other'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 // A stored category VALUE: either a built-in Category name or a user-defined custom
@@ -24,6 +24,7 @@ export interface CustomCategory {
 export const CATEGORY_META: Record<Category, { color: string }> = {
   Work: { color: '#6366f1' }, // indigo
   Dev: { color: '#10b981' }, // emerald
+  AI: { color: '#65a30d' }, // lime
   Finance: { color: '#0d9488' }, // teal
   Social: { color: '#ec4899' }, // pink
   Media: { color: '#f59e0b' }, // amber
@@ -108,6 +109,14 @@ const RULES: ReadonlyArray<readonly [Category, readonly string[]]> = [
     'coursera', 'udemy', 'edx.org', 'khanacademy', 'pluralsight', 'egghead.io',
     'frontendmasters', 'exercism', 'codecademy', 'datacamp',
   ]],
+  // AI assistants get their own bucket to show how much of the day they take.
+  // Productive by default, as they were when they sat under Work.
+  ['AI', [
+    'chatgpt', 'chat.openai', 'openai.com', 'claude.ai', 'gemini.google',
+    'copilot.microsoft', 'perplexity.ai', 'mistral.ai', 'poe.com',
+    'chat.deepseek', 'grok.com', 'meta.ai', 'character.ai', 'notebooklm.google',
+    'aistudio.google', 'you.com', 'phind.com', 'kimi.com', 'chat.qwen',
+  ]],
   ['Work', [
     'mail.google', 'gmail', 'calendar.google', 'docs.google', 'drive.google',
     'sheets.google', 'slides.google', 'meet.google', 'chat.google', 'forms.google',
@@ -121,11 +130,6 @@ const RULES: ReadonlyArray<readonly [Category, readonly string[]]> = [
     'mail.yandex', 'feishu', 'larksuite', 'dingtalk', 'mattermost', 'rocket.chat',
     'workplace.com', 'salesforce', 'hubspot', 'zendesk', 'freshdesk', 'intercom',
     'servicenow', 'workday', 'sap.com', 'oracle.com',
-    // AI assistants. By 2026 these are mainstream work tools, and leaving them in
-    // "Other" (neutral) meant a large, growing share of the working day counted
-    // toward nothing in Focus %. Users who disagree can override per-domain.
-    'chatgpt', 'chat.openai', 'openai.com', 'claude.ai', 'gemini.google',
-    'copilot.microsoft', 'perplexity.ai', 'mistral.ai', 'poe.com',
   ]],
   ['Finance', [
     'paypal', 'stripe.com', 'wise.com', 'revolut', 'payoneer', 'squareup',
@@ -309,6 +313,7 @@ export function isProductivity(v: unknown): v is Productivity {
 export const CATEGORY_PRODUCTIVITY: Record<Category, Productivity> = {
   Work: 'productive',
   Dev: 'productive',
+  AI: 'productive',
   Finance: 'neutral',
   Social: 'distracting',
   Media: 'distracting',

@@ -30,7 +30,7 @@ describe('OnboardingCard', () => {
     expect(w.text()).toContain('Check back tomorrow');
     expect(w.get('.btn-primary').text()).toBe('Got it');
     // 7 categories render in the legend (Shopping omitted from this preview), only on the final step
-    expect(w.findAll('.legend li')).toHaveLength(7);
+    expect(w.findAll('.legend li')).toHaveLength(8);
     expect(w.text()).not.toContain('Shopping');
     expect(w.emitted('dismiss')).toBeUndefined();
 
