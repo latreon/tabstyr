@@ -101,6 +101,7 @@
     "close": "Cerrar pestaña",
     "closeAll": "Cerrar todas",
     "closeAllStale": "Cerrar todas las obsoletas",
+    "closeDuplicates": "Cerrar {count} duplicada | Cerrar {count} duplicadas",
     "empty": "No hay pestañas abiertas.",
     "emptyStale": "No hay pestañas obsoletas: todo en orden.",
     "neverActive": "nunca enfocada",

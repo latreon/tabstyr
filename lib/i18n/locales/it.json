@@ -101,6 +101,7 @@
     "close": "Chiudi scheda",
     "closeAll": "Chiudi tutte",
     "closeAllStale": "Chiudi tutte le obsolete",
+    "closeDuplicates": "Chiudi {count} duplicata | Chiudi {count} duplicate",
     "empty": "Nessuna scheda aperta.",
     "emptyStale": "Nessuna scheda obsoleta — tutto in ordine.",
     "neverActive": "mai usata",

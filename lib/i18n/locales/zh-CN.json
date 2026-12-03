@@ -101,6 +101,7 @@
     "close": "关闭标签页",
     "closeAll": "全部关闭",
     "closeAllStale": "关闭所有闲置标签页",
+    "closeDuplicates": "关闭 {count} 个重复标签页 | 关闭 {count} 个重复标签页",
     "empty": "没有打开的标签页。",
     "emptyStale": "没有闲置标签页 — 很整洁。",
     "neverActive": "从未聚焦",

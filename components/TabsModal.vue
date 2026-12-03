@@ -38,6 +38,13 @@ const sortedItems = computed(() =>
     ? props.items
     : [...props.items].sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' })),
 );
+// Extra copies of the same page. The most recently used copy of each page stays open.
+const duplicates = computed(() => {
+  if (isStale.value) return [];
+  const byUrl = new Map<string, TabListItem[]>();
+  for (const item of props.items) byUrl.set(item.url, [...(byUrl.get(item.url) ?? []), item]);
+  return [...byUrl.values()].flatMap((copies) => [...copies].sort((a, b) => b.lastActiveAt - a.lastActiveAt).slice(1));
+});
 const desc = computed(() =>
   isStale.value ? t('tabs.staleDesc', { days: props.staleDays }) : t('tabs.openDesc'),
 );
@@ -80,15 +87,19 @@ onUnmounted(() => {
           <button ref="closeBtn" class="close" :aria-label="t('tabs.closeDialog')" @click="emit('close')">✕</button>
         </header>
 
-        <button
-          v-if="items.length > 1"
-          type="button"
-          class="close-all"
-          :class="{ warn: isStale }"
-          @click="emit('closeAll', items)"
-        >
-          {{ isStale ? t('tabs.closeAllStale') : t('tabs.closeAll') }}
-        </button>
+        <div v-if="items.length > 1" class="actions">
+          <button
+            type="button"
+            class="close-all"
+            :class="{ warn: isStale }"
+            @click="emit('closeAll', items)"
+          >
+            {{ isStale ? t('tabs.closeAllStale') : t('tabs.closeAll') }}
+          </button>
+          <button v-if="duplicates.length" type="button" class="close-all" @click="emit('closeAll', duplicates)">
+            {{ t('tabs.closeDuplicates', { count: duplicates.length }, duplicates.length) }}
+          </button>
+        </div>
 
         <ul v-if="items.length" class="list">
           <li v-for="item in sortedItems" :key="item.tabId" class="row">
@@ -181,6 +192,11 @@ onUnmounted(() => {
 .row-close:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .close-all {
   align-self: flex-start;

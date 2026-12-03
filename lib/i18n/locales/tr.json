@@ -101,6 +101,7 @@
     "close": "Sekmeyi kapat",
     "closeAll": "Tümünü kapat",
     "closeAllStale": "Tüm eski sekmeleri kapat",
+    "closeDuplicates": "{count} kopyayı kapat | {count} kopyayı kapat",
     "empty": "Açık sekme yok.",
     "emptyStale": "Eski sekme yok — tertemiz.",
     "neverActive": "hiç odaklanılmadı",

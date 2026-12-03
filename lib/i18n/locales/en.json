@@ -101,6 +101,7 @@
     "close": "Close tab",
     "closeAll": "Close all",
     "closeAllStale": "Close all stale",
+    "closeDuplicates": "Close {count} duplicate | Close {count} duplicates",
     "empty": "No open tabs.",
     "emptyStale": "No stale tabs — nice and tidy.",
     "neverActive": "never focused",
