@@ -45,6 +45,7 @@ const staleDays = ref(3);
 const idleSeconds = ref(180);
 const audioEnabled = ref(true);
 const notificationsEnabled = ref(true);
+const weeklySummary = ref(false);
 const trackingPaused = ref(false);
 // SelectBox works over string values; converted to/from the numeric setting
 // (days, 0 = off) at the read/write boundary.
@@ -86,6 +87,7 @@ onMounted(async () => {
   idleSeconds.value = s.idleSeconds;
   audioEnabled.value = s.audioEnabled;
   notificationsEnabled.value = s.notificationsEnabled;
+  weeklySummary.value = s.weeklySummary;
   trackingPaused.value = s.trackingPaused;
   autoExportDays.value = String(s.autoExportDays);
   sessionAlertMinutes.value = s.sessionAlertMinutes;
@@ -123,6 +125,7 @@ async function persistSettings() {
       idleSeconds: idleSeconds.value,
       audioEnabled: audioEnabled.value,
       notificationsEnabled: notificationsEnabled.value,
+      weeklySummary: weeklySummary.value,
       trackingPaused: trackingPaused.value,
       autoExportDays: Number(autoExportDays.value),
       sessionAlertMinutes: sessionAlertMinutes.value,
@@ -137,7 +140,7 @@ async function persistSettings() {
   }
 }
 
-watch([staleDays, idleSeconds, audioEnabled, notificationsEnabled, trackingPaused, autoExportDays, sessionAlertMinutes, focusTarget], () => {
+watch([staleDays, idleSeconds, audioEnabled, notificationsEnabled, weeklySummary, trackingPaused, autoExportDays, sessionAlertMinutes, focusTarget], () => {
   if (!loaded.value) return;
   clearTimeout(saveTimer);
   saveTimer = setTimeout(persistSettings, 400);
@@ -498,6 +501,11 @@ async function confirmWipe() {
       <ToggleSwitch v-model="notificationsEnabled" :label="t('settings.notifications')" />
     </div>
     <p class="field-hint">{{ t('settings.notificationsHint') }}</p>
+    <div class="field check">
+      <span class="field-label">{{ t('settings.weeklySummary') }}</span>
+      <ToggleSwitch v-model="weeklySummary" :label="t('settings.weeklySummary')" />
+    </div>
+    <p class="field-hint">{{ t('settings.weeklySummaryHint') }}</p>
     <div class="field">
       <span class="field-label">{{ t('settings.sessionAlert') }}</span>
       <NumberStepper v-model="sessionAlertMinutes" :min="0" :max="180" :step="5" :label="t('settings.sessionAlert')" />

@@ -78,6 +78,8 @@ network requests. Your data lives in your browser's database and never leaves it
 - **Trend** — day, week, and month views.
 - **This week vs last week** — period comparison (week or month) broken down by
   category, with per-category deltas.
+- **Weekly recap** (opt-in) — a Monday notification with last week's active time,
+  the change from the week before, and your top site.
 - **Activity heatmap** — which hours of which days you browse most.
 - **By category** — Work, Dev, AI, Finance, Social, Media, News, Shopping, Other.
   **Click any site's category dot to re-classify it instantly** (a quick colored
@@ -214,7 +216,7 @@ as an overlay (no new tab, no page navigation).
 | `storage` | Save your stats and settings locally |
 | `idle` | Pause tracking when you're away so totals stay accurate |
 | `alarms` | Periodic checkpoints + the once-daily maintenance task |
-| `notifications` | Optional reminders: stale tabs, daily category limits, long sessions, and a storage-full warning |
+| `notifications` | Optional reminders: stale tabs, daily category limits, long sessions, a weekly recap, and a storage-full warning |
 | `webNavigation` | Detect in-page (SPA) route changes on the active tab so time is credited to the right page |
 | `downloads` | Optional scheduled backup export (off by default) — saves a JSON file locally, no upload |
 | `favicon` (Chromium only) | Show site icons in lists |

@@ -91,6 +91,8 @@ export interface Settings {
   onboarded: boolean;
   /** Whether the once-a-day stale-tab reminder notification is shown. */
   notificationsEnabled: boolean;
+  /** Whether a Monday notification recaps last week's active time. */
+  weeklySummary: boolean;
   /**
    * Minutes of CONTINUOUS time on one distracting-category site before a "you've
    * been on {domain} for a while" nudge fires. 0 disables it. Gated on

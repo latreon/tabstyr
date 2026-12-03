@@ -330,6 +330,8 @@
     "autoExportMonthly": "每月",
     "notifications": "陈旧标签页提醒",
     "notificationsHint": "当标签页超过陈旧阈值未使用时，每天提醒一次。",
+    "weeklySummary": "每周回顾",
+    "weeklySummaryHint": "每周一发送通知，显示上周的活跃时间、与前一周相比的变化以及最常访问的网站。",
     "sessionAlert": "连续会话提醒（分钟）",
     "sessionAlertHint": "在分心类网站上连续停留达到此分钟数后，发出温和提醒（0 = 关闭）。生产型和中性网站永远不会被打断。",
     "showIntro": "再次显示介绍",
@@ -385,7 +387,8 @@
   "notification": {
     "stale": "{count} 个标签页已 {days} 天以上未使用",
     "budget": "已达每日预算：{category}",
-    "sessionAlert": "你已在 {domain} 停留 {minutes}+ 分钟"
+    "sessionAlert": "你已在 {domain} 停留 {minutes}+ 分钟",
+    "weeklySummary": "上周：活跃 {total}，较前一周 {change}。最常访问：{domain}"
   },
   "productivity": {
     "productive": "高效",

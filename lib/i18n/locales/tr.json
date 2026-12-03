@@ -330,6 +330,8 @@
     "autoExportMonthly": "Aylık",
     "notifications": "Durağan sekme hatırlatıcıları",
     "notificationsHint": "Sekmeler eşik süresini aşarak dokunulmadan kaldığında günde bir bildirim.",
+    "weeklySummary": "Haftalık özet",
+    "weeklySummaryHint": "Pazartesi günleri geçen haftanın aktif süresi, önceki haftaya göre değişim ve en çok kullandığın siteyle bir bildirim.",
     "sessionAlert": "Kesintisiz oturum uyarısı (dk)",
     "sessionAlertHint": "Dikkat dağıtıcı kategorideki bir sitede bu kadar dakika kesintisiz kaldığınızda nazik bir hatırlatma (0 = kapalı). Üretken ve nötr siteler asla kesintiye uğratılmaz.",
     "showIntro": "Tanıtımı tekrar göster",
@@ -385,7 +387,8 @@
   "notification": {
     "stale": "{count} sekme {days}+ gündür kullanılmadı",
     "budget": "Günlük bütçe doldu: {category}",
-    "sessionAlert": "{domain} üzerinde {minutes}+ dk’dır bulunuyorsunuz"
+    "sessionAlert": "{domain} üzerinde {minutes}+ dk’dır bulunuyorsunuz",
+    "weeklySummary": "Geçen hafta: {total} aktif, önceki haftaya göre {change}. En çok: {domain}"
   },
   "productivity": {
     "productive": "Üretken",

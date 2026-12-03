@@ -330,6 +330,8 @@
     "autoExportMonthly": "Monthly",
     "notifications": "Stale-tab reminders",
     "notificationsHint": "A once-a-day notification when tabs sit untouched past the stale threshold.",
+    "weeklySummary": "Weekly recap",
+    "weeklySummaryHint": "On Monday, a notification with last week's active time, the change from the week before, and your top site.",
     "sessionAlert": "Continuous-session alert (min)",
     "sessionAlertHint": "A gentle nudge after this many minutes straight on one distracting-category site (0 = off). Productive and neutral sites are never interrupted.",
     "showIntro": "Show intro again",
@@ -385,7 +387,8 @@
   "notification": {
     "stale": "{count} tabs untouched for {days}+ days",
     "budget": "Daily budget reached: {category}",
-    "sessionAlert": "You've been on {domain} for {minutes}+ min"
+    "sessionAlert": "You've been on {domain} for {minutes}+ min",
+    "weeklySummary": "Last week: {total} active, {change} vs the week before. Top site: {domain}"
   },
   "productivity": {
     "productive": "Productive",
