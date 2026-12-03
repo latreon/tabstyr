@@ -6,6 +6,7 @@ import { useStats, type TabListItem } from '@/composables/useStats';
 import { useLocale } from '@/composables/useLocale';
 import { focusTab } from '@/lib/navigate';
 import TabsModal from '@/components/TabsModal.vue';
+import TabGroupsSection from '@/components/TabGroupsSection.vue';
 import HeroTile from '@/components/HeroTile.vue';
 import StatTile from '@/components/StatTile.vue';
 import TopSitesChart from '@/components/TopSitesChart.vue';
@@ -110,6 +111,9 @@ function openTabsModal(mode: 'open' | 'stale') {
   tabsNow.value = Date.now();
   tabsMode.value = mode;
 }
+
+// Tab groups exist only on Chromium.
+const canGroupTabs = !import.meta.env.FIREFOX && !import.meta.env.SAFARI;
 
 // --- Toast with optional undo --------------------------------------------
 const toast = ref<{ message: string; undo?: () => void } | null>(null);
@@ -333,7 +337,17 @@ onBeforeUnmount(() => {
     @goto="onGoto"
     @close-tab="onCloseTab"
     @close-all="onCloseAll"
-  />
+  >
+    <TabGroupsSection
+      v-if="tabsMode === 'open' && canGroupTabs"
+      :stats="s.activeStats.value"
+      :today-key="s.todayKey.value"
+      :overrides="s.overrides.value"
+      :rules="s.categoryRules.value"
+      :custom="s.customCategories.value"
+      @grouped="reload({ silent: true })"
+    />
+  </TabsModal>
 
   <Teleport to="body">
     <Transition name="toast">
