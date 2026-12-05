@@ -15,13 +15,19 @@
 export interface SessionAlertState {
   domain: string;
   start: number; // when we first observed `domain` as the continuously-focused one
+  seen: number; // last heartbeat that saw `domain` focused
   notified: boolean;
 }
 
+// Heartbeats run every minute. A longer gap means sleep, a browser restart, or the
+// feature being off, so the old `start` no longer describes one continuous visit.
+const MAX_HEARTBEAT_GAP_MS = 3 * 60_000;
+
 /**
- * Roll `prev` forward to reflect the currently-focused domain. Unchanged while
- * the same domain stays focused; reset (fresh `start`, `notified: false`) when
- * it changes or there's no focused domain at all. Pure state transition — does
+ * Roll `prev` forward to reflect the currently-focused domain. Keeps `start` and
+ * `notified` while the same domain stays focused on consecutive heartbeats; reset
+ * (fresh `start`, `notified: false`) when it changes, when heartbeats stopped for
+ * a while, or when there's no focused domain at all. Pure state transition — does
  * not decide whether to notify.
  */
 export function advanceSessionAlertState(
@@ -30,8 +36,8 @@ export function advanceSessionAlertState(
   now: number,
 ): SessionAlertState | null {
   if (!focusedDomain) return null;
-  if (prev && prev.domain === focusedDomain) return prev;
-  return { domain: focusedDomain, start: now, notified: false };
+  if (prev && prev.domain === focusedDomain && now - prev.seen <= MAX_HEARTBEAT_GAP_MS) return { ...prev, seen: now };
+  return { domain: focusedDomain, start: now, seen: now, notified: false };
 }
 
 /**
