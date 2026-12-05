@@ -208,22 +208,26 @@ function matchUserRule(domain: string, rules: readonly CategoryRule[]): Category
  */
 export function splitByPageRules<T extends { date: string; domain: string; seconds: number; audioSeconds: number }>(
   stats: T[],
-  sessions: ReadonlyArray<{ url: string; domain: string; start: number; end: number }>,
+  sessions: ReadonlyArray<{ url: string; domain: string; start: number; end: number; audio: boolean }>,
   rules: readonly CategoryRule[],
 ): T[] {
   const pageRules = rules.filter((r) => r.pattern.includes('/'));
   if (!pageRules.length) return stats;
-  const movedSeconds = new Map<string, number>(); // "date|domain|page" -> seconds
+  const movedPages = new Map<string, { date: string; domain: string; page: string; seconds: number }>();
   for (const s of sessions) {
+    // `stats` holds active time only, so background audio must not be moved out of it.
+    if (s.audio) continue;
     const page = s.domain + pagePath(s.url).toLowerCase();
     if (!pageRules.some((r) => page.includes(r.pattern))) continue;
-    const key = `${dateKey(s.start)}|${s.domain}|${page}`;
-    movedSeconds.set(key, (movedSeconds.get(key) ?? 0) + (s.end - s.start) / 1000);
+    const date = dateKey(s.start);
+    const key = JSON.stringify([date, s.domain, page]);
+    const moved = movedPages.get(key) ?? { date, domain: s.domain, page, seconds: 0 };
+    moved.seconds += (s.end - s.start) / 1000;
+    movedPages.set(key, moved);
   }
-  if (!movedSeconds.size) return stats;
+  if (!movedPages.size) return stats;
   const rows = stats.map((s) => ({ ...s }));
-  for (const [key, seconds] of movedSeconds) {
-    const [date, domain, page] = key.split('|') as [string, string, string];
+  for (const { date, domain, page, seconds } of movedPages.values()) {
     const source = rows.find((row) => row.date === date && row.domain === domain);
     if (!source) continue;
     // Never move more than the stored day total, as sessions can run past midnight.
