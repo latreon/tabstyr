@@ -401,27 +401,9 @@ button:focus-visible {
   flex-direction: column;
   gap: var(--sp-2);
 }
-.rules + .rules {
-  padding-left: var(--sp-4);
-  border-left: 1px solid var(--divider);
-}
-@media (max-width: 760px) {
-  .rules + .rules {
-    padding-left: 0;
-    border-left: none;
-    margin-top: var(--sp-2);
-    padding-top: var(--sp-3);
-    border-top: 1px solid var(--divider);
-  }
-}
-/* Third section: spans both columns below the pair above instead of sitting
-   beside them, so its left-divider (meant for a 2-up row) doesn't apply. */
 .exclude-rules {
   grid-column: 1 / -1;
-  padding-left: 0;
-  border-left: none;
-  margin-top: var(--sp-2);
-  padding-top: var(--sp-3);
+  padding-top: var(--sp-4);
   border-top: 1px solid var(--divider);
 }
 .rules-hint {
@@ -436,12 +418,8 @@ button:focus-visible {
 }
 .empty-hint {
   margin: 0;
-  padding: 14px;
-  border: 1px dashed var(--border);
-  border-radius: var(--radius-sm);
   font-size: var(--text-xs);
   color: var(--text-3);
-  text-align: center;
 }
 .rule-list {
   list-style: none;
@@ -476,10 +454,14 @@ button:focus-visible {
 }
 .excluded-rule {
   width: fit-content;
-  gap: 10px;
-  padding: 5px 6px 5px 12px;
+  gap: 6px;
+  padding: 2px 4px 2px 10px;
   border: 1px solid var(--border);
   border-radius: 999px;
+}
+.exclude-rules .rule-list {
+  flex-direction: row;
+  flex-wrap: wrap;
 }
 .excluded-rule .rule-pattern {
   max-width: 200px;
@@ -556,11 +538,7 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 2px;
-  padding: 10px;
-  background: var(--card-strong);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  margin-top: auto;
 }
 .composer-row {
   display: flex;
@@ -588,26 +566,20 @@ button:focus-visible {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 10px 8px 14px;
+  padding: 3px 6px 3px 12px;
   background: var(--card-strong);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+  border-radius: var(--radius-sm);
 }
 .cat-card::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 8px;
-  bottom: 8px;
+  top: 6px;
+  bottom: 6px;
   width: 3px;
   border-radius: var(--radius-pill);
   background: var(--cat-color, var(--accent));
-}
-.cat-card:hover {
-  transform: translateY(-1px);
-  border-color: color-mix(in oklab, var(--cat-color, var(--accent)) 45%, var(--border));
-  box-shadow: var(--shadow);
 }
 .cat-card:hover .row-del { opacity: 1; }
 .cat-swatch {

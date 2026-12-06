@@ -6,8 +6,8 @@ defineProps<{ size?: number }>();
   <svg :width="size ?? 20" :height="size ?? 20" viewBox="0 0 64 64" aria-hidden="true">
     <defs>
       <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#a78bfa" />
-        <stop offset="1" stop-color="#60a5fa" />
+        <stop offset="0" stop-color="#6d28d9" />
+        <stop offset="1" stop-color="#1d4ed8" />
       </linearGradient>
     </defs>
     <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" opacity="0.15" stroke-width="9" />

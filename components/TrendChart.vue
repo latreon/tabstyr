@@ -204,9 +204,6 @@ function hideTip() {
 .bar-col.selectable {
   cursor: pointer;
 }
-.bar-col.selected {
-  background: var(--row-hover);
-}
 .bar-fill {
   width: 100%;
   background: var(--accent-gradient);
@@ -219,7 +216,6 @@ function hideTip() {
 /* The most-recent period ("now") reads as live: full opacity + a soft accent glow. */
 .bar-fill.current {
   opacity: 1;
-  box-shadow: 0 0 12px -2px var(--accent-muted);
 }
 @keyframes bar-rise {
   from { transform: scaleY(0); }

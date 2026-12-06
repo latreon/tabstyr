@@ -23,8 +23,8 @@ const max = computed(() => Math.max(1, ...top.value.map((d) => d.seconds + d.aud
     <svg width="0" height="0" aria-hidden="true" style="position: absolute">
       <defs>
         <linearGradient id="siteBar" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#a78bfa" />
-          <stop offset="1" stop-color="#60a5fa" />
+          <stop offset="0" stop-color="#6d28d9" />
+          <stop offset="1" stop-color="#1d4ed8" />
         </linearGradient>
       </defs>
     </svg>

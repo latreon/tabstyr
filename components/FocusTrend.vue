@@ -224,7 +224,6 @@ const hideTip = () => (tooltip.value = null);
 }
 .bar-fill.current {
   opacity: 1;
-  box-shadow: 0 0 12px -2px var(--accent-muted);
 }
 @keyframes bar-rise {
   from { transform: scaleY(0); }
