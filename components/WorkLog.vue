@@ -50,9 +50,25 @@ const legend = computed(() =>
   allCategoryIds(props.custom).map((c) => ({ category: c, color: categoryColor(c, props.custom), label: categoryLabel(c, t) })),
 );
 
+// Older browsers and headless Chrome reject the async clipboard API; a hidden textarea still copies.
+function copyWithTextarea(text: string) {
+  const field = document.createElement('textarea');
+  field.value = text;
+  document.body.appendChild(field);
+  field.select();
+  const isCopied = document.execCommand('copy');
+  field.remove();
+  if (!isCopied) throw new Error('execCommand copy failed');
+}
+
 async function copy() {
+  const text = workLogText(log.value, t('worklog.noActivity'));
   try {
-    await navigator.clipboard.writeText(workLogText(log.value, t('worklog.noActivity')));
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      copyWithTextarea(text);
+    }
     copied.value = true;
     setTimeout(() => (copied.value = false), 2000);
   } catch (e) {

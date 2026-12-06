@@ -14,16 +14,16 @@ function rangeDays(today: string, count: number): string[] {
   return Array.from({ length: count }, (_, i) => addDays(today, i - (count - 1)));
 }
 
-export function buildTrend(stats: DailyStat[], mode: TrendMode, now: number): TrendPoint[] {
+export function buildTrend(stats: DailyStat[], mode: TrendMode, now: number, dayCount = 10): TrendPoint[] {
   const byDate = new Map<string, number>();
   for (const s of stats) byDate.set(s.date, (byDate.get(s.date) ?? 0) + s.seconds);
   // dateKey, not toISOString(): stats use LOCAL dates, ISO is UTC
-  return buildFrom(byDate, mode, dateKey(now));
+  return buildFrom(byDate, mode, dateKey(now), dayCount);
 }
 
-function buildFrom(byDate: Map<string, number>, mode: TrendMode, today: string): TrendPoint[] {
+function buildFrom(byDate: Map<string, number>, mode: TrendMode, today: string, dayCount: number): TrendPoint[] {
   if (mode === 'day') {
-    return rangeDays(today, 10).map((d) => ({ key: d, label: dayLabel(d), seconds: byDate.get(d) ?? 0 }));
+    return rangeDays(today, dayCount).map((d) => ({ key: d, label: dayLabel(d), seconds: byDate.get(d) ?? 0 }));
   }
   if (mode === 'week') {
     const days = rangeDays(today, 56);
