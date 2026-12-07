@@ -66,7 +66,7 @@ const sparkArea = computed(() => {
           </linearGradient>
         </defs>
         <polygon :points="sparkArea.area" fill="url(#sparkFill)" />
-        <polyline :points="sparkArea.line" fill="none" stroke="#a78bfa" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+        <polyline :points="sparkArea.line" fill="none" stroke="#6d28d9" stroke-width="1.5" vector-effect="non-scaling-stroke" />
       </svg>
     </template>
     <span v-else class="hero-empty">{{ t('hero.empty') }}</span>
