@@ -282,7 +282,7 @@ What each number actually means:
   sites you see listed.
 - **Background audio** is shown separately (e.g. `♪ +30m`) — counted, never folded
   into the active total.
-- **Focus %** = `productive ÷ (productive + distracting)`. Work and Dev count as
+- **Focus %** = `productive ÷ (productive + distracting)`. Work, Dev and AI count as
   productive; Social and Media as distracting; the rest are neutral and ignored.
   Re-categorize any site to change how it's counted. Target is 50%.
 - **Streak** = consecutive days meeting the focus target.
