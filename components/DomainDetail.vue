@@ -80,7 +80,7 @@ const pagePattern = (path: string) => `${props.domain}${path}`.toLowerCase();
 const pageCategory = (path: string) =>
   props.rules?.find((rule) => rule.pattern.includes('/') && pagePattern(path).includes(rule.pattern))?.category ?? currentCategory.value;
 
-const trend = computed(() => buildTrend(domainStats.value, 'day', props.now));
+const trend = computed(() => buildTrend(domainStats.value, 'day', props.now, 14));
 const trendMax = computed(() => Math.max(1, ...trend.value.map((p) => p.seconds)));
 // const domainHeatmap = computed(() => buildHourlyHeatmap(domainSessions.value)); // Activity heatmap hidden in the site modal (commented out, not removed)
 
