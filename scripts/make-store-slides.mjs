@@ -31,7 +31,7 @@ const DEFS = `
     <stop offset="0" stop-color="#6d28d9" stop-opacity="0.40"/><stop offset="1" stop-color="#6d28d9" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="bloomB" cx="88%" cy="108%" r="62%">
-    <stop offset="0" stop-color="#3b82f6" stop-opacity="0.24"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    <stop offset="0" stop-color="#1d4ed8" stop-opacity="0.24"/><stop offset="1" stop-color="#1d4ed8" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="vignette" cx="50%" cy="42%" r="78%">
     <stop offset="0.55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
@@ -83,7 +83,7 @@ function eyebrow(x, y, text, anchor = 'start') {
   const textX = dotCx + dot + gap;
   return `
     <rect x="${rectX}" y="${y}" width="${tw}" height="${h}" rx="${h / 2}" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
-    <circle cx="${dotCx}" cy="${y + h / 2}" r="${dot}" fill="#a78bfa"/>
+    <circle cx="${dotCx}" cy="${y + h / 2}" r="${dot}" fill="#6d28d9"/>
     <text x="${textX}" y="${y + h / 2 + 4.5}" font-family="${FONT}" font-size="13" font-weight="700" letter-spacing="1.5" fill="#c9c4e0">${text}</text>`;
 }
 
@@ -245,8 +245,8 @@ function featureCard(x, y, w, h, c) {
 
 async function slideFeatures() {
   const cards = [
-    { accent: '#a78bfa', glyph: gClock, title: 'Automatic tracking', desc: 'Active time per site — no timers to start.' },
-    { accent: '#60a5fa', glyph: gHeat, title: 'Hourly heatmap', desc: 'See exactly when you browse most.' },
+    { accent: '#6d28d9', glyph: gClock, title: 'Automatic tracking', desc: 'Active time per site — no timers to start.' },
+    { accent: '#1d4ed8', glyph: gHeat, title: 'Hourly heatmap', desc: 'See exactly when you browse most.' },
     { accent: '#34d399', glyph: gFocus, title: 'Focus score', desc: 'Productive vs distracting, every day.' },
     { accent: '#f472b6', glyph: gShield, title: '100% local', desc: 'No servers. No accounts. No tracking.' },
   ];
@@ -286,8 +286,8 @@ async function slide1Hero() {
     <text x="${cx}" y="506" text-anchor="middle" font-family="${FONT}" font-size="96" font-weight="800" letter-spacing="-2" fill="url(#title)">TabStyr</text>
     <text x="${cx}" y="558" text-anchor="middle" font-family="${FONT}" font-size="29" font-weight="500" fill="#a7a5bd">See how you really spend your time online.</text>
     ${chipRowCentered(cx, 618, [
-      { label: 'Automatic time tracking', color: '#a78bfa' },
-      { label: 'Hourly heatmap', color: '#60a5fa' },
+      { label: 'Automatic time tracking', color: '#6d28d9' },
+      { label: 'Hourly heatmap', color: '#1d4ed8' },
       { label: '100% local — 0 bytes leave', color: '#34d399' },
     ])}`;
   await write('1-hero', body, [{ input: iconImg, left: Math.round(cx - ICON / 2), top: iconTop }]);
@@ -306,8 +306,8 @@ async function slide2Popup() {
     <text x="${tx}" y="452" font-family="${FONT}" font-size="24" font-weight="500" fill="#a7a5bd">Open the popup for today’s active time and</text>
     <text x="${tx}" y="484" font-family="${FONT}" font-size="24" font-weight="500" fill="#a7a5bd">your top sites — ranked, the moment you look.</text>
     ${chipRow(tx, 552, [
-      { label: 'Active time today', color: '#a78bfa' },
-      { label: 'vs weekly average', color: '#60a5fa' },
+      { label: 'Active time today', color: '#6d28d9' },
+      { label: 'vs weekly average', color: '#1d4ed8' },
     ])}
     <ellipse cx="${px + pw / 2}" cy="${py + ph / 2}" rx="${pw * 0.9}" ry="${ph * 0.62}" fill="url(#panelGlow)"/>
     <rect x="${px - 8}" y="${py - 8}" width="${pw + 16}" height="${ph + 16}" rx="28" fill="#101019" filter="url(#cardshadow)"/>
@@ -416,8 +416,8 @@ async function slide5Privacy() {
     <text x="${cx}" y="566" text-anchor="middle" font-family="${FONT}" font-size="24" font-weight="500" fill="#a7a5bd">Stored in your browser. No servers, no accounts, no ads, no tracking.</text>
     ${chipRowCentered(cx, 626, [
       { label: 'Stays on-device', color: '#34d399' },
-      { label: 'Encrypted backups', color: '#a78bfa' },
-      { label: 'No page content', color: '#60a5fa' },
+      { label: 'Encrypted backups', color: '#6d28d9' },
+      { label: 'No page content', color: '#1d4ed8' },
       { label: 'Open source', color: '#f472b6' },
     ])}`;
   await write('10-privacy', body, []);

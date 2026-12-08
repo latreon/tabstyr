@@ -17,7 +17,7 @@
   --accent-strong: #6d28d9;
   --accent-grad: linear-gradient(90deg, #6d28d9, #1d4ed8);
   --accent-text-grad: linear-gradient(90deg, var(--accent-a), var(--accent-b));
-  --accent-muted: rgba(139, 139, 250, 0.14);
+  --accent-muted: rgba(109, 40, 217, 0.14);
 
   /* text */
   --text: #f4f4fa;

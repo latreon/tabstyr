@@ -16,7 +16,7 @@
   --accent-gradient: linear-gradient(90deg, #6d28d9, #1d4ed8);
   --accent-grad-strong: var(--accent-gradient);
   /* Soft translucent accent for glows/hover shadows. Overridden per theme below. */
-  --accent-muted: rgba(139, 139, 250, 0.35);
+  --accent-muted: rgba(109, 40, 217, 0.35);
   /* Overlay scrim behind modals + elevation shadows. Per-theme values below. */
   --backdrop: rgba(8, 8, 16, 0.55);
   --shadow-pop: 0 8px 28px rgba(0, 0, 0, 0.28);
@@ -91,7 +91,7 @@
     --accent-a: #a78bfa;
     --accent-b: #60a5fa;
     --accent: #8b8bfa;
-    --accent-muted: rgba(139, 139, 250, 0.4);
+    --accent-muted: rgba(109, 40, 217, 0.4);
     --backdrop: rgba(0, 0, 0, 0.6);
     --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.5);
     --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.62);
@@ -125,7 +125,7 @@
   --accent-a: #a78bfa;
   --accent-b: #60a5fa;
   --accent: #8b8bfa;
-  --accent-muted: rgba(139, 139, 250, 0.4);
+  --accent-muted: rgba(109, 40, 217, 0.4);
   --backdrop: rgba(0, 0, 0, 0.6);
   --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.5);
   --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.62);
