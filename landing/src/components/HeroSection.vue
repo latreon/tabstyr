@@ -93,14 +93,14 @@ const stats = computed(() =>
   transform: translateX(-50%);
   width: 720px;
   height: 480px;
-  background: radial-gradient(ellipse, rgba(124, 92, 240, 0.32), transparent 70%);
+  background: radial-gradient(ellipse, rgba(109, 40, 217, 0.32), transparent 70%);
 }
 .orb-2 {
   bottom: 120px;
   right: -160px;
   width: 460px;
   height: 460px;
-  background: radial-gradient(circle, rgba(79, 134, 247, 0.18), transparent 70%);
+  background: radial-gradient(circle, rgba(29, 78, 216, 0.18), transparent 70%);
 }
 .hero-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
 .eyebrow .dot {
@@ -135,7 +135,7 @@ const stats = computed(() =>
   position: absolute;
   inset: -8% 4% auto;
   height: 70%;
-  background: radial-gradient(ellipse at top, rgba(124, 92, 240, 0.28), transparent 65%);
+  background: radial-gradient(ellipse at top, rgba(109, 40, 217, 0.28), transparent 65%);
   filter: blur(50px);
   z-index: -1;
   pointer-events: none; /* decorative — must never intercept the buttons above it */

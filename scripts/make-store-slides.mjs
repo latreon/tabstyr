@@ -28,7 +28,7 @@ const DEFS = `
     <stop offset="0" stop-color="#0a0a12"/><stop offset="1" stop-color="#111119"/>
   </linearGradient>
   <radialGradient id="bloomA" cx="50%" cy="-5%" r="70%">
-    <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.40"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    <stop offset="0" stop-color="#6d28d9" stop-opacity="0.40"/><stop offset="1" stop-color="#6d28d9" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="bloomB" cx="88%" cy="108%" r="62%">
     <stop offset="0" stop-color="#3b82f6" stop-opacity="0.24"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
@@ -43,10 +43,10 @@ const DEFS = `
     <stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#f1ebff"/><stop offset="1" stop-color="#c9b6ff"/>
   </linearGradient>
   <radialGradient id="iconGlow" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#7c5cf0" stop-opacity="0.26"/><stop offset="1" stop-color="#7c5cf0" stop-opacity="0"/>
+    <stop offset="0" stop-color="#6d28d9" stop-opacity="0.26"/><stop offset="1" stop-color="#6d28d9" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="panelGlow" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#7c5cf0" stop-opacity="0.30"/><stop offset="1" stop-color="#7c5cf0" stop-opacity="0"/>
+    <stop offset="0" stop-color="#6d28d9" stop-opacity="0.30"/><stop offset="1" stop-color="#6d28d9" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="cardface" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#ffffff" stop-opacity="0.09"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>

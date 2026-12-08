@@ -237,7 +237,7 @@ function onPick(e: Event): void {
 }
 .btn-primary {
   background: var(--accent-grad);
-  color: #0a0a0f;
+  color: #fff;
   border: none;
 }
 .btn-ghost { background: var(--surface); color: var(--text-2); }

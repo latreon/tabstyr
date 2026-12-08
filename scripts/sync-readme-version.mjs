@@ -25,7 +25,7 @@ const version = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).ver
 
 const badgePath = join(root, '.github', 'badges', 'version.svg');
 const LABEL = 'version';
-const COLOR = '#7c5cf0';
+const COLOR = '#6d28d9';
 
 // Approximate per-character widths (px) for 11px DejaVu/Verdana, good enough
 // for a tidy badge. Narrow glyphs (dots, ones, i/l) are common in semvers.

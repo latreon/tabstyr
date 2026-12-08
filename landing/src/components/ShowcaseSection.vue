@@ -48,7 +48,7 @@ const bullets = computed(() => tm<string[]>('showcase.bullets'));
 .section { overflow: hidden; }
 .orb {
   position: absolute; top: 10%; left: -180px; width: 520px; height: 520px;
-  background: radial-gradient(circle, rgba(124, 92, 240, 0.14), transparent 70%);
+  background: radial-gradient(circle, rgba(109, 40, 217, 0.14), transparent 70%);
   filter: blur(130px); pointer-events: none;
 }
 .head { position: relative; text-align: center; margin-bottom: 56px; }
@@ -63,7 +63,7 @@ const bullets = computed(() => tm<string[]>('showcase.bullets'));
   padding: 7px 20px; border-radius: 999px; font-family: var(--font-body);
   font-size: 14px; font-weight: 600; cursor: pointer; transition: all 200ms ease;
 }
-.toggle button.active { background: var(--accent-grad); color: #0a0a0f; }
+.toggle button.active { background: var(--accent-grad); color: #fff; }
 .toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .popups {
@@ -77,7 +77,7 @@ const bullets = computed(() => tm<string[]>('showcase.bullets'));
 .popups figure { position: relative; margin: 0; }
 .figure-glow {
   position: absolute; inset: -10%;
-  background: radial-gradient(ellipse, rgba(124, 92, 240, 0.22), transparent 70%);
+  background: radial-gradient(ellipse, rgba(109, 40, 217, 0.22), transparent 70%);
   filter: blur(50px); z-index: -1; pointer-events: none;
 }
 .popups figure img {

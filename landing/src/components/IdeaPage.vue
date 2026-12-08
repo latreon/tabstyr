@@ -206,7 +206,7 @@ async function submit() {
 .orb {
   position: fixed; top: -180px; left: 50%; transform: translateX(-50%);
   width: 700px; height: 380px; pointer-events: none; z-index: 0;
-  background: radial-gradient(ellipse, rgba(124, 92, 240, 0.18), transparent 70%); filter: blur(60px);
+  background: radial-gradient(ellipse, rgba(109, 40, 217, 0.18), transparent 70%); filter: blur(60px);
 }
 .bar { position: relative; z-index: 1; border-bottom: 1px solid var(--border); }
 .bar-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
