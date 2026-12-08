@@ -308,7 +308,7 @@ const cardAria = computed(() => {
 }
 /* Primary: deep brand gradient, white text, soft brand glow. */
 .btn-primary {
-  background: linear-gradient(135deg, #8b5cf6, #4f86f7);
+  background: linear-gradient(135deg, #7c5cf0, #4f86f7);
   box-shadow: 0 8px 24px -8px rgba(124, 92, 240, 0.7);
 }
 .btn-primary.ok { background: linear-gradient(135deg, #34d399, #10b981); box-shadow: 0 8px 24px -8px rgba(16, 185, 129, 0.6); }
