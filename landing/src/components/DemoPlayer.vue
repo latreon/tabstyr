@@ -249,7 +249,7 @@ onBeforeUnmount(() => {
   background: rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 0 0 0 rgba(109, 40, 217, 0.5);
+  box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.5);
   transition: transform 200ms ease, background 200ms ease, box-shadow 200ms ease;
   animation: pulse 2600ms ease-out infinite;
 }
@@ -267,9 +267,9 @@ onBeforeUnmount(() => {
 .replay-cover .ring { animation: none; }
 
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(109, 40, 217, 0.45); }
-  70% { box-shadow: 0 0 0 16px rgba(109, 40, 217, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(109, 40, 217, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45); }
+  70% { box-shadow: 0 0 0 16px rgba(99, 102, 241, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
 }
 
 .controls {

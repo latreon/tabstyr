@@ -50,7 +50,7 @@ function onLoaded(d: WrappedData, c: CustomCategory[]): void {
   transform: translateX(-50%);
   width: 80vw;
   height: 60vh;
-  background: radial-gradient(ellipse at center, rgba(109, 40, 217, 0.16), transparent 65%);
+  background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.16), transparent 65%);
   pointer-events: none;
   z-index: 0;
 }

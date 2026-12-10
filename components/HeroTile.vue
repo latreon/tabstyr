@@ -61,12 +61,12 @@ const sparkArea = computed(() => {
       <svg viewBox="0 0 100 30" preserveAspectRatio="none" class="spark" aria-hidden="true">
         <defs>
           <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#6d28d9" stop-opacity="0.45" />
-            <stop offset="1" stop-color="#1d4ed8" stop-opacity="0" />
+            <stop offset="0" stop-color="#7c3aed" stop-opacity="0.45" />
+            <stop offset="1" stop-color="#0284c7" stop-opacity="0" />
           </linearGradient>
         </defs>
         <polygon :points="sparkArea.area" fill="url(#sparkFill)" />
-        <polyline :points="sparkArea.line" fill="none" stroke="#6d28d9" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+        <polyline :points="sparkArea.line" fill="none" stroke="#7c3aed" stroke-width="1.5" vector-effect="non-scaling-stroke" />
       </svg>
     </template>
     <span v-else class="hero-empty">{{ t('hero.empty') }}</span>

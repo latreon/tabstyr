@@ -6,17 +6,17 @@
 }
 
 :root {
-  --accent-a: #a78bfa;
-  --accent-b: #60a5fa;
+  --accent-a: #c4b5fd;
+  --accent-b: #7dd3fc;
   --accent: #8b8bfa;
   --accent-text-gradient: linear-gradient(90deg, var(--accent-a), var(--accent-b));
   /* One fill gradient for every button, bar, toggle and selected day. White text
-   * on it stays >= 4.5:1 (WCAG AA): #6d28d9 ~= 7.1:1, #1d4ed8 ~= 6.7:1. The pastel
+   * on it is 5.7:1 at the violet end and 4.1:1 at the blue end. The pastel
    * text gradient is only for gradient text on dark surfaces. */
-  --accent-gradient: linear-gradient(90deg, #6d28d9, #1d4ed8);
+  --accent-gradient: linear-gradient(90deg, #7c3aed, #0284c7);
   --accent-grad-strong: var(--accent-gradient);
   /* Soft translucent accent for glows/hover shadows. Overridden per theme below. */
-  --accent-muted: rgba(109, 40, 217, 0.35);
+  --accent-muted: rgba(99, 102, 241, 0.35);
   /* Overlay scrim behind modals + elevation shadows. Per-theme values below. */
   --backdrop: rgba(8, 8, 16, 0.55);
   --shadow-pop: 0 8px 28px rgba(0, 0, 0, 0.28);
@@ -54,11 +54,11 @@
 /* pre-mount fallback — overridden by [data-theme] once useTheme applies */
 :root {
   color-scheme: light;
-  --accent-a: #7c5cf0;
-  --accent-b: #4f86f7;
+  --accent-a: #6d28d9;
+  --accent-b: #0369a1;
   --accent: #6d5cf0; /* darker on light surfaces so focus outlines meet 3:1 contrast */
   --surface: #f4f5fa;
-  --surface-glow: radial-gradient(ellipse 90% 55% at 50% -12%, rgba(109, 40, 217, 0.08), transparent 70%);
+  --surface-glow: radial-gradient(ellipse 90% 55% at 50% -12%, rgba(99, 102, 241, 0.08), transparent 70%);
   --card: #ffffff;
   --card-strong: #ffffff;
   --border: #e5e6ef;
@@ -88,15 +88,15 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --accent-a: #a78bfa;
-    --accent-b: #60a5fa;
+    --accent-a: #c4b5fd;
+    --accent-b: #7dd3fc;
     --accent: #8b8bfa;
-    --accent-muted: rgba(109, 40, 217, 0.4);
+    --accent-muted: rgba(99, 102, 241, 0.4);
     --backdrop: rgba(0, 0, 0, 0.6);
     --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.5);
     --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.62);
     --surface: #17171f;
-    --surface-glow: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(109, 40, 217, 0.2), transparent);
+    --surface-glow: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.2), transparent);
     --card: rgba(255, 255, 255, 0.065);
     --card-strong: rgba(255, 255, 255, 0.04);
     --border: rgba(255, 255, 255, 0.15);
@@ -122,16 +122,16 @@
   color-scheme: dark;
   /* Dark surfaces take the BRIGHT accents (the base :root's dark-optimized pastels)
      rather than the darkened accents light mode uses for contrast on white. */
-  --accent-a: #a78bfa;
-  --accent-b: #60a5fa;
+  --accent-a: #c4b5fd;
+  --accent-b: #7dd3fc;
   --accent: #8b8bfa;
-  --accent-muted: rgba(109, 40, 217, 0.4);
+  --accent-muted: rgba(99, 102, 241, 0.4);
   --backdrop: rgba(0, 0, 0, 0.6);
   --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.5);
   --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.62);
   /* Lifted off near-black so the UI reads as "dark", not "black". */
   --surface: #17171f;
-  --surface-glow: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(109, 40, 217, 0.2), transparent);
+  --surface-glow: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.2), transparent);
   --card: rgba(255, 255, 255, 0.065);
   --card-strong: rgba(255, 255, 255, 0.04);
   --border: rgba(255, 255, 255, 0.15);
@@ -154,11 +154,11 @@
 
 [data-theme='light'] {
   color-scheme: light;
-  --accent-a: #7c5cf0;
-  --accent-b: #4f86f7;
+  --accent-a: #6d28d9;
+  --accent-b: #0369a1;
   --accent: #6d5cf0; /* darker on light surfaces so focus outlines meet 3:1 contrast */
   --surface: #f4f5fa;
-  --surface-glow: radial-gradient(ellipse 90% 55% at 50% -12%, rgba(109, 40, 217, 0.08), transparent 70%);
+  --surface-glow: radial-gradient(ellipse 90% 55% at 50% -12%, rgba(99, 102, 241, 0.08), transparent 70%);
   --card: #ffffff;
   --card-strong: #ffffff;
   --border: #e5e6ef;

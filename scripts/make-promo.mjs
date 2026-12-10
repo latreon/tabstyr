@@ -16,8 +16,8 @@ function mark(cx, cy, r) {
     <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#2c2c3a" stroke-width="${r * 0.34}"/>
     <path d="M ${arcStart} A ${r} ${r} 0 1 1 ${cx - r * 0.84} ${cy + r * 0.5}"
       fill="none" stroke="url(#ring)" stroke-width="${r * 0.34}" stroke-linecap="round"/>
-    <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - r * 0.58}" stroke="#8b8bfa" stroke-width="${r * 0.22}" stroke-linecap="round"/>
-    <line x1="${cx}" y1="${cy}" x2="${cx + r * 0.42}" y2="${cy + r * 0.24}" stroke="#8b8bfa" stroke-width="${r * 0.22}" stroke-linecap="round"/>`;
+    <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - r * 0.58}" stroke="#818cf8" stroke-width="${r * 0.22}" stroke-linecap="round"/>
+    <line x1="${cx}" y1="${cy}" x2="${cx + r * 0.42}" y2="${cy + r * 0.24}" stroke="#818cf8" stroke-width="${r * 0.22}" stroke-linecap="round"/>`;
 }
 
 function svg({ w, h, markR, title, titleSize, tagline, taglineSize, layout }) {
@@ -51,10 +51,10 @@ function svg({ w, h, markR, title, titleSize, tagline, taglineSize, layout }) {
       <stop offset="0" stop-color="#0c0c12"/><stop offset="1" stop-color="#16161f"/>
     </linearGradient>
     <radialGradient id="glow" cx="50%" cy="0%" r="80%">
-      <stop offset="0" stop-color="#6d28d9" stop-opacity="0.28"/><stop offset="1" stop-color="#6d28d9" stop-opacity="0"/>
+      <stop offset="0" stop-color="#7c3aed" stop-opacity="0.28"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6d28d9"/><stop offset="1" stop-color="#1d4ed8"/>
+      <stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#0284c7"/>
     </linearGradient>
     <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#93c5fd"/>

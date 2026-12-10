@@ -180,7 +180,7 @@ onBeforeUnmount(() => {
   content: '';
   position: fixed;
   inset: 0;
-  background: radial-gradient(ellipse 90% 50% at 50% -5%, rgba(109, 40, 217, 0.06), transparent 60%);
+  background: radial-gradient(ellipse 90% 50% at 50% -5%, rgba(99, 102, 241, 0.06), transparent 60%);
   pointer-events: none;
   z-index: 0;
 }

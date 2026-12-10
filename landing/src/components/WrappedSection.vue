@@ -104,7 +104,7 @@ const href = computed(() => localizedPath(locale.value, 'wrapped'));
   padding: 28px 24px;
   color: #fff;
   background: var(--accent-grad);
-  box-shadow: var(--shadow-lg), 0 0 60px -16px rgba(109, 40, 217, 0.55);
+  box-shadow: var(--shadow-lg), 0 0 60px -16px rgba(99, 102, 241, 0.55);
   transform: rotate(-2.5deg);
   transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms ease;
   position: relative;
@@ -119,7 +119,7 @@ const href = computed(() => localizedPath(locale.value, 'wrapped'));
 }
 .card-mock:hover {
   transform: rotate(0deg) translateY(-4px);
-  box-shadow: var(--shadow-lg), 0 0 80px -10px rgba(109, 40, 217, 0.7);
+  box-shadow: var(--shadow-lg), 0 0 80px -10px rgba(99, 102, 241, 0.7);
 }
 .mock-inner {
   position: relative;

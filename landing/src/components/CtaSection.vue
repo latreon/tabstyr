@@ -45,13 +45,13 @@ const isFirefoxStore = computed(() => isFirefox.value && STORE_LIVE.firefox);
   overflow: hidden;
   text-align: center;
   padding: 72px 32px;
-  background: linear-gradient(160deg, rgba(109, 40, 217, 0.16), var(--card));
-  border-color: rgba(109, 40, 217, 0.22);
+  background: linear-gradient(160deg, rgba(99, 102, 241, 0.16), var(--card));
+  border-color: rgba(99, 102, 241, 0.22);
 }
 .glow {
   position: absolute; bottom: -160px; left: 50%; transform: translateX(-50%);
   width: 600px; height: 360px;
-  background: radial-gradient(ellipse, rgba(109, 40, 217, 0.3), transparent 70%);
+  background: radial-gradient(ellipse, rgba(99, 102, 241, 0.3), transparent 70%);
   filter: blur(80px); pointer-events: none;
 }
 .h2 { position: relative; font-size: clamp(2rem, 1.5rem + 2.6vw, 3.2rem); font-weight: 700; }

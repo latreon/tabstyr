@@ -38,12 +38,12 @@ const privacyHref = computed(() => localizedPath(locale.value, 'privacy'));
   position: relative;
   padding: 56px;
   overflow: hidden;
-  background: linear-gradient(160deg, rgba(109, 40, 217, 0.10), var(--card));
-  border-color: rgba(109, 40, 217, 0.2);
+  background: linear-gradient(160deg, rgba(99, 102, 241, 0.10), var(--card));
+  border-color: rgba(99, 102, 241, 0.2);
 }
 .badge-glow {
   position: absolute; top: -120px; right: -80px; width: 380px; height: 380px;
-  background: radial-gradient(circle, rgba(109, 40, 217,0.25), transparent 70%);
+  background: radial-gradient(circle, rgba(99, 102, 241,0.25), transparent 70%);
   filter: blur(80px); pointer-events: none;
 }
 .h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem); font-weight: 700; margin-top: 16px; }

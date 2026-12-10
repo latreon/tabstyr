@@ -84,7 +84,7 @@ const cards = computed(() => [
 }
 .card:hover {
   transform: translateY(-4px);
-  border-color: rgba(109, 40, 217, 0.35);
+  border-color: rgba(99, 102, 241, 0.35);
 }
 .chip {
   display: inline-flex; align-items: center; justify-content: center;

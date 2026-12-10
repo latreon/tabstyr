@@ -93,7 +93,7 @@ const stats = computed(() =>
   transform: translateX(-50%);
   width: 720px;
   height: 480px;
-  background: radial-gradient(ellipse, rgba(109, 40, 217, 0.32), transparent 70%);
+  background: radial-gradient(ellipse, rgba(99, 102, 241, 0.32), transparent 70%);
 }
 .orb-2 {
   bottom: 120px;
@@ -135,7 +135,7 @@ const stats = computed(() =>
   position: absolute;
   inset: -8% 4% auto;
   height: 70%;
-  background: radial-gradient(ellipse at top, rgba(109, 40, 217, 0.28), transparent 65%);
+  background: radial-gradient(ellipse at top, rgba(99, 102, 241, 0.28), transparent 65%);
   filter: blur(50px);
   z-index: -1;
   pointer-events: none; /* decorative — must never intercept the buttons above it */

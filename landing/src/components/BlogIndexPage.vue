@@ -57,7 +57,7 @@ const posts = computed(() =>
 .orb {
   position: fixed; top: -160px; left: 50%; transform: translateX(-50%);
   width: 640px; height: 420px; pointer-events: none; z-index: 0;
-  background: radial-gradient(ellipse, rgba(109, 40, 217, 0.22), transparent 70%);
+  background: radial-gradient(ellipse, rgba(99, 102, 241, 0.22), transparent 70%);
   filter: blur(130px);
 }
 .bar {
@@ -81,7 +81,7 @@ const posts = computed(() =>
 .entry-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin: 8px 0 10px; }
 .excerpt { color: var(--text-2); line-height: 1.6; margin: 0 0 12px; }
 .read-more { color: var(--accent); font-weight: 600; font-size: 14px; }
-.entry:hover { border-color: rgba(109, 40, 217, 0.35); }
+.entry:hover { border-color: rgba(99, 102, 241, 0.35); }
 
 .back-cta {
   display: inline-flex; margin-top: 40px;
