@@ -4,7 +4,7 @@
 |---|---|
 | Product | TabStyr |
 | Document version | 1.0 |
-| Product version covered | 2.5.0 |
+| Product version covered | 2.7.0 |
 | Date | 2026-12-06 |
 | Owner | latreon |
 | Status | Written from the shipped code and docs |
@@ -12,7 +12,7 @@
 | Source of truth | This repo (`README.md`, `CHANGELOG.md`, `docs/KNOWN-LIMITATIONS.md`, code) |
 
 This document describes what TabStyr is, who it is for, what it does, and how
-it must behave. It is written from the code that ships in 2.5.0. Where the code
+it must behave. It is written from the code that ships in 2.7.0. Where the code
 does not answer a question, the item is listed under "Open questions" (section 30).
 
 Requirement IDs use these prefixes:
@@ -253,6 +253,7 @@ in the README and does not claim to replace system-level tools.
 - US-27. As a user, I want to jump to, close, or close all listed tabs.
 - US-28. As a user, I want Undo after closing tabs.
 - US-29. As a user, I want to close duplicate tabs and keep the newest.
+- US-40. As a user, I want to pack a window or my stale tabs into a named list and close them, so I stop keeping tabs open for fear of losing them.
 
 ### 7.6 Data
 
@@ -810,6 +811,22 @@ Source: `components/TabsModal.vue`, `lib/tracker/stale.ts`.
 Known limits: Undo does not restore scroll position, form state, or history.
 Window restore is best effort.
 
+### 14.1 Tab stash
+
+Source: `lib/stash.ts`, `components/StashTile.vue`, `entrypoints/popup/App.vue`.
+
+- FR-318. The popup shows "Stash this window". It also shows "Stash stale tabs" when stale tabs exist.
+- FR-319. A click opens an inline name field, prefilled with the first site plus the local date and time. An empty name falls back to that default. Names are capped at 80 characters.
+- FR-320. Saving stores a group with the name, the save time, and for each tab its URL, title (capped at 200 characters), and domain. A URL that appears twice is saved once.
+- FR-321. Only `http` and `https` tabs are stashed. Pinned tabs, private-window tabs, TabStyr pages, and internal browser pages stay open.
+- FR-322. Tabs close only after the group is saved. If the save fails, no tab closes and the popup shows an error.
+- FR-323. A window that would be left empty gets a new tab first, so the window stays open.
+- FR-324. The stash buttons are hidden in a private window.
+- FR-325. The dashboard shows a "Stash" tile with each group's name, tab count, and date, newest first. The list scrolls. A group expands to its links. The empty state explains how to stash.
+- FR-326. A link opens in a new tab, or focuses the tab when that URL is already open. "Open all" opens the group in a new window. Groups stay saved after opening.
+- FR-327. A group can be renamed or deleted (two clicks). A single link can be removed. Removing the last link deletes the group.
+- FR-328. There is no limit on groups or links. Stashes are part of backup, restore, merge, and wipe.
+
 ### Acceptance criteria
 
 | ID | Given | When | Then |
@@ -1003,7 +1020,7 @@ Source: `lib/export.ts`, `lib/restore.ts`, `lib/merge.ts`, `lib/crypto.ts`,
 ### 19.1 Export
 
 - FR-250. "Export" writes a full JSON backup with a schema version (now 3).
-- FR-251. The backup holds sessions, daily stats, monthly roll-ups, tab metadata, and settings.
+- FR-251. The backup holds sessions, daily stats, monthly roll-ups, tab metadata, stashes, and settings.
 - FR-252. The file name includes the date.
 - FR-253. Export runs in the browser. Nothing is uploaded.
 
@@ -1057,14 +1074,14 @@ Source: `lib/export.ts`, `lib/restore.ts`, `lib/merge.ts`, `lib/crypto.ts`,
 
 ### 19.6 Wipe
 
-- FR-290. "Wipe all data" deletes sessions, daily stats, monthly roll-ups, tab metadata, the saved engine state, and the notification and backup state keys. Settings, the install date, and the review prompt dismissal are kept.
+- FR-290. "Wipe all data" deletes sessions, daily stats, monthly roll-ups, tab metadata, stashes, the saved engine state, and the notification and backup state keys. Settings, the install date, and the review prompt dismissal are kept.
 - FR-291. It asks for confirmation with the title "Delete all data?".
 - FR-292. It is the only way to remove recorded time for a site.
 - FR-293. After wipe, the app returns to the empty state without a reload loop.
 
 ### 19.7 Storage layer
 
-- FR-294. IndexedDB holds sessions, daily stats, monthly roll-ups, and tab metadata.
+- FR-294. IndexedDB holds sessions, daily stats, monthly roll-ups, tab metadata, and stashes.
 - FR-295. `browser.storage.local` holds settings and small state.
 - FR-296. A quota error resets the connection and shows the storage-full notification.
 - FR-297. The database opens once and is shared by the worker and pages.
@@ -1469,7 +1486,7 @@ See section 18.1.
 | Gate | Command | Must |
 |---|---|---|
 | Types | `npm run typecheck` | Zero errors |
-| Unit | `npm test` | All pass (918 at 2.5.0) |
+| Unit | `npm test` | All pass (950 at 2.7.0) |
 | E2E | `npm run build && npm run e2e` | All pass |
 | Lint | ESLint config in repo | Clean |
 | Build | `npm run build`, `build:firefox`, `build:safari` | All succeed |
@@ -1488,7 +1505,7 @@ See section 18.1.
 - FR-312. The Firefox source zip excludes landing build output, e2e screenshots, store assets, and test results.
 - FR-313. `CHANGELOG.md` is refreshed after each release.
 - FR-314. Store images and the demo video are generated by scripts in `scripts/`.
-- FR-315. Release 2.5.0 is the current version.
+- FR-315. Release 2.7.0 is the current version.
 
 ### 27.4 Definition of done for a change
 

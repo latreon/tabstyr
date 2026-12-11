@@ -11,7 +11,8 @@
     "decrease": "Diminuisci {label}",
     "increase": "Aumenta {label}",
     "refreshFailed": "Impossibile aggiornare. Vengono mostrati gli ultimi dati.",
-    "labelValue": "{label}: {value}"
+    "labelValue": "{label}: {value}",
+    "cancel": "Annulla"
   },
   "breakdown": {
     "title": "Riepilogo giornaliero"
@@ -85,7 +86,15 @@
     "topSitesAria": "Siti principali di oggi",
     "openAria": "Apri {domain} — {time} oggi",
     "pauseTracking": "Metti in pausa il monitoraggio",
-    "resumeTracking": "Riprendi il monitoraggio"
+    "resumeTracking": "Riprendi il monitoraggio",
+    "stashAria": "Archivio schede",
+    "stashName": "Nome del gruppo",
+    "stashSave": "Archivia",
+    "stashWindow": "Archivia questa finestra",
+    "stashStale": "Archivia le schede inattive",
+    "stashNothing": "Nessuna scheda da archiviare. Le schede bloccate e le finestre private vengono saltate.",
+    "stashDone": "«{name}» archiviato. Schede salvate: {count}.",
+    "stashError": "Impossibile salvare il gruppo. Le tue schede restano aperte."
   },
   "hero": {
     "todayActive": "Oggi · attivo",
@@ -313,7 +322,7 @@
     "restoreFailed": "Ripristino non riuscito",
     "confirmRestoreAria": "Conferma ripristino",
     "wipeTitle": "Eliminare tutti i dati?",
-    "wipeBody": "Questo rimuove permanentemente ogni sessione, totale giornaliero e record di scheda memorizzati su questo dispositivo. Le impostazioni vengono mantenute. Non può essere annullato.",
+    "wipeBody": "Questo rimuove permanentemente ogni sessione, totale giornaliero record di scheda e gruppo archiviato memorizzati su questo dispositivo. Le impostazioni vengono mantenute. Non può essere annullato.",
     "deleteEverything": "Elimina tutto",
     "wiping": "Cancellazione…",
     "wiped": "Tutti i dati cancellati",
@@ -414,5 +423,19 @@
     "busiestDay": "{weekday} è il tuo giorno più attivo",
     "focusHit": "Focus {pct}% oggi — sopra il tuo obiettivo del {target}%",
     "focusUnder": "Focus {pct}% oggi — obiettivo {target}%"
+  },
+  "stash": {
+    "title": "Archivio schede",
+    "sub": "Gruppi di schede che hai messo da parte. Riapri un link o l’intero gruppo.",
+    "empty": "Ancora nulla in archivio. Usa «Archivia questa finestra» nel popup di TabStyr per riunire le tue schede in un elenco.",
+    "tabCount": "{count} scheda | {count} schede",
+    "openAll": "Apri tutte",
+    "rename": "Rinomina",
+    "save": "Salva",
+    "delete": "Elimina",
+    "confirmDelete": "Conferma eliminazione",
+    "removeLink": "Rimuovi",
+    "nameAria": "Nome del gruppo",
+    "toggleAria": "Mostra o nascondi i link di {name}"
   }
 }

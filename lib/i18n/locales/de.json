@@ -11,7 +11,8 @@
     "decrease": "Verringern {label}",
     "increase": "Erhöhen {label}",
     "refreshFailed": "Aktualisierung fehlgeschlagen. Die letzten Daten werden angezeigt.",
-    "labelValue": "{label}: {value}"
+    "labelValue": "{label}: {value}",
+    "cancel": "Abbrechen"
   },
   "breakdown": {
     "title": "Tagesübersicht"
@@ -85,7 +86,15 @@
     "topSitesAria": "Top-Seiten heute",
     "openAria": "{domain} öffnen — {time} heute",
     "pauseTracking": "Tracking pausieren",
-    "resumeTracking": "Tracking fortsetzen"
+    "resumeTracking": "Tracking fortsetzen",
+    "stashAria": "Tab-Ablage",
+    "stashName": "Name der Ablage",
+    "stashSave": "Ablegen",
+    "stashWindow": "Dieses Fenster ablegen",
+    "stashStale": "Inaktive Tabs ablegen",
+    "stashNothing": "Keine Tabs zum Ablegen. Angeheftete Tabs und private Fenster werden übersprungen.",
+    "stashDone": "„{name}“ abgelegt. Gespeicherte Tabs: {count}.",
+    "stashError": "Die Ablage konnte nicht gespeichert werden. Deine Tabs bleiben geöffnet."
   },
   "hero": {
     "todayActive": "Heute · aktiv",
@@ -313,7 +322,7 @@
     "restoreFailed": "Wiederherstellung fehlgeschlagen",
     "confirmRestoreAria": "Wiederherstellung bestätigen",
     "wipeTitle": "Alle Daten löschen?",
-    "wipeBody": "Dies entfernt dauerhaft jede Sitzung, jede Tagessumme und jeden Tab-Datensatz, die auf diesem Gerät gespeichert sind. Einstellungen bleiben erhalten. Dies kann nicht rückgängig gemacht werden.",
+    "wipeBody": "Dies entfernt dauerhaft jede Sitzung, jede Tagessumme, jeden Tab-Datensatz und jede Tab-Ablage, die auf diesem Gerät gespeichert sind. Einstellungen bleiben erhalten. Dies kann nicht rückgängig gemacht werden.",
     "deleteEverything": "Alles löschen",
     "wiping": "Wird gelöscht…",
     "wiped": "Alle Daten gelöscht",
@@ -414,5 +423,19 @@
     "busiestDay": "{weekday} ist dein aktivster Tag",
     "focusHit": "Fokus heute {pct}% — über deinem Ziel von {target}%",
     "focusUnder": "Fokus heute {pct}% — Ziel {target}%"
+  },
+  "stash": {
+    "title": "Tab-Ablage",
+    "sub": "Tab-Gruppen, die du weggelegt hast. Öffne einen Link oder die ganze Gruppe wieder.",
+    "empty": "Noch nichts abgelegt. Nutze „Dieses Fenster ablegen“ im TabStyr-Popup, um deine Tabs in einer Liste zu sammeln.",
+    "tabCount": "{count} Tab | {count} Tabs",
+    "openAll": "Alle öffnen",
+    "rename": "Umbenennen",
+    "save": "Speichern",
+    "delete": "Löschen",
+    "confirmDelete": "Löschen bestätigen",
+    "removeLink": "Entfernen",
+    "nameAria": "Name der Ablage",
+    "toggleAria": "Links in {name} ein- oder ausblenden"
   }
 }

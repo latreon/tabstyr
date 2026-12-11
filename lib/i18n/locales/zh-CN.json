@@ -11,7 +11,8 @@
     "decrease": "减少 {label}",
     "increase": "增加 {label}",
     "refreshFailed": "刷新失败，正在显示最新的数据。",
-    "labelValue": "{label}：{value}"
+    "labelValue": "{label}：{value}",
+    "cancel": "取消"
   },
   "breakdown": {
     "title": "每日明细"
@@ -85,7 +86,15 @@
     "topSitesAria": "今日热门网站",
     "openAria": "打开 {domain} — 今日 {time}",
     "pauseTracking": "暂停跟踪",
-    "resumeTracking": "恢复跟踪"
+    "resumeTracking": "恢复跟踪",
+    "stashAria": "标签页收纳",
+    "stashName": "收纳名称",
+    "stashSave": "收纳",
+    "stashWindow": "收纳此窗口",
+    "stashStale": "收纳闲置标签页",
+    "stashNothing": "没有可收纳的标签页。固定标签页和无痕窗口会被跳过。",
+    "stashDone": "已收纳“{name}”。已保存标签页：{count}",
+    "stashError": "无法保存收纳。你的标签页仍保持打开。"
   },
   "hero": {
     "todayActive": "今天 · 活跃",
@@ -313,7 +322,7 @@
     "restoreFailed": "恢复失败",
     "confirmRestoreAria": "确认恢复",
     "wipeTitle": "删除所有数据？",
-    "wipeBody": "这将永久删除存储在此设备上的每一个会话、每日总计和标签页记录。设置将保留。此操作无法撤销。",
+    "wipeBody": "这将永久删除存储在此设备上的每一个会话、每日总计、标签页记录和收纳分组。设置将保留。此操作无法撤销。",
     "deleteEverything": "删除全部",
     "wiping": "清除中…",
     "wiped": "所有数据已清除",
@@ -414,5 +423,19 @@
     "busiestDay": "{weekday} 是你最忙的一天",
     "focusHit": "今日专注 {pct}% — 高于目标 {target}%",
     "focusUnder": "今日专注 {pct}% — 目标 {target}%"
+  },
+  "stash": {
+    "title": "标签页收纳",
+    "sub": "你收起来的标签页分组。可重新打开单个链接或整个分组。",
+    "empty": "还没有收纳任何内容。在 TabStyr 弹窗中使用“收纳此窗口”，把标签页收进列表。",
+    "tabCount": "{count} 个标签页",
+    "openAll": "全部打开",
+    "rename": "重命名",
+    "save": "保存",
+    "delete": "删除",
+    "confirmDelete": "确认删除",
+    "removeLink": "移除",
+    "nameAria": "收纳名称",
+    "toggleAria": "显示或隐藏 {name} 中的链接"
   }
 }

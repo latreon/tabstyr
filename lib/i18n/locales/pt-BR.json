@@ -11,7 +11,8 @@
     "decrease": "Diminuir {label}",
     "increase": "Aumentar {label}",
     "refreshFailed": "Não foi possível atualizar. Mostrando os últimos dados.",
-    "labelValue": "{label}: {value}"
+    "labelValue": "{label}: {value}",
+    "cancel": "Cancelar"
   },
   "breakdown": {
     "title": "Detalhamento diário"
@@ -85,7 +86,15 @@
     "topSitesAria": "Principais sites de hoje",
     "openAria": "Abrir {domain} — {time} hoje",
     "pauseTracking": "Pausar rastreamento",
-    "resumeTracking": "Retomar rastreamento"
+    "resumeTracking": "Retomar rastreamento",
+    "stashAria": "Abas guardadas",
+    "stashName": "Nome do grupo",
+    "stashSave": "Guardar",
+    "stashWindow": "Guardar esta janela",
+    "stashStale": "Guardar abas inativas",
+    "stashNothing": "Nenhuma aba para guardar. Abas fixadas e janelas privadas são ignoradas.",
+    "stashDone": "“{name}” guardado. Abas salvas: {count}.",
+    "stashError": "Não foi possível salvar o grupo. Suas abas continuam abertas."
   },
   "hero": {
     "todayActive": "Hoje · ativo",
@@ -313,7 +322,7 @@
     "restoreFailed": "Falha na restauração",
     "confirmRestoreAria": "Confirmar restauração",
     "wipeTitle": "Excluir todos os dados?",
-    "wipeBody": "Isso remove permanentemente todas as sessões, totais diários e registros de abas armazenados neste dispositivo. As configurações são mantidas. Não pode ser desfeito.",
+    "wipeBody": "Isso remove permanentemente todas as sessões, totais diários registros de abas e grupos guardados armazenados neste dispositivo. As configurações são mantidas. Não pode ser desfeito.",
     "deleteEverything": "Excluir tudo",
     "wiping": "Apagando…",
     "wiped": "Todos os dados apagados",
@@ -414,5 +423,19 @@
     "busiestDay": "{weekday} é seu dia mais movimentado",
     "focusHit": "Foco {pct}% hoje — acima da sua meta de {target}%",
     "focusUnder": "Foco {pct}% hoje — meta {target}%"
+  },
+  "stash": {
+    "title": "Abas guardadas",
+    "sub": "Grupos de abas que você guardou. Reabra um link ou o grupo inteiro.",
+    "empty": "Nada guardado ainda. Use “Guardar esta janela” no popup do TabStyr para reunir suas abas em uma lista.",
+    "tabCount": "{count} aba | {count} abas",
+    "openAll": "Abrir todas",
+    "rename": "Renomear",
+    "save": "Salvar",
+    "delete": "Excluir",
+    "confirmDelete": "Confirmar exclusão",
+    "removeLink": "Remover",
+    "nameAria": "Nome do grupo",
+    "toggleAria": "Mostrar ou ocultar os links de {name}"
   }
 }

@@ -11,7 +11,8 @@
     "decrease": "Azalt {label}",
     "increase": "Artır {label}",
     "refreshFailed": "Yenilenemedi. Son veriler gösteriliyor.",
-    "labelValue": "{label}: {value}"
+    "labelValue": "{label}: {value}",
+    "cancel": "İptal"
   },
   "breakdown": {
     "title": "Günlük döküm"
@@ -85,7 +86,15 @@
     "topSitesAria": "Bugünün en çok kullanılan siteleri",
     "openAria": "{domain} aç — bugün {time}",
     "pauseTracking": "İzlemeyi duraklat",
-    "resumeTracking": "İzlemeyi sürdür"
+    "resumeTracking": "İzlemeyi sürdür",
+    "stashAria": "Sekme saklama",
+    "stashName": "Saklama adı",
+    "stashSave": "Sakla",
+    "stashWindow": "Bu pencereyi sakla",
+    "stashStale": "Eski sekmeleri sakla",
+    "stashNothing": "Saklanacak sekme yok. Sabitlenmiş sekmeler ve gizli pencereler atlanır.",
+    "stashDone": "“{name}” saklandı. Kaydedilen sekme: {count}.",
+    "stashError": "Saklama kaydedilemedi. Sekmelerin açık kalıyor."
   },
   "hero": {
     "todayActive": "Bugün · aktif",
@@ -313,7 +322,7 @@
     "restoreFailed": "Geri yükleme başarısız",
     "confirmRestoreAria": "Geri yüklemeyi onayla",
     "wipeTitle": "Tüm veriler silinsin mi?",
-    "wipeBody": "Bu, bu cihazda saklanan her oturumu, günlük toplamı ve sekme kaydını kalıcı olarak kaldırır. Ayarlar korunur. Geri alınamaz.",
+    "wipeBody": "Bu, bu cihazda saklanan her oturumu, günlük toplamı sekme kaydını ve saklanan grupları kalıcı olarak kaldırır. Ayarlar korunur. Geri alınamaz.",
     "deleteEverything": "Her şeyi sil",
     "wiping": "Siliniyor…",
     "wiped": "Tüm veriler silindi",
@@ -414,5 +423,19 @@
     "busiestDay": "{weekday} en yoğun günün",
     "focusHit": "Bugün odak %{pct} — %{target} hedefinin üzerinde",
     "focusUnder": "Bugün odak %{pct} — hedef %{target}"
+  },
+  "stash": {
+    "title": "Saklanan sekmeler",
+    "sub": "Kenara koyduğun sekme grupları. Tek bir bağlantıyı ya da tüm grubu yeniden aç.",
+    "empty": "Henüz bir şey saklanmadı. Sekmelerini bir listede toplamak için TabStyr açılır penceresindeki “Bu pencereyi sakla” düğmesini kullan.",
+    "tabCount": "{count} sekme",
+    "openAll": "Tümünü aç",
+    "rename": "Yeniden adlandır",
+    "save": "Kaydet",
+    "delete": "Sil",
+    "confirmDelete": "Silmeyi onayla",
+    "removeLink": "Kaldır",
+    "nameAria": "Saklama adı",
+    "toggleAria": "{name} bağlantılarını göster veya gizle"
   }
 }

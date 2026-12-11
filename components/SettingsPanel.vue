@@ -189,15 +189,16 @@ const exporting = ref(false);
 
 // Downloads everything stored on this device as a restorable JSON backup.
 async function downloadBackup(fileName: string, isEmptySkipped = false): Promise<void> {
-  const [dailyStats, monthlyStats, sessions, tabMeta, settings] = await Promise.all([
+  const [dailyStats, monthlyStats, sessions, tabMeta, stashes, settings] = await Promise.all([
     repo.getAllDailyStats(),
     repo.getAllMonthlyStats(),
     repo.getAllSessions(),
     repo.getAllTabMeta(),
+    repo.getAllStashes(),
     getSettings(),
   ]);
-  if (isEmptySkipped && !dailyStats.length && !monthlyStats.length && !sessions.length) return;
-  const json = toJsonBackup({ dailyStats, monthlyStats, sessions, tabMeta, settings }, Date.now());
+  if (isEmptySkipped && !dailyStats.length && !monthlyStats.length && !sessions.length && !stashes.length) return;
+  const json = toJsonBackup({ dailyStats, monthlyStats, sessions, tabMeta, stashes, settings }, Date.now());
   downloadFile(fileName, json, 'application/json');
 }
 
@@ -236,14 +237,15 @@ const encPass2 = ref('');
 const encError = ref('');
 
 async function buildBackupJson(): Promise<string> {
-  const [dailyStats, monthlyStats, sessions, tabMeta, settings] = await Promise.all([
+  const [dailyStats, monthlyStats, sessions, tabMeta, stashes, settings] = await Promise.all([
     repo.getAllDailyStats(),
     repo.getAllMonthlyStats(),
     repo.getAllSessions(),
     repo.getAllTabMeta(),
+    repo.getAllStashes(),
     getSettings(),
   ]);
-  return toJsonBackup({ dailyStats, monthlyStats, sessions, tabMeta, settings }, Date.now());
+  return toJsonBackup({ dailyStats, monthlyStats, sessions, tabMeta, stashes, settings }, Date.now());
 }
 
 async function exportEncrypted() {
@@ -402,6 +404,7 @@ async function confirmMerge() {
     const incoming = { sessions: data.sessions, dailyStats: data.dailyStats, monthlyStats: data.monthlyStats };
     // Read, merge and write in one transaction so live tracking writes are not erased.
     const merged = await repo.mergeAll((local) => mergeBackup(local, incoming));
+    if (data.stashes) await repo.addMissingStashes(data.stashes);
     await saveSettings(mergeSettingsMaps(await getSettings(), data.settings) as Partial<Settings>);
     pendingRestore.value = null;
     await broadcastSettingsChanged();

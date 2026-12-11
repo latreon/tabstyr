@@ -11,7 +11,8 @@
     "decrease": "줄이기 {label}",
     "increase": "늘리기 {label}",
     "refreshFailed": "새로고침하지 못했습니다. 마지막 데이터를 표시합니다.",
-    "labelValue": "{label}: {value}"
+    "labelValue": "{label}: {value}",
+    "cancel": "취소"
   },
   "breakdown": {
     "title": "일별 상세"
@@ -85,7 +86,15 @@
     "topSitesAria": "오늘의 상위 사이트",
     "openAria": "{domain} 열기 — 오늘 {time}",
     "pauseTracking": "추적 일시 중지",
-    "resumeTracking": "추적 재개"
+    "resumeTracking": "추적 재개",
+    "stashAria": "탭 보관",
+    "stashName": "보관 이름",
+    "stashSave": "보관",
+    "stashWindow": "이 창 보관",
+    "stashStale": "오래된 탭 보관",
+    "stashNothing": "보관할 탭이 없습니다. 고정된 탭과 비공개 창은 제외됩니다.",
+    "stashDone": "“{name}” 보관 완료. 저장된 탭: {count}개",
+    "stashError": "보관함을 저장하지 못했습니다. 탭은 그대로 열려 있습니다."
   },
   "hero": {
     "todayActive": "오늘 · 활동",
@@ -313,7 +322,7 @@
     "restoreFailed": "복원 실패",
     "confirmRestoreAria": "복원 확인",
     "wipeTitle": "모든 데이터를 삭제하시겠습니까?",
-    "wipeBody": "이 기기에 저장된 모든 세션, 일별 합계, 탭 기록을 영구히 제거합니다. 설정은 유지됩니다. 되돌릴 수 없습니다.",
+    "wipeBody": "이 기기에 저장된 모든 세션, 일별 합계, 탭 기록, 보관한 탭을 영구히 제거합니다. 설정은 유지됩니다. 되돌릴 수 없습니다.",
     "deleteEverything": "전부 삭제",
     "wiping": "지우는 중…",
     "wiped": "모든 데이터가 지워졌습니다",
@@ -414,5 +423,19 @@
     "busiestDay": "가장 바쁜 요일은 {weekday}",
     "focusHit": "오늘 집중 {pct}% — 목표 {target}% 초과",
     "focusUnder": "오늘 집중 {pct}% — 목표 {target}%"
+  },
+  "stash": {
+    "title": "탭 보관함",
+    "sub": "따로 보관한 탭 그룹입니다. 링크 하나 또는 그룹 전체를 다시 열 수 있습니다.",
+    "empty": "아직 보관한 탭이 없습니다. TabStyr 팝업에서 “이 창 보관”을 사용해 탭을 목록으로 모아 보세요.",
+    "tabCount": "탭 {count}개",
+    "openAll": "모두 열기",
+    "rename": "이름 변경",
+    "save": "저장",
+    "delete": "삭제",
+    "confirmDelete": "삭제 확인",
+    "removeLink": "제거",
+    "nameAria": "보관 이름",
+    "toggleAria": "{name}의 링크 표시 또는 숨기기"
   }
 }

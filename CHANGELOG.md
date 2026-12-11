@@ -2,6 +2,20 @@
 
 All notable changes to TabStyr. Generated from [GitHub Releases](https://github.com/latreon/tabstyr/releases) — the release page is the source of truth; run `npm run changelog:fetch && node scripts/generate-changelog.mjs` to refresh this file after a new release.
 
+## v2.7.0 — 2026-12-11
+
+#### TabStyr 2.7.0
+
+#### New
+
+- **Tab stash**: pack a whole window, or all your stale tabs, into a named list and close them in one click. Use "Stash this window" or "Stash stale tabs" in the popup and side panel. The name is prefilled and you can change it.
+- **Stash tile** on the dashboard: see every group with its tab count and date, open one link or the whole group in a new window, rename or delete a group, and remove single links. There is no limit on groups or tabs.
+- Stashes are included in JSON backups, restore, merge and "Wipe all data".
+
+#### Notes
+
+- Tabs close only after the stash is saved. Pinned tabs, private windows, TabStyr pages and internal browser pages are never stashed. A window that would end up empty keeps one new tab.
+
 ## v2.5.0 — 2026-12-11
 
 #### TabStyr 2.5.0

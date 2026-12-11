@@ -18,7 +18,7 @@ describe('getDB connection caching', () => {
   test('creates every store the app writes to', async () => {
     const db = await getDB();
     expect([...db.objectStoreNames].sort()).toEqual(
-      ['dailyDomainStats', 'monthlyDomainStats', 'sessions', 'tabMeta'].sort(),
+      ['dailyDomainStats', 'monthlyDomainStats', 'sessions', 'stashes', 'tabMeta'].sort(),
     );
   });
 
@@ -73,8 +73,8 @@ describe('upgrading a database left by an older build', () => {
 
     const db = await getDB();
 
-    expect(db.version).toBe(4);
-    expect([...db.objectStoreNames].sort()).toEqual(['dailyDomainStats', 'monthlyDomainStats', 'sessions', 'tabMeta']);
+    expect(db.version).toBe(5);
+    expect([...db.objectStoreNames].sort()).toEqual(['dailyDomainStats', 'monthlyDomainStats', 'sessions', 'stashes', 'tabMeta']);
     const tx = db.transaction('sessions', 'readonly');
     expect([...tx.objectStore('sessions').indexNames].sort()).toEqual(['by-end', 'by-key', 'by-start', 'by-tab']);
     await tx.done;
