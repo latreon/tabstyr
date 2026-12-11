@@ -13,6 +13,34 @@ export function findStale(metas: TabMeta[], now: number, thresholdDays: number, 
   );
 }
 
+const MINUTE_MS = 60_000;
+
+interface SleepCandidate {
+  id?: number;
+  url?: string;
+  active: boolean;
+  pinned: boolean;
+  audible?: boolean;
+  discarded?: boolean;
+  autoDiscardable?: boolean;
+  lastAccessed?: number;
+}
+
+export function findSleepable<T extends SleepCandidate>(tabs: T[], now: number, idleMinutes: number): T[] {
+  return tabs.filter(
+    (tab) =>
+      tab.id !== undefined &&
+      !tab.active &&
+      !tab.pinned &&
+      !tab.audible &&
+      !tab.discarded &&
+      tab.autoDiscardable !== false &&
+      /^https?:/.test(tab.url ?? '') &&
+      tab.lastAccessed !== undefined &&
+      now - tab.lastAccessed > idleMinutes * MINUTE_MS,
+  );
+}
+
 export function rematchTabMeta(metas: TabMeta[], liveTabs: Array<{ id: number; url: string }>): TabMeta[] {
   // Group metas by URL (most-recently-active first) so that N live tabs sharing a
   // URL each claim their own meta instead of collapsing onto one.
