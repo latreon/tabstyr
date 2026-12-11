@@ -65,8 +65,11 @@ export default defineConfig({
       // Shared verbatim by the MV3 object form and the MV2 (Firefox/Safari) string
       // form so the three builds can't drift apart.
       ...(() => {
+        // Optional anonymous stats go to this one address and nowhere else. Without it
+        // (the default) connect-src stays 'none'.
+        const usageEndpoint = process.env.WXT_USAGE_ENDPOINT ? new URL(process.env.WXT_USAGE_ENDPOINT).origin : "'none'";
         const csp =
-          "default-src 'self'; script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'";
+          `default-src 'self'; script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ${usageEndpoint}; frame-src 'none'; base-uri 'none'; form-action 'none'`;
         if (chromium && manifestVersion === 3) {
           return { content_security_policy: { extension_pages: csp } };
         }

@@ -1,8 +1,10 @@
 import { browser } from 'wxt/browser';
 import { getAllDailyStats } from '@/lib/db/repo';
+import { getSettings } from '@/lib/settings';
 import { bucketDays, bucketMs, bucketScroll } from './buckets';
 import type { UsageEvent, UsageEventName, UsageProps, UsageSurface } from './events';
 import { USAGE_ID_PATTERN } from './events';
+import { buildSettingsSnapshot, claimSettingsSnapshot, sendQueuedUsage } from './send';
 import { enqueueUsageEvents, getUsageState, USAGE_STORAGE_KEY } from './store';
 
 // Optional usage stats. Nothing here runs until the person turns stats on. Pages mark
@@ -151,7 +153,7 @@ function startTracking(surface: UsageSurface): () => void {
   const handleHide = () => {
     if (document.visibilityState !== 'hidden') return;
     closeAggregates();
-    void flushPending();
+    void flushPending().then(() => sendQueuedUsage());
   };
 
   document.addEventListener('click', handleClick, true);
@@ -164,6 +166,10 @@ function startTracking(surface: UsageSurface): () => void {
   window.addEventListener('pagehide', handleHide);
 
   void countHistoryDays().then((days) => trackEvent('app_open', { load: bucketMs(openedAt), history: bucketDays(days) }));
+  void claimSettingsSnapshot().then(async (isFirstToday) => {
+    if (isFirstToday) trackEvent('settings', buildSettingsSnapshot(await getSettings()));
+  });
+  void sendQueuedUsage();
 
   return () => {
     document.removeEventListener('click', handleClick, true);

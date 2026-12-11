@@ -66,10 +66,6 @@ export function setUsageConsent(isEnabled: boolean): Promise<UsageState> {
   );
 }
 
-export function resetUsageId(): Promise<UsageState> {
-  return updateUsageState((state) => (state.enabled ? { anon: createAnonId(), queue: [] } : {}));
-}
-
 export function enqueueUsageEvents(events: UsageEvent[]): Promise<UsageState> {
   return updateUsageState((state) => (state.enabled ? { queue: [...state.queue, ...events].slice(-MAX_QUEUED_EVENTS) } : {}));
 }
