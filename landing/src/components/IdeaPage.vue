@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import RingLogo from './RingLogo.vue';
 import LangSwitch from './LangSwitch.vue';
 import { FORMSPREE_ENDPOINT, HCAPTCHA_SITEKEY } from '@/site';
@@ -31,6 +31,7 @@ const state = ref<'idle' | 'sending' | 'done' | 'error'>('idle');
 // loaded on this page only, so the third-party request stays off the rest of the site.
 const captchaEl = ref<HTMLElement | null>(null);
 const captchaSolved = ref(false);
+const captchaFailed = ref(false);
 let widgetId: string | undefined;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const hc = (): any => (window as unknown as { hcaptcha?: any }).hcaptcha;
@@ -48,23 +49,35 @@ function loadHcaptchaScript(): Promise<void> {
   });
 }
 
+// The widget lives inside the form, which is removed after a send. Rendering again
+// after "Send another" puts a fresh widget in the new form element.
+function renderCaptcha() {
+  if (!HCAPTCHA_SITEKEY || !hc() || !captchaEl.value) return;
+  widgetId = hc().render(captchaEl.value, {
+    sitekey: HCAPTCHA_SITEKEY,
+    callback: () => (captchaSolved.value = true),
+    'expired-callback': () => (captchaSolved.value = false),
+    'error-callback': () => (captchaSolved.value = false),
+  });
+}
+
 onMounted(async () => {
   if (!HCAPTCHA_SITEKEY) return;
   try {
     await loadHcaptchaScript();
-    if (hc() && captchaEl.value) {
-      widgetId = hc().render(captchaEl.value, {
-        sitekey: HCAPTCHA_SITEKEY,
-        callback: () => (captchaSolved.value = true),
-        'expired-callback': () => (captchaSolved.value = false),
-        'error-callback': () => (captchaSolved.value = false),
-      });
-    }
+    renderCaptcha();
   } catch {
-    // Captcha blocked/offline. The form still posts; Formspree's honeypot + limits
-    // remain. If Formspree REQUIRES the captcha, the submit fails closed — intended.
+    // Blocked or offline: the form cannot be sent without the captcha, so say why.
+    captchaFailed.value = true;
   }
 });
+
+async function sendAnother() {
+  state.value = 'idle';
+  captchaSolved.value = false;
+  await nextTick();
+  renderCaptcha();
+}
 
 onBeforeUnmount(() => {
   if (HCAPTCHA_SITEKEY && hc() && widgetId !== undefined) {
@@ -152,7 +165,7 @@ async function submit() {
           <div class="check" aria-hidden="true">✓</div>
           <h2>{{ t('ideaPage.thankYou') }}</h2>
           <p>{{ t('ideaPage.successBody') }}</p>
-          <button type="button" class="btn btn-secondary" @click="state = 'idle'">{{ t('ideaPage.sendAnother') }}</button>
+          <button type="button" class="btn btn-secondary" @click="sendAnother">{{ t('ideaPage.sendAnother') }}</button>
         </div>
 
         <!-- Not configured yet -->
@@ -188,6 +201,7 @@ async function submit() {
 
           <!-- hCaptcha widget — rendered only when VITE_HCAPTCHA_SITEKEY is set -->
           <div v-if="HCAPTCHA_SITEKEY" ref="captchaEl" class="captcha" />
+          <p v-if="captchaFailed" class="err" role="alert">{{ t('ideaPage.captchaFailed') }}</p>
 
           <div class="actions">
             <button type="submit" class="btn btn-primary" :disabled="!canSend">
@@ -206,7 +220,7 @@ async function submit() {
 .orb {
   position: fixed; top: -180px; left: 50%; transform: translateX(-50%);
   width: 700px; height: 380px; pointer-events: none; z-index: 0;
-  background: radial-gradient(ellipse, rgba(124, 92, 240, 0.18), transparent 70%); filter: blur(60px);
+  background: radial-gradient(ellipse, rgba(99, 102, 241, 0.18), transparent 70%); filter: blur(60px);
 }
 .bar { position: relative; z-index: 1; border-bottom: 1px solid var(--border); }
 .bar-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }

@@ -45,10 +45,9 @@ describe('i18n catalogs', () => {
       }
     });
 
-    // Not checking "no empty values" here: unlike the extension's i18n, a
-    // template-slot key can legitimately be '' in a given language — e.g.
-    // ideaPage.titleLead is '' in ko/zh-CN because "{lead} {accent}{tail}"
-    // reads naturally there with the subject folded into titleAccent/Tail.
+    test(`${code} has no empty values`, () => {
+      for (const [key, value] of Object.entries(flat)) expect(value.trim(), key).not.toBe('');
+    });
   }
 
   test('en itself is internally consistent (no empty values)', () => {

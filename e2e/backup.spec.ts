@@ -20,7 +20,7 @@ async function download(page: Page, click: () => Promise<void>) {
 
 async function upload(page: Page, name: string, text: string) {
   const chooser = page.waitForEvent('filechooser');
-  await page.getByRole('button', { name: 'Restore…', exact: true }).click();
+  await page.getByRole('button', { name: 'Import JSON', exact: true }).click();
   await (await chooser).setFiles({ name, mimeType: 'application/json', buffer: Buffer.from(text) });
 }
 
@@ -63,7 +63,7 @@ test('replacing data first saves the current history as a download', async ({ co
 test('an encrypted backup round-trips with its passphrase', async ({ context, extensionId }) => {
   await seedHistory(context, history);
   const page = await openData(context, extensionId);
-  await page.getByRole('button', { name: 'Encrypted…', exact: true }).click();
+  await page.getByRole('button', { name: 'Passphrase', exact: true }).click();
   await page.getByRole('textbox', { name: 'Passphrase', exact: true }).fill('correct horse battery');
   await page.getByRole('textbox', { name: 'Confirm passphrase', exact: true }).fill('correct horse battery');
 

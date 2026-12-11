@@ -75,7 +75,11 @@ export function getDB(): Promise<IDBPDatabase<TabTimeDB>> {
     // A stale, not-yet-evicted context (e.g. the previous build) may have opened a
     // newer version first. Don't crash — attach to whatever version now exists.
     if (e instanceof DOMException && e.name === 'VersionError') {
-      dbPromise = openAt(undefined);
+      // Reset on failure too, or one rejected fallback would stay cached forever.
+      dbPromise = openAt(undefined).catch((fallbackError: unknown) => {
+        dbPromise = null;
+        throw fallbackError;
+      });
       return dbPromise;
     }
     dbPromise = null;

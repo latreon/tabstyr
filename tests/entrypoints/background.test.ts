@@ -8,6 +8,7 @@ import * as repo from '@/lib/db/repo';
 import { invalidateSettings, saveSettings } from '@/lib/settings';
 import { dateKey } from '@/lib/time';
 import background from '@/entrypoints/background';
+import { renderPageToast } from '@/lib/page-toast';
 
 const DAY_MS = 86_400_000;
 
@@ -134,6 +135,62 @@ describe('background: heartbeat side-checks survive worker restarts', () => {
 
     await vi.waitFor(async () => {
       expect(Object.keys(await fakeBrowser.notifications.getAll())).toContain('tab-time-budget');
+    });
+  });
+
+  test('the budget alert is also drawn on the active page once access is granted', async () => {
+    await saveSettings({ notificationsEnabled: false, pageToast: true, categoryBudgets: { Social: 1 } });
+    await seedTodaySocialTime(120);
+    vi.spyOn(fakeBrowser.tabs, 'query').mockResolvedValue([{ id: 7, url: 'https://www.youtube.com/', active: true }] as never);
+    const executeScript = vi.fn().mockResolvedValue([]);
+    (fakeBrowser as unknown as { scripting: unknown }).scripting = { executeScript };
+    vi.spyOn(fakeBrowser.permissions, 'contains').mockResolvedValue(true as never);
+
+    background.main();
+    await fakeBrowser.alarms.onAlarm.trigger({ name: 'heartbeat', scheduledTime: Date.now() });
+
+    await vi.waitFor(() => expect(executeScript).toHaveBeenCalledTimes(1));
+    expect(executeScript.mock.calls[0]![0].target.tabId).toBe(7);
+  });
+
+  describe('page toast markup', () => {
+    afterEach(() => {
+      document.getElementById('tabstyr-page-toast')?.remove();
+      vi.restoreAllMocks();
+      vi.useRealTimers();
+    });
+
+    function drawToast() {
+      const attach = vi.spyOn(Element.prototype, 'attachShadow');
+      renderPageToast({ message: 'Daily budget reached: Media', openLabel: 'Open dashboard', closeLabel: 'Close' }, 15);
+      return attach.mock.results.at(-1)!.value as ShadowRoot;
+    }
+
+    test('shows the message and opens the dashboard from the link', () => {
+      const sendMessage = vi.fn();
+      (globalThis as unknown as { chrome: unknown }).chrome = { runtime: { sendMessage } };
+      const root = drawToast();
+
+      expect(root.textContent).toContain('Daily budget reached: Media');
+      root.querySelector<HTMLButtonElement>('button:not([aria-label])')!.click();
+      expect(sendMessage).toHaveBeenCalledWith({ type: 'open-dashboard' });
+      expect(document.getElementById('tabstyr-page-toast')).toBeNull();
+    });
+
+    test('replaces an older toast and closes from the close button', () => {
+      drawToast();
+      const root = drawToast();
+      expect(document.querySelectorAll('#tabstyr-page-toast')).toHaveLength(1);
+
+      root.querySelector<HTMLButtonElement>('[aria-label="Close"]')!.click();
+      expect(document.getElementById('tabstyr-page-toast')).toBeNull();
+    });
+
+    test('dismisses itself after the timeout', () => {
+      vi.useFakeTimers();
+      drawToast();
+      vi.advanceTimersByTime(15_000);
+      expect(document.getElementById('tabstyr-page-toast')).toBeNull();
     });
   });
 
@@ -330,8 +387,10 @@ describe('background: tab tracking wiring', () => {
     const tab = await fakeBrowser.tabs.create({ url: 'https://example.com/' });
     await fakeBrowser.tabs.onActivated.trigger({ tabId: tab.id!, windowId: tab.windowId! });
 
-    now.mockReturnValue(start + 5 * 60_000); // 5 minutes of active time
-    await fakeBrowser.alarms.onAlarm.trigger({ name: 'heartbeat', scheduledTime: Date.now() });
+    for (let minute = 1; minute <= 5; minute++) { // 5 minutes of active time, one heartbeat per minute
+      now.mockReturnValue(start + minute * 60_000);
+      await fakeBrowser.alarms.onAlarm.trigger({ name: 'heartbeat', scheduledTime: Date.now() });
+    }
 
     await vi.waitFor(async () => {
       const sessions = await repo.getAllSessions();
@@ -503,8 +562,10 @@ describe('background: browser events', () => {
       const { tab, clock } = await startTracking('chrome://newtab/');
       await fakeBrowser.tabs.onUpdated.trigger(tab.id!, { url: 'https://example.com/' }, { ...tab, url: 'https://example.com/', active: true });
 
-      clock.mockReturnValue(START + 3 * MIN);
-      await heartbeat();
+      for (let minute = 1; minute <= 3; minute++) {
+        clock.mockReturnValue(START + minute * MIN);
+        await heartbeat();
+      }
 
       expect(await trackedMs('example.com')).toBe(3 * MIN);
     });
@@ -680,8 +741,10 @@ describe('background: browser events', () => {
 
     clock.mockReturnValue(START + MIN);
     await replace(999, tab.id!);
-    clock.mockReturnValue(START + 3 * MIN);
-    await heartbeat();
+    for (let minute = 2; minute <= 3; minute++) {
+      clock.mockReturnValue(START + minute * MIN);
+      await heartbeat();
+    }
 
     expect(await repo.getTabMeta(tab.id!)).toBeUndefined();
     expect((await repo.getTabMeta(999))?.key).toBe(key);
@@ -833,6 +896,23 @@ describe('background: browser events', () => {
       await heartbeat();
 
       expect(await trackedMs()).toBe(3 * MIN);
+    });
+
+    test('a failed checkpoint write does not make the next worker count committed time twice', async () => {
+      const { clock } = await startTracking();
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      const write = vi.spyOn(fakeBrowser.storage.session, 'set').mockRejectedValueOnce(new Error('write failed'));
+      clock.mockReturnValue(START + MIN);
+      await heartbeat();
+      write.mockRestore();
+
+      fakeBrowser.alarms.onAlarm.removeAllListeners();
+      background.main();
+      clock.mockReturnValue(START + 2 * MIN);
+      await heartbeat();
+
+      // The committed minute stays. Only the open slice after it can be lost.
+      expect(await trackedMs()).toBeLessThanOrEqual(2 * MIN);
     });
 
     test('tracking still works where storage.session does not exist', async () => {

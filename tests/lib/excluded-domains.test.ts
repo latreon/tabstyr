@@ -44,4 +44,8 @@ describe('sanitizeExcludedDomains', () => {
     const long = `${'a'.repeat(300)}.com`;
     expect(sanitizeExcludedDomains([long])[0]).toHaveLength(253);
   });
+
+  test('reduces pasted addresses to the bare host', () => {
+    expect(sanitizeExcludedDomains(['https://www.Reddit.com/r/all?x=1', '.news.com.', 'www.reddit.com:8080'])).toEqual(['reddit.com', 'news.com']);
+  });
 });

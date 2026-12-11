@@ -93,7 +93,7 @@
     "steps": [
       {
         "title": "添加到浏览器",
-        "body": "在 Chrome 应用商店或 Firefox 附加组件中一键安装，无需注册。每项权限都在隐私政策中有说明，且没有任何权限可以读取网页内容。"
+        "body": "在 Chrome 应用商店或 Firefox 附加组件中一键安装，无需注册。每项权限都在隐私政策中有说明，且没有任何权限会读取网页内容。"
       },
       {
         "title": "照常浏览",
@@ -158,7 +158,7 @@
       },
       {
         "k": "没有追踪器",
-        "v": "没有分析、没有广告、没有第三方脚本。"
+        "v": "扩展程序中没有分析、没有广告、没有第三方脚本。"
       },
       {
         "k": "不读取页面",
@@ -313,11 +313,19 @@
         "why": "在列表中显示站点图标。"
       },
       {
+        "perm": "sidePanel (Chromium)",
+        "why": "在浏览器侧边栏中显示弹出窗口视图。"
+      },
+      {
+        "perm": "scripting (Chromium)",
+        "why": "在你正在浏览的页面上绘制可选的预算提醒。仅在开启页面提醒并允许访问所有网站后使用。不会读取页面内容。"
+      },
+      {
         "perm": "unlimitedStorage (Chromium)",
         "why": "保护你的历史记录：浏览器不会为了释放磁盘空间而清除它。不会向任何地方发送数据。"
       }
     ],
-    "noHost": "不请求任何主机权限 — 该扩展无法访问你所访问页面的内容。",
+    "noHost": "默认不访问页面。开启页面提醒后，浏览器会请求访问所有网站的权限。TabStyr 只在那里显示提醒，不会读取页面内容。",
     "controlTitle": "由你掌控",
     "controlItems": [
       "你可以随时暂停跟踪，或把网站加入从不跟踪列表。两者都只停止之后的跟踪；已记录的时间会保留，直到你清除。",
@@ -337,14 +345,14 @@
   "ideaPage": {
     "back": "← 返回站点",
     "eyebrow": "分享想法",
-    "titleLead": "",
+    "titleLead": "接下来",
     "titleAccent": "TabStyr",
-    "titleTail": " 接下来该做什么？",
+    "titleTail": "该做什么？",
     "lead": "功能需求、粗略的想法、小烦恼，都欢迎。无需账号。你的留言会通过 Formspree 发送给开发者。",
     "thankYou": "谢谢你！",
     "successBody": "你的想法已收到 — 直接送达开发者。如果你留了邮箱，或许会收到回复。",
     "sendAnother": "再发一条",
-    "notConfigured": "想法表单尚未连接。请将你的 Formspree endpoint 粘贴到 landing/src/site.ts（FORMSPREE_ENDPOINT）。",
+    "notConfigured": "想法表单暂时无法使用，请稍后再试。",
     "typeLabel": "类型",
     "ideaTypeAria": "想法类型",
     "ideaLabel": "你的想法",
@@ -359,7 +367,8 @@
       "改进建议",
       "Bug 反馈",
       "其他"
-    ]
+    ],
+    "captchaFailed": "无法加载垃圾信息检查。请关闭内容拦截器或刷新页面后重试。"
   },
   "categories": {
     "Work": "工作",
@@ -396,7 +405,8 @@
       "parse": "该文件不是有效的 TabStyr 备份。",
       "empty": "记录的活动还不够，无法生成年度回顾——多浏览一段时间后再回来看看。",
       "wrongPass": "密码错误或文件已损坏。",
-      "readFailed": "无法读取该数据。"
+      "readFailed": "无法读取该数据。",
+      "newerVersion": "此备份由更新版本的 TabStyr 创建。请先更新扩展。"
     },
     "slide": {
       "intro": {
@@ -516,7 +526,14 @@
     "cta": "生成你的年度回顾"
   },
   "a11y": {
-    "skipToContent": "跳到内容"
+    "skipToContent": "跳到内容",
+    "replay": "重新播放",
+    "seek": "进度条",
+    "play": "播放",
+    "pause": "暂停",
+    "mute": "静音",
+    "unmute": "取消静音",
+    "fullscreen": "全屏"
   },
   "changelogPage": {
     "eyebrow": "更新日志",

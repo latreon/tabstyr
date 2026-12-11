@@ -6,7 +6,7 @@
 
 import { domainOf, isWebDomain, pageOf } from '@ext/domain';
 import { SCHEMA_VERSION } from '@ext/export';
-import { isCategory, isProductivity, type CategoryId, type CategoryRule, type CustomCategory } from '@ext/categories';
+import { isCategory, isProductivity, type CategoryId, type CustomCategory } from '@ext/categories';
 import type { DailyStat, Session } from '@ext/types';
 
 export interface ParsedBackup {
@@ -21,6 +21,13 @@ export interface ParsedBackup {
 const MAX_STATS = 200_000;
 const MAX_SESSIONS = 1_000_000;
 const MAX_SETTINGS_KEYS = 1_000;
+/** A parse failure the UI can show in the visitor's language through `key`. */
+export class BackupParseError extends Error {
+  constructor(message: string, readonly key: 'tooLarge' | 'parse' | 'newerVersion') {
+    super(message);
+  }
+}
+
 export const MAX_BACKUP_BYTES = 64 * 1024 * 1024;
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -29,8 +36,6 @@ const MAX_DURATION_MS = 24 * 60 * 60_000;
 const MAX_DAY_SECONDS = 90_000;
 const MAX_URL_LEN = 4_096;
 const MAX_KEY_LEN = 256;
-const MAX_RULES = 100;
-const MAX_PATTERN_LEN = 100;
 const MAX_OVERRIDES = 5_000;
 const MAX_DOMAIN_LEN = 253;
 const MAX_CUSTOM_CATEGORIES = 20;
@@ -78,17 +83,17 @@ function isExportedAt(v: unknown): v is string {
 /** Validate + parse a backup JSON string. Throws human-readable errors for the
  * common failure cases; drops malformed records otherwise. */
 export function parseBackup(text: string): ParsedBackup {
-  if (text.length > MAX_BACKUP_BYTES) throw new Error('Backup file is too large.');
+  if (text.length > MAX_BACKUP_BYTES) throw new BackupParseError('Backup file is too large.', 'tooLarge');
   let o: Record<string, unknown>;
   try {
     o = JSON.parse(text);
   } catch {
-    throw new Error('Not a valid JSON file.');
+    throw new BackupParseError('Not a valid JSON file.', 'parse');
   }
-  if (!o || o.app !== 'tabstyr') throw new Error('Not a TabStyr backup file.');
+  if (!o || o.app !== 'tabstyr') throw new BackupParseError('Not a TabStyr backup file.', 'parse');
   const fileVersion = o.schemaVersion;
   if (typeof fileVersion === 'number' && fileVersion > SCHEMA_VERSION) {
-    throw new Error('This backup was made by a newer version of TabStyr. Please update first.');
+    throw new BackupParseError('This backup was made by a newer version of TabStyr. Please update first.', 'newerVersion');
   }
   return {
     dailyStats: Array.isArray(o.dailyStats) ? o.dailyStats.filter(isStat).slice(0, MAX_STATS) : [],
@@ -138,16 +143,14 @@ function sanitizeCustomCategories(raw: unknown): CustomCategory[] {
 
 /** Pull the user's category config out of an untrusted settings blob, sanitized to
  * the same caps the extension uses, so Wrapped categorizes exactly like the dashboard.
- * Overrides/rules may point at a built-in OR at one of the (sanitized) custom
+ * Overrides may point at a built-in OR at one of the (sanitized) custom
  * category names — anything else is dropped. */
 export function sanitizeCategoryConfig(raw: unknown): {
   overrides: Record<string, CategoryId>;
-  rules: CategoryRule[];
   customCategories: CustomCategory[];
 } {
   const overrides: Record<string, CategoryId> = {};
-  const rules: CategoryRule[] = [];
-  if (!raw || typeof raw !== 'object') return { overrides, rules, customCategories: [] };
+  if (!raw || typeof raw !== 'object') return { overrides, customCategories: [] };
   const r = raw as Record<string, unknown>;
 
   const customCategories = sanitizeCustomCategories(r.customCategories);
@@ -165,18 +168,5 @@ export function sanitizeCategoryConfig(raw: unknown): {
     }
   }
 
-  if (Array.isArray(r.categoryRules)) {
-    const seen = new Set<string>();
-    for (const item of r.categoryRules) {
-      if (!item || typeof item !== 'object') continue;
-      const { pattern, category } = item as Record<string, unknown>;
-      if (typeof pattern !== 'string' || !isValidCategory(category)) continue;
-      const trimmed = pattern.trim().toLowerCase().slice(0, MAX_PATTERN_LEN);
-      if (!trimmed || seen.has(trimmed)) continue;
-      seen.add(trimmed);
-      rules.push({ pattern: trimmed, category });
-      if (rules.length >= MAX_RULES) break;
-    }
-  }
-  return { overrides, rules, customCategories };
+  return { overrides, customCategories };
 }

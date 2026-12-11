@@ -131,6 +131,13 @@ describe('TrackerEngine reconcile', () => {
     expect(e.getState().focused?.start).toBe(T0 + 8 * 3_600_000);
   });
 
+  test('a checkpoint over two minutes late credits only one heartbeat', () => {
+    const e = new TrackerEngine();
+    e.handleFocus(1, 'https://a.com/', T0);
+    const closed = e.checkpoint(T0 + 10 * 60_000); // short sleep, not a 30-minute gap
+    expect(closed[0]!.end).toBe(T0 + 60_000);
+  });
+
   test('force-caps a dead media (audio) tab — no uncapped overcount', () => {
     const e = new TrackerEngine({
       focused: null,

@@ -12,6 +12,7 @@ import { i18n } from '@/lib/i18n';
 import { toJsonBackup } from '@/lib/export';
 import { MAX_BACKUP_BYTES, parseBackup } from '@/lib/restore';
 import { MIN_PASSPHRASE, decryptFromEnvelope, encryptToEnvelope } from '@/lib/crypto';
+import { addDays, dateKey } from '@/lib/time';
 import SettingsPanel from '@/components/SettingsPanel.vue';
 
 // Regression cover for a bug that fired on EVERY dashboard open: the panel seeds its
@@ -206,6 +207,50 @@ describe('SettingsPanel controls', () => {
     expect(await getSettings()).toMatchObject(expected);
   });
 
+  describe('page budget alert switch', () => {
+    const pageSwitch = () => wrapper!.findAll('[role="switch"]')[3]!;
+
+    test('turns on after the browser grants page access', async () => {
+      vi.spyOn(browser.permissions, 'request').mockResolvedValue(true as never);
+      await mountPanel();
+      await pageSwitch().trigger('click');
+      await waitForSave();
+      invalidateSettings();
+      expect((await getSettings()).pageToast).toBe(true);
+    });
+
+    test('stays off when the access is refused', async () => {
+      vi.spyOn(browser.permissions, 'request').mockResolvedValue(false as never);
+      await mountPanel();
+      await pageSwitch().trigger('click');
+      await waitForSave();
+      expect(toast()).toBe(tr('settings.pageToastDenied'));
+      invalidateSettings();
+      expect((await getSettings()).pageToast).toBe(false);
+    });
+
+    test('says to reload when the browser rejects the request', async () => {
+      vi.spyOn(browser.permissions, 'request').mockRejectedValue(new Error('not in manifest'));
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      await mountPanel();
+      await pageSwitch().trigger('click');
+      await waitForSave();
+      expect(toast()).toBe(tr('settings.pageToastError'));
+    });
+
+    test('turning it off removes the access', async () => {
+      await saveSettings({ pageToast: true });
+      vi.spyOn(browser.permissions, 'contains').mockResolvedValue(true as never);
+      const remove = vi.spyOn(browser.permissions, 'remove').mockResolvedValue(true as never);
+      await mountPanel();
+      await pageSwitch().trigger('click');
+      await waitForSave();
+      expect(remove).toHaveBeenCalledWith({ origins: ['<all_urls>'] });
+      invalidateSettings();
+      expect((await getSettings()).pageToast).toBe(false);
+    });
+  });
+
   test('the scheduled backup picker saves the interval', async () => {
     await mountPanel();
     const picker = wrapper!.findAllComponents({ name: 'SelectBox' })[2]!;
@@ -240,7 +285,7 @@ describe('SettingsPanel controls', () => {
       const files = captureDownloads();
       await mountPanel();
 
-      await button('settings.exportJson').trigger('click');
+      await wrapper!.find('button[aria-label="Export JSON"]').trigger('click');
       await waitForSave();
 
       expect(files[0]!.name).toMatch(/^tabstyr-backup-\d{4}-\d{2}-\d{2}\.json$/);
@@ -252,7 +297,7 @@ describe('SettingsPanel controls', () => {
       vi.spyOn(repo, 'getAllSessions').mockRejectedValue(new Error('db down'));
       vi.spyOn(console, 'error').mockImplementation(() => {});
       await mountPanel();
-      await button('settings.exportJson').trigger('click');
+      await wrapper!.find('button[aria-label="Export JSON"]').trigger('click');
       await waitForSave();
       expect(toast()).toBe(tr('settings.exportFailed'));
     });
@@ -260,7 +305,7 @@ describe('SettingsPanel controls', () => {
     test('the encrypted export checks the passphrase, then downloads an envelope the same passphrase opens', async () => {
       const files = captureDownloads();
       await mountPanel();
-      await button('settings.encrypted').trigger('click');
+      await button('settings.passphrase').trigger('click');
       const [pass, confirmPass] = wrapper!.findAll('.enc-form input[type="password"]');
       const submit = () => wrapper!.find('.enc-form').trigger('submit');
 
@@ -288,7 +333,7 @@ describe('SettingsPanel controls', () => {
   describe('restore', () => {
     const backup = () =>
       toJsonBackup(
-        { dailyStats: [{ date: '2026-06-16', domain: 'b.com', seconds: 60, audioSeconds: 0 }], monthlyStats: [], sessions: [], tabMeta: [], settings: DEFAULT_SETTINGS },
+        { dailyStats: [{ date: dateKey(Date.now()), domain: 'b.com', seconds: 60, audioSeconds: 0 }], monthlyStats: [], sessions: [], tabMeta: [], settings: DEFAULT_SETTINGS },
         Date.now(),
       );
 
@@ -359,7 +404,8 @@ describe('SettingsPanel controls', () => {
   describe('CSV import', () => {
     test('a valid file adds estimated days and reports how many', async () => {
       await mountPanel();
-      await pickFile(1, 'export.csv', 'Date,Activity,Time Spent (seconds)\n2026-06-01,github.com,600\n2026-06-02,github.com,300\n');
+      const today = dateKey(Date.now());
+      await pickFile(1, 'export.csv', `Date,Activity,Time Spent (seconds)\n${today},github.com,600\n${addDays(today, -1)},github.com,300\n2020-01-01,github.com,300\n`);
       await waitForSave();
       expect(await repo.getAllDailyStats()).toHaveLength(2);
       expect(toast()).toBe(tr('settings.imported', { count: 2 }));

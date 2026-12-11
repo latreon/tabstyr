@@ -4,13 +4,12 @@ import { useI18n } from 'vue-i18n';
 import { buildFocusTrend, type FocusPoint } from '@/lib/productivity';
 import { xTickEvery } from '@/lib/chart-scale';
 import type { TrendMode } from '@/lib/trend';
-import type { Category, CategoryId, CategoryRule, CustomCategory, Productivity } from '@/lib/categories';
+import type { Category, CategoryId, CustomCategory, Productivity } from '@/lib/categories';
 import type { DailyStat } from '@/lib/types';
 
 const props = defineProps<{
   stats: DailyStat[];
   overrides: Record<string, CategoryId>;
-  rules?: CategoryRule[];
   productivity?: Record<Category, Productivity>;
   custom?: CustomCategory[];
   now: number;
@@ -22,7 +21,7 @@ const MODES: TrendMode[] = ['day', 'week', 'month'];
 const target = computed(() => props.target ?? 50);
 
 const points = computed(() =>
-  buildFocusTrend(props.stats, mode.value, props.now, props.overrides, props.rules ?? [], props.productivity, props.custom),
+  buildFocusTrend(props.stats, mode.value, props.now, props.overrides, props.productivity, props.custom),
 );
 const hasData = computed(() => points.value.some((p) => p.judged > 0));
 const labelEvery = computed(() => xTickEvery(mode.value));
@@ -144,6 +143,7 @@ const hideTip = () => (tooltip.value = null);
 }
 .toggle button.active {
   background: var(--accent-grad-strong);
+  background-origin: border-box;
   color: var(--on-accent);
   border-color: transparent;
   font-weight: 700;

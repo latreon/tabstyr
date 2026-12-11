@@ -5,16 +5,16 @@ import { rollingWeekOrder, peakHour, type HeatmapData } from '@/lib/heatmap';
 import { formatDuration } from '@/lib/time';
 import { getDateLocale } from '@/lib/locale';
 
-const props = defineProps<{ data: HeatmapData }>();
+const props = defineProps<{ data: HeatmapData; now?: number }>();
 const { t, locale } = useI18n();
 
 const HOURS = Array.from({ length: 24 }, (_, h) => h);
 const pad = (n: number) => String(n).padStart(2, '0');
 
 // Rows run as a rolling last-7-days window ending today (today in the bottom row),
-// so the grid reads as "the past week" rather than a fixed Mon→Sun calendar. Frozen
-// at mount — a dashboard left open past midnight keeps a stable order until reload.
-const WEEK_ORDER = rollingWeekOrder(new Date().getDay());
+// so the grid reads as "the past week" rather than a fixed Mon→Sun calendar. Follows
+// the `now` prop, which the dashboard bumps on every refresh, so it rolls over at midnight.
+const WEEK_ORDER = computed(() => rollingWeekOrder(new Date(props.now ?? Date.now()).getDay()));
 
 // Localized short weekday names indexed by getDay() (0 = Sunday). 2023-01-01 was
 // a Sunday; referencing locale.value keeps this reactive to a language switch.
@@ -48,7 +48,7 @@ function hideTip() {
 // Keyboard access: the grid is a roving-tabindex group — one cell is in the tab
 // order at a time, arrow keys move focus between cells (so a screen-reader /
 // keyboard user can inspect every hour, not just hover with a mouse).
-const activeDay = ref<(typeof WEEK_ORDER)[number]>(WEEK_ORDER[0]!);
+const activeDay = ref(WEEK_ORDER.value[0]!);
 const activeHour = ref(0);
 function isActive(day: number, hour: number): boolean {
   return day === activeDay.value && hour === activeHour.value;
@@ -57,15 +57,15 @@ function moveFocus(e: KeyboardEvent) {
   const handled = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
   if (!handled.includes(e.key)) return;
   e.preventDefault();
-  let row = WEEK_ORDER.indexOf(activeDay.value);
+  let row = WEEK_ORDER.value.indexOf(activeDay.value);
   let h = activeHour.value;
   if (e.key === 'ArrowLeft') h = Math.max(0, h - 1);
   else if (e.key === 'ArrowRight') h = Math.min(23, h + 1);
   else if (e.key === 'ArrowUp') row = Math.max(0, row - 1);
-  else if (e.key === 'ArrowDown') row = Math.min(WEEK_ORDER.length - 1, row + 1);
+  else if (e.key === 'ArrowDown') row = Math.min(WEEK_ORDER.value.length - 1, row + 1);
   else if (e.key === 'Home') h = 0;
   else if (e.key === 'End') h = 23;
-  activeDay.value = WEEK_ORDER[row]!;
+  activeDay.value = WEEK_ORDER.value[row]!;
   activeHour.value = h;
   const grid = e.currentTarget as HTMLElement;
   void nextTick(() => {

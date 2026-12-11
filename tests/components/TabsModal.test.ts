@@ -101,6 +101,16 @@ describe('TabsModal rendering and events', () => {
     expect(document.querySelector('.close-all')).toBeNull();
   });
 
+  test('close duplicates never lists the visible tab, even when another copy is newer', async () => {
+    const copies: TabListItem[] = [
+      { tabId: 1, url: 'https://a.com/', title: 'A', domain: 'a.com', lastActiveAt: NOW - HOUR, isActive: true },
+      { tabId: 2, url: 'https://a.com/', title: 'A', domain: 'a.com', lastActiveAt: NOW - 1000 },
+    ];
+    const w = makeWrapper('open', copies);
+    click(el('.close-all'));
+    expect(w.emitted('closeAll')?.[0]?.[0]).toEqual([expect.objectContaining({ tabId: 2 })]);
+  });
+
   test('the page scroll is locked while open and released on close', () => {
     const w = makeWrapper('stale', STALE);
     expect(document.body.style.overflow).toBe('hidden');

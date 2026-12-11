@@ -14,14 +14,14 @@ export interface PersonaMeta {
 
 export const PERSONA_META: Record<PersonaId, PersonaMeta> = {
   builder: { emoji: '🛠️', accentA: '#10b981', accentB: '#0f766e' },
-  operator: { emoji: '🗂️', accentA: '#6366f1', accentB: '#4338ca' },
+  operator: { emoji: '🗂️', accentA: '#0279be', accentB: '#075985' },
   socialite: { emoji: '💬', accentA: '#ec4899', accentB: '#be185d' },
   binger: { emoji: '🍿', accentA: '#f59e0b', accentB: '#b45309' },
   analyst: { emoji: '📰', accentA: '#06b6d4', accentB: '#0e7490' },
   tycoon: { emoji: '💹', accentA: '#0d9488', accentB: '#115e59' },
-  collector: { emoji: '🛍️', accentA: '#8b5cf6', accentB: '#6d28d9' },
+  collector: { emoji: '🛍️', accentA: '#8b5cf6', accentB: '#7c3aed' },
   wanderer: { emoji: '🧭', accentA: '#64748b', accentB: '#334155' },
-  explorer: { emoji: '🌌', accentA: '#7c3aed', accentB: '#1d4ed8' },
+  explorer: { emoji: '🌌', accentA: '#7c3aed', accentB: '#0279be' },
 };
 
 export const CHRONOTYPE_EMOJI: Record<Chronotype, string> = {

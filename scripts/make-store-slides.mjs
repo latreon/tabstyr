@@ -28,25 +28,25 @@ const DEFS = `
     <stop offset="0" stop-color="#0a0a12"/><stop offset="1" stop-color="#111119"/>
   </linearGradient>
   <radialGradient id="bloomA" cx="50%" cy="-5%" r="70%">
-    <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.40"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    <stop offset="0" stop-color="#7c3aed" stop-opacity="0.40"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="bloomB" cx="88%" cy="108%" r="62%">
-    <stop offset="0" stop-color="#3b82f6" stop-opacity="0.24"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    <stop offset="0" stop-color="#0279be" stop-opacity="0.24"/><stop offset="1" stop-color="#0279be" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="vignette" cx="50%" cy="42%" r="78%">
     <stop offset="0.55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
   </radialGradient>
   <linearGradient id="ring" x1="0.1" y1="0" x2="0.95" y2="1">
-    <stop offset="0" stop-color="#c4b5fd"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#60a5fa"/>
+    <stop offset="0" stop-color="#c4b5fd"/><stop offset="0.5" stop-color="#a5b4fc"/><stop offset="1" stop-color="#7dd3fc"/>
   </linearGradient>
   <linearGradient id="title" x1="0" y1="0" x2="1" y2="0.2">
     <stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#f1ebff"/><stop offset="1" stop-color="#c9b6ff"/>
   </linearGradient>
   <radialGradient id="iconGlow" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#7c5cf0" stop-opacity="0.26"/><stop offset="1" stop-color="#7c5cf0" stop-opacity="0"/>
+    <stop offset="0" stop-color="#7c3aed" stop-opacity="0.26"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="panelGlow" cx="50%" cy="50%" r="50%">
-    <stop offset="0" stop-color="#7c5cf0" stop-opacity="0.30"/><stop offset="1" stop-color="#7c5cf0" stop-opacity="0"/>
+    <stop offset="0" stop-color="#7c3aed" stop-opacity="0.30"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="cardface" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#ffffff" stop-opacity="0.09"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
@@ -83,7 +83,7 @@ function eyebrow(x, y, text, anchor = 'start') {
   const textX = dotCx + dot + gap;
   return `
     <rect x="${rectX}" y="${y}" width="${tw}" height="${h}" rx="${h / 2}" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
-    <circle cx="${dotCx}" cy="${y + h / 2}" r="${dot}" fill="#a78bfa"/>
+    <circle cx="${dotCx}" cy="${y + h / 2}" r="${dot}" fill="#7c3aed"/>
     <text x="${textX}" y="${y + h / 2 + 4.5}" font-family="${FONT}" font-size="13" font-weight="700" letter-spacing="1.5" fill="#c9c4e0">${text}</text>`;
 }
 
@@ -245,8 +245,8 @@ function featureCard(x, y, w, h, c) {
 
 async function slideFeatures() {
   const cards = [
-    { accent: '#a78bfa', glyph: gClock, title: 'Automatic tracking', desc: 'Active time per site — no timers to start.' },
-    { accent: '#60a5fa', glyph: gHeat, title: 'Hourly heatmap', desc: 'See exactly when you browse most.' },
+    { accent: '#7c3aed', glyph: gClock, title: 'Automatic tracking', desc: 'Active time per site — no timers to start.' },
+    { accent: '#0279be', glyph: gHeat, title: 'Hourly heatmap', desc: 'See exactly when you browse most.' },
     { accent: '#34d399', glyph: gFocus, title: 'Focus score', desc: 'Productive vs distracting, every day.' },
     { accent: '#f472b6', glyph: gShield, title: '100% local', desc: 'No servers. No accounts. No tracking.' },
   ];
@@ -263,7 +263,7 @@ async function slideFeatures() {
 async function slideCompare() {
   return panelSlide(
     '7-compare',
-    await dashSection(1080),
+    await dashSection(1590),
     'Compare week to week.',
     'See which categories grew or shrank — and the exact hours behind the change.',
   );
@@ -286,8 +286,8 @@ async function slide1Hero() {
     <text x="${cx}" y="506" text-anchor="middle" font-family="${FONT}" font-size="96" font-weight="800" letter-spacing="-2" fill="url(#title)">TabStyr</text>
     <text x="${cx}" y="558" text-anchor="middle" font-family="${FONT}" font-size="29" font-weight="500" fill="#a7a5bd">See how you really spend your time online.</text>
     ${chipRowCentered(cx, 618, [
-      { label: 'Automatic time tracking', color: '#a78bfa' },
-      { label: 'Hourly heatmap', color: '#60a5fa' },
+      { label: 'Automatic time tracking', color: '#7c3aed' },
+      { label: 'Hourly heatmap', color: '#0279be' },
       { label: '100% local — 0 bytes leave', color: '#34d399' },
     ])}`;
   await write('1-hero', body, [{ input: iconImg, left: Math.round(cx - ICON / 2), top: iconTop }]);
@@ -306,8 +306,8 @@ async function slide2Popup() {
     <text x="${tx}" y="452" font-family="${FONT}" font-size="24" font-weight="500" fill="#a7a5bd">Open the popup for today’s active time and</text>
     <text x="${tx}" y="484" font-family="${FONT}" font-size="24" font-weight="500" fill="#a7a5bd">your top sites — ranked, the moment you look.</text>
     ${chipRow(tx, 552, [
-      { label: 'Active time today', color: '#a78bfa' },
-      { label: 'vs weekly average', color: '#60a5fa' },
+      { label: 'Active time today', color: '#7c3aed' },
+      { label: 'vs weekly average', color: '#0279be' },
     ])}
     <ellipse cx="${px + pw / 2}" cy="${py + ph / 2}" rx="${pw * 0.9}" ry="${ph * 0.62}" fill="url(#panelGlow)"/>
     <rect x="${px - 8}" y="${py - 8}" width="${pw + 16}" height="${ph + 16}" rx="28" fill="#101019" filter="url(#cardshadow)"/>
@@ -345,7 +345,7 @@ async function dashSection(top1x) {
 async function slideTrends() {
   return panelSlide(
     '5-trends',
-    await dashSection(560),
+    await dashSection(930),
     'Watch your week take shape.',
     'Daily and weekly trends show whether your time is trending up — or slipping away.',
   );
@@ -362,7 +362,7 @@ const slideDetail = () =>
 async function slideWorklog() {
   return panelSlide(
     '9-worklog',
-    await dashSection(1820),
+    await dashSection(580),
     'Turn browsing into a work log.',
     'Review focused sessions and tune what counts — all from one place.',
   );
@@ -377,13 +377,13 @@ async function slide4Heatmap() {
   const heat = await sharp(heatSrc)
     .extract({
       left: 0,
-      top: Math.round(1418 * hScale),
+      top: Math.round(1878 * hScale),
       width: Math.round(1280 * hScale),
-      height: Math.round(420 * hScale),
+      height: Math.round(445 * hScale),
     })
     .png()
     .toBuffer();
-  const bar = 40, iw = 1000, ih = Math.round((415 / 1280) * iw); // native ratio
+  const bar = 40, iw = 1000, ih = Math.round((445 / 1280) * iw); // native ratio
   const cardW = iw, cardH = ih + bar;
   const cx = (W - cardW) / 2;
   const cy = 250;
@@ -416,8 +416,8 @@ async function slide5Privacy() {
     <text x="${cx}" y="566" text-anchor="middle" font-family="${FONT}" font-size="24" font-weight="500" fill="#a7a5bd">Stored in your browser. No servers, no accounts, no ads, no tracking.</text>
     ${chipRowCentered(cx, 626, [
       { label: 'Stays on-device', color: '#34d399' },
-      { label: 'Encrypted backups', color: '#a78bfa' },
-      { label: 'No page content', color: '#60a5fa' },
+      { label: 'Encrypted backups', color: '#7c3aed' },
+      { label: 'No page content', color: '#0279be' },
       { label: 'Open source', color: '#f472b6' },
     ])}`;
   await write('10-privacy', body, []);

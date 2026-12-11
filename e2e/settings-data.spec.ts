@@ -45,7 +45,7 @@ async function pickFile(page: Page, buttonName: string, name: string, mime: stri
 
 test('restore replaces history after an explicit confirmation', async ({ context, extensionId }) => {
   const page = await openDashboard(context, extensionId);
-  await pickFile(page, 'Restore…', 'backup.json', 'application/json', backupJson());
+  await pickFile(page, 'Import JSON', 'backup.json', 'application/json', backupJson());
 
   // Nothing is written until the user chooses in the confirmation dialog.
   const dialog = page.getByRole('dialog');
@@ -58,7 +58,7 @@ test('restore replaces history after an explicit confirmation', async ({ context
 
 test('restore can be cancelled and changes nothing', async ({ context, extensionId }) => {
   const page = await openDashboard(context, extensionId);
-  await pickFile(page, 'Restore…', 'backup.json', 'application/json', backupJson());
+  await pickFile(page, 'Import JSON', 'backup.json', 'application/json', backupJson());
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: 'Cancel' }).click();
@@ -69,13 +69,13 @@ test('restore can be cancelled and changes nothing', async ({ context, extension
 test('merge keeps existing data and folds the backup in', async ({ context, extensionId }) => {
   const page = await openDashboard(context, extensionId);
   // First replace, so there is something to merge INTO.
-  await pickFile(page, 'Restore…', 'first.json', 'application/json', backupJson(3600));
+  await pickFile(page, 'Import JSON', 'first.json', 'application/json', backupJson(3600));
   await page.getByRole('dialog').getByRole('button', { name: 'Replace data' }).click();
   await expect(page.getByText('restored-site.com').first()).toBeVisible({ timeout: 10_000 });
 
   // Then merge a second file naming a different site; both must survive.
   const second = backupJson(1800).replace('restored-site.com', 'merged-site.com');
-  await pickFile(page, 'Restore…', 'second.json', 'application/json', second);
+  await pickFile(page, 'Import JSON', 'second.json', 'application/json', second);
   await page.getByRole('dialog').getByRole('button', { name: 'Merge' }).click();
 
   await expect(page.getByText('merged-site.com').first()).toBeVisible({ timeout: 10_000 });
@@ -84,7 +84,7 @@ test('merge keeps existing data and folds the backup in', async ({ context, exte
 
 test('a corrupt backup is refused with a message, not a crash', async ({ context, extensionId }) => {
   const page = await openDashboard(context, extensionId);
-  await pickFile(page, 'Restore…', 'bad.json', 'application/json', '{"app":"something-else"}');
+  await pickFile(page, 'Import JSON', 'bad.json', 'application/json', '{"app":"something-else"}');
   await expect(page.getByRole('dialog')).toHaveCount(0); // never reaches confirmation
   await expect(page.locator('.rule-error')).toBeVisible();
 });
@@ -105,7 +105,7 @@ test('CSV import seeds estimated history without a confirmation step', async ({ 
 
 test('wipe clears everything, and only after confirmation', async ({ context, extensionId }) => {
   const page = await openDashboard(context, extensionId);
-  await pickFile(page, 'Restore…', 'backup.json', 'application/json', backupJson());
+  await pickFile(page, 'Import JSON', 'backup.json', 'application/json', backupJson());
   await page.getByRole('dialog').getByRole('button', { name: 'Replace data' }).click();
   await expect(page.getByText('restored-site.com').first()).toBeVisible({ timeout: 10_000 });
 
@@ -128,7 +128,7 @@ test('the encrypted export enforces its passphrase rules', async ({ context, ext
   // whole dataset first, which is comfortably the slowest thing in this file.
   test.slow();
   const page = await openDashboard(context, extensionId);
-  await page.getByRole('button', { name: 'Encrypted…', exact: true }).click();
+  await page.getByRole('button', { name: 'Passphrase', exact: true }).click();
   const pass = page.getByLabel('Passphrase', { exact: true });
   const confirm = page.getByLabel('Confirm passphrase');
   const submit = page.getByRole('button', { name: 'Download encrypted' });

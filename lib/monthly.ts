@@ -3,6 +3,12 @@ export function monthOf(date: string): string {
   return date.slice(0, 7);
 }
 
+// The monthly rollup archive has no other retention (unlike sessions/daily
+// stats' 90-day window), so it's capped separately — 5 years of monthly-level
+// history per domain is far more range than the dashboard's trend views ever
+// show, while still bounding otherwise-unbounded growth for a long-term user.
+export const MAX_MONTHLY_RETENTION_MONTHS = 60;
+
 /** The 'YYYY-MM' bucket `months` calendar months before the one containing `now`. */
 export function monthKeyBefore(now: number, months: number): string {
   const d = new Date(now);

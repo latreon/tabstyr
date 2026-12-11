@@ -16,7 +16,7 @@ const session = (p: Partial<Session> = {}): Session =>
   ({ tabId: 1, tabKey: 'k', url: 'https://a.com/x', domain: 'a.com', start: NOW - 600_000, end: NOW - 540_000, audio: false, ...p });
 
 let wrapper: VueWrapper | null = null;
-function makeWrapper(stats: DailyStat[], sessions: Session[], rules: { pattern: string; category: string }[] = []) {
+function makeWrapper(stats: DailyStat[], sessions: Session[]) {
   wrapper = mount(DomainDetail, {
     props: {
       domain: 'a.com',
@@ -24,7 +24,6 @@ function makeWrapper(stats: DailyStat[], sessions: Session[], rules: { pattern: 
       sessions,
       now: NOW,
       overrides: {},
-      rules,
       custom: [],
       productivity: { ...CATEGORY_PRODUCTIVITY },
     },
@@ -126,32 +125,9 @@ describe('DomainDetail top pages', () => {
   ];
   const rows = () => Array.from(document.querySelectorAll('.page-row'));
 
-  test('the site root shows Home and has no category picker', () => {
+  test('the site root shows Home', () => {
     makeWrapper([stat()], pageSessions);
-    const [home, feed] = rows();
-    expect(home!.querySelector('.page-path')?.textContent).toBe('Home');
-    expect(home!.querySelector('.cat-picker')).toBeNull();
-    expect(feed!.querySelector('.cat-picker')).not.toBeNull();
-  });
-
-  test('a page follows its site category until a page rule matches it', () => {
-    makeWrapper([stat()], pageSessions, [{ pattern: 'a.com/feed', category: 'Social' }]);
-    expect(rows()[1]!.querySelector('.cat-picker .trigger')!.getAttribute('aria-label')).toContain('Social');
-    wrapper?.unmount();
-    document.body.innerHTML = '';
-    makeWrapper([stat()], pageSessions, [{ pattern: 'a.com', category: 'Work' }]);
-    expect(rows()[1]!.querySelector('.cat-picker .trigger')!.getAttribute('aria-label')).toContain('Work');
-  });
-
-  test('picking a category emits setPageCategory with the lowercase domain/path pattern', async () => {
-    const w = makeWrapper([stat()], pageSessions);
-    rows()[1]!.querySelector<HTMLButtonElement>('.cat-picker .trigger')!.click();
-    await w.vm.$nextTick();
-    const options = Array.from(document.querySelectorAll<HTMLButtonElement>('.page-row .opt'));
-    options.find((option) => option.getAttribute('aria-checked') === 'false')!.click();
-    const [pattern, category] = w.emitted('setPageCategory')![0]!;
-    expect(pattern).toBe('a.com/feed');
-    expect(category).toBeTruthy();
+    expect(rows()[0]!.querySelector('.page-path')?.textContent).toBe('Home');
   });
 
   test('clicking a page opens it', () => {

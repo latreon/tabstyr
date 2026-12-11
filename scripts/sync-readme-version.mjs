@@ -25,7 +25,7 @@ const version = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).ver
 
 const badgePath = join(root, '.github', 'badges', 'version.svg');
 const LABEL = 'version';
-const COLOR = '#7c5cf0';
+const COLOR = '#7c3aed';
 
 // Approximate per-character widths (px) for 11px DejaVu/Verdana, good enough
 // for a tidy badge. Narrow glyphs (dots, ones, i/l) are common in semvers.
@@ -67,7 +67,12 @@ const expected = badgeSvg(version);
 
 if (write) {
   mkdirSync(dirname(badgePath), { recursive: true });
-  const current = existsSync(badgePath) ? readFileSync(badgePath, 'utf8') : '';
+  let current = '';
+  try {
+    current = readFileSync(badgePath, 'utf8');
+  } catch {
+    // No badge yet, so it gets written below.
+  }
   if (current !== expected) {
     writeFileSync(badgePath, expected);
     console.log(`[sync-readme-version] version badge regenerated for ${version}`);

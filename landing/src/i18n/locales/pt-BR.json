@@ -93,7 +93,7 @@
     "steps": [
       {
         "title": "Adicione ao seu navegador",
-        "body": "Um clique na Chrome Web Store ou no Firefox Add-ons. Sem cadastro. Cada permissão é explicada na política de privacidade, e nenhuma delas consegue ler o conteúdo das páginas."
+        "body": "Um clique na Chrome Web Store ou no Firefox Add-ons. Sem cadastro. Cada permissão é explicada na política de privacidade, e nenhuma delas lê o conteúdo das páginas."
       },
       {
         "title": "Navegue como sempre",
@@ -158,7 +158,7 @@
       },
       {
         "k": "Sem rastreadores",
-        "v": "Sem análises, sem anúncios, sem scripts de terceiros."
+        "v": "Sem análises, sem anúncios, sem scripts de terceiros na extensão."
       },
       {
         "k": "Sem leitura de páginas",
@@ -313,11 +313,19 @@
         "why": "Exibir ícones dos sites nas listas."
       },
       {
+        "perm": "sidePanel (Chromium)",
+        "why": "Mostra a visão do popup no painel lateral do navegador."
+      },
+      {
+        "perm": "scripting (Chromium)",
+        "why": "Desenha o alerta opcional de limite na página que você está vendo. Só é usado depois de ativar os alertas na página e permitir acesso a todos os sites. Não lê nada da página."
+      },
+      {
         "perm": "unlimitedStorage (Chromium)",
         "why": "Protege seu histórico: o navegador não vai apagá-lo para liberar espaço em disco. Nada é enviado para lugar nenhum."
       }
     ],
-    "noHost": "Nenhuma permissão de host é solicitada — a extensão não consegue acessar o conteúdo das páginas que você visita.",
+    "noHost": "Sem acesso a páginas por padrão. Se você ativar os alertas na página, o navegador pede acesso a todos os sites. O TabStyr só desenha o alerta e não lê nada da página.",
     "controlTitle": "Seu controle",
     "controlItems": [
       "Pause o rastreamento quando quiser ou adicione sites a uma lista de nunca rastrear. Os dois só param o rastreamento futuro; o tempo já registrado continua salvo até você apagar.",
@@ -344,7 +352,7 @@
     "thankYou": "Obrigado!",
     "successBody": "Sua ideia foi enviada — vai direto para o criador. Se você deixou um e-mail, talvez receba uma resposta.",
     "sendAnother": "Enviar outra",
-    "notConfigured": "O formulário de ideias ainda não está conectado. Cole o seu endpoint do Formspree em landing/src/site.ts (FORMSPREE_ENDPOINT).",
+    "notConfigured": "O formulário de ideias não está disponível agora. Tente novamente mais tarde.",
     "typeLabel": "Tipo",
     "ideaTypeAria": "Tipo de ideia",
     "ideaLabel": "Sua ideia",
@@ -359,7 +367,8 @@
       "Melhoria",
       "Relato de bug",
       "Outro"
-    ]
+    ],
+    "captchaFailed": "Não foi possível carregar a verificação antispam. Desative o bloqueador de conteúdo ou recarregue a página e tente novamente."
   },
   "categories": {
     "Work": "Trabalho",
@@ -399,7 +408,8 @@
       "parse": "Esse arquivo não é um backup válido do TabStyr.",
       "empty": "Ainda não há atividade registrada suficiente para montar uma Retrospectiva — volte depois de navegar por um tempo.",
       "wrongPass": "Senha incorreta ou arquivo corrompido.",
-      "readFailed": "Não foi possível ler esses dados."
+      "readFailed": "Não foi possível ler esses dados.",
+      "newerVersion": "Esse backup foi feito por uma versão mais recente do TabStyr. Atualize a extensão primeiro."
     },
     "slide": {
       "intro": {
@@ -516,7 +526,14 @@
     "cta": "Crie sua Retrospectiva"
   },
   "a11y": {
-    "skipToContent": "Pular para o conteúdo"
+    "skipToContent": "Pular para o conteúdo",
+    "replay": "Repetir",
+    "seek": "Barra de progresso",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "mute": "Silenciar",
+    "unmute": "Ativar som",
+    "fullscreen": "Tela cheia"
   },
   "changelogPage": {
     "eyebrow": "Changelog",

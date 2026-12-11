@@ -37,8 +37,8 @@ Files still under 80% branch coverage: `components/ui/ColorPicker.vue` (45), `co
 ## What the extension has (and does not have)
 
 - Entrypoints: `background.ts`, `popup`, `dashboard` (settings live inside the dashboard).
-- No content scripts. Tracking runs in the background from `tabs`, `windows`, `idle` and `webNavigation` events.
-- No options page, no context menus, no keyboard shortcuts (`commands`), no host permissions.
+- No content scripts. The optional budget toast is injected on demand after the user grants access. Tracking runs in the background from `tabs`, `windows`, `idle` and `webNavigation` events.
+- No options page, no context menus, no keyboard shortcuts (`commands`), no host permissions by default (all-sites access is optional).
 - Chromium build: MV3 service worker. Firefox build: MV2 with `background.scripts` and no `persistent: false`, which makes it a persistent background page, not an event page.
 - Firefox add-on ID is already fixed: `tabstyr@latreon.github.io`.
 - 11 locales, none right-to-left: en, de, es, fr, it, ja, ko, pt-BR, ru, tr, zh-CN.
@@ -57,7 +57,7 @@ All `*.test` hosts resolve to a local server (`--host-resolver-rules`), so no te
 | Page with `Content-Security-Policy: default-src 'none'` | ✅ |
 | Excluded site never tracked | ✅ |
 | Paused tracking records nothing | ✅ |
-| Content scripts | n/a (the extension has none) |
+| Content scripts | n/a (none registered; the budget toast is injected on demand) |
 
 ## Background events
 
@@ -181,7 +181,7 @@ IndexedDB stores: `sessions`, `dailyDomainStats`, `tabMeta`, `monthlyDomainStats
 | categoryBudgets | ✅ | ❌ | ❌ |
 | categoryProductivity | ✅ | ❌ | ❌ |
 | customCategories | ✅ | ❌ | ❌ |
-| categoryOverrides, categoryRules | ✅ | ❌ | ❌ |
+| categoryOverrides | ✅ | ❌ | ❌ |
 | excludedDomains | ✅ | ✅ (tracking) | ❌ |
 | trackingPaused | ✅ | ✅ | ❌ |
 | autoExportDays | ✅ | ✅ | ❌ |

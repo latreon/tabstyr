@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { buildComparison, type ComparePeriod } from '@/lib/comparison';
-import { categoryColor, categoryLabel, type CategoryId, type CategoryRule, type CustomCategory } from '@/lib/categories';
+import { categoryColor, categoryLabel, type CategoryId, type CustomCategory } from '@/lib/categories';
 import { formatDuration } from '@/lib/time';
 import type { DailyStat } from '@/lib/types';
 
@@ -10,7 +10,6 @@ const props = defineProps<{
   stats: DailyStat[];
   todayKey: string;
   overrides: Record<string, CategoryId>;
-  rules?: CategoryRule[];
   custom?: CustomCategory[];
 }>();
 
@@ -21,7 +20,7 @@ const hovered = ref<string | null>(null);
 const MODES: ComparePeriod[] = ['week', 'month'];
 
 const cmp = computed(() =>
-  buildComparison(props.stats, props.todayKey, period.value, props.overrides, props.rules ?? []),
+  buildComparison(props.stats, props.todayKey, period.value, props.overrides),
 );
 
 const title = computed(() => (period.value === 'week' ? t('comparison.weekTitle') : t('comparison.monthTitle')));
@@ -81,7 +80,7 @@ const dir = (pct: number | null) => (pct === null ? '' : pct > 0 ? 'up' : pct < 
         >
           <span class="dot" :style="{ background: categoryColor(c.category, custom) }" aria-hidden="true" />
           <span class="name">{{ categoryLabel(c.category, t) }}</span>
-          <span class="bars" role="img" :aria-label="`${categoryLabel(c.category, t)}: ${formatDuration(c.current)} / ${formatDuration(c.previous)}`">
+          <span class="bars" role="img" :aria-label="t('common.labelValue', { label: categoryLabel(c.category, t), value: `${formatDuration(c.current)} / ${formatDuration(c.previous)}` })">
             <span class="bar now" :style="{ width: `${(c.current / maxCat) * 100}%`, background: categoryColor(c.category, custom) }" />
           </span>
           <span class="time">{{ formatDuration(c.current) }}</span>
@@ -140,6 +139,7 @@ const dir = (pct: number | null) => (pct === null ? '' : pct > 0 ? 'up' : pct < 
 }
 .toggle button.active {
   background: var(--accent-grad-strong);
+  background-origin: border-box;
   color: var(--on-accent);
   border-color: transparent;
   font-weight: 700;

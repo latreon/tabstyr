@@ -1,5 +1,5 @@
 /** Strip the noisy leading `www.` for display only. The stored/real domain is
- * kept intact for navigation, category rules, and detail lookups. */
+ * kept intact for navigation, categories, and detail lookups. */
 export function displayDomain(domain: string): string {
   return domain.replace(/^www\./, '');
 }
@@ -9,11 +9,11 @@ export function displayDomain(domain: string): string {
  * other fragment. We deliberately keep ONLY `#/…` routes and drop everything
  * else — bare anchors (`#section`) and, critically, OAuth implicit-flow tokens
  * (`#access_token=…`) must never be stored. Any query inside the hash route
- * (`#/cb?token=…`) is also stripped, so secrets in the fragment can't leak.
+ * (`#/cb?token=…`, `#/cb&token=…`) is also stripped, so secrets in the fragment can't leak.
  */
 function hashRoute(hash: string): string {
   if (!hash.startsWith('#/')) return '';
-  return hash.split('?')[0]!;
+  return `#${hash.slice(1).split(/[?#&]/)[0]}`;
 }
 
 // Stand-in for a path segment that looks like a secret. ASCII and URL-unreserved

@@ -61,6 +61,8 @@ TypeScript errors: 0
 
 ### C-3 — Base64url-style secrets in ordinary path segments are persisted and exported
 
+- **Status:** partly fixed. The hash-route path now drops query and fragment parts, but opaque path segments with `-` or `_` are still stored.
+
 - **Module:** URL privacy normalization
 - **File:** `lib/domain.ts:24-60`, `lib/domain.ts:72-77`
 - **Description:** The opaque-segment detector accepts only alphanumeric characters. Real bearer/share/magic-link identifiers commonly use base64url and therefore contain `-` or `_`. Unless the preceding segment is one of the small `SECRET_PATH_WORDS` set, such a secret is retained verbatim in session URLs and tab metadata and later appears in JSON backups. The source comment explicitly acknowledges the hyphen case; underscore-bearing values fail the same pattern.

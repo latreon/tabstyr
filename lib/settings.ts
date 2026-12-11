@@ -6,7 +6,6 @@ import {
   isProductivity,
   type Category,
   type CategoryId,
-  type CategoryRule,
   type CustomCategory,
   type Productivity,
 } from './categories';
@@ -14,8 +13,6 @@ import { sanitizeExcludedDomains } from './excluded-domains';
 import type { Settings } from './types';
 
 // Guardrails so a corrupt or hostile stored value can't bloat memory or break the UI.
-const MAX_RULES = 100;
-const MAX_PATTERN_LEN = 100;
 const MAX_OVERRIDES = 5_000;
 const MAX_DOMAIN_LEN = 253;
 const MAX_CUSTOM_CATEGORIES = 20;
@@ -32,12 +29,12 @@ export const DEFAULT_SETTINGS: Settings = {
   theme: 'system',
   customCategories: [],
   categoryOverrides: {},
-  categoryRules: [],
   categoryProductivity: { ...CATEGORY_PRODUCTIVITY },
   focusTarget: 50,
   categoryBudgets: {},
   onboarded: false,
   notificationsEnabled: true,
+  pageToast: false,
   // 30 min: long enough to not nag over a quick check, short enough to catch a
   // doomscroll before it eats an hour. 0 = off.
   sessionAlertMinutes: 30,
@@ -56,7 +53,7 @@ const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 
 // User-added categories. Keep only well-formed entries: a non-empty name that
-// doesn't collide with a built-in (add-only — built-ins are reserved) nor with an
+// doesn't collide with a built-in, compared case-insensitively (add-only — built-ins are reserved) nor with an
 // earlier custom (case-insensitive), a valid hex color, and a valid productivity.
 // Cap the count so a crafted file can't bloat storage.
 function sanitizeCustomCategories(raw: unknown): CustomCategory[] {
@@ -69,7 +66,7 @@ function sanitizeCustomCategories(raw: unknown): CustomCategory[] {
     if (typeof name !== 'string' || typeof color !== 'string') continue;
     const trimmed = name.trim().slice(0, MAX_CAT_NAME_LEN);
     const key = trimmed.toLowerCase();
-    if (!trimmed || isCategory(trimmed) || seen.has(key)) continue;
+    if (!trimmed || CATEGORIES.some((builtIn) => builtIn.toLowerCase() === key) || seen.has(key)) continue;
     if (!HEX_COLOR.test(color)) continue;
     seen.add(key);
     out.push({
@@ -83,7 +80,7 @@ function sanitizeCustomCategories(raw: unknown): CustomCategory[] {
 }
 
 // A category VALUE is valid if it's a built-in or one of the (already-sanitized)
-// custom category names. Overrides/rules may point at either.
+// custom category names. Overrides may point at either.
 function makeIsValidCategory(custom: readonly CustomCategory[]): (v: unknown) => v is CategoryId {
   const names = new Set(custom.map((c) => c.name));
   return (v: unknown): v is CategoryId => typeof v === 'string' && (isCategory(v) || names.has(v));
@@ -101,26 +98,6 @@ function sanitizeOverrides(
       out[domain] = value;
       if (++count >= MAX_OVERRIDES) break; // cap so a crafted file can't bloat storage
     }
-  }
-  return out;
-}
-
-function sanitizeRules(
-  raw: unknown,
-  isValid: (v: unknown) => v is CategoryId,
-): CategoryRule[] | undefined {
-  if (!Array.isArray(raw)) return undefined;
-  const seen = new Set<string>();
-  const out: CategoryRule[] = [];
-  for (const item of raw) {
-    if (!item || typeof item !== 'object') continue;
-    const { pattern, category } = item as Record<string, unknown>;
-    if (typeof pattern !== 'string' || !isValid(category)) continue;
-    const trimmed = pattern.trim().toLowerCase().slice(0, MAX_PATTERN_LEN);
-    if (!trimmed || seen.has(trimmed)) continue; // drop blanks and duplicates
-    seen.add(trimmed);
-    out.push({ pattern: trimmed, category });
-    if (out.length >= MAX_RULES) break;
   }
   return out;
 }
@@ -166,7 +143,6 @@ function coerce(raw: unknown): Partial<Settings> {
   const customCategories = sanitizeCustomCategories(r.customCategories);
   const isValid = makeIsValidCategory(customCategories);
   const overrides = sanitizeOverrides(r.categoryOverrides, isValid);
-  const rules = sanitizeRules(r.categoryRules, isValid);
   return {
     // Rounded like every other numeric setting: both are consumed as whole units
     // (days for stale detection, integer seconds by idle.setDetectionInterval, which
@@ -177,13 +153,13 @@ function coerce(raw: unknown): Partial<Settings> {
     ...((r.theme === 'system' || r.theme === 'dark' || r.theme === 'light') && { theme: r.theme }),
     customCategories,
     ...(overrides && { categoryOverrides: overrides }),
-    ...(rules && { categoryRules: rules }),
     // Always a full, valid mapping (missing/invalid entries fall back to default).
     categoryProductivity: sanitizeProductivity(r.categoryProductivity),
     ...(isNum(r.focusTarget) && { focusTarget: clamp(Math.round(r.focusTarget), 10, 90) }),
     categoryBudgets: sanitizeBudgets(r.categoryBudgets, isValid),
     ...(typeof r.onboarded === 'boolean' && { onboarded: r.onboarded }),
     ...(typeof r.notificationsEnabled === 'boolean' && { notificationsEnabled: r.notificationsEnabled }),
+    ...(typeof r.pageToast === 'boolean' && { pageToast: r.pageToast }),
     ...(isNum(r.sessionAlertMinutes) && { sessionAlertMinutes: clamp(Math.round(r.sessionAlertMinutes), 0, MAX_SESSION_ALERT_MINUTES) }),
     ...(typeof r.language === 'string' && { language: r.language.slice(0, 20) }),
     excludedDomains: sanitizeExcludedDomains(r.excludedDomains),
@@ -209,7 +185,12 @@ export async function getSettings(): Promise<Settings> {
   return cache;
 }
 
-export async function saveSettings(patch: Partial<Settings>): Promise<Settings> {
+/**
+ * Save a change computed from the CURRENT stored settings. The callback runs inside
+ * the cross-context lock, so a list edit ("add this site") is applied to the latest
+ * value instead of overwriting another page's edit with a stale copy.
+ */
+export async function updateSettings(change: (current: Settings) => Partial<Settings>): Promise<Settings> {
   // Sanitize the MERGED result before persisting — never write a raw patch. A
   // hostile/oversized value (e.g. from an imported backup) is clamped/dropped here
   // rather than only when read back, so it can't bloat or corrupt stored settings.
@@ -218,7 +199,7 @@ export async function saveSettings(patch: Partial<Settings>): Promise<Settings> 
     // save made by another dashboard/popup immediately before this lock was granted.
     const { settings } = await browser.storage.local.get('settings');
     const current = { ...DEFAULT_SETTINGS, ...coerce(settings) };
-    const next = { ...DEFAULT_SETTINGS, ...coerce({ ...current, ...patch }) };
+    const next = { ...DEFAULT_SETTINGS, ...coerce({ ...current, ...change(current) }) };
     lastWritten = JSON.stringify(next);
     await browser.storage.local.set({ settings: next });
     cache = next;
@@ -228,6 +209,10 @@ export async function saveSettings(patch: Partial<Settings>): Promise<Settings> 
   // turning the otherwise racy read/merge/write into one serialized mutation.
   const locks = typeof navigator !== 'undefined' ? navigator.locks : undefined;
   return locks ? locks.request('tabstyr-settings', write) : write();
+}
+
+export function saveSettings(patch: Partial<Settings>): Promise<Settings> {
+  return updateSettings(() => patch);
 }
 
 /** Drop the cache so the next getSettings() re-reads from storage. Call when

@@ -2,6 +2,111 @@
 
 All notable changes to TabStyr. Generated from [GitHub Releases](https://github.com/latreon/tabstyr/releases) — the release page is the source of truth; run `npm run changelog:fetch && node scripts/generate-changelog.mjs` to refresh this file after a new release.
 
+## v2.5.0 — 2026-12-11
+
+#### TabStyr 2.5.0
+
+#### New
+
+- **Budget alerts on the page** (optional, off by default): the daily budget alert also shows as a toast on the page you are viewing, with a link to the dashboard. It asks for all-sites access when you turn it on and reads nothing from pages.
+- **Snooze** a tab from the stale list.
+- Short hints and a tooltip on the Export, Scheduled backup and Custom panels.
+
+#### Changed
+
+- **Removed custom category rules and page rules.** Saved rules are dropped without a message. Categories come from your per-site choices and the built-in lists.
+- The work log follows the day picker at the top of the dashboard.
+- The comparison uses the last 7 or 30 finished days. Today is not counted.
+- **Close all stale** shows in the stale list only. **Close duplicates** keeps the visible tab.
+- Restoring a backup now replaces your settings. Merging keeps the larger monthly total and says so.
+- The scheduled backup is labeled as not encrypted.
+- CSV import reads more date formats and skips ambiguous ones. CSV export uses `active_seconds`.
+
+#### Fixes
+
+- A failed save no longer lets the next worker start count the same time twice.
+- Budget toasts no longer repeat after you view another day.
+- Settings edits from two pages no longer overwrite each other.
+- Restore and merge reject files that are damaged or older than the kept history, and merge in one step.
+- Hash routes drop query parts so tokens are not stored.
+- Passphrases are counted by characters, and long Unicode passphrases work.
+- Spreadsheet formulas in exports are escaped.
+- Site and landing page fixes: safer markdown links, social tags per blog post, language menu keyboard use, Wrapped file errors.
+
+#### Other
+
+- Linux visual baselines and a pinned Playwright container for the e2e job.
+- GitHub Actions are pinned to commit hashes. The landing deploy runs on main only.
+- Added `vite` and `netlify-cli` to the dev dependencies.
+
+## v2.4.0 — 2026-12-06
+
+#### TabStyr 2.4.0
+
+#### New
+
+- **Page rules**: categorize part of a site, for example one path on a site, separately from the rest of it.
+- **AI category** for assistant sites.
+- **Close duplicate tabs** from the open tabs list.
+- **Side panel**: the popup view now also opens in the side panel and the Firefox sidebar.
+- **Privacy page** explains how time is counted and lists permissions straight from the manifest.
+
+#### Fixes
+
+- Tracking stops counting the focused page once its site is excluded.
+- CSV import skips rows with impossible dates.
+- Page rules skip background audio when splitting a site.
+- A new visit starts after a heartbeat gap, so session alerts stay accurate.
+- Top pages row spacing in categories.
+
+#### Other
+
+- README lists rules, custom categories, budgets, session alert and merge.
+- Dev dependency update: cross-spawn 7.1.2.
+
+## v2.3.0 — 2026-12-02
+
+### TabStyr 2.3.0
+
+This release adds a light/dark theme toggle, shows stats for the day you pick, protects your history, and fixes bugs found by new unit and end-to-end tests.
+
+#### Dashboard
+
+- The hero stats now follow the **selected day**, not only today.
+- The theme toggle offers **Light** and **Dark** only.
+- Button labels and arrow icons are centered, and filled controls use a dark gradient without a glow.
+- Excluded sites in Settings show as pills.
+
+#### Your data
+
+- On Chromium browsers, TabStyr now asks for `unlimitedStorage`, so the browser does not delete your history when the disk runs low. It shows no install warning.
+- A **Replace** restore first downloads a backup of your current history, so it can be recovered.
+- Saved tracker state is checked more strictly, restore skips duplicate entries, and the permission list in Settings is complete.
+- Pages opened from `blob:` addresses are tracked under the site that created them.
+
+#### Fixes
+
+- Typing in number steppers works as expected.
+- The popup uses the right plural for open tabs.
+- Several accessibility issues are fixed.
+
+#### Website
+
+- The idea and newsletter forms send JSON to Formspree, so submissions arrive.
+- The page says that newsletter emails go through Formspree.
+- Long site names on the Wrapped card break only at dots.
+- Support links work again in CI deploys, and the feedback cards are balanced.
+
+#### Verification
+
+- 916 unit tests across 72 test files.
+- TypeScript and ESLint checks pass.
+- Chromium and Firefox production builds pass.
+- New Chromium end-to-end tests cover install, tracking, settings, backup, languages, accessibility and visuals.
+- Landing site: 67 tests pass and the prerendered build passes.
+
+**Full changelog:** https://github.com/latreon/tabstyr/compare/v2.2.0...v2.3.0
+
 ## v2.2.0 — 2026-10-07
 
 ### TabStyr 2.2.0

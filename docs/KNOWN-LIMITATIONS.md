@@ -38,6 +38,10 @@ so they aren't mistaken for defects during review or QA.
   tracking. Time already recorded for a site stays until it ages out (90 days for
   sessions and daily totals, 60 months for monthly totals) or you use
   **Wipe all data**. There is no per-site delete.
+- **The page budget alert is best effort.** It shows once a day, only on the tab you are
+  looking at, and not on pages the browser protects (store pages, the PDF viewer, internal
+  pages). The system notification still fires there. Revoking the all-sites access in the
+  browser turns it off without changing the setting.
 
 ## Tab manager
 
@@ -60,6 +64,24 @@ so they aren't mistaken for defects during review or QA.
   profile sync, which the extension can neither read nor target, so it can't know
   or restore which device/sync session a tab belonged to.
 
+## Data
+
+- **The focus streak stops at 90 days.** Daily rows are pruned after 90 days (the
+  older time lives only in the monthly archive), so the streak is counted over that
+  window and cannot be longer.
+
+## Testing
+
+- **The e2e suite does not cover the worker lifecycle.** The Playwright tests keep
+  the background worker alive, so worker eviction and wake-up, browser restart,
+  system sleep and the storage-write failure path are covered only by the unit tests
+  with fake timers and a fake browser. Those paths have not been run in a real
+  browser by the suite.
+
+- **Visual baselines are per platform.** macOS and Linux each have their own. The Linux
+  ones were made in the same Playwright container the CI e2e job runs in. Regenerate
+  them there after a UI change.
+
 ## Performance
 
 - **Domain-detail modal recomputes on open.** Opening a site's detail view filters
@@ -74,3 +96,6 @@ so they aren't mistaken for defects during review or QA.
   `m` / `h` / `d` suffixes (`"3h 12m"`). These are treated as quasi-universal
   symbols and kept un-translated so the pure time utility (also used by
   background notifications) needs no i18n dependency.
+- **Traditional Chinese uses the Simplified catalog.** Browsers set to `zh-TW` or
+  `zh-HK` resolve to `zh-CN`, because no Traditional catalog exists. Users can still
+  pick another language in Settings.

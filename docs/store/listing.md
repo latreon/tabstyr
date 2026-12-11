@@ -30,13 +30,14 @@ WHAT YOU GET
 • Trends — day, week, and month views.
 • Activity heatmap — see which hours of which days you browse most.
 • Time by category — Work, Dev, Finance, Social, Media, News, Shopping. Hundreds
-  of sites recognized worldwide; re-classify any site or add your own rules.
+  of sites recognized worldwide; re-classify any site.
 • Focus — your own split of productive vs distracting time. You choose which
   categories count and set the target; a streak shows for today.
 • Top sites & per-tab table — with a detail view for any site.
-• "What did I work on?" — pick a day and copy a tidy list of sites, perfect for
+• "What did I work on?" — follows the day you picked and lets you copy a tidy list of sites, perfect for
   standups and invoices, or export it as CSV or a PNG report card.
 • Pause tracking with one click, and keep chosen sites off the record entirely.
+• Daily budgets — set a limit per category. An optional alert can also appear on the page you are viewing, with a link to the dashboard (off by default; needs all-sites access, nothing is read from pages).
 • Stale-tab nudges — a badge count and an optional once-a-day reminder for tabs
   you've forgotten.
 • Tab manager — click the Open-tabs or Stale-tabs tile for a tidy, alphabetical
@@ -48,8 +49,8 @@ PRIVACY FIRST — 0 BYTES OF BROWSING DATA LEAVE YOUR DEVICE
 • 100% local. Stored in your browser (IndexedDB). Detailed history is kept for
   90 days; monthly per-site totals for up to 60 months.
 • No servers, no accounts, no analytics, no ads. The extension makes no automated
-  network requests — the only outbound link is the optional "Buy me a coffee"
-  button, which opens a Polar checkout page in a new tab when you choose to click it.
+  network requests. Links (the optional "Buy me a coffee" button, the website, the
+  review page, sites from your history) open in a new tab only when you click them.
 • Doesn't read page content — only the tab info the browser already provides.
 • Your data is portable without a cloud: passphrase-encrypted backup (AES-256-GCM),
   restore on any device, or wipe everything in one click.
@@ -91,7 +92,10 @@ entirely on your own device, to help you understand and manage your browsing.
 - webNavigation: Detect in-page (single-page-app) route changes on the active tab
   so browsing time is attributed to the page actually viewed. Only the focused
   tab's top-frame URL is read; no page content is accessed.
+- downloads: Save the optional scheduled backup file to the downloads folder (off by default). Nothing is uploaded.
 - favicon: Display website icons in lists (Chromium only).
+- sidePanel: Show the popup view in the browser's side panel (Chromium only).
+- scripting (Chromium) with optional all-sites access: Draw the optional daily budget alert on the page the user is viewing. Off by default. The user grants access in Settings and can revoke it. Nothing is read from pages.
 - unlimitedStorage: Keep the user's locally stored history from being evicted by the browser when disk space runs low. All data stays on the device; nothing is uploaded.
 
 ## Screenshots & promo images

@@ -84,7 +84,7 @@ async function main() {
     await new Promise((res) =>
       chrome.storage.local.set({ settings: {
         staleDays: 3, idleSeconds: 180, audioEnabled: true, theme: 'dark',
-        categoryOverrides: {}, categoryRules: [], onboarded: true, language: 'auto',
+        categoryOverrides: {}, onboarded: true, language: 'auto',
       } }, () => res()));
     const sites = [
       { d: 'github.com', s: 5400, h: 10 }, { d: 'mail.google.com', s: 2700, h: 9 },
@@ -186,8 +186,8 @@ async function main() {
   // Daily work log — "What did I work on?": show the per-day list + export controls.
   await scrollToSel('.worklog-tile', 750);
   await sleep(500);
-  await moveTo('.worklog-tile .copy', 2, 650); await sleep(850);      // hover Image export
-  await moveTo('.worklog-tile .copy', 0, 450); await sleep(850);      // hover Copy
+  await moveTo('.worklog-tile .wl-controls > .btn', 2, 650); await sleep(850);      // hover Image export
+  await moveTo('.worklog-tile .wl-controls > .btn', 0, 450); await sleep(850);      // hover Copy
 
   // Focus categories — open a productivity selector to show reclassification.
   await scrollToSel('.focus-cats-tile', 750);

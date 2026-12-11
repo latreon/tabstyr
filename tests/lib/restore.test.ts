@@ -1,3 +1,4 @@
+import { monthKeyBefore } from '@/lib/monthly';
 import 'fake-indexeddb/auto';
 import { IDBFactory } from 'fake-indexeddb';
 import { beforeEach, describe, expect, test } from 'vitest';
@@ -5,7 +6,7 @@ import { resetDBConnection } from '@/lib/db/db';
 import * as repo from '@/lib/db/repo';
 import { parseBackup, restoreBackup, MAX_BACKUP_BYTES } from '@/lib/restore';
 import { toJsonBackup } from '@/lib/export';
-import { DEFAULT_SETTINGS } from '@/lib/settings';
+import { DEFAULT_SETTINGS, getSettings, saveSettings } from '@/lib/settings';
 import type { Session } from '@/lib/types';
 
 beforeEach(() => {
@@ -125,9 +126,9 @@ describe('parseBackup', () => {
   });
 
   test('validates exportedAt — bogus date strings are dropped', () => {
-    expect(parseBackup(JSON.stringify({ app: 'tabstyr', exportedAt: 'not-a-date' })).exportedAt).toBeUndefined();
+    expect(parseBackup(JSON.stringify({ app: 'tabstyr', dailyStats: [], exportedAt: 'not-a-date' })).exportedAt).toBeUndefined();
     const iso = '2026-06-16T00:00:00.000Z';
-    expect(parseBackup(JSON.stringify({ app: 'tabstyr', exportedAt: iso })).exportedAt).toBe(iso);
+    expect(parseBackup(JSON.stringify({ app: 'tabstyr', dailyStats: [], exportedAt: iso })).exportedAt).toBe(iso);
   });
 
   test('drops records with impossible / out-of-range values', () => {
@@ -172,14 +173,14 @@ describe('parseBackup', () => {
   });
 
   test('does not pollute Object.prototype via __proto__ in the backup JSON', () => {
-    parseBackup('{"app":"tabstyr","__proto__":{"polluted":true}}');
+    parseBackup('{"app":"tabstyr","dailyStats":[],"__proto__":{"polluted":true}}');
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();
   });
 
   test('rejects a settings object with an absurd key count', () => {
     const settings: Record<string, number> = {};
     for (let i = 0; i < 1001; i++) settings[`k${i}`] = i;
-    expect(parseBackup(JSON.stringify({ app: 'tabstyr', settings })).settings).toBeUndefined();
+    expect(parseBackup(JSON.stringify({ app: 'tabstyr', dailyStats: [], settings })).settings).toBeUndefined();
   });
 
   test('rejects a backup from a newer schema version', () => {
@@ -189,9 +190,30 @@ describe('parseBackup', () => {
   });
 
   test('accepts current and legacy (missing / older) schema versions', () => {
-    expect(() => parseBackup(JSON.stringify({ app: 'tabstyr', schemaVersion: 2 }))).not.toThrow();
-    expect(() => parseBackup(JSON.stringify({ app: 'tabstyr', schemaVersion: 1 }))).not.toThrow();
-    expect(() => parseBackup(JSON.stringify({ app: 'tabstyr' }))).not.toThrow(); // pre-versioning file
+    expect(() => parseBackup(JSON.stringify({ app: 'tabstyr', dailyStats: [], schemaVersion: 2 }))).not.toThrow();
+    expect(() => parseBackup(JSON.stringify({ app: 'tabstyr', dailyStats: [], schemaVersion: 1 }))).not.toThrow();
+    expect(() => parseBackup(JSON.stringify({ app: 'tabstyr', dailyStats: [] }))).not.toThrow(); // pre-versioning file
+  });
+
+  test('rejects a file with no record lists or a string schema version', () => {
+    expect(() => parseBackup(JSON.stringify({ app: 'tabstyr' }))).toThrow(/not a tabstyr backup/i);
+    expect(() => parseBackup(JSON.stringify({ app: 'tabstyr', dailyStats: [], schemaVersion: '999' }))).toThrow();
+  });
+
+  test('keeps only known fields and archive months inside the window', () => {
+    const month = monthKeyBefore(Date.now(), 0);
+    const text = JSON.stringify({
+      app: 'tabstyr',
+      dailyStats: [{ date: '2026-06-16', domain: 'a.com', seconds: 10, audioSeconds: 0, extra: 1 }],
+      monthlyStats: [
+        { month, domain: 'a.com', seconds: 10, audioSeconds: 0 },
+        { month: '1999-01', domain: 'a.com', seconds: 10, audioSeconds: 0 },
+        { month: '2999-01', domain: 'a.com', seconds: 10, audioSeconds: 0 },
+      ],
+    });
+    const parsed = parseBackup(text);
+    expect(parsed.dailyStats[0]).toEqual({ date: '2026-06-16', domain: 'a.com', seconds: 10, audioSeconds: 0 });
+    expect(parsed.monthlyStats.map((m) => m.month)).toEqual([month]);
   });
 
   test('round-trips a freshly written backup through the version guard', () => {
@@ -245,6 +267,19 @@ describe('backup files end to end', () => {
     expect(strip(await repo.getAllSessions())).toEqual(strip(before.sessions));
     expect(await repo.getAllDailyStats()).toEqual(before.dailyStats);
     expect(await repo.getAllTabMeta()).toEqual(before.tabMeta);
+  });
+
+  test('settings are replaced, not merged, and onboarding state stays', async () => {
+    await saveSettings({ staleDays: 20, focusTarget: 80, onboarded: true });
+    const file = JSON.stringify({ app: 'tabstyr', schemaVersion: 3, dailyStats: [], settings: { staleDays: 7, onboarded: false, categoryRules: [{ pattern: 'x', category: 'Work' }] } });
+
+    await restoreBackup(parseBackup(file));
+
+    const settings = await getSettings();
+    expect(settings.staleDays).toBe(7);
+    expect(settings.focusTarget).toBe(DEFAULT_SETTINGS.focusTarget);
+    expect(settings.onboarded).toBe(true);
+    expect(settings).not.toHaveProperty('categoryRules');
   });
 
   test('a v1 file (no monthly archive, sessions without a tab key) restores', async () => {

@@ -215,35 +215,6 @@ describe('settings', () => {
     expect((await getSettings()).categoryOverrides).toEqual({ 'x.com': 'Dev' });
   });
 
-  test('category rules round-trip, normalise, and drop invalid/duplicate/blank entries', async () => {
-    await fakeBrowser.storage.local.set({
-      settings: {
-        categoryRules: [
-          { pattern: '  YANDEX ', category: 'Work' }, // trimmed + lowercased
-          { pattern: 'yandex', category: 'Social' }, //  duplicate of the above → dropped
-          { pattern: '', category: 'Dev' }, //            blank → dropped
-          { pattern: 'bilibili', category: 'Nonsense' }, // bad category → dropped
-          { pattern: 'taobao', category: 'Shopping' },
-        ],
-      },
-    });
-    expect((await getSettings()).categoryRules).toEqual([
-      { pattern: 'yandex', category: 'Work' },
-      { pattern: 'taobao', category: 'Shopping' },
-    ]);
-  });
-
-  test('non-array categoryRules is ignored (falls back to default [])', async () => {
-    await fakeBrowser.storage.local.set({ settings: { categoryRules: 'nope' } });
-    expect((await getSettings()).categoryRules).toEqual([]);
-  });
-
-  test('caps the number of stored rules', async () => {
-    const many = Array.from({ length: 250 }, (_, i) => ({ pattern: `p${i}`, category: 'Work' as const }));
-    await fakeBrowser.storage.local.set({ settings: { categoryRules: many } });
-    expect((await getSettings()).categoryRules.length).toBe(100);
-  });
-
   test('onboarded flag round-trips', async () => {
     expect((await getSettings()).onboarded).toBe(false);
     await saveSettings({ onboarded: true });
@@ -368,28 +339,24 @@ describe('settings', () => {
       expect((await getSettings()).customCategories).toHaveLength(1);
     });
 
-    test('an override or rule pointing at a valid custom name is kept', async () => {
+    test('an override pointing at a valid custom name is kept', async () => {
       await saveSettings({
         customCategories: [CAT],
         categoryOverrides: { 'coursera.org': 'Learning' },
-        categoryRules: [{ pattern: 'udemy', category: 'Learning' }],
       });
       const s = await getSettings();
       expect(s.categoryOverrides['coursera.org']).toBe('Learning');
-      expect(s.categoryRules).toEqual([{ pattern: 'udemy', category: 'Learning' }]);
     });
 
-    test('removing a custom category drops overrides/rules that referenced it', async () => {
+    test('removing a custom category drops overrides that referenced it', async () => {
       await saveSettings({
         customCategories: [CAT],
         categoryOverrides: { 'coursera.org': 'Learning' },
-        categoryRules: [{ pattern: 'udemy', category: 'Learning' }],
       });
       // Save the list without the custom category — its references are now invalid.
       await saveSettings({ customCategories: [] });
       const s = await getSettings();
       expect(s.categoryOverrides).toEqual({});
-      expect(s.categoryRules).toEqual([]);
     });
   });
 

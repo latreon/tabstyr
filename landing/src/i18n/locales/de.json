@@ -93,7 +93,7 @@
     "steps": [
       {
         "title": "Zum Browser hinzufügen",
-        "body": "Ein Klick im Chrome Web Store oder bei Firefox Add-ons. Keine Anmeldung. Jede Berechtigung wird in der Datenschutzerklärung erklärt, und keine davon kann Seiteninhalte lesen."
+        "body": "Ein Klick im Chrome Web Store oder bei Firefox Add-ons. Keine Anmeldung. Jede Berechtigung wird in der Datenschutzerklärung erklärt, und keine davon liest Seiteninhalte."
       },
       {
         "title": "Wie gewohnt browsen",
@@ -158,7 +158,7 @@
       },
       {
         "k": "Keine Tracker",
-        "v": "Kein Tracking, keine Werbung, keine Skripte von Drittanbietern."
+        "v": "Kein Tracking, keine Werbung, keine Skripte von Drittanbietern in der Erweiterung."
       },
       {
         "k": "Kein Mitlesen von Seiten",
@@ -313,11 +313,19 @@
         "why": "Seitensymbole in Listen anzeigen."
       },
       {
+        "perm": "sidePanel (Chromium)",
+        "why": "Zeigt die Popup-Ansicht im Seitenbereich des Browsers."
+      },
+      {
+        "perm": "scripting (Chromium)",
+        "why": "Zeichnet den optionalen Budget-Hinweis auf der aktuellen Seite. Nur nach Aktivierung der Seiten-Hinweise und Freigabe des Zugriffs auf alle Seiten. Es liest nichts von der Seite."
+      },
+      {
         "perm": "unlimitedStorage (Chromium)",
         "why": "Schützt deinen Verlauf: Der Browser löscht ihn nicht, um Speicherplatz freizugeben. Nichts wird irgendwohin gesendet."
       }
     ],
-    "noHost": "Es werden keine Host-Berechtigungen angefordert — die Erweiterung kann nicht auf die Inhalte der Seiten zugreifen, die du besuchst.",
+    "noHost": "Standardmäßig kein Seitenzugriff. Wenn du Seiten-Hinweise aktivierst, fragt der Browser nach Zugriff auf alle Seiten. TabStyr zeichnet dort nur den Hinweis und liest nichts von der Seite.",
     "controlTitle": "Deine Kontrolle",
     "controlItems": [
       "Pausiere das Tracking jederzeit oder setze Websites auf eine Nie-erfassen-Liste. Beides stoppt nur künftiges Tracking; bereits erfasste Zeit bleibt, bis du sie löschst.",
@@ -344,7 +352,7 @@
     "thankYou": "Danke!",
     "successBody": "Deine Idee ist angekommen — sie geht direkt an den Entwickler. Wenn du eine E-Mail hinterlassen hast, hörst du vielleicht zurück.",
     "sendAnother": "Noch eine senden",
-    "notConfigured": "Das Ideen-Formular ist noch nicht verbunden. Füge deinen Formspree-Endpunkt in landing/src/site.ts ein (FORMSPREE_ENDPOINT).",
+    "notConfigured": "Das Ideen-Formular ist gerade nicht verfügbar. Bitte versuche es später noch einmal.",
     "typeLabel": "Typ",
     "ideaTypeAria": "Art der Idee",
     "ideaLabel": "Deine Idee",
@@ -359,7 +367,8 @@
       "Verbesserung",
       "Fehlerbericht",
       "Sonstiges"
-    ]
+    ],
+    "captchaFailed": "Die Spam-Prüfung konnte nicht geladen werden. Deaktiviere deinen Inhaltsblocker oder lade die Seite neu und versuche es erneut."
   },
   "categories": {
     "Work": "Arbeit",
@@ -399,7 +408,8 @@
       "parse": "Diese Datei ist kein gültiges TabStyr-Backup.",
       "empty": "Noch nicht genug erfasste Aktivität für ein Wrapped — komm wieder, wenn du eine Weile gebrowst hast.",
       "wrongPass": "Falsche Passphrase oder beschädigte Datei.",
-      "readFailed": "Diese Daten konnten nicht gelesen werden."
+      "readFailed": "Diese Daten konnten nicht gelesen werden.",
+      "newerVersion": "Dieses Backup stammt von einer neueren TabStyr-Version. Aktualisiere zuerst die Erweiterung."
     },
     "slide": {
       "intro": {
@@ -516,7 +526,14 @@
     "cta": "Erstelle dein Wrapped"
   },
   "a11y": {
-    "skipToContent": "Zum Inhalt springen"
+    "skipToContent": "Zum Inhalt springen",
+    "replay": "Wiederholen",
+    "seek": "Zeitleiste",
+    "play": "Abspielen",
+    "pause": "Pause",
+    "mute": "Stummschalten",
+    "unmute": "Ton einschalten",
+    "fullscreen": "Vollbild"
   },
   "changelogPage": {
     "eyebrow": "Änderungsprotokoll",

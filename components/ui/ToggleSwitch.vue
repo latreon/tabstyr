@@ -32,6 +32,7 @@ const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>();
 }
 .toggle.on {
   background: var(--accent-grad-strong);
+  background-origin: border-box;
   border-color: transparent;
 }
 .toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

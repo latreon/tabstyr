@@ -30,6 +30,8 @@ onMounted(() => {
   document.querySelector('meta[name="description"]')?.setAttribute('content', post.value.excerpt);
   document.querySelector('meta[property="og:title"]')?.setAttribute('content', post.value.title);
   document.querySelector('meta[property="og:description"]')?.setAttribute('content', post.value.excerpt);
+  document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', post.value.title);
+  document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', post.value.excerpt);
 });
 </script>
 
@@ -71,7 +73,7 @@ onMounted(() => {
 .orb {
   position: fixed; top: -160px; left: 50%; transform: translateX(-50%);
   width: 640px; height: 420px; pointer-events: none; z-index: 0;
-  background: radial-gradient(ellipse, rgba(124, 92, 240, 0.22), transparent 70%);
+  background: radial-gradient(ellipse, rgba(99, 102, 241, 0.22), transparent 70%);
   filter: blur(130px);
 }
 .bar {

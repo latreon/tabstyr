@@ -3,10 +3,10 @@ import { browser } from 'wxt/browser';
 import * as repo from '@/lib/db/repo';
 import { displayDomain, domainOf, isWebDomain } from '@/lib/domain';
 import { findStale } from '@/lib/tracker/stale';
-import { broadcastSettingsChanged, getSettings, saveSettings } from '@/lib/settings';
+import { broadcastSettingsChanged, getSettings, updateSettings } from '@/lib/settings';
 import { addDays, dateKey } from '@/lib/time';
 import { buildHourlyHeatmap, type HeatmapData } from '@/lib/heatmap';
-import { groupByCategory, splitByPageRules, CATEGORY_PRODUCTIVITY, type Category, type CategoryId, type CategoryRule, type CustomCategory, type Productivity } from '@/lib/categories';
+import { groupByCategory, CATEGORY_PRODUCTIVITY, type Category, type CategoryId, type CustomCategory, type Productivity } from '@/lib/categories';
 import { activeSeconds } from '@/lib/metrics';
 import { summarizeProductivity } from '@/lib/productivity';
 import { buildComparison } from '@/lib/comparison';
@@ -39,6 +39,7 @@ export interface TabListItem {
   domain: string;
   lastActiveAt: number; // 0 when the tab was never focused (no meta yet)
   windowId?: number; // which browser window it lives in, for restoring on undo
+  isActive?: boolean; // the visible tab of its window
 }
 
 export function useStats() {
@@ -64,6 +65,8 @@ export function useStats() {
   const recentSessions = shallowRef<Session[]>([]); // last 90 days, for per-domain detail
   const loading = ref(true);
   const loadError = ref(false);
+  // A background refresh failed while older data is still shown.
+  const refreshFailed = ref(false);
   // Set by the background worker when a write hit the storage quota. Surfaced as a
   // dashboard banner so a full disk isn't a silent data-loss failure.
   const storageWarning = ref(false);
@@ -135,7 +138,6 @@ export function useStats() {
   });
 
   const overrides = computed(() => settings.value?.categoryOverrides ?? {});
-  const categoryRules = computed<CategoryRule[]>(() => settings.value?.categoryRules ?? []);
   const customCategories = computed<CustomCategory[]>(() => settings.value?.customCategories ?? []);
   const categoryProductivity = computed<Record<Category, Productivity>>(
     () => settings.value?.categoryProductivity ?? CATEGORY_PRODUCTIVITY,
@@ -148,17 +150,15 @@ export function useStats() {
   // Show the first-run intro only once settings have loaded and it isn't dismissed.
   const showOnboarding = computed(() => !!settings.value && !settings.value.onboarded);
 
-  // The selected day's time grouped into categories (Work/Dev/Social/…), respecting overrides + user rules.
-  // Active stats with page-rule time moved into its own rows. Feeds category and focus math only.
-  const categoryStats = computed(() => splitByPageRules(activeStats.value, recentSessions.value, categoryRules.value));
+  // The selected day's time grouped into categories (Work/Dev/Social/…), respecting overrides.
 
   const dayByCategory = computed(() =>
-    groupByCategory(categoryStats.value.filter((stat) => stat.date === selectedDay.value && stat.seconds > 0), overrides.value, categoryRules.value),
+    groupByCategory(activeStats.value.filter((stat) => stat.date === selectedDay.value && stat.seconds > 0), overrides.value),
   );
 
   // Focus %, productive/distracting split, and the current focus streak.
   const productivity = computed(() =>
-    summarizeProductivity(categoryStats.value, todayKey.value, overrides.value, categoryRules.value, focusTarget.value, categoryProductivity.value, customCategories.value),
+    summarizeProductivity(activeStats.value, todayKey.value, overrides.value, focusTarget.value, categoryProductivity.value, customCategories.value),
   );
 
   // Short "insight" lines derived from data already computed above (heatmap, a
@@ -168,7 +168,7 @@ export function useStats() {
     const judged = p.productiveSeconds + p.distractingSeconds;
     return buildInsights({
       heatmap: heatmap.value,
-      week: buildComparison(categoryStats.value, todayKey.value, 'week', overrides.value, categoryRules.value),
+      week: buildComparison(activeStats.value, todayKey.value, 'week', overrides.value),
       streakDays: p.streakDays,
       todayFocusPct: judged > 0 ? p.todayFocusPct : null,
       focusTarget: p.focusTarget,
@@ -176,7 +176,7 @@ export function useStats() {
   });
 
   const dayProductivity = computed(() =>
-    summarizeProductivity(categoryStats.value, selectedDay.value, overrides.value, categoryRules.value, focusTarget.value, categoryProductivity.value, customCategories.value),
+    summarizeProductivity(activeStats.value, selectedDay.value, overrides.value, focusTarget.value, categoryProductivity.value, customCategories.value),
   );
 
   // "Open tabs by time" — one row per DOMAIN that has an open tab, showing that
@@ -232,49 +232,40 @@ export function useStats() {
   // the worker caches settings in module scope. On Firefox the background page is
   // PERSISTENT, so without this broadcast a domain the user just reclassified as
   // productive kept firing "distracting" nudges for the rest of the browser session.
-  async function save(patch: Partial<Settings>): Promise<void> {
-    settings.value = await saveSettings(patch);
+  // Each mutator passes a change built from the CURRENT stored settings, so editing
+  // one category never overwrites another page's edit with a stale copy.
+  async function save(change: (current: Settings) => Partial<Settings>): Promise<void> {
+    settings.value = await updateSettings(change);
     await broadcastSettingsChanged();
   }
 
   async function setCategoryOverride(domain: string, category: CategoryId): Promise<void> {
-    await save({ categoryOverrides: { ...overrides.value, [domain]: category } });
+    await save((current) => ({ categoryOverrides: { ...current.categoryOverrides, [domain]: category } }));
   }
 
   async function setCategoryProductivity(category: Category, value: Productivity): Promise<void> {
-    await save({ categoryProductivity: { ...categoryProductivity.value, [category]: value } });
+    await save((current) => ({ categoryProductivity: { ...current.categoryProductivity, [category]: value } }));
   }
 
   // Reclassify a custom category's productivity. Custom categories carry their own
   // productivity (unlike built-ins, which read the shared mapping), so this rewrites
   // the matching entry in the customCategories array.
   async function setCustomProductivity(name: CategoryId, value: Productivity): Promise<void> {
-    const next = customCategories.value.map((c) => (c.name === name ? { ...c, productivity: value } : c));
-    await save({ customCategories: next });
+    await save((current) => ({ customCategories: current.customCategories.map((c) => (c.name === name ? { ...c, productivity: value } : c)) }));
   }
 
   /** Set/clear a category's daily budget in minutes. null/0 removes it. */
   async function setCategoryBudget(category: CategoryId, minutes: number | null): Promise<void> {
-    const next = { ...categoryBudgets.value };
-    if (minutes && minutes > 0) next[category] = minutes;
-    else delete next[category];
-    await save({ categoryBudgets: next });
-  }
-
-  async function addCategoryRule(pattern: string, category: CategoryId): Promise<void> {
-    const clean = pattern.trim().toLowerCase();
-    if (!clean) return;
-    // Replace any existing rule with the same pattern, then append the new one.
-    const next = [...categoryRules.value.filter((r) => r.pattern !== clean), { pattern: clean, category }];
-    await save({ categoryRules: next });
-  }
-
-  async function removeCategoryRule(pattern: string): Promise<void> {
-    await save({ categoryRules: categoryRules.value.filter((r) => r.pattern !== pattern) });
+    await save((current) => {
+      const next = { ...current.categoryBudgets };
+      if (minutes && minutes > 0) next[category] = minutes;
+      else delete next[category];
+      return { categoryBudgets: next };
+    });
   }
 
   async function dismissOnboarding(): Promise<void> {
-    await save({ onboarded: true });
+    await save(() => ({ onboarded: true }));
   }
 
   // Monotonic token so overlapping load() calls (mount + post-mutation refreshes)
@@ -285,7 +276,9 @@ export function useStats() {
   // `silent` refreshes data in place without flipping `loading` — used after
   // settings changes so the dashboard never unmounts (which would jump scroll
   // back to the top). The first load always shows the loading state.
-  async function load(opts: { silent?: boolean } = {}): Promise<void> {
+  // `poll` is the timed background refresh: it re-reads only the heatmap window of
+  // sessions and keeps the older ones already loaded, instead of rescanning all 90 days.
+  async function load(opts: { silent?: boolean; poll?: boolean } = {}): Promise<void> {
     const token = ++loadToken;
     if (!opts.silent) loading.value = true;
     loadError.value = false;
@@ -327,7 +320,7 @@ export function useStats() {
       // once). Tabs merely open in the background are never listed.
       const liveMetas = metas.filter((m) => liveIds.has(m.tabId));
       openMetas.value = liveMetas;
-      staleTabs.value = findStale(liveMetas, Date.now(), loadedSettings.staleDays);
+      staleTabs.value = findStale(liveMetas, Date.now(), loadedSettings.staleDays, loadedSettings.excludedDomains);
 
       // Flat list of ALL open tabs (background ones included), enriched with the
       // last-active time from any meta — newest first.
@@ -349,6 +342,7 @@ export function useStats() {
             domain,
             lastActiveAt: meta?.lastActiveAt ?? 0,
             windowId: tx.windowId,
+            isActive: tx.active,
           };
         })
         .sort((a, b) => b.lastActiveAt - a.lastActiveAt);
@@ -356,23 +350,20 @@ export function useStats() {
       stage1Ok = false;
       if (token === loadToken) {
         console.error('[dashboard] load failed', e);
-        loadError.value = true;
+        // A quiet refresh keeps what is already on screen instead of replacing it.
+        if (opts.silent && settings.value) refreshFailed.value = true;
+        else loadError.value = true;
       }
     } finally {
       if (token === loadToken) loading.value = false;
     }
     if (!stage1Ok) return;
+    if (token === loadToken) refreshFailed.value = false;
 
     // Stage 2 — the heavy 90-day session scan + synchronous heatmap build. Kept off
     // the first-paint critical path: the heatmap ref is seeded with a zero grid, so
     // it fills in a beat after the headline renders instead of blocking it.
     try {
-      const loadedSessions = await repo.getSessionsSince(Date.now() - RETENTION_MS);
-      if (token !== loadToken) return;
-      // FOREGROUND web sessions only (no background audio, no internal pages) to
-      // match the active-time metric everywhere else.
-      const foreground = loadedSessions.filter((sx) => !sx.audio && isWebDomain(sx.domain));
-      recentSessions.value = foreground;
       // Heatmap covers a ROLLING last-7-days window ending right now: from midnight
       // of (today − 6 days) to the present moment. That's 7 distinct weekdays, so
       // each maps to exactly one grid row — no piling every past Friday into "Friday"
@@ -383,6 +374,17 @@ export function useStats() {
       windowStart.setHours(0, 0, 0, 0);
       windowStart.setDate(windowStart.getDate() - (HEATMAP_DAYS - 1));
       const startMs = windowStart.getTime();
+      const retentionStart = Date.now() - RETENTION_MS;
+      const isIncremental = !!opts.poll && recentSessions.value.length > 0;
+      const loadedSessions = await repo.getSessionsSince(isIncremental ? startMs : retentionStart);
+      if (token !== loadToken) return;
+      // FOREGROUND web sessions only (no background audio, no internal pages) to
+      // match the active-time metric everywhere else.
+      const fresh = loadedSessions.filter((sx) => !sx.audio && isWebDomain(sx.domain));
+      const foreground = isIncremental
+        ? [...recentSessions.value.filter((sx) => sx.start >= retentionStart && sx.start < startMs), ...fresh]
+        : fresh;
+      recentSessions.value = foreground;
       const windowed = foreground
         .filter((sx) => sx.end > startMs)
         .map((sx) => (sx.start < startMs ? { ...sx, start: startMs } : sx));
@@ -415,11 +417,11 @@ export function useStats() {
   }
 
   return {
-    stats, activeStats, categoryStats, tabRows, staleTabs, staleTabItems, openTabsList, openTabCount, settings, heatmap, recentSessions,
-    loading, loadError, storageWarning, todayKey, selectedDay, firstDay,
+    stats, activeStats, tabRows, staleTabs, staleTabItems, openTabsList, openTabCount, settings, heatmap, recentSessions,
+    loading, loadError, refreshFailed, storageWarning, todayKey, selectedDay, firstDay,
     todaySeconds, todayAudioSeconds, weeklyAvgSeconds, weeklyActiveDays,
     selectedDaySeconds, selectedDayAudioSeconds, selectedDayWeeklyAvgSeconds, selectedDayWeeklyActiveDays,
-    dayByDomain, dayByCategory, productivity, dayProductivity, insights, overrides, categoryRules, customCategories, categoryProductivity, focusTarget, categoryBudgets, excludedDomains, showOnboarding,
-    load, closeTab, closeTabs, snoozeTab, setCategoryOverride, setCategoryProductivity, setCustomProductivity, setCategoryBudget, addCategoryRule, removeCategoryRule, dismissOnboarding,
+    dayByDomain, dayByCategory, productivity, dayProductivity, insights, overrides, customCategories, categoryProductivity, focusTarget, categoryBudgets, excludedDomains, showOnboarding,
+    load, closeTab, closeTabs, snoozeTab, setCategoryOverride, setCategoryProductivity, setCustomProductivity, setCategoryBudget, dismissOnboarding,
   };
 }

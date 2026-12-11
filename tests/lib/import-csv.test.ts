@@ -47,9 +47,20 @@ describe('parseCsvImport', () => {
     expect(r.skipped).toBe(6);
   });
 
-  test('accepts MM/DD/YYYY dates and normalizes to YYYY-MM-DD', () => {
-    const r = parseCsvImport('Date,Domain,Seconds\n06/10/2026,a.com,60');
-    expect(r.stats[0]!.date).toBe('2026-06-10');
+  test('accepts unambiguous slash dates and normalizes to YYYY-MM-DD', () => {
+    const r = parseCsvImport('Date,Domain,Seconds\n06/25/2026,a.com,60\n25/06/2026,b.com,60\n2026/06/25,c.com,60\n25.06.2026,d.com,60');
+    expect(r.stats.map((stat) => stat.date)).toEqual(Array(4).fill('2026-06-25'));
+  });
+
+  test('rejects ambiguous and bare-number dates', () => {
+    const r = parseCsvImport('Date,Domain,Seconds\n06/10/2026,a.com,60\n1,a.com,60');
+    expect(r.imported).toBe(0);
+    expect(r.skipped).toBe(2);
+  });
+
+  test('reads min and h unit headers', () => {
+    expect(parseCsvImport('Date,Domain,Time (min)\n2026-06-10,a.com,2').stats[0]!.seconds).toBe(120);
+    expect(parseCsvImport('Date,Domain,Duration (h)\n2026-06-10,a.com,1').stats[0]!.seconds).toBe(3600);
   });
 
   test('caps a single (date, domain) at the daily ceiling', () => {

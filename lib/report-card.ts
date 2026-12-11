@@ -155,12 +155,16 @@ function paint(ctx: CanvasRenderingContext2D, c: ReportCardContent, scale: numbe
   y += 24;
   const barH = 22;
   let x = MARGIN;
+  ctx.save();
+  roundRect(ctx, MARGIN, y, innerW, barH, barH / 2);
+  ctx.clip();
   for (const cat of c.categories) {
     const w = Math.max(0, (innerW * cat.pct) / 100);
     ctx.fillStyle = cat.color;
     ctx.fillRect(x, y, w, barH);
     x += w;
   }
+  ctx.restore();
   y += barH + 34;
   ctx.font = `600 20px ${FONT}`;
   let lx = MARGIN;

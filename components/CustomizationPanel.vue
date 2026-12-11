@@ -1,19 +1,14 @@
 <script setup lang="ts">
-import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue';
+import { onMounted, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { browser } from 'wxt/browser';
-import { broadcastSettingsChanged, getSettings, saveSettings } from '@/lib/settings';
+import { broadcastSettingsChanged, getSettings, updateSettings } from '@/lib/settings';
 import { displayDomain, domainOf, isWebDomain } from '@/lib/domain';
 import {
   allCategoryIds,
-  categoryColor,
-  categoryLabel,
-  type CategoryId,
-  type CategoryRule,
   type CustomCategory,
   type Productivity,
 } from '@/lib/categories';
-import SelectBox from '@/components/ui/SelectBox.vue';
 import ColorPicker from '@/components/ui/ColorPicker.vue';
 
 const { t } = useI18n();
@@ -25,7 +20,6 @@ const emit = defineEmits<{ changed: [] }>();
 // sender's own page, so we mirror the props into the local refs to stay live.
 const props = defineProps<{
   custom?: CustomCategory[];
-  categoryRules?: CategoryRule[];
   excludedDomains?: string[];
 }>();
 
@@ -38,15 +32,7 @@ const PRODUCTIVITY_COLOR: Record<Productivity, string> = {
   neutral: 'var(--text-3)',
 };
 
-// Built-ins plus any user-added categories — the pool a rule can target.
 const customCategories = ref<CustomCategory[]>([]);
-const CATEGORY_OPTIONS = computed(() =>
-  allCategoryIds(customCategories.value).map((c) => ({ value: c, label: categoryLabel(c, t) })),
-);
-const rules = ref<CategoryRule[]>([]);
-const newPattern = ref('');
-const newCategory = ref<CategoryId>('Work');
-const ruleError = ref('');
 
 // Domains excluded from tracking entirely (never a session, never a tabMeta row).
 const excludedSites = ref<string[]>([]);
@@ -73,12 +59,11 @@ function showToast(msg: string) {
 
 async function refresh() {
   const s = await getSettings();
-  rules.value = s.categoryRules;
   customCategories.value = s.customCategories;
   excludedSites.value = s.excludedDomains;
 }
 
-// Backup restore/merge (in SettingsPanel) can change rules/categories without
+// Backup restore/merge (in SettingsPanel) can change categories without
 // going through this panel's own add/remove calls — 'settings-changed' is
 // already broadcast on every settings write, so listening here keeps this
 // panel in sync without coupling it to the settings tile.
@@ -88,7 +73,6 @@ function onSettingsChanged(msg: unknown) {
 
 // Mirror parent props into the local lists whenever they change (same-page sync).
 watch(() => props.custom, (v) => { if (v) customCategories.value = v; }, { immediate: true });
-watch(() => props.categoryRules, (v) => { if (v) rules.value = v; }, { immediate: true });
 watch(() => props.excludedDomains, (v) => { if (v) excludedSites.value = v; }, { immediate: true });
 
 onMounted(() => {
@@ -113,9 +97,10 @@ async function addCustomCategory() {
     catError.value = t('settings.categoryExists');
     return;
   }
-  const next = [...customCategories.value, { name, color: newCatColor.value, productivity: NEW_CATEGORY_PRODUCTIVITY }];
   try {
-    const saved = await saveSettings({ customCategories: next });
+    const saved = await updateSettings((current) => ({
+      customCategories: [...current.customCategories, { name, color: newCatColor.value, productivity: NEW_CATEGORY_PRODUCTIVITY }],
+    }));
     customCategories.value = saved.customCategories;
     // A sanitizer rejection (bad hex, dupe) leaves the list unchanged — surface it.
     if (!saved.customCategories.some((c) => c.name === name)) {
@@ -133,11 +118,9 @@ async function addCustomCategory() {
 }
 
 async function removeCustomCategory(name: string) {
-  const next = customCategories.value.filter((c) => c.name !== name);
   try {
-    const saved = await saveSettings({ customCategories: next });
+    const saved = await updateSettings((current) => ({ customCategories: current.customCategories.filter((c) => c.name !== name) }));
     customCategories.value = saved.customCategories;
-    rules.value = saved.categoryRules; // rules referencing the removed name were dropped
     catError.value = '';
     await broadcastSettingsChanged();
     emit('changed');
@@ -145,42 +128,6 @@ async function removeCustomCategory(name: string) {
   } catch (e) {
     console.error('[customization] remove category failed', e);
     showToast(t('settings.saveFailed'));
-  }
-}
-
-async function addRule() {
-  const pattern = newPattern.value.trim().toLowerCase();
-  ruleError.value = '';
-  if (!pattern) return;
-  if (rules.value.some((r) => r.pattern === pattern)) {
-    ruleError.value = t('settings.ruleExists');
-    return;
-  }
-  const next = [...rules.value, { pattern, category: newCategory.value }];
-  try {
-    const saved = await saveSettings({ categoryRules: next });
-    rules.value = saved.categoryRules;
-    newPattern.value = '';
-    await broadcastSettingsChanged();
-    emit('changed');
-    showToast(t('settings.ruleAdded'));
-  } catch (e) {
-    console.error('[customization] add rule failed', e);
-    showToast(t('settings.ruleAddFailed'));
-  }
-}
-
-async function removeRule(pattern: string) {
-  const next = rules.value.filter((r) => r.pattern !== pattern);
-  try {
-    const saved = await saveSettings({ categoryRules: next });
-    rules.value = saved.categoryRules;
-    ruleError.value = '';
-    await broadcastSettingsChanged();
-    emit('changed');
-  } catch (e) {
-    console.error('[customization] remove rule failed', e);
-    showToast(t('settings.ruleRemoveFailed'));
   }
 }
 
@@ -199,14 +146,13 @@ async function addExcludedDomain() {
     excludeError.value = t('settings.excludeExists');
     return;
   }
-  const next = [...excludedSites.value, domain];
   try {
-    const saved = await saveSettings({ excludedDomains: next });
+    const saved = await updateSettings((current) => ({ excludedDomains: [...current.excludedDomains, domain] }));
     excludedSites.value = saved.excludedDomains;
     newExcluded.value = '';
     // The background worker gates tracking on this list every event — it must
     // pick up the change immediately, not wait for its settings cache to expire.
-    await browser.runtime.sendMessage({ type: 'settings-changed' });
+    await broadcastSettingsChanged();
     emit('changed');
     showToast(t('settings.excludeAdded'));
   } catch (e) {
@@ -216,18 +162,18 @@ async function addExcludedDomain() {
 }
 
 async function removeExcludedDomain(domain: string) {
-  const next = excludedSites.value.filter((d) => d !== domain);
   try {
-    const saved = await saveSettings({ excludedDomains: next });
+    const saved = await updateSettings((current) => ({ excludedDomains: current.excludedDomains.filter((d) => d !== domain) }));
     excludedSites.value = saved.excludedDomains;
     excludeError.value = '';
-    await browser.runtime.sendMessage({ type: 'settings-changed' });
+    await broadcastSettingsChanged();
     emit('changed');
   } catch (e) {
     console.error('[customization] remove excluded domain failed', e);
     showToast(t('settings.excludeRemoveFailed'));
   }
 }
+
 </script>
 
 <template>
@@ -237,8 +183,13 @@ async function removeExcludedDomain(domain: string) {
     <div class="rules-grid">
     <div class="rules cats">
       <div class="section-head">
+        <span class="section-icon" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r=".5" /></svg>
+        </span>
         <span class="field-label">{{ t('settings.customCategories') }}</span>
-        <p class="rules-hint">{{ t('settings.customCategoriesHint') }}</p>
+        <button type="button" class="info-btn" :aria-label="t('settings.customCategoriesHint')" :data-tip="t('settings.customCategoriesHint')">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" /></svg>
+        </button>
       </div>
 
       <ul v-if="customCategories.length" class="cat-list">
@@ -260,6 +211,7 @@ async function removeExcludedDomain(domain: string) {
           <input
             v-model="newCatName"
             class="rule-input"
+            :class="{ bad: catError }"
             type="text"
             :placeholder="t('settings.categoryNamePlaceholder')"
             :aria-label="t('settings.customCategories')"
@@ -268,57 +220,21 @@ async function removeExcludedDomain(domain: string) {
           <button type="submit" class="btn btn-primary btn-sm" :disabled="!newCatName.trim()">{{ t('settings.add') }}</button>
         </div>
       </form>
-      <p v-if="catError" class="rule-error" role="alert">{{ catError }}</p>
+      <div class="msg-slot"><p v-if="catError" class="rule-error" role="alert">{{ catError }}</p></div>
     </div>
 
     <div class="rules">
       <div class="section-head">
-        <span class="field-label">{{ t('settings.customRules') }}</span>
-        <p class="rules-hint">{{ t('settings.rulesHint') }}</p>
-      </div>
-
-      <ul v-if="rules.length" class="rule-list">
-        <li v-for="r in rules" :key="r.pattern" class="rule">
-          <code class="rule-pattern">{{ r.pattern }}</code>
-          <span class="rule-arrow" aria-hidden="true">→</span>
-          <span class="rule-cat" :style="{ '--cat-color': categoryColor(r.category, customCategories) }">
-            <span class="rule-cat-dot" aria-hidden="true" />
-            {{ categoryLabel(r.category, t) }}
-          </span>
-          <button class="row-del" :aria-label="t('settings.removeRuleAria', { pattern: r.pattern })" @click="removeRule(r.pattern)">✕</button>
-        </li>
-      </ul>
-      <p v-else class="empty-hint">{{ t('settings.noCustomRules') }}</p>
-
-      <form class="composer" @submit.prevent="addRule">
-        <div class="composer-row">
-          <input
-            v-model="newPattern"
-            class="rule-input"
-            type="text"
-            :placeholder="t('settings.rulePlaceholder')"
-            :aria-label="t('settings.customRules')"
-            maxlength="100"
-          />
-          <SelectBox
-            :model-value="newCategory"
-            :options="CATEGORY_OPTIONS"
-            :label="t('settings.categoryForRuleAria')"
-            @update:model-value="newCategory = $event as CategoryId"
-          />
-          <button type="submit" class="btn btn-primary btn-sm" :disabled="!newPattern.trim()">{{ t('settings.add') }}</button>
-        </div>
-      </form>
-      <p v-if="ruleError" class="rule-error" role="alert">{{ ruleError }}</p>
-    </div>
-
-    <div class="rules exclude-rules">
-      <div class="section-head">
+        <span class="section-icon" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49M14.084 14.158a3 3 0 0 1-4.242-4.242M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143M2 2l20 20" /></svg>
+        </span>
         <span class="field-label">{{ t('settings.excludedDomains') }}</span>
-        <p class="rules-hint">{{ t('settings.excludedDomainsHint') }}</p>
+        <button type="button" class="info-btn" :aria-label="t('settings.excludedDomainsHint')" :data-tip="t('settings.excludedDomainsHint')">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" /></svg>
+        </button>
       </div>
 
-      <ul v-if="excludedSites.length" class="rule-list">
+      <ul v-if="excludedSites.length" class="rule-list chips">
         <li v-for="d in excludedSites" :key="d" class="rule excluded-rule">
           <code class="rule-pattern">{{ d }}</code>
           <button class="row-del" :aria-label="t('settings.removeExcludedAria', { domain: d })" @click="removeExcludedDomain(d)">✕</button>
@@ -331,6 +247,7 @@ async function removeExcludedDomain(domain: string) {
           <input
             v-model="newExcluded"
             class="rule-input"
+            :class="{ bad: excludeError }"
             type="text"
             :placeholder="t('settings.excludedDomainPlaceholder')"
             :aria-label="t('settings.excludedDomains')"
@@ -339,7 +256,7 @@ async function removeExcludedDomain(domain: string) {
           <button type="submit" class="btn btn-primary btn-sm" :disabled="!newExcluded.trim()">{{ t('settings.add') }}</button>
         </div>
       </form>
-      <p v-if="excludeError" class="rule-error" role="alert">{{ excludeError }}</p>
+      <div class="msg-slot"><p v-if="excludeError" class="rule-error" role="alert">{{ excludeError }}</p></div>
     </div>
     </div>
 
@@ -362,14 +279,6 @@ async function removeExcludedDomain(domain: string) {
   gap: 10px;
   align-self: start;
 }
-/* Light mode's default --border (#e5e6ef) is too close to the white card
-   surfaces this tile is full of (cards, composer, inputs) — bump contrast
-   here only. Dark mode's translucent border already reads fine as-is. This
-   cascades to every nested control (inputs, ColorPicker, SelectBox) since
-   custom properties inherit through the DOM regardless of component scoping. */
-[data-theme='light'] .customization-tile {
-  --border: #cdd0dd;
-}
 .field-label {
   color: var(--text-2);
 }
@@ -390,34 +299,101 @@ button:focus-visible {
 }
 .rules-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: var(--sp-4);
 }
-@media (max-width: 760px) {
-  .rules-grid { grid-template-columns: minmax(0, 1fr); }
-}
+/* Each list is its own raised card with an icon header. */
 .rules {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-2);
-}
-.exclude-rules {
-  grid-column: 1 / -1;
-  padding-top: var(--sp-4);
-  border-top: 1px solid var(--divider);
-}
-.rules-hint {
-  margin: 2px 0 0;
-  font-size: var(--text-xs);
-  line-height: 1.45;
-  color: var(--text-3);
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--border);
 }
 .section-head {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.section-head .field-label {
+  font-weight: 700;
+}
+.ico {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.section-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 9px;
+  color: var(--accent-a);
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(2, 121, 190, 0.16));
+  border: 1px solid color-mix(in oklab, var(--accent-a) 25%, transparent);
+}
+.section-head .info-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-left: auto;
+  padding: 0;
+  flex: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-3);
+}
+.info-btn:hover,
+.info-btn:focus-visible {
+  color: var(--accent);
+}
+.info-btn::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: auto;
+  right: 0;
+  transform: none;
+  z-index: 10;
+  width: max-content;
+  max-width: 260px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--popover);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-pop);
+  color: var(--text-2);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+.info-btn:hover::after,
+.info-btn:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
 }
 .empty-hint {
   margin: 0;
+  padding: var(--sp-3);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  text-align: center;
   font-size: var(--text-xs);
   color: var(--text-3);
 }
@@ -459,7 +435,7 @@ button:focus-visible {
   border: 1px solid var(--border);
   border-radius: 999px;
 }
-.exclude-rules .rule-list {
+.rule-list.chips {
   flex-direction: row;
   flex-wrap: wrap;
 }
@@ -468,24 +444,6 @@ button:focus-visible {
   padding: 0;
   background: transparent;
   border: 0;
-}
-.rule-arrow {
-  color: var(--text-3);
-}
-.rule-cat {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: auto;
-  font-weight: 600;
-  color: var(--text-2);
-}
-.rule-cat-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex: none;
-  background: var(--cat-color, var(--text-3));
 }
 .row-del {
   flex: none;
@@ -520,9 +478,16 @@ button:focus-visible {
   font-size: var(--text-sm);
   font-family: inherit;
 }
+.rule-input.bad {
+  border-color: var(--warn);
+}
+/* Reserved so an error never changes the card height or pushes its neighbor. */
+.msg-slot {
+  min-height: 18px;
+}
 .rule-input:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: 0;
 }
 /* Primary "Add" CTA is right-aligned within its form row. */
 .composer-row .btn-primary { margin-left: auto; }
@@ -542,8 +507,12 @@ button:focus-visible {
 }
 .composer-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   align-items: center;
+}
+.composer-row .rule-input {
+  flex: 1 1 140px;
 }
 /* Match the row's other controls (color picker trigger, text input, Add
    button) so nothing looks vertically misaligned. */

@@ -44,7 +44,12 @@ export default defineConfig({
         // `unlimitedStorage` stops Chromium from evicting the history when the disk
         // runs low. It shows no install warning there; Firefox would prompt for it.
         ...(chromium ? ['favicon', 'unlimitedStorage'] : []),
+        // Only used to show the optional budget toast on a page, after the user grants
+        // the optional all-sites permission below. Firefox MV2 uses tabs.executeScript.
+        ...(chromium ? ['scripting'] : []),
       ],
+      // Off until the user turns on "Show alerts on the page" in Settings.
+      ...(manifestVersion === 3 ? { optional_host_permissions: ['<all_urls>'] } : { optional_permissions: ['<all_urls>'] }),
       action: { default_title: 'TabStyr' },
       // Explicit, auditable CSP for extension pages. Tightens the secure MV3
       // default: no remote scripts/eval, connect-src 'none' (the extension makes

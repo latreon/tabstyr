@@ -15,19 +15,19 @@ const STALE: Record<string, string> & { en: string } = {
   ko: '{count}개 탭이 {days}일 이상 사용되지 않음',
   'zh-CN': '{count} 个标签页已 {days} 天以上未使用',
 };
-// Keep in sync with each locale's `notification.storageFull`.
+// Keep in sync with each locale's `common.storageFull`.
 const STORAGE_FULL: Record<string, string> & { en: string } = {
-  en: 'Storage is full — tracking paused. Open TabStyr to export a backup, then clear old data.',
-  es: 'Almacenamiento lleno — seguimiento en pausa. Abre TabStyr para exportar una copia y borrar datos antiguos.',
-  de: 'Speicher voll — Erfassung pausiert. Öffne TabStyr, um ein Backup zu exportieren und alte Daten zu löschen.',
-  fr: 'Stockage plein — suivi en pause. Ouvre TabStyr pour exporter une sauvegarde, puis effacer les anciennes données.',
-  it: 'Spazio pieno — tracciamento in pausa. Apri TabStyr per esportare un backup ed eliminare i vecchi dati.',
-  'pt-BR': 'Armazenamento cheio — rastreamento pausado. Abra o TabStyr para exportar um backup e apagar dados antigos.',
-  ru: 'Хранилище заполнено — отслеживание приостановлено. Откройте TabStyr, чтобы экспортировать копию и удалить старые данные.',
-  tr: 'Depolama dolu — izleme duraklatıldı. Yedek dışa aktarmak ve eski verileri silmek için TabStyr’ı açın.',
-  ja: 'ストレージが満杯です — 計測を一時停止しました。TabStyr を開いてバックアップを書き出し、古いデータを削除してください。',
-  ko: '저장 공간이 가득 찼습니다 — 추적이 일시 중지되었습니다. TabStyr를 열어 백업을 내보내고 오래된 데이터를 삭제하세요.',
-  'zh-CN': '存储已满 — 已暂停统计。打开 TabStyr 导出备份并清除旧数据。',
+  en: 'Storage is full. New activity is not being saved. Open TabStyr to export a backup, then clear old data.',
+  es: 'Almacenamiento lleno: la actividad nueva no se guarda. Abre TabStyr para exportar una copia y borrar datos antiguos.',
+  de: 'Speicher voll: neue Aktivität wird nicht gespeichert. Öffne TabStyr, um ein Backup zu exportieren und alte Daten zu löschen.',
+  fr: "Stockage plein : la nouvelle activité n'est pas enregistrée. Ouvre TabStyr pour exporter une sauvegarde, puis effacer les anciennes données.",
+  it: 'Spazio pieno: la nuova attività non viene salvata. Apri TabStyr per esportare un backup ed eliminare i vecchi dati.',
+  'pt-BR': 'Armazenamento cheio: a nova atividade não está sendo salva. Abra o TabStyr para exportar um backup e apagar dados antigos.',
+  ru: 'Хранилище заполнено: новая активность не сохраняется. Откройте TabStyr, чтобы экспортировать копию и удалить старые данные.',
+  tr: 'Depolama dolu: yeni etkinlik kaydedilmiyor. Yedek dışa aktarmak ve eski verileri silmek için TabStyr’ı açın.',
+  ja: 'ストレージが満杯です。新しい計測は保存されていません。TabStyr を開いてバックアップを書き出し、古いデータを削除してください。',
+  ko: '저장 공간이 가득 찼습니다. 새 활동이 저장되지 않습니다. TabStyr를 열어 백업을 내보내고 오래된 데이터를 삭제하세요.',
+  'zh-CN': '存储已满，新的活动未被保存。打开 TabStyr 导出备份并清除旧数据。',
 };
 // Keep in sync with each locale's `notification.budget`. {category} is the
 // localized category name (from CATEGORY_LABELS below).
@@ -43,6 +43,34 @@ const BUDGET: Record<string, string> & { en: string } = {
   ja: '本日の上限に到達: {category}',
   ko: '오늘 예산 도달: {category}',
   'zh-CN': '已达每日预算：{category}',
+};
+
+const PAGE_TOAST_CLOSE: Record<string, string> & { en: string } = {
+  en: 'Close',
+  es: 'Cerrar',
+  de: 'Schließen',
+  fr: 'Fermer',
+  it: 'Chiudi',
+  'pt-BR': 'Fechar',
+  ru: 'Закрыть',
+  tr: 'Kapat',
+  ja: '閉じる',
+  ko: '닫기',
+  'zh-CN': '关闭',
+};
+
+const OPEN_DASHBOARD: Record<string, string> & { en: string } = {
+  en: 'Open dashboard',
+  es: 'Abrir panel',
+  de: 'Dashboard öffnen',
+  fr: 'Ouvrir le tableau de bord',
+  it: 'Apri dashboard',
+  'pt-BR': 'Abrir painel',
+  ru: 'Открыть панель',
+  tr: 'Panoyu aç',
+  ja: 'ダッシュボードを開く',
+  ko: '대시보드 열기',
+  'zh-CN': '打开仪表板',
 };
 
 // Keep in sync with each locale's `notification.sessionAlert`. {domain} is the
@@ -110,6 +138,12 @@ export function budgetNotification(languagePref: string | undefined, category: s
   const lang = resolve(languagePref);
   const label = CATEGORY_LABELS[lang]?.[category] ?? CATEGORY_LABELS.en[category] ?? category;
   return interpolate(BUDGET[lang] ?? BUDGET.en, { category: label });
+}
+
+/** Localized button labels for the in-page budget toast. */
+export function pageToastLabels(languagePref: string | undefined): { openLabel: string; closeLabel: string } {
+  const lang = resolve(languagePref);
+  return { openLabel: OPEN_DASHBOARD[lang] ?? OPEN_DASHBOARD.en, closeLabel: PAGE_TOAST_CLOSE[lang] ?? PAGE_TOAST_CLOSE.en };
 }
 
 /** Localized continuous-session nudge, e.g. "You've been on reddit.com for 30+ min". */
