@@ -1,12 +1,16 @@
 import { readFileSync } from 'node:fs';
-import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
+import { createRequire } from 'node:module';
+import type { DatabaseSync, SQLInputValue } from 'node:sqlite';
 import { beforeEach, describe, expect, test } from 'vitest';
 import worker, { MAX_EVENTS_PER_ANON_PER_DAY, deleteExpired, handleRequest, type D1Like, type D1Statement, type Env } from '../../usage-worker/src/index';
 import { REPORT_VIEWS } from '../../usage-worker/src/reports';
 
+// Loaded with require because vite does not list node:sqlite as a built-in on every Node 22.
+const { DatabaseSync: Database } = createRequire(import.meta.url)('node:sqlite') as typeof import('node:sqlite');
+
 // A real SQLite database behind the same small interface the worker uses for D1.
 function createDatabase(): D1Like & { raw: DatabaseSync } {
-  const raw = new DatabaseSync(':memory:');
+  const raw = new Database(':memory:');
   raw.exec(readFileSync('usage-worker/schema.sql', 'utf8'));
   const statement = (sql: string, values: SQLInputValue[] = []): D1Statement => ({
     bind: (...next) => statement(sql, next as SQLInputValue[]),
