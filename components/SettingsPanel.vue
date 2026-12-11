@@ -8,13 +8,13 @@ import { useLocale } from '@/composables/useLocale';
 import { useFocusTrap } from '@/composables/useFocusTrap';
 import { SUPPORTED_LOCALES, resolveLocale } from '@/lib/i18n';
 import * as repo from '@/lib/db/repo';
-import { downloadFile, toJsonBackup } from '@/lib/export';
+import { downloadCsv, downloadFile, toCsvBackup, toJsonBackup } from '@/lib/export';
 import { encryptToEnvelope, isEncryptedEnvelope, decryptFromEnvelope, MIN_PASSPHRASE } from '@/lib/crypto';
 import { WRAPPED_URL } from '@/lib/links';
 import { parseBackup, restoreBackup, MAX_BACKUP_BYTES, type ParsedBackup } from '@/lib/restore';
 import { mergeBackup, mergeSettingsMaps } from '@/lib/merge';
 import { parseCsvImport } from '@/lib/import-csv';
-import { dateKey } from '@/lib/time';
+import { addDays, dateKey, RETENTION_DAYS } from '@/lib/time';
 import { getDateLocale } from '@/lib/locale';
 import type { Settings } from '@/lib/types';
 import SelectBox from '@/components/ui/SelectBox.vue';
@@ -45,6 +45,7 @@ const staleDays = ref(3);
 const idleSeconds = ref(180);
 const audioEnabled = ref(true);
 const notificationsEnabled = ref(true);
+const pageToast = ref(false);
 const trackingPaused = ref(false);
 // SelectBox works over string values; converted to/from the numeric setting
 // (days, 0 = off) at the read/write boundary.
@@ -86,6 +87,8 @@ onMounted(async () => {
   idleSeconds.value = s.idleSeconds;
   audioEnabled.value = s.audioEnabled;
   notificationsEnabled.value = s.notificationsEnabled;
+  // A restored backup can say on while this browser never granted the access.
+  pageToast.value = s.pageToast && (await browser.permissions.contains({ origins: ['<all_urls>'] }));
   trackingPaused.value = s.trackingPaused;
   autoExportDays.value = String(s.autoExportDays);
   sessionAlertMinutes.value = s.sessionAlertMinutes;
@@ -116,18 +119,19 @@ async function setTheme(next: 'light' | 'dark') {
 
 // Auto-save the numeric/toggle preferences. Debounced so rapid stepper clicks
 // collapse into one write + one toast, and one settings-changed broadcast.
+const settingRefs = { staleDays, idleSeconds, audioEnabled, notificationsEnabled, trackingPaused, autoExportDays, sessionAlertMinutes, focusTarget };
+type SettingKey = keyof typeof settingRefs;
+// Only keys the user changed here are saved, so a stale value of an untouched key
+// (e.g. pause toggled in the popup) is never written back.
+const changedKeys = new Set<SettingKey>();
+
 async function persistSettings() {
+  const keys = [...changedKeys];
+  changedKeys.clear();
   try {
-    await saveSettings({
-      staleDays: staleDays.value,
-      idleSeconds: idleSeconds.value,
-      audioEnabled: audioEnabled.value,
-      notificationsEnabled: notificationsEnabled.value,
-      trackingPaused: trackingPaused.value,
-      autoExportDays: Number(autoExportDays.value),
-      sessionAlertMinutes: sessionAlertMinutes.value,
-      focusTarget: focusTarget.value,
-    });
+    await saveSettings(
+      Object.fromEntries(keys.map((key) => [key, key === 'autoExportDays' ? Number(autoExportDays.value) : settingRefs[key].value])),
+    );
     await broadcastSettingsChanged();
     emit('changed'); // refresh the dashboard so the focus goal reflects immediately
     showToast(t('settings.saved'));
@@ -137,11 +141,35 @@ async function persistSettings() {
   }
 }
 
-watch([staleDays, idleSeconds, audioEnabled, notificationsEnabled, trackingPaused, autoExportDays, sessionAlertMinutes, focusTarget], () => {
-  if (!loaded.value) return;
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(persistSettings, 400);
-});
+for (const key of Object.keys(settingRefs) as SettingKey[]) {
+  watch(settingRefs[key], () => {
+    if (!loaded.value) return;
+    changedKeys.add(key);
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(persistSettings, 400);
+  });
+}
+
+// Not saved by the debounced watchers above: the browser only allows the access
+// prompt right after a click.
+async function handlePageToastToggle(isOn: boolean) {
+  try {
+    if (isOn && !(await browser.permissions.request({ origins: ['<all_urls>'] }))) {
+      showToast(t('settings.pageToastDenied'));
+      return;
+    }
+    if (!isOn) await browser.permissions.remove({ origins: ['<all_urls>'] });
+    pageToast.value = isOn;
+    await saveSettings({ pageToast: isOn });
+    await broadcastSettingsChanged();
+    showToast(t('settings.saved'));
+  } catch (error) {
+    // The browser throws when the manifest lacks the optional access, which happens
+    // until the extension is reloaded after an update.
+    console.error('[settings] page access failed', error);
+    showToast(t('settings.pageToastError'));
+  }
+}
 
 // Re-show the first-run intro on the dashboard. Clearing `onboarded` makes the
 // dashboard's showOnboarding turn true again; emit('changed') reloads it.
@@ -187,6 +215,20 @@ async function exportData() {
   }
 }
 
+async function exportCsv() {
+  if (exporting.value) return;
+  exporting.value = true;
+  try {
+    downloadCsv(`tabstyr-backup-${dateKey(Date.now())}.csv`, toCsvBackup(await repo.getAllDailyStats()));
+    showToast(t('settings.exportedCsv'));
+  } catch (e) {
+    console.error('[settings] csv export failed', e);
+    showToast(t('settings.exportFailed'));
+  } finally {
+    exporting.value = false;
+  }
+}
+
 // --- Encrypted backup ---
 const showEncrypt = ref(false);
 const encPass = ref('');
@@ -206,7 +248,7 @@ async function buildBackupJson(): Promise<string> {
 
 async function exportEncrypted() {
   encError.value = '';
-  if (encPass.value.length < MIN_PASSPHRASE) {
+  if ([...encPass.value].length < MIN_PASSPHRASE) {
     encError.value = t('settings.passTooShort');
     return;
   }
@@ -259,7 +301,10 @@ async function onCsvFile(e: Event) {
     return;
   }
   try {
-    const { stats } = parseCsvImport(await file.text());
+    // Rows older than the retention window would be archived again by the next prune
+    // and double count, so only the recent days are imported.
+    const oldestDate = addDays(dateKey(Date.now()), -RETENTION_DAYS);
+    const stats = parseCsvImport(await file.text()).stats.filter((stat) => stat.date >= oldestDate);
     if (!stats.length) {
       showToast(t('settings.importEmpty'));
       return;
@@ -354,18 +399,9 @@ async function confirmMerge() {
   try {
     // Strip Vue proxies (structured clone can't clone them) — same as restoreBackup.
     const data: ParsedBackup = JSON.parse(JSON.stringify(pendingRestore.value));
-    const [localSessions, localDaily, localMonthly, localTabMeta] = await Promise.all([
-      repo.getAllSessions(),
-      repo.getAllDailyStats(),
-      repo.getAllMonthlyStats(),
-      repo.getAllTabMeta(),
-    ]);
-    const merged = mergeBackup(
-      { sessions: localSessions, dailyStats: localDaily, monthlyStats: localMonthly },
-      { sessions: data.sessions, dailyStats: data.dailyStats, monthlyStats: data.monthlyStats },
-    );
-    // One atomic transaction (reuses restore's clear+write); local tabMeta preserved.
-    await repo.restoreAll(merged.sessions, merged.dailyStats, localTabMeta, merged.monthlyStats);
+    const incoming = { sessions: data.sessions, dailyStats: data.dailyStats, monthlyStats: data.monthlyStats };
+    // Read, merge and write in one transaction so live tracking writes are not erased.
+    const merged = await repo.mergeAll((local) => mergeBackup(local, incoming));
     await saveSettings(mergeSettingsMaps(await getSettings(), data.settings) as Partial<Settings>);
     pendingRestore.value = null;
     await broadcastSettingsChanged();
@@ -498,6 +534,11 @@ async function confirmWipe() {
       <ToggleSwitch v-model="notificationsEnabled" :label="t('settings.notifications')" />
     </div>
     <p class="field-hint">{{ t('settings.notificationsHint') }}</p>
+    <div class="field check">
+      <span class="field-label">{{ t('settings.pageToast') }}</span>
+      <ToggleSwitch :model-value="pageToast" :label="t('settings.pageToast')" @update:model-value="handlePageToastToggle" />
+    </div>
+    <p class="field-hint">{{ t('settings.pageToastHint') }}</p>
     <div class="field">
       <span class="field-label">{{ t('settings.sessionAlert') }}</span>
       <NumberStepper v-model="sessionAlertMinutes" :min="0" :max="180" :step="5" :label="t('settings.sessionAlert')" />
@@ -513,44 +554,28 @@ async function confirmWipe() {
       <button class="btn btn-danger btn-sm" @click="showWipeModal = true">{{ t('settings.wipe') }}</button>
     </div>
 
-    <div class="export">
-      <span class="field-label">{{ t('settings.backupRestore') }}</span>
-      <p class="rules-hint">{{ t('settings.backupNote') }}</p>
-      <p class="rules-hint">{{ t('settings.uninstallHint') }}</p>
-      <div class="field">
-        <span class="field-label">{{ t('settings.autoExport') }}</span>
-        <SelectBox
-          :model-value="autoExportDays"
-          :options="AUTO_EXPORT_OPTIONS"
-          :label="t('settings.autoExport')"
-          @update:model-value="autoExportDays = $event"
-        />
-      </div>
-      <p class="rules-hint">{{ t('settings.autoExportHint') }}</p>
-      <div class="export-btns">
-        <button class="btn btn-ghost btn-sm btn-block" :disabled="exporting" @click="exportData()">{{ t('settings.exportJson') }}</button>
-        <div class="export-btns-row">
-          <button class="btn btn-ghost btn-sm" :disabled="exporting" :aria-expanded="showEncrypt" @click="showEncrypt = !showEncrypt">{{ t('settings.encrypted') }}</button>
-          <button class="btn btn-ghost btn-sm" :disabled="exporting" @click="pickRestoreFile">{{ t('settings.restore') }}</button>
-          <button class="btn btn-ghost btn-sm" :disabled="exporting" @click="pickCsvFile">{{ t('settings.importCsv') }}</button>
+    </div>
+
+    <div class="tile settings-tile backup-tile">
+      <h2 class="label">{{ t('settings.backupRestore') }}</h2>
+      <div class="backup-row">
+        <span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5" /></svg></span>
+        <div class="backup-row-text"><b>{{ t('settings.export') }}</b><span class="rules-hint">{{ t('settings.exportHint') }}</span></div>
+        <div class="seg">
+          <button type="button" :disabled="exporting" :aria-label="`${t('settings.export')} JSON`" @click="exportData()">{{ t('settings.formatJson') }}</button>
+          <button type="button" :disabled="exporting" :aria-label="`${t('settings.export')} CSV`" @click="exportCsv()">{{ t('settings.formatCsv') }}</button>
         </div>
       </div>
-      <p class="rules-hint">{{ t('settings.importCsvHint') }}</p>
-      <p class="rules-hint">{{ t('settings.wrappedHint') }}</p>
-      <a class="btn btn-ghost btn-sm btn-block" :href="WRAPPED_URL" target="_blank" rel="noopener">{{ t('settings.openWrapped') }}</a>
+      <div class="backup-row">
+        <span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M17 8l-5-5-5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg></span>
+        <div class="backup-row-text"><b>{{ t('settings.import') }}</b><span class="rules-hint">{{ t('settings.importCsvHint') }}</span></div>
+        <div class="seg">
+          <button type="button" :disabled="exporting" :aria-label="`${t('settings.import')} JSON`" @click="pickRestoreFile">{{ t('settings.formatJson') }}</button>
+          <button type="button" :disabled="exporting" :aria-label="`${t('settings.import')} CSV`" @click="pickCsvFile">{{ t('settings.formatCsv') }}</button>
+        </div>
+      </div>
       <input ref="fileInput" type="file" accept="application/json,.json" class="sr-only" aria-hidden="true" tabindex="-1" @change="onRestoreFile" />
       <input ref="csvInput" type="file" accept="text/csv,.csv" class="sr-only" aria-hidden="true" tabindex="-1" @change="onCsvFile" />
-
-      <form v-if="showEncrypt" class="enc-form" @submit.prevent="exportEncrypted">
-        <p class="rules-hint">{{ t('settings.encHint') }}</p>
-        <input v-model="encPass" type="password" class="rule-input" :placeholder="t('settings.passphrase')" :aria-label="t('settings.passphrase')" autocomplete="new-password" />
-        <input v-model="encPass2" type="password" class="rule-input" :placeholder="t('settings.confirmPassphrase')" :aria-label="t('settings.confirmPassphrase')" autocomplete="new-password" />
-        <div class="enc-actions">
-          <button type="submit" class="btn btn-primary btn-sm" :disabled="exporting">{{ t('settings.downloadEncrypted') }}</button>
-          <button type="button" class="cancel-link" @click="showEncrypt = false">{{ t('settings.cancel') }}</button>
-        </div>
-        <p v-if="encError" class="rule-error" role="alert">{{ encError }}</p>
-      </form>
 
       <form v-if="restoreRaw" class="enc-form" @submit.prevent="decryptRestore">
         <p class="rules-hint">{{ t('settings.restoreEncryptedPrompt') }}</p>
@@ -562,6 +587,44 @@ async function confirmWipe() {
         <p v-if="restoreError" class="rule-error" role="alert">{{ restoreError }}</p>
       </form>
       <p v-else-if="restoreError" class="rule-error" role="alert">{{ restoreError }}</p>
+      <div class="backup-row">
+        <span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span>
+        <div class="backup-row-text"><b>{{ t('settings.encrypted') }}</b><span class="rules-hint">{{ t('settings.encHint') }}</span></div>
+        <button type="button" class="btn btn-ghost btn-sm" :disabled="exporting" :aria-expanded="showEncrypt" aria-controls="encrypt-form" @click="showEncrypt = !showEncrypt">{{ t('settings.passphrase') }}</button>
+      </div>
+      <form v-if="showEncrypt" id="encrypt-form" class="enc-form" @submit.prevent="exportEncrypted">
+        <input v-model="encPass" type="password" class="rule-input" :placeholder="t('settings.passphrase')" :aria-label="t('settings.passphrase')" autocomplete="new-password" />
+        <input v-model="encPass2" type="password" class="rule-input" :placeholder="t('settings.confirmPassphrase')" :aria-label="t('settings.confirmPassphrase')" autocomplete="new-password" />
+        <div class="enc-actions">
+          <button type="submit" class="btn btn-primary btn-sm" :disabled="exporting">{{ t('settings.downloadEncrypted') }}</button>
+          <button type="button" class="cancel-link" @click="showEncrypt = false">{{ t('settings.cancel') }}</button>
+        </div>
+        <p v-if="encError" class="rule-error" role="alert">{{ encError }}</p>
+      </form>
+
+      <div class="backup-row">
+        <span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg></span>
+        <div class="backup-row-text"><b>{{ t('settings.autoExport') }}</b><span class="rules-hint">{{ t('settings.autoExportHint') }}</span></div>
+        <SelectBox
+          :model-value="autoExportDays"
+          :options="AUTO_EXPORT_OPTIONS"
+          :label="t('settings.autoExport')"
+          @update:model-value="autoExportDays = $event"
+        />
+      </div>
+      <p class="rules-hint backup-foot">{{ t('settings.backupNote') }} {{ t('settings.uninstallHint') }}</p>
+    </div>
+
+    <div class="tile settings-tile wrapped-tile">
+      <svg class="wrapped-art" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="9" opacity="0.18" />
+        <path d="M 32 10 A 22 22 0 1 1 13.4 43" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" />
+      </svg>
+      <div class="wrapped-copy">
+        <h2 class="label">{{ t('settings.wrappedTitle') }}</h2>
+        <p class="rules-hint">{{ t('settings.wrappedHint') }}</p>
+      </div>
+      <a class="btn btn-primary btn-sm wrapped-cta" :href="WRAPPED_URL" target="_blank" rel="noopener">{{ t('settings.openWrapped') }}</a>
     </div>
 
     <!-- Restore confirmation (destructive) -->
@@ -611,7 +674,6 @@ async function confirmWipe() {
         <div v-if="toast" class="toast">{{ toast }}</div>
       </Transition>
     </div>
-  </div>
 </template>
 
 <style scoped>
@@ -689,39 +751,129 @@ button:focus-visible {
 }
 .rule-input:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: 0;
 }
 .rule-error {
   margin: 0;
   font-size: var(--text-xs);
   color: var(--warn);
 }
-.export {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-  margin-top: var(--sp-2);
-  padding-top: var(--sp-3);
-  border-top: 1px solid var(--divider);
-}
 a.btn {
   text-decoration: none;
 }
-.export-btns {
+/* Out of flow, so this empty live region does not take a bento grid row and add a gap. */
+.toast-host {
+  position: absolute;
+}
+/* Backup and Wrapped each take a full-width row; backup splits into two columns. */
+.backup-tile,
+.wrapped-tile {
+  grid-column: 1 / -1;
+}
+.ico {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.badge {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 9px;
+  color: var(--accent-a);
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(2, 121, 190, 0.16));
+  border: 1px solid color-mix(in oklab, var(--accent-a) 25%, transparent);
+}
+.backup-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) 0;
+  border-top: 1px solid var(--divider);
+}
+.backup-row-text {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--sp-2);
+  gap: 2px;
 }
-/* Export JSON sits full-width on top; the actions wrap onto the row below. */
-.export-btns-row {
+.backup-row-text b {
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.seg button:not(.btn):not(.toggle) {
+  padding: 7px 16px;
+  border: 0;
+  border-radius: 0;
+  background: var(--card-strong);
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+}
+.seg button + button {
+  box-shadow: -1px 0 0 var(--border);
+}
+.seg button:hover:not(:disabled) {
+  color: var(--accent);
+}
+.seg button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.seg button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.backup-foot {
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--divider);
+}
+.wrapped-tile {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--sp-4);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 140% at 100% 0%, rgba(124, 58, 237, 0.28), transparent 70%),
+    radial-gradient(ellipse 50% 120% at 0% 100%, rgba(2, 121, 190, 0.2), transparent 70%),
+    var(--card-strong);
+}
+.wrapped-art {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  color: var(--accent-a);
+}
+.wrapped-copy {
+  flex: 1;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
+  flex-direction: column;
+  gap: var(--sp-1);
 }
-/* Row actions share width and wrap on narrow layouts (look comes from .btn). */
-.export-btns-row .btn {
-  flex: 1 1 auto;
-  min-width: 104px;
+.wrapped-cta {
+  flex: none;
+}
+.wrapped-cta:hover:not(:disabled) {
+  transform: none;
+}
+@media (max-width: 760px) {
+  .wrapped-tile { flex-direction: column; align-items: flex-start; }
 }
 .sr-only {
   position: absolute;

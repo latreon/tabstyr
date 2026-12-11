@@ -7,11 +7,15 @@ const language = ref<string>('auto');
 
 export function useLocale() {
   async function load(): Promise<void> {
-    // Fall back to 'auto' (browser locale) if settings can't be read.
-    try { language.value = (await getSettings()).language; } catch (e) { console.error('[locale] load failed', e); }
-    // Keep the pre-paint mirror in step with the stored preference (it may have been
-    // changed on another extension page).
-    cacheLanguagePref(language.value);
+    // Fall back to the current value if settings can't be read. The pre-paint mirror
+    // is only refreshed from a successful read, so a failed load can't overwrite the
+    // cached preference with the default.
+    try {
+      language.value = (await getSettings()).language;
+      // Keep the mirror in step with the stored preference (it may have been changed
+      // on another extension page).
+      cacheLanguagePref(language.value);
+    } catch (e) { console.error('[locale] load failed', e); }
     await setLocale(resolveLocale(language.value));
   }
 

@@ -12,22 +12,20 @@ const props = defineProps<{
 const emit = defineEmits<{ select: [domain: string] }>();
 const { t } = useI18n();
 
-const top = computed(() => props.domains.slice(0, 6));
+const top = computed(() => props.domains.slice(0, 5));
 // Scale to active + audio so the two stacked segments fit the track.
 const max = computed(() => Math.max(1, ...top.value.map((d) => d.seconds + d.audioSeconds)));
+
+// One gradient across active and audio time, so the join blends instead of cutting.
+function barBackground(d: { seconds: number; audioSeconds: number }): string {
+  if (!d.audioSeconds) return 'var(--accent-gradient)';
+  const activeEnd = (d.seconds / (d.seconds + d.audioSeconds)) * 100;
+  return `linear-gradient(90deg, var(--accent-from), var(--accent-to) ${activeEnd}%, var(--accent-audio))`;
+}
 </script>
 
 <template>
   <div class="tile top-sites">
-    <!-- Single shared gradient def (referenced by every row's bar) -->
-    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
-      <defs>
-        <linearGradient id="siteBar" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#7c3aed" />
-          <stop offset="1" stop-color="#0284c7" />
-        </linearGradient>
-      </defs>
-    </svg>
     <h2 class="label">{{ dateLabel ? t('topSites.titleOn', { date: dateLabel }) : t('topSites.title') }}</h2>
     <p v-if="!top.length" class="label">{{ t('common.nothingYet') }}</p>
     <button
@@ -41,21 +39,15 @@ const max = computed(() => Math.max(1, ...top.value.map((d) => d.seconds + d.aud
     >
       <FaviconChip :domain="d.domain" />
       <span class="name" :title="displayDomain(d.domain)">{{ displayDomain(d.domain) }}</span>
-      <svg :viewBox="`0 0 100 8`" preserveAspectRatio="none" class="bar" aria-hidden="true">
-        <rect x="0" y="0" width="100" height="8" rx="2" fill="var(--bar-track)" />
-        <rect x="0" y="0" :width="(d.seconds / max) * 100" height="8" rx="2" fill="url(#siteBar)" />
-        <rect
-          v-if="d.audioSeconds"
-          :x="(d.seconds / max) * 100"
-          y="0"
-          :width="(d.audioSeconds / max) * 100"
-          height="8" rx="2"
-          fill="#f0c6ff" opacity="0.75"
-        />
-      </svg>
+      <span class="bar" aria-hidden="true">
+        <span class="bar-fill" :style="{ width: `${((d.seconds + d.audioSeconds) / max) * 100}%`, background: barBackground(d) }" />
+      </span>
       <span class="time">
         {{ formatDuration(d.seconds) }}
-        <em v-if="d.audioSeconds" class="audio">♪ {{ formatDuration(d.audioSeconds) }}</em>
+        <template v-if="d.audioSeconds">
+          <span class="audio-sep" aria-hidden="true">/</span>
+          <em class="audio" :title="t('hero.backgroundAudio', { time: formatDuration(d.audioSeconds) })">♪ {{ formatDuration(d.audioSeconds) }}</em>
+        </template>
       </span>
     </button>
   </div>
@@ -73,7 +65,7 @@ const max = computed(() => Math.max(1, ...top.value.map((d) => d.seconds + d.aud
   all: unset;
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: 18px 150px 1fr 110px;
+  grid-template-columns: 18px minmax(0, 150px) minmax(24px, 1fr) minmax(0, 160px);
   align-items: center;
   gap: 10px;
   font-size: var(--text-sm);
@@ -90,21 +82,34 @@ const max = computed(() => Math.max(1, ...top.value.map((d) => d.seconds + d.aud
   color: var(--text-2);
 }
 .bar {
-  width: 100%;
+  display: block;
   height: 8px;
+  border-radius: 4px;
+  background: var(--bar-track);
+  overflow: hidden;
+}
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
 }
 .time {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px;
+  white-space: nowrap;
   text-align: right;
   font-weight: 600;
   font-size: 12px;
+}
+.audio-sep {
+  color: var(--text-3);
+  font-weight: 400;
 }
 .audio {
   color: var(--text-3);
   font-style: normal;
   font-weight: 400;
-  margin-top: 2px;
 }
 </style>

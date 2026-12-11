@@ -1,11 +1,10 @@
-import { addDays, dateKey, dayLabel, monthLabel } from './time';
+import { addDays, dateKey, dayLabel, monthLabel, RETENTION_DAYS } from './time';
 import {
   makeCategorizer,
   categoryProductivityOf,
   CATEGORY_PRODUCTIVITY,
   type Category,
   type CategoryId,
-  type CategoryRule,
   type CustomCategory,
   type Productivity,
 } from './categories';
@@ -25,12 +24,11 @@ export interface DayFocus {
 export function dailyFocus(
   stats: DailyStat[],
   overrides: Record<string, CategoryId> = {},
-  rules: readonly CategoryRule[] = [],
   prod: Record<Category, Productivity> = CATEGORY_PRODUCTIVITY,
   custom: readonly CustomCategory[] = [],
 ): Map<string, DayFocus> {
   const byDate = new Map<string, DayFocus>();
-  const categoryOf = makeCategorizer(overrides, rules);
+  const categoryOf = makeCategorizer(overrides);
   for (const s of stats) {
     const f =
       byDate.get(s.date) ?? { date: s.date, productive: 0, distracting: 0, neutral: 0, total: 0, focusPct: 0 };
@@ -55,7 +53,7 @@ export function dailyFocus(
 export function focusStreak(byDate: Map<string, DayFocus>, todayKey: string, target: number): number {
   let streak = 0;
   let cursor = todayKey;
-  for (let i = 0; i < 400; i++) {
+  for (let i = 0; i < RETENTION_DAYS; i++) {
     const f = byDate.get(cursor);
     const judged = f ? f.productive + f.distracting : 0;
     if (judged > 0) {
@@ -105,11 +103,10 @@ export function buildFocusTrend(
   mode: TrendMode,
   now: number,
   overrides: Record<string, CategoryId> = {},
-  rules: readonly CategoryRule[] = [],
   prod: Record<Category, Productivity> = CATEGORY_PRODUCTIVITY,
   custom: readonly CustomCategory[] = [],
 ): FocusPoint[] {
-  const byDate = dailyFocus(stats, overrides, rules, prod, custom);
+  const byDate = dailyFocus(stats, overrides, prod, custom);
   const today = dateKey(now);
 
   if (mode === 'day') {
@@ -159,12 +156,11 @@ export function summarizeProductivity(
   stats: DailyStat[],
   todayKey: string,
   overrides: Record<string, CategoryId> = {},
-  rules: readonly CategoryRule[] = [],
   focusTarget = 50,
   prod: Record<Category, Productivity> = CATEGORY_PRODUCTIVITY,
   custom: readonly CustomCategory[] = [],
 ): ProductivitySummary {
-  const byDate = dailyFocus(stats, overrides, rules, prod, custom);
+  const byDate = dailyFocus(stats, overrides, prod, custom);
   const today = byDate.get(todayKey);
   return {
     todayFocusPct: today?.focusPct ?? 0,

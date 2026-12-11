@@ -30,6 +30,8 @@ onMounted(() => {
   document.querySelector('meta[name="description"]')?.setAttribute('content', post.value.excerpt);
   document.querySelector('meta[property="og:title"]')?.setAttribute('content', post.value.title);
   document.querySelector('meta[property="og:description"]')?.setAttribute('content', post.value.excerpt);
+  document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', post.value.title);
+  document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', post.value.excerpt);
 });
 </script>
 

@@ -36,41 +36,57 @@ permissions:
 jobs:
   deploy:
     name: Build and publish to Netlify
+    # workflow_dispatch can start this from any branch; only main may publish.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: landing
     env:
       # Project ID of the Netlify project that serves tabstyr.com. Not a secret;
-      # only the auth token below has to be one.
+      # only the auth token has to be one, and it is passed to the steps that need it.
       NETLIFY_SITE_ID: 148ed039-a57d-4a12-963b-da6273face11
-      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # This job deploys via netlify-cli and never writes to git, so the
           # workflow token has no reason to sit in .git/config where the build and
           # the npx-fetched CLI below could reach it (zizmor: artipacked).
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: landing/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            landing/package-lock.json
 
       # Fail early and legibly rather than building for two minutes and then
       # discovering the deploy can't authenticate.
       - name: Check the Netlify token is configured
-        if: env.NETLIFY_AUTH_TOKEN == ''
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
         run: |
-          echo "::error::NETLIFY_AUTH_TOKEN is not set. Create a personal access token at" \
-               "https://app.netlify.com/user/applications and add it as a repository secret."
-          exit 1
+          if [ -z "$NETLIFY_AUTH_TOKEN" ]; then
+            echo "::error::NETLIFY_AUTH_TOKEN is not set. Create a personal access token at" \
+                 "https://app.netlify.com/user/applications and add it as a repository secret."
+            exit 1
+          fi
 
       # Retry: esbuild's postinstall can transiently fail with ETXTBSY ("text file
       # busy") on hosted runners when the just-written binary is validated.
       - run: npm ci || (sleep 5 && npm ci) || (sleep 15 && npm ci)
       - run: npm test
+
+      # The repo root provides the Netlify CLI and the web-demo build (vite), so install
+      # it too and rebuild the committed demo at /dashboard from the current dashboard
+      # code. Without this the demo drifts behind the extension.
+      - name: Install root dependencies
+        working-directory: .
+        run: npm ci || (sleep 5 && npm ci) || (sleep 15 && npm ci)
+      - name: Rebuild the web demo
+        working-directory: .
+        run: npm run build:web-demo
 
       # prerender.mjs drives a real browser; install it with its OS deps.
       - run: npx playwright install --with-deps chromium
@@ -86,10 +102,13 @@ jobs:
 
       # --no-build: the site is built above, and netlify-cli would otherwise run its own build.
       - name: Publish to Netlify
+        working-directory: .
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
         run: |
-          npx --yes netlify-cli deploy \
+          npx netlify deploy \
             --prod \
             --no-build \
-            --dir dist \
+            --dir landing/dist \
             --site "$NETLIFY_SITE_ID" \
             --message "${GITHUB_SHA::7} — ${GITHUB_EVENT_NAME} on ${GITHUB_REF_NAME}"

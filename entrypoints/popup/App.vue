@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { browser } from 'wxt/browser';
 import { useLocale } from '@/composables/useLocale';
 import { getAllTabMeta, getStatsRange } from '@/lib/db/repo';
 import { findStale } from '@/lib/tracker/stale';
-import { getSettings, saveSettings } from '@/lib/settings';
+import { broadcastSettingsChanged, getSettings, saveSettings } from '@/lib/settings';
 import { addDays, dateKey, formatDuration } from '@/lib/time';
 import { isWebDomain, displayDomain } from '@/lib/domain';
 import { activeSeconds as active } from '@/lib/metrics';
@@ -34,7 +34,12 @@ const deltaPct = computed(() => {
 });
 const maxSeconds = computed(() => Math.max(1, ...topDomains.value.map((d) => d.seconds)));
 
+// Only the newest load may write results, so a slow older one can't overwrite them.
+let loadToken = 0;
+let refreshTimer: ReturnType<typeof setInterval> | undefined;
+
 async function load({ silent = false } = {}) {
+  const token = ++loadToken;
   if (!silent) loading.value = true;
   loadError.value = false;
   try {
@@ -47,6 +52,7 @@ async function load({ silent = false } = {}) {
       getSettings(),
       browser.tabs.query({}),
     ]);
+    if (token !== loadToken) return;
     const webToday = stats.filter((s) => isWebDomain(s.domain));
     // Exclude days with no active time (e.g. background-audio-only) so they don't
     // count as "active days" and dilute the weekly average (matches useStats).
@@ -78,21 +84,24 @@ async function load({ silent = false } = {}) {
       metas.filter((m) => liveIds.has(m.tabId)),
       Date.now(),
       settings.staleDays,
+      settings.excludedDomains,
     ).length;
     trackingPaused.value = settings.trackingPaused;
   } catch (e) {
+    if (token !== loadToken) return;
     console.error('[popup] load failed', e);
     loadError.value = true;
   } finally {
-    loading.value = false;
+    if (token === loadToken) loading.value = false;
   }
 }
 
 onMounted(() => {
   void load();
   // The side panel stays open, so it refreshes quietly. The popup closes long before this fires.
-  setInterval(() => void load({ silent: true }), 30_000);
+  refreshTimer = setInterval(() => void load({ silent: true }), 30_000);
 });
+onUnmounted(() => clearInterval(refreshTimer));
 
 function openDashboard(hash = '') {
   void browser.tabs.create({ url: browser.runtime.getURL(`/dashboard.html${hash}`) });
@@ -108,7 +117,7 @@ async function togglePause() {
   trackingPaused.value = next; // optimistic — this popup is about to close anyway
   try {
     await saveSettings({ trackingPaused: next });
-    await browser.runtime.sendMessage({ type: 'settings-changed' });
+    await broadcastSettingsChanged();
   } catch (e) {
     console.error('[popup] pause toggle failed', e);
     trackingPaused.value = !next;
@@ -186,7 +195,10 @@ async function togglePause() {
       </footer>
 
       <button v-if="COFFEE_URL" class="coffee" :aria-label="t('support.coffee')" @click="openCoffee">
-        <span aria-hidden="true">☕</span>
+        <svg class="coffee-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10 2v2M14 2v2M6 2v2" />
+          <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+        </svg>
         <span>{{ t('support.coffee') }}</span>
       </button>
     </template>
@@ -380,16 +392,25 @@ async function togglePause() {
   justify-content: center;
   gap: 7px;
   width: 100%;
-  margin-top: 2px;
+  margin-top: -4px;
   padding: var(--sp-2) 10px;
-  background: transparent;
-  border: 1px solid color-mix(in oklab, var(--accent) 40%, var(--border));
+  background: var(--card-strong);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  color: var(--text-3);
+  color: var(--text-2);
   font-size: var(--text-xs);
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
+}
+.coffee-icon {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .coffee:hover { border-color: var(--accent); color: var(--text); }
 .coffee:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

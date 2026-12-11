@@ -84,7 +84,7 @@ async function main() {
     await new Promise((res) =>
       chrome.storage.local.set({ settings: {
         staleDays: 3, idleSeconds: 180, audioEnabled: true, theme: 'dark',
-        categoryOverrides: {}, categoryRules: [], onboarded: true, language: 'auto',
+        categoryOverrides: {}, onboarded: true, language: 'auto',
       } }, () => res()));
     const sites = [
       { d: 'github.com', s: 5400, h: 10 }, { d: 'mail.google.com', s: 2700, h: 9 },

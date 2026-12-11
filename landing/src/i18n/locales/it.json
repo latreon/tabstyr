@@ -93,7 +93,7 @@
     "steps": [
       {
         "title": "Aggiungilo al browser",
-        "body": "Un clic dal Chrome Web Store o da Firefox Add-ons. Nessuna registrazione. Ogni permesso è spiegato nell'informativa sulla privacy, e nessuno può leggere il contenuto delle pagine."
+        "body": "Un clic dal Chrome Web Store o da Firefox Add-ons. Nessuna registrazione. Ogni permesso è spiegato nell'informativa sulla privacy, e nessuno legge il contenuto delle pagine."
       },
       {
         "title": "Naviga come sempre",
@@ -158,7 +158,7 @@
       },
       {
         "k": "Nessun tracker",
-        "v": "Nessuna analisi, nessuna pubblicità, nessuno script di terze parti."
+        "v": "Nessuna analisi, nessuna pubblicità, nessuno script di terze parti nell'estensione."
       },
       {
         "k": "Nessuna lettura delle pagine",
@@ -313,11 +313,19 @@
         "why": "Mostrare le icone dei siti negli elenchi."
       },
       {
+        "perm": "sidePanel (Chromium)",
+        "why": "Mostra la vista del popup nel pannello laterale del browser."
+      },
+      {
+        "perm": "scripting (Chromium)",
+        "why": "Disegna l'avviso di budget opzionale sulla pagina che stai guardando. Usato solo dopo aver attivato gli avvisi sulla pagina e concesso l'accesso a tutti i siti. Non legge nulla dalla pagina."
+      },
+      {
         "perm": "unlimitedStorage (Chromium)",
         "why": "Protegge la tua cronologia: il browser non la cancellerà per liberare spazio su disco. Non viene inviato nulla."
       }
     ],
-    "noHost": "Non viene richiesta alcuna autorizzazione host — l'estensione non può accedere al contenuto delle pagine che visiti.",
+    "noHost": "Nessun accesso alle pagine di default. Se attivi gli avvisi sulla pagina, il browser chiede l'accesso a tutti i siti. TabStyr disegna solo l'avviso e non legge nulla dalla pagina.",
     "controlTitle": "Il tuo controllo",
     "controlItems": [
       "Metti in pausa il monitoraggio quando vuoi o aggiungi siti a un elenco da non monitorare. Entrambi fermano solo il monitoraggio futuro; il tempo già registrato resta finché non lo cancelli.",
@@ -344,7 +352,7 @@
     "thankYou": "Grazie!",
     "successBody": "La tua idea è arrivata — va direttamente a chi lo crea. Se hai lasciato un'email, potresti ricevere una risposta.",
     "sendAnother": "Invia un'altra",
-    "notConfigured": "Il modulo delle idee non è ancora collegato. Incolla il tuo endpoint Formspree in landing/src/site.ts (FORMSPREE_ENDPOINT).",
+    "notConfigured": "Il modulo delle idee non è disponibile al momento. Riprova più tardi.",
     "typeLabel": "Tipo",
     "ideaTypeAria": "Tipo di idea",
     "ideaLabel": "La tua idea",
@@ -359,7 +367,8 @@
       "Miglioramento",
       "Segnalazione di bug",
       "Altro"
-    ]
+    ],
+    "captchaFailed": "Impossibile caricare il controllo antispam. Disattiva il blocco dei contenuti o ricarica la pagina, poi riprova."
   },
   "categories": {
     "Work": "Lavoro",
@@ -396,7 +405,8 @@
       "parse": "Quel file non è un backup TabStyr valido.",
       "empty": "Attività registrata ancora insufficiente per creare un Wrapped — torna dopo aver navigato un po'.",
       "wrongPass": "Passphrase errata o file danneggiato.",
-      "readFailed": "Impossibile leggere quei dati."
+      "readFailed": "Impossibile leggere quei dati.",
+      "newerVersion": "Quel backup è stato creato con una versione più recente di TabStyr. Aggiorna prima l'estensione."
     },
     "slide": {
       "intro": {
@@ -516,7 +526,14 @@
     "cta": "Crea il tuo Wrapped"
   },
   "a11y": {
-    "skipToContent": "Vai al contenuto"
+    "skipToContent": "Vai al contenuto",
+    "replay": "Riproduci di nuovo",
+    "seek": "Barra di avanzamento",
+    "play": "Riproduci",
+    "pause": "Pausa",
+    "mute": "Disattiva audio",
+    "unmute": "Attiva audio",
+    "fullscreen": "Schermo intero"
   },
   "changelogPage": {
     "eyebrow": "Changelog",

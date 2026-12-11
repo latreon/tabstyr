@@ -149,7 +149,7 @@ onBeforeUnmount(() => {
       class="trigger"
       :aria-expanded="open"
       aria-haspopup="true"
-      :aria-label="`${t('datePicker.pickDay')}: ${triggerLabel}`"
+      :aria-label="t('common.labelValue', { label: t('datePicker.pickDay'), value: triggerLabel })"
       @click="toggle"
     >
       <svg class="cal-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -212,7 +212,7 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 .trigger:hover { border-color: var(--accent); }
-.trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
 .cal-icon {
   width: 15px;
   height: 15px;
@@ -285,6 +285,7 @@ onBeforeUnmount(() => {
 .day:disabled { opacity: 0.3; cursor: not-allowed; }
 .day.selected {
   background: var(--accent-grad-strong);
+  background-origin: border-box;
   color: var(--on-accent);
   font-weight: 700;
 }

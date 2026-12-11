@@ -106,9 +106,14 @@ function loadSiteIcon(): void {
   img.src = url;
 }
 
+// Bumped on every repaint so an encode that started before it can be told apart from
+// one that matches the current pixels.
+let drawGeneration = 0;
+
 function draw(): void {
   if (!canvas.value) return;
   renderWrappedCard(canvas.value, content.value);
+  drawGeneration++;
   pngBlob = null; // invalidate cache — content changed
   schedulePreencode(); // warm the cache while the user reads, so the first click is instant
 }
@@ -118,7 +123,14 @@ async function ensureBlob(): Promise<Blob | null> {
   if (pngBlob || !canvas.value) return pngBlob;
   preparing.value = true;
   try {
-    pngBlob = await canvasToImageBlob(canvas.value); // JPEG q0.9 — small + shareable
+    // Encode again if the card was repainted meanwhile, so a stale image is never cached.
+    let encodedGeneration: number;
+    let blob: Blob | null;
+    do {
+      encodedGeneration = drawGeneration;
+      blob = await canvasToImageBlob(canvas.value); // JPEG q0.9 — small + shareable
+    } while (encodedGeneration !== drawGeneration && canvas.value);
+    pngBlob = blob;
   } finally {
     preparing.value = false;
   }
@@ -308,7 +320,7 @@ const cardAria = computed(() => {
 }
 /* Primary: deep brand gradient, white text, soft brand glow. */
 .btn-primary {
-  background: linear-gradient(135deg, #7c3aed, #0284c7);
+  background: linear-gradient(135deg, #7c3aed, #0279be);
   box-shadow: 0 8px 24px -8px rgba(99, 102, 241, 0.7);
 }
 .btn-primary.ok { background: linear-gradient(135deg, #34d399, #10b981); box-shadow: 0 8px 24px -8px rgba(16, 185, 129, 0.6); }

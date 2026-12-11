@@ -1,1 +1,2 @@
-/*    /index.html   200
+# Every real route is prerendered to a file (scripts/prerender.mjs); anything else is a real 404.
+/*    /404.html   404

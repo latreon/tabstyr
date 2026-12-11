@@ -12,6 +12,7 @@ import { i18n } from '@/lib/i18n';
 import { toJsonBackup } from '@/lib/export';
 import { MAX_BACKUP_BYTES, parseBackup } from '@/lib/restore';
 import { MIN_PASSPHRASE, decryptFromEnvelope, encryptToEnvelope } from '@/lib/crypto';
+import { addDays, dateKey } from '@/lib/time';
 import SettingsPanel from '@/components/SettingsPanel.vue';
 
 // Regression cover for a bug that fired on EVERY dashboard open: the panel seeds its
@@ -240,7 +241,7 @@ describe('SettingsPanel controls', () => {
       const files = captureDownloads();
       await mountPanel();
 
-      await button('settings.exportJson').trigger('click');
+      await wrapper!.find('button[aria-label="Export JSON"]').trigger('click');
       await waitForSave();
 
       expect(files[0]!.name).toMatch(/^tabstyr-backup-\d{4}-\d{2}-\d{2}\.json$/);
@@ -252,7 +253,7 @@ describe('SettingsPanel controls', () => {
       vi.spyOn(repo, 'getAllSessions').mockRejectedValue(new Error('db down'));
       vi.spyOn(console, 'error').mockImplementation(() => {});
       await mountPanel();
-      await button('settings.exportJson').trigger('click');
+      await wrapper!.find('button[aria-label="Export JSON"]').trigger('click');
       await waitForSave();
       expect(toast()).toBe(tr('settings.exportFailed'));
     });
@@ -260,7 +261,7 @@ describe('SettingsPanel controls', () => {
     test('the encrypted export checks the passphrase, then downloads an envelope the same passphrase opens', async () => {
       const files = captureDownloads();
       await mountPanel();
-      await button('settings.encrypted').trigger('click');
+      await button('settings.passphrase').trigger('click');
       const [pass, confirmPass] = wrapper!.findAll('.enc-form input[type="password"]');
       const submit = () => wrapper!.find('.enc-form').trigger('submit');
 
@@ -288,7 +289,7 @@ describe('SettingsPanel controls', () => {
   describe('restore', () => {
     const backup = () =>
       toJsonBackup(
-        { dailyStats: [{ date: '2026-06-16', domain: 'b.com', seconds: 60, audioSeconds: 0 }], monthlyStats: [], sessions: [], tabMeta: [], settings: DEFAULT_SETTINGS },
+        { dailyStats: [{ date: dateKey(Date.now()), domain: 'b.com', seconds: 60, audioSeconds: 0 }], monthlyStats: [], sessions: [], tabMeta: [], settings: DEFAULT_SETTINGS },
         Date.now(),
       );
 
@@ -359,7 +360,8 @@ describe('SettingsPanel controls', () => {
   describe('CSV import', () => {
     test('a valid file adds estimated days and reports how many', async () => {
       await mountPanel();
-      await pickFile(1, 'export.csv', 'Date,Activity,Time Spent (seconds)\n2026-06-01,github.com,600\n2026-06-02,github.com,300\n');
+      const today = dateKey(Date.now());
+      await pickFile(1, 'export.csv', `Date,Activity,Time Spent (seconds)\n${today},github.com,600\n${addDays(today, -1)},github.com,300\n2020-01-01,github.com,300\n`);
       await waitForSave();
       expect(await repo.getAllDailyStats()).toHaveLength(2);
       expect(toast()).toBe(tr('settings.imported', { count: 2 }));

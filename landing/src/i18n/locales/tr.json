@@ -93,7 +93,7 @@
     "steps": [
       {
         "title": "Tarayıcına ekle",
-        "body": "Chrome Web Store'dan veya Firefox Add-ons'tan tek tık. Kayıt yok. Her izin gizlilik politikasında açıklanır ve hiçbiri sayfa içeriğini okuyamaz."
+        "body": "Chrome Web Store'dan veya Firefox Add-ons'tan tek tık. Kayıt yok. Her izin gizlilik politikasında açıklanır ve hiçbiri sayfa içeriğini okumaz."
       },
       {
         "title": "Her zamanki gibi gezin",
@@ -158,7 +158,7 @@
       },
       {
         "k": "İzleyici yok",
-        "v": "Analiz yok, reklam yok, üçüncü taraf betiği yok."
+        "v": "Uzantıda analiz yok, reklam yok, üçüncü taraf betiği yok."
       },
       {
         "k": "Sayfa okuma yok",
@@ -313,11 +313,19 @@
         "why": "Listelerde site simgelerini gösterme."
       },
       {
+        "perm": "sidePanel (Chromium)",
+        "why": "Açılır pencere görünümünü tarayıcının yan panelinde gösterir."
+      },
+      {
+        "perm": "scripting (Chromium)",
+        "why": "Baktığın sayfada isteğe bağlı bütçe uyarısını çizer. Yalnızca sayfa uyarılarını açıp tüm sitelere erişime izin verdikten sonra kullanılır. Sayfadan hiçbir şey okumaz."
+      },
+      {
         "perm": "unlimitedStorage (Chromium)",
         "why": "Geçmişinizi korur: tarayıcı disk alanı açmak için onu silmez. Hiçbir şey bir yere gönderilmez."
       }
     ],
-    "noHost": "Hiçbir ana bilgisayar izni istenmez — uzantı ziyaret ettiğiniz sayfaların içeriğine erişemez.",
+    "noHost": "Varsayılan olarak sayfa erişimi yok. Sayfa uyarılarını açarsan tarayıcı tüm sitelere erişim ister. TabStyr orada yalnızca uyarıyı çizer, sayfadan hiçbir şey okumaz.",
     "controlTitle": "Sizin kontrolünüz",
     "controlItems": [
       "İzlemeyi istediğiniz zaman duraklatın ya da siteleri asla izlenmeyecekler listesine ekleyin. İkisi de yalnızca gelecekteki izlemeyi durdurur; kaydedilmiş süre siz silene kadar kalır.",
@@ -344,7 +352,7 @@
     "thankYou": "Teşekkürler!",
     "successBody": "Fikriniz alındı — doğrudan geliştiriciye ulaşır. Bir e-posta bıraktıysanız, yanıt alabilirsiniz.",
     "sendAnother": "Bir tane daha gönder",
-    "notConfigured": "Fikir formu henüz bağlı değil. Formspree uç noktanızı landing/src/site.ts dosyasına yapıştırın (FORMSPREE_ENDPOINT).",
+    "notConfigured": "Fikir formu şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
     "typeLabel": "Tür",
     "ideaTypeAria": "Fikir türü",
     "ideaLabel": "Fikriniz",
@@ -359,7 +367,8 @@
       "İyileştirme",
       "Hata bildirimi",
       "Diğer"
-    ]
+    ],
+    "captchaFailed": "Spam denetimi yüklenemedi. İçerik engelleyicinizi kapatın veya sayfayı yenileyip tekrar deneyin."
   },
   "categories": {
     "Work": "İş",
@@ -396,7 +405,8 @@
       "parse": "Bu dosya geçerli bir TabStyr yedeği değil.",
       "empty": "Bir Özet oluşturmak için henüz yeterli izlenmiş etkinlik yok — bir süre gezindikten sonra tekrar gelin.",
       "wrongPass": "Yanlış parola veya bozuk dosya.",
-      "readFailed": "Bu veri okunamadı."
+      "readFailed": "Bu veri okunamadı.",
+      "newerVersion": "Bu yedek TabStyr'ın daha yeni bir sürümüyle oluşturuldu. Önce uzantıyı güncelleyin."
     },
     "slide": {
       "intro": {
@@ -516,7 +526,14 @@
     "cta": "Özetini oluştur"
   },
   "a11y": {
-    "skipToContent": "İçeriğe geç"
+    "skipToContent": "İçeriğe geç",
+    "replay": "Tekrar oynat",
+    "seek": "İlerleme çubuğu",
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "mute": "Sesi kapat",
+    "unmute": "Sesi aç",
+    "fullscreen": "Tam ekran"
   },
   "changelogPage": {
     "eyebrow": "Değişiklik günlüğü",

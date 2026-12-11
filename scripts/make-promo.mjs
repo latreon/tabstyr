@@ -54,7 +54,7 @@ function svg({ w, h, markR, title, titleSize, tagline, taglineSize, layout }) {
       <stop offset="0" stop-color="#7c3aed" stop-opacity="0.28"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#0284c7"/>
+      <stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#0279be"/>
     </linearGradient>
     <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#93c5fd"/>

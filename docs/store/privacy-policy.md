@@ -6,9 +6,10 @@ _Last updated: 2026-10-07_
 
 **TabStyr does not collect, transmit, or share any data.** Everything it records
 stays on your device. There are no servers, no analytics, no accounts, and the
-extension makes no automated network requests. The only outbound connection is
-one you initiate yourself: clicking the optional "Buy me a coffee" link opens
-a Polar checkout page (buy.polar.sh) in a new browser tab.
+extension makes no automated network requests. Outbound connections happen only
+when you click a link: the optional "Buy me a coffee" link (a Polar checkout page,
+buy.polar.sh), the TabStyr website, the store review page, or a site from your own
+history. Each opens in a new browser tab.
 
 ## What the extension stores
 
@@ -23,7 +24,7 @@ your browser's IndexedDB:
 - **Open-tab metadata** — for tabs you've visited: title, URL, last-active time,
   and a randomly generated local identifier used to attribute time correctly.
 - **Settings** — your preferences (stale threshold, idle timeout, theme,
-  background-audio counting, category overrides and custom rules).
+  background-audio counting, category overrides, custom categories and the optional page alert).
 
 Raw session records and daily totals are kept for a rolling **90-day window** and
 pruned automatically. Before a day is pruned it is folded into the compact monthly
@@ -52,10 +53,11 @@ trends. All of it stays on your device.
 | `webNavigation` | Detect in-page (SPA) route changes on the active tab so time is credited to the page you're actually on |
 | `downloads` | Optional scheduled backup export (off by default) — saves a JSON file to your device, never uploaded anywhere |
 | `favicon` (Chromium only) | Show site icons in lists |
+| `sidePanel` (Chromium only) | Show the popup view in the browser's side panel |
+| `scripting` (Chromium only) | Draw the optional budget alert on the page you are viewing. Used only after you allow all-sites access |
 | `unlimitedStorage` (Chromium only) | Keep your history from being cleared by the browser when the disk runs low. Nothing is sent anywhere |
 
-No host permissions are requested; the extension cannot access the content of the
-pages you visit.
+No page access by default. If you turn on "Budget alerts on the page" in Settings, the browser asks for all-sites access (an optional permission). TabStyr only draws the alert there and reads nothing from the page.
 
 ## Your control over your data
 

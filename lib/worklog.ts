@@ -1,6 +1,6 @@
 import { formatDuration, longDateLabel } from './time';
 import { isWebDomain } from './domain';
-import { categorize, groupByCategory, type CategoryId, type CategoryRule, type CategorySlice } from './categories';
+import { categorize, groupByCategory, type CategoryId, type CategorySlice } from './categories';
 import type { DailyStat } from './types';
 
 interface WorkLogDomain {
@@ -25,17 +25,16 @@ export function buildWorkLog(
   stats: DailyStat[],
   date: string,
   overrides: Record<string, CategoryId> = {},
-  rules: readonly CategoryRule[] = [],
 ): WorkLog {
-  const day = stats.filter((s) => s.date === date && isWebDomain(s.domain));
+  const day = stats.filter((s) => s.date === date && s.seconds > 0 && isWebDomain(s.domain));
   const total = day.reduce((sum, s) => sum + s.seconds, 0);
-  const categories = groupByCategory(day, overrides, rules);
+  const categories = groupByCategory(day, overrides);
   const domains = day
     .map((s) => ({
       domain: s.domain,
       seconds: s.seconds,
       audioSeconds: s.audioSeconds,
-      category: categorize(s.domain, overrides, rules),
+      category: categorize(s.domain, overrides),
     }))
     .sort((a, b) => b.seconds - a.seconds);
   return { date, total, categories, domains };

@@ -10,13 +10,17 @@ import type { TabRow } from '@/composables/useStats';
 const props = defineProps<{ rows: TabRow[] }>();
 const { t } = useI18n();
 
-type SortKey = 'seconds' | 'lastActiveAt';
+type SortKey = 'domain' | 'seconds' | 'lastActiveAt';
 type SortDir = 'asc' | 'desc';
 const sortKey = ref<SortKey>('seconds');
 const sortDir = ref<SortDir>('desc');
 const sorted = computed(() => {
   const sign = sortDir.value === 'desc' ? 1 : -1;
-  return [...props.rows].sort((a, b) => sign * (b[sortKey.value] - a[sortKey.value]));
+  if (sortKey.value === 'domain') {
+    return [...props.rows].sort((a, b) => -sign * displayDomain(a.domain).localeCompare(displayDomain(b.domain)));
+  }
+  const key = sortKey.value;
+  return [...props.rows].sort((a, b) => sign * (b[key] - a[key]));
 });
 
 function setSort(key: SortKey) {
@@ -24,7 +28,7 @@ function setSort(key: SortKey) {
     sortDir.value = sortDir.value === 'desc' ? 'asc' : 'desc';
   } else {
     sortKey.value = key;
-    sortDir.value = 'desc';
+    sortDir.value = key === 'domain' ? 'asc' : 'desc';
   }
 }
 
@@ -53,7 +57,19 @@ function ago(ts: number): string {
     <table>
       <thead>
         <tr>
-          <th scope="col" class="plain">{{ t('tabTable.tab') }}</th>
+          <th
+            scope="col"
+            :class="{ active: sortKey === 'domain' }"
+            :aria-sort="sortKey === 'domain' ? (sortDir === 'desc' ? 'descending' : 'ascending') : 'none'"
+          >
+            <button @click="setSort('domain')">
+              {{ t('tabTable.tab') }}
+              <svg class="caret" viewBox="0 0 12 14" aria-hidden="true">
+                <path class="up" :class="{ on: sortKey === 'domain' && sortDir === 'asc' }" d="M6 1.5 9.5 6 2.5 6 Z" />
+                <path class="down" :class="{ on: sortKey === 'domain' && sortDir === 'desc' }" d="M2.5 8 9.5 8 6 12.5 Z" />
+              </svg>
+            </button>
+          </th>
           <th
             scope="col"
             :class="{ active: sortKey === 'seconds' }"
@@ -165,13 +181,6 @@ th button:hover {
 .caret path.on {
   fill: var(--accent-a);
   opacity: 1;
-}
-th.plain {
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--text-3);
-  font-weight: 600;
 }
 th.active button {
   color: var(--accent-a);

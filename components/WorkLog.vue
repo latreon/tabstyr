@@ -1,23 +1,21 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { HISTORY_DAYS } from '@/composables/useStats';
 import { buildWorkLog, workLogText } from '@/lib/worklog';
 import { buildReport, reportCsv } from '@/lib/report';
 import { renderReportCard, canvasToImageBlob, ensureCardFont, REPORT_MAX_ROWS, type ReportCardContent } from '@/lib/report-card';
 import { downloadBlob, downloadCsv } from '@/lib/export';
-import { allCategoryIds, categoryColor, categoryLabel, type CategoryId, type CategoryRule, type CustomCategory } from '@/lib/categories';
-import { addDays, dateKey, formatDuration, longDateLabel } from '@/lib/time';
+import { allCategoryIds, categoryColor, categoryLabel, type CategoryId, type CustomCategory } from '@/lib/categories';
+import { dateKey, formatDuration, longDateLabel } from '@/lib/time';
 import { displayDomain } from '@/lib/domain';
 import type { DailyStat } from '@/lib/types';
 import FaviconChip from '@/components/FaviconChip.vue';
-import DayNav from '@/components/DayNav.vue';
 import CategoryPicker from '@/components/CategoryPicker.vue';
 
 const props = defineProps<{
   stats: DailyStat[];
+  day: string; // follows the dashboard's day picker
   overrides: Record<string, CategoryId>;
-  rules?: CategoryRule[];
   custom?: CustomCategory[];
   now: number;
 }>();
@@ -25,24 +23,13 @@ const emit = defineEmits<{ select: [domain: string]; setCategory: [domain: strin
 const { t } = useI18n();
 
 // Derived from the `now` prop, NOT captured once at setup: the dashboard bumps `now`
-// on every (re)load, so a plain const froze this tile's calendar at mount — a page
-// left open past midnight could no longer reach the new day, and yesterday kept being
-// labelled "today" while every sibling tile had rolled over.
+// on every (re)load, so a plain const froze "today" at mount and yesterday kept being
+// labelled "today" after midnight.
 const today = computed(() => dateKey(props.now));
-const minDate = computed(() => addDays(today.value, -(HISTORY_DAYS - 1)));
-
-const selected = ref(today.value);
 const copied = ref(false);
 
-// Follow the clock across a day change: a selection that WAS today becomes the new
-// today, and anything now outside the window is pulled back inside it.
-watch(today, (next, prev) => {
-  if (selected.value === prev || selected.value > next) selected.value = next;
-  else if (selected.value < minDate.value) selected.value = minDate.value;
-});
-
-const log = computed(() => buildWorkLog(props.stats, selected.value, props.overrides, props.rules ?? []));
-const isToday = computed(() => selected.value === today.value);
+const log = computed(() => buildWorkLog(props.stats, props.day, props.overrides));
+const isToday = computed(() => props.day === today.value);
 
 // Category colours that appear as dots next to each site — shown as a legend so
 // the meaning is clear at a glance.
@@ -82,11 +69,11 @@ const exporting = ref(false);
 // project/client invoicing feature reuses it over a wider window). props.stats is
 // already active-only, which is exactly what buildReport now expects.
 const report = computed(() =>
-  buildReport(props.stats, selected.value, selected.value, props.overrides, props.rules ?? []),
+  buildReport(props.stats, props.day, props.day, props.overrides),
 );
 
 function exportCsv() {
-  downloadCsv(`tabstyr-report-${selected.value}.csv`, reportCsv(report.value));
+  downloadCsv(`tabstyr-report-${props.day}.csv`, reportCsv(report.value));
 }
 
 async function exportPng() {
@@ -122,7 +109,7 @@ async function exportPng() {
     const canvas = document.createElement('canvas');
     renderReportCard(canvas, content, 2);
     const blob = await canvasToImageBlob(canvas, 'image/png');
-    if (blob) downloadBlob(`tabstyr-report-${selected.value}.png`, blob);
+    if (blob) downloadBlob(`tabstyr-report-${props.day}.png`, blob);
   } catch (e) {
     console.error('[worklog] png export failed', e);
   } finally {
@@ -136,7 +123,6 @@ async function exportPng() {
     <div class="wl-head">
       <h2 class="label">{{ t('worklog.title') }}</h2>
       <div class="wl-controls">
-        <DayNav v-model="selected" :min="minDate" :max="today" />
         <button class="btn btn-ghost btn-sm" :disabled="!log.total" @click="copy">{{ copied ? t('worklog.copied') : t('worklog.copy') }}</button>
         <button class="btn btn-ghost btn-sm" :disabled="!log.total" @click="exportCsv">{{ t('worklog.csv') }}</button>
         <button class="btn btn-ghost btn-sm" :disabled="!log.total || exporting" @click="exportPng">{{ t('worklog.png') }}</button>
@@ -144,7 +130,7 @@ async function exportPng() {
     </div>
 
     <p class="wl-line">
-      <strong>{{ isToday ? t('common.today') : longDateLabel(selected) }}</strong>{{ ' ' }}<span v-if="log.total">{{ t('worklog.summary', { time: formatDuration(log.total), count: log.domains.length }, log.domains.length) }}</span><span v-else>{{ t('worklog.nothingTracked') }}</span>
+      <strong>{{ isToday ? t('common.today') : longDateLabel(day) }}</strong><span v-if="log.total">{{ t('worklog.summary', { time: formatDuration(log.total), count: log.domains.length }, log.domains.length) }}</span><span v-else>{{ t('worklog.nothingTracked') }}</span>
     </p>
 
     <ol v-if="log.total" class="sites">

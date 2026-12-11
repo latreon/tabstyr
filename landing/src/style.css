@@ -15,7 +15,7 @@
   --accent-b: #7dd3fc;
   --accent: #8b8bfa;
   --accent-strong: #7c3aed;
-  --accent-grad: linear-gradient(90deg, #7c3aed, #0284c7);
+  --accent-grad: linear-gradient(90deg, #7c3aed, #0279be);
   --accent-text-grad: linear-gradient(90deg, var(--accent-a), var(--accent-b));
   --accent-muted: rgba(99, 102, 241, 0.14);
 
@@ -173,6 +173,7 @@ img { display: block; max-width: 100%; }
 .btn svg { width: 18px; height: 18px; }
 .btn-primary {
   background: var(--accent-grad);
+  background-origin: border-box;
   color: #fff;
   box-shadow: var(--glow-sm);
 }

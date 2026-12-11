@@ -249,8 +249,6 @@ Report findings as: **CRITICAL** (data loss, security, crash), **HIGH** (broken 
 ### 3.1 Settings (lib/settings.ts, 210 lines)
 
 **Constants (verify exact values):**
-- `MAX_RULES = 100`
-- `MAX_PATTERN_LEN = 100`
 - `MAX_OVERRIDES = 5,000`
 - `MAX_DOMAIN_LEN = 253`
 - `MAX_CUSTOM_CATEGORIES = 20`
@@ -261,7 +259,7 @@ Report findings as: **CRITICAL** (data loss, security, crash), **HIGH** (broken 
 
 **DEFAULT_SETTINGS:**
 - `staleDays: 3`, `idleSeconds: 180`, `audioEnabled: true`, `theme: 'system'`
-- `customCategories: []`, `categoryOverrides: {}`, `categoryRules: []`
+- `customCategories: []`, `categoryOverrides: {}`
 - `categoryProductivity: { Work: 'productive', Dev: 'productive', Finance: 'neutral', Social: 'distracting', Media: 'distracting', News: 'neutral', Shopping: 'distracting', Other: 'neutral' }`
 - `focusTarget: 50`, `categoryBudgets: {}`, `onboarded: false`
 - `notificationsEnabled: true`, `sessionAlertMinutes: 30`, `language: 'auto'`, `autoExportDays: 0`
@@ -275,7 +273,6 @@ Report findings as: **CRITICAL** (data loss, security, crash), **HIGH** (broken 
 - `language`: `.slice(0, 20)`
 - `sanitizeCustomCategories()`: dedup by lowercase name, max 20, validates hex color, name max 24 chars, skips built-in collision
 - `sanitizeOverrides()`: max 5,000 domain entries, domain max 253 chars
-- `sanitizeRules()`: max 100, pattern max 100 chars, dedup by pattern
 - `sanitizeProductivity()`: always returns complete mapping from CATEGORY_PRODUCTIVITY defaults
 - `sanitizeBudgets()`: validates category IDs, clamps minutes 1–1,440
 
@@ -313,14 +310,13 @@ Report findings as: **CRITICAL** (data loss, security, crash), **HIGH** (broken 
 
 **categorize() precedence chain:**
 1. Explicit override (`categoryOverrides[domain]`)
-2. User substring rules (`categoryRules`)
-3. Local dev detection (`isLocalDevHost(domain)` → Dev)
-4. Built-in rules (label-boundary matching, not raw substring)
-5. Other (fallback)
+2. Local dev detection (`isLocalDevHost(domain)` → Dev)
+3. Built-in rules (label-boundary matching, not raw substring)
+4. Other (fallback)
 
 **Label-boundary matching:** `x.com` matches `mobile.x.com` but NOT `notx.com`. Verify this is implemented correctly.
 
-**makeCategorizer(overrides, rules):** Factory with per-domain cache for aggregation performance.
+**makeCategorizer(overrides):** Factory with per-domain cache for aggregation performance.
 
 **AUDIT CHECKS for 4.1:**
 - [ ] Verify ALL 300+ built-in rule patterns are correct

@@ -1,8 +1,9 @@
 import * as repo from './db/repo';
 import { SCHEMA_VERSION } from './export';
 import { mergeSessions } from './merge';
-import { getSettings, saveSettings } from './settings';
+import { DEFAULT_SETTINGS, getSettings, saveSettings, updateSettings } from './settings';
 import { domainOf, isWebDomain, pageOf } from './domain';
+import { MAX_MONTHLY_RETENTION_MONTHS, monthKeyBefore } from './monthly';
 import { isCalendarDate } from './time';
 import type { DailyStat, MonthlyStat, Session, Settings, TabMeta } from './types';
 
@@ -25,6 +26,7 @@ const MAX_MONTHLY = 200_000;
 const MAX_SESSIONS = 1_000_000;
 const MAX_TABMETA = 20_000;
 const MAX_SETTINGS_KEYS = 1_000;
+const RECORD_KEYS = ['dailyStats', 'monthlyStats', 'sessions', 'tabMeta'] as const;
 
 // Reject an oversized file before reading/parsing it — a multi-hundred-MB JSON
 // would freeze the main thread in JSON.parse() long before the per-record caps
@@ -135,13 +137,31 @@ export function parseBackup(text: string): ParsedBackup {
   // mangle records. Refuse with a clear message. (Missing/legacy versions, ≤ the
   // supported version, fall through to the tolerant per-record validators below.)
   const fileVersion = o.schemaVersion;
-  if (typeof fileVersion === 'number' && fileVersion > SCHEMA_VERSION) {
+  // A string version ("99") would slip past the numeric comparison below.
+  if (fileVersion !== undefined && typeof fileVersion !== 'number') throw new Error('Not a TabStyr backup file.');
+  if (fileVersion !== undefined && fileVersion > SCHEMA_VERSION) {
     throw new Error('This backup was made by a newer version of TabStyr. Please update first.');
   }
+  // A file with none of the record lists would restore as an empty history and wipe
+  // the existing data.
+  if (!RECORD_KEYS.some((key) => Array.isArray(o[key]))) throw new Error('Not a TabStyr backup file.');
+  const now = Date.now();
+  const oldestMonth = monthKeyBefore(now, MAX_MONTHLY_RETENTION_MONTHS);
+  const currentMonth = monthKeyBefore(now, 0);
   return {
-    dailyStats: Array.isArray(o.dailyStats) ? o.dailyStats.filter(isStat).slice(0, MAX_STATS) : [],
+    dailyStats: Array.isArray(o.dailyStats)
+      ? o.dailyStats.filter(isStat).slice(0, MAX_STATS).map(({ date, domain, seconds, audioSeconds }) => ({ date, domain, seconds, audioSeconds }))
+      : [],
     // Absent in v2 (and earlier) backups — defaults to [] so they restore cleanly.
-    monthlyStats: Array.isArray(o.monthlyStats) ? o.monthlyStats.filter(isMonthlyStat).slice(0, MAX_MONTHLY) : [],
+    // Months outside the archive window are dropped: the next prune would delete the
+    // old ones anyway, and a future month would never age out.
+    monthlyStats: Array.isArray(o.monthlyStats)
+      ? o.monthlyStats
+          .filter(isMonthlyStat)
+          .filter((m) => m.month >= oldestMonth && m.month <= currentMonth)
+          .slice(0, MAX_MONTHLY)
+          .map(({ month, domain, seconds, audioSeconds }) => ({ month, domain, seconds, audioSeconds }))
+      : [],
     // Re-normalize urls on import: a backup from an older build may carry raw
     // query/fragment values — strip them so restored data also holds no tokens.
     // Re-derive `domain` from the (normalized) url rather than trusting the stored
@@ -162,13 +182,12 @@ export function parseBackup(text: string): ParsedBackup {
             // then made every future add() fail with ConstraintError forever — all
             // tracking silently dead until a wipe. Let IndexedDB assign fresh ids.
             // (mergeSessions strips it for the same reason.)
-            const { id: _id, ...row } = s as Session & { id?: unknown };
-            return { ...row, url, domain: domainOf(url), tabKey: s.tabKey ?? '' };
+            return { tabId: s.tabId, url, domain: domainOf(url), start: s.start, end: s.end, audio: s.audio, tabKey: s.tabKey ?? '' };
           })
           .filter((s) => isWebDomain(s.domain))
       : [],
     tabMeta: Array.isArray(o.tabMeta)
-      ? o.tabMeta.filter(isMeta).slice(0, MAX_TABMETA).map((m) => ({ ...m, url: pageOf(m.url) }))
+      ? o.tabMeta.filter(isMeta).slice(0, MAX_TABMETA).map((m) => ({ tabId: m.tabId, key: m.key, url: pageOf(m.url), title: m.title, lastActiveAt: m.lastActiveAt, createdAt: m.createdAt, ...(m.snoozedUntil === undefined ? {} : { snoozedUntil: m.snoozedUntil }) }))
       : [],
     settings: safeSettings(o.settings),
     exportedAt: isExportedAt(o.exportedAt) ? o.exportedAt : undefined,
@@ -200,7 +219,11 @@ export async function restoreBackup(parsed: ParsedBackup): Promise<RestoreResult
   // failure leaves existing history untouched. If the data transaction then fails,
   // restore the prior settings best-effort before surfacing the error.
   const previousSettings = data.settings ? await getSettings() : undefined;
-  if (data.settings) await saveSettings(data.settings as Partial<Settings>);
+  // Replace, not merge: keys missing from the backup return to their defaults. This
+  // browser's onboarding state stays.
+  if (data.settings) {
+    await updateSettings((current) => ({ ...DEFAULT_SETTINGS, ...(data.settings as Partial<Settings>), onboarded: current.onboarded }));
+  }
   // A hand-edited or combined file can list the same session twice.
   const sessions = mergeSessions([], data.sessions);
   try {
@@ -210,8 +233,8 @@ export async function restoreBackup(parsed: ParsedBackup): Promise<RestoreResult
     throw error;
   }
   return {
-    dailyStats: data.dailyStats.length,
-    monthlyStats: data.monthlyStats.length,
+    dailyStats: new Set(data.dailyStats.map((d) => `${d.date}|${d.domain}`)).size,
+    monthlyStats: new Set(data.monthlyStats.map((m) => `${m.month}|${m.domain}`)).size,
     sessions: sessions.length,
     tabMeta: data.tabMeta.length,
   };

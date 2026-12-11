@@ -4,7 +4,7 @@
 |---|---|
 | Product | TabStyr |
 | Document version | 1.0 |
-| Product version covered | 2.4.0 |
+| Product version covered | 2.5.0 |
 | Date | 2026-12-06 |
 | Owner | latreon |
 | Status | Written from the shipped code and docs |
@@ -12,7 +12,7 @@
 | Source of truth | This repo (`README.md`, `CHANGELOG.md`, `docs/KNOWN-LIMITATIONS.md`, code) |
 
 This document describes what TabStyr is, who it is for, what it does, and how
-it must behave. It is written from the code that ships in 2.4.0. Where the code
+it must behave. It is written from the code that ships in 2.5.0. Where the code
 does not answer a question, the item is listed under "Open questions" (section 30).
 
 Requirement IDs use these prefixes:
@@ -46,7 +46,7 @@ Requirement IDs use these prefixes:
 8. Scope and platform matrix
 9. Core concepts and metric definitions
 10. Tracking engine requirements
-11. Categories, rules, and focus requirements
+11. Categories and focus requirements
 12. Popup and side panel requirements
 13. Dashboard requirements
 14. Tab manager requirements
@@ -241,8 +241,6 @@ in the README and does not claim to replace system-level tools.
 ### 7.4 Control
 
 - US-18. As a user, I want to change the category of a site with one click.
-- US-19. As a user, I want rules that sort unknown sites by a text match.
-- US-20. As a user, I want page rules such as `youtube.com/shorts`.
 - US-21. As a user, I want my own categories with a name, color, and focus type.
 - US-22. As a user, I want to exclude sites from tracking.
 - US-23. As a user, I want a daily minute limit per category.
@@ -322,8 +320,10 @@ in the README and does not claim to replace system-level tools.
 | `favicon` | Chromium | Site icons |
 | `unlimitedStorage` | Chromium | Stop eviction of history |
 | `sidePanel` | Chromium | Show the popup view in the side panel |
+| `scripting` | Chromium | Draw the optional budget toast on the active page |
+| All-sites access | All, optional | Asked only when the user turns on "Budget alerts on the page" |
 
-No host permissions. No content scripts. The extension can't read page content.
+No host permissions by default. No registered content scripts. The extension reads no page content. With the optional access it only draws the toast.
 
 ---
 
@@ -369,6 +369,7 @@ No host permissions. No content scripts. The extension can't read page content.
 ### 9.6 Streak
 
 - Count of consecutive days that meet the focus target.
+- The streak is counted over the 90 days of daily history kept on the device, so it cannot exceed 90.
 - Shown for today in the Focus tile.
 - Insight line appears at 2 or more days.
 
@@ -502,7 +503,7 @@ Source: `lib/tracker/engine.ts`, `aggregate.ts`, `session-alert.ts`, `stale.ts`,
 
 ---
 
-## 11. Categories, rules, and focus requirements
+## 11. Categories and focus requirements
 
 Source: `lib/categories.ts`, `lib/settings.ts`, `lib/productivity.ts`,
 `components/CategoryPicker.vue`, `components/CustomizationPanel.vue`,
@@ -528,10 +529,9 @@ Work, Dev and AI count as productive by default. The README now says the same. T
 ### 11.2 Classification order
 
 1. Per-site override set by the user (exact domain match).
-2. User rule. A rule that contains a "/" (page rule) wins over a site rule. Rules match as a case-insensitive substring.
-3. Local dev host (`localhost`, private IPv4): Dev.
-4. Built-in site list, matched on dot boundaries, first list that matches wins.
-5. Fallback: Other.
+2. Local dev host (`localhost`, private IPv4): Dev.
+3. Built-in site list, matched on dot boundaries, first list that matches wins.
+4. Fallback: Other.
 
 - FR-43. The first matching step wins.
 - FR-44. Classification must be the same on every screen.
@@ -546,20 +546,11 @@ Work, Dev and AI count as productive by default. The README now says the same. T
 
 ### 11.4 Category rules
 
-- FR-50. A rule is a text pattern plus a target category.
-- FR-51. A rule matches any address that contains the text.
-- FR-52. Patterns are lowercased and trimmed.
-- FR-53. Patterns are at most 100 characters.
-- FR-54. At most 100 rules.
-- FR-55. A duplicate pattern is refused with a message.
-- FR-56. A rule may include a path, for example `youtube.com/shorts`.
-- FR-57. A rule target must be a built-in or a custom category.
-- FR-58. Removing a custom category also removes rules that point to it.
+Removed. A site's category comes from a per-site override or the built-in lists. Saved rules in old settings or backups are dropped on load.
 
 ### 11.5 Page rules
 
-- FR-59. A user can give one part of a site its own category from the site detail view.
-- FR-60. Page rules apply to the 90 day window where page history exists.
+Removed with category rules.
 
 ### 11.6 Custom categories
 
@@ -597,11 +588,8 @@ Work, Dev and AI count as productive by default. The README now says the same. T
 | ID | Given | When | Then |
 |---|---|---|---|
 | AC-11 | A site in News | The user picks Work from the dot | The site is Work in every chart |
-| AC-12 | A rule `yandex` to Work | The user visits `yandex.ru` | Time counts as Work |
 | AC-13 | A custom category "Learning" | The user adds it with `#6366f1` | It shows in every category picker |
 | AC-14 | A custom name `work` | The user tries to add it | An error says the category exists |
-| AC-15 | A custom category with rules | The user removes the category | Its rules are removed too |
-| AC-16 | Page rule `youtube.com/shorts` to Media | The user views Shorts | Shorts time counts as Media, other YouTube keeps its category |
 | AC-17 | 20 custom categories exist | The user adds one more | The save is refused |
 
 ---
@@ -732,7 +720,7 @@ Source: `entrypoints/dashboard/App.vue` and components.
 
 ### 13.10 Comparison tile
 
-- FR-152. Compare this week with last week, or this month with last month.
+- FR-152. Compare the last 7 finished days with the 7 before, or the last 30 finished days with the 30 before. Today is not counted.
 - FR-153. Show a per category delta in percent and time.
 - FR-154. Use the shared accent gradient for the active toggle.
 
@@ -764,7 +752,6 @@ Source: `entrypoints/dashboard/App.vue` and components.
 
 - FR-167. A modal with the site's trend, sessions, share of total, and heatmap.
 - FR-168. A sub page breakdown by path (see `topSubPages`).
-- FR-169. A category dot beside each page sets a page rule.
 - FR-170. The modal traps focus and closes with Escape.
 - FR-171. Data is computed on open from the 90 day session set.
 
@@ -809,8 +796,9 @@ Source: `components/TabsModal.vue`, `lib/tracker/stale.ts`.
 - FR-183. Last active time uses words such as "active just now", "active 5m ago", "active 3h ago", "active 2d ago", or "never focused".
 - FR-184. A click on an item jumps to that tab.
 - FR-185. A close button closes one tab.
-- FR-186. "Close all" closes every listed tab. In the stale view the label is "Close all stale".
+- FR-186. "Close all stale" shows in the stale view only and closes every listed tab. The open view has no close all button.
 - FR-187. "Close duplicates" keeps the most recently used copy and closes the rest.
+- FR-188a. In the stale view each row has a Snooze button that hides the tab from the stale list for the stale threshold.
 - FR-188. The duplicate button shows the count and is hidden when there are none.
 - FR-189. Every close shows a toast with Undo.
 - FR-190. Undo reopens tabs from the saved URLs, in their original window when it still exists.
@@ -838,7 +826,7 @@ Window restore is best effort.
 Source: `components/WorkLog.vue`, `lib/worklog.ts`, `lib/report.ts`,
 `lib/report-card.ts`, `lib/export.ts`.
 
-- FR-195. "What did I work on?" lets the user pick a day.
+- FR-195. "What did I work on?" shows the day chosen in the day picker at the top of the dashboard.
 - FR-196. It lists sites with time, merged by sessionization (90 second stitch).
 - FR-197. "Copy" puts a clean site list on the clipboard, for standups or invoices.
 - FR-198. "CSV" downloads the day as a CSV file.
@@ -886,6 +874,7 @@ Source: `lib/budgets.ts`, `lib/i18n/notify.ts`, `lib/tracker/session-alert.ts`.
 - FR-212. At most one budget notification fires per day in total, when any category crosses its limit.
 - FR-213. Text: "Daily budget reached: {category}".
 - FR-214. The notification must not repeat on the same day, even for another category.
+- FR-214a. Optional, off by default: "Budget alerts on the page" shows the same text as a toast on the active web page, with a link that opens the dashboard. It needs the optional all-sites permission, asked when the user turns it on. The toast is drawn only; nothing is read from the page. It follows the same once-a-day limit and is skipped on pages the browser protects.
 
 ### 17.2 Session alert
 
@@ -941,7 +930,6 @@ Source: `components/SettingsPanel.vue`, `lib/settings.ts`.
 | Language | `language` | `auto` | auto or one of 11 locales |
 | Custom categories | `customCategories` | empty | Up to 20 |
 | Category overrides | `categoryOverrides` | empty | Up to 5,000 |
-| Category rules | `categoryRules` | empty | Up to 100 |
 | Category focus types | `categoryProductivity` | Built-in map | productive, distracting, neutral |
 | Focus target (percent) | `focusTarget` | 50 | 10 to 90 |
 | Category budgets | `categoryBudgets` | empty | 1 to 1,440 minutes per category, absent means off |
@@ -982,10 +970,9 @@ Source: `components/SettingsPanel.vue`, `lib/settings.ts`.
 
 This panel was redesigned in 2.4.0 work for simplicity and alignment.
 
-- UX-1. Title "Custom". Three blocks: Custom categories, Custom category rules, Excluded sites.
-- UX-2. Custom categories and Custom category rules sit side by side. Excluded sites spans the full width below, with one divider above.
+- UX-1. Title "Custom". Two blocks: Custom categories and Excluded sites.
+- UX-2. Custom categories and Excluded sites each span the full width.
 - UX-3. Each block has a title, one short hint, a list, and one add row.
-- UX-4. The add rows of the two top blocks line up at the bottom of their columns, even when hints differ in height.
 - UX-5. The add row is flat: no extra boxed frame around it.
 - UX-6. Empty states are one line of muted text. No dashed boxes.
 - UX-7. Category rows are compact: a color bar, swatch, name, focus pill, delete button. No hover lift.
@@ -1047,7 +1034,7 @@ Source: `lib/export.ts`, `lib/restore.ts`, `lib/merge.ts`, `lib/crypto.ts`,
 - FR-270. Two modes: Merge and Replace.
 - FR-271. Merge combines the backup with current data, with no wipe. It is meant to sync a second device.
 - FR-272. Replace overwrites everything. It asks for confirmation first with the title "Replace all data?".
-- FR-273. The merge must never double count the same day and domain (max merge).
+- FR-273. The merge must never double count the same day and domain (max merge). Monthly archive rows carry no day detail, so two archives for the same month and domain keep the larger value, never the sum. Incoming sessions and daily rows older than 90 days are dropped, because the next prune would archive them again.
 - FR-274. Restore must validate every record.
 - FR-275. The size limit is 64 MB.
 - FR-276. Record caps apply: 200,000 daily stats, 200,000 monthly rows, 1,000,000 sessions, 20,000 tab metadata rows, 1,000 settings keys.
@@ -1056,7 +1043,7 @@ Source: `lib/export.ts`, `lib/restore.ts`, `lib/merge.ts`, `lib/crypto.ts`,
 - FR-279. A per-domain daily total above 90,000 seconds is rejected.
 - FR-280. A per-domain monthly total above 31 times that is rejected.
 - FR-281. URL length is capped at 4,096. Title length at 2,048. Key length at 256.
-- FR-282. Restored settings go through the same sanitizer as live settings.
+- FR-282. Restored settings go through the same sanitizer as live settings. A setting missing from the backup keeps its current value.
 - FR-283. A bad file shows a clear error and changes nothing.
 - FR-284. After restore, all pages refresh and the worker reloads its cache.
 
@@ -1064,7 +1051,7 @@ Source: `lib/export.ts`, `lib/restore.ts`, `lib/merge.ts`, `lib/crypto.ts`,
 
 - FR-285. A day's work log exports as CSV.
 - FR-286. CSV import reads daily per-domain totals.
-- FR-287. CSV import caps rows at 500,000 and a day total at 90,000 seconds per domain.
+- FR-287. CSV import caps rows at 500,000 (extra rows count as skipped) and a day total at 90,000 seconds per domain.
 - FR-288. Rows with invalid dates are skipped and counted. They must not crash the import (fixed in 2.4.0 work).
 - FR-289. The import shows how many rows were added and skipped.
 
@@ -1312,7 +1299,7 @@ Source: `assets/theme.css`, `components/ui/`.
 - NFR-14. The background worker does little work per event. Writes are batched.
 - NFR-15. The dashboard handles 90 days of heavy use without freezing.
 - NFR-16. Opening a domain detail recomputes once on open. For a very heavy domain this is a short blocking pass. It is accepted.
-- NFR-17. The built extension is small (about 940 kB total for Chromium in 2.4.0).
+- NFR-17. The built extension is small (about 940 kB total for Chromium in 2.5.0).
 - NFR-18. No runtime network wait, because there is no network.
 - NFR-19. Fonts are bundled. No font requests.
 
@@ -1447,7 +1434,7 @@ Indexes: `by-start`, `by-end`, `by-tab`, `by-key`.
 | `url`, `title` | Last known page address and title (title cut to 256 chars) |
 | `lastActiveAt` | Last focus time |
 | `createdAt` | First seen time |
-| `snoozedUntil` | Optional. Data field only. No screen sets it today |
+| `snoozedUntil` | Optional. Set by the Snooze button on a stale tab row |
 
 Database name: `tab-time`. Current version: 4. Upgrade steps: v1 creates sessions, daily stats and tab meta. v2 adds the `by-key` index. v3 adds the monthly store. v4 re-adds the `by-end` index.
 
@@ -1482,7 +1469,7 @@ See section 18.1.
 | Gate | Command | Must |
 |---|---|---|
 | Types | `npm run typecheck` | Zero errors |
-| Unit | `npm test` | All pass (929 at 2.4.0) |
+| Unit | `npm test` | All pass (918 at 2.5.0) |
 | E2E | `npm run build && npm run e2e` | All pass |
 | Lint | ESLint config in repo | Clean |
 | Build | `npm run build`, `build:firefox`, `build:safari` | All succeed |
@@ -1501,7 +1488,7 @@ See section 18.1.
 - FR-312. The Firefox source zip excludes landing build output, e2e screenshots, store assets, and test results.
 - FR-313. `CHANGELOG.md` is refreshed after each release.
 - FR-314. Store images and the demo video are generated by scripts in `scripts/`.
-- FR-315. Release 2.4.0 is the current version.
+- FR-315. Release 2.5.0 is the current version.
 
 ### 27.4 Definition of done for a change
 
@@ -1568,7 +1555,6 @@ Quality targets (measured by tests, not by telemetry):
 - Q-5. Decision: no outline. The gray column and the glow were removed on request.
 - Q-6. When will Edge Add-ons and the Mac App Store listings go live?
 - Q-7. Should long duration units (`m`, `h`, `d`) be translated?
-- Q-8. Should the stale tab snooze be shown in the manager?
 - Q-9. Do we want a one-click share of the weekly summary, without site names?
 - Q-10. Is a keyboard shortcut for pause wanted?
 
@@ -1612,8 +1598,6 @@ Not committed. Listed to keep the idea trail, ranked by fit with the product pro
 | Idle | The user has not used the computer for the timeout |
 | Monthly roll-up | Compact monthly totals kept for 60 months |
 | Override | A user choice of category for one domain |
-| Page rule | A category for a path inside a domain |
-| Rule | A text match that sends an address to a category |
 | Session | One continuous stretch of foreground time |
 | Stale tab | A tab not focused past the threshold |
 | Streak | Days in a row that meet the focus target |
@@ -1646,8 +1630,6 @@ Not committed. Listed to keep the idea trail, ranked by fit with the product pro
 |---|---|
 | Custom categories | 20 |
 | Category name length | 24 |
-| Category rules | 100 |
-| Rule pattern length | 100 |
 | Overrides | 5,000 |
 | Excluded domains | 200 |
 | Domain length | 253 |
@@ -1711,7 +1693,7 @@ Not committed. Listed to keep the idea trail, ranked by fit with the product pro
 5. Open the dashboard. Check every tile in dark and light.
 6. Pick a past day with the date picker.
 7. Change a site's category. Check that every chart follows.
-8. Add a rule, a custom category, and an excluded site.
+8. Add a custom category and an excluded site.
 9. Set a budget and a session alert. Trigger both.
 10. Pause and resume. Check the icon.
 11. Export, wipe, restore (merge and replace).
@@ -1968,9 +1950,9 @@ The same redaction runs on hash routes.
 
 Goal: the stored history never holds reset links, invite tokens, or long ids.
 
-### 36.4 Page path for rules
+### 36.4 Page path
 
-`pagePath(url)` returns the path without a trailing slash, plus the hash route. It is used for page rules and sub page breakdown.
+`pagePath(url)` returns the path without a trailing slash, plus the hash route. It is used for the sub page breakdown.
 
 ### 36.5 Acceptance criteria
 
@@ -1995,8 +1977,7 @@ Source: `lib/categories.ts`.
 For a domain, `categorize` returns the first hit:
 
 1. The per-domain override (exact key).
-2. A user rule. Page rules (patterns that contain `/`) are checked first, then site rules. First match in list order wins. Matching is "the text appears in the value", case-insensitive.
-3. Dev for `localhost` and private IPv4 addresses.
+2. Dev for `localhost` and private IPv4 addresses.
 4. The built-in lists, in this order: Dev, AI, Work, Finance, Social, Media, News, Shopping.
 5. Other.
 
@@ -2024,22 +2005,12 @@ The lists are international on purpose. Non-US users do not see most sites in Ot
 
 ### 37.4 Category cache
 
-`makeCategorizer(overrides, rules)` builds one function with a cache. A pass over
+`makeCategorizer(overrides)` builds one function with a cache. A pass over
 thousands of stat rows calls the full logic once per distinct domain.
 
-### 37.5 Page rules (`splitByPageRules`)
+### 37.5 Page rules
 
-Goal: time on `youtube.com/shorts` counts as its own row, and the parent domain
-keeps the rest.
-
-1. Take rules whose pattern contains `/`.
-2. For each non-audio session in the 90 day window, build `domain + path` in lowercase.
-3. If the value contains a page rule pattern, add the session seconds to a moved total for `(date, domain, page)`.
-4. For each moved total, take it from the domain's daily row. Never move more than the row holds (sessions can pass midnight).
-5. Add a new row with the domain set to the page string and zero audio seconds.
-6. The new row then categorizes by the page rule.
-
-Limits: works only where raw sessions exist (90 days). Audio seconds are not moved.
+Removed with category rules.
 
 ### 37.6 Productivity of a category
 
@@ -2050,7 +2021,7 @@ Limits: works only where raw sessions exist (90 days). Audio seconds are not mov
 ### 37.7 Validation of stored values
 
 A stored category value is valid when it is a built-in name or the name of an
-existing custom category. Invalid overrides and rules are dropped on read.
+existing custom category. Invalid overrides are dropped on read.
 
 ### 37.8 Acceptance criteria
 
@@ -2059,9 +2030,6 @@ existing custom category. Invalid overrides and rules are dropped on read.
 | AC-69 | `console.aws.amazon.com` | Categorized | Dev, not Shopping |
 | AC-70 | `music.amazon.com` | Categorized | Media |
 | AC-71 | `notx.com` | Categorized | Other, not Social |
-| AC-72 | Override `github.com` to Media and rule `github` to Work | Categorized | Media (override wins) |
-| AC-73 | Rules `youtube` to Media and `youtube.com/shorts` to Work | Visiting Shorts | Work (page rule first) |
-| AC-74 | A rule to a deleted custom category | Settings load | The rule is dropped |
 
 ---
 
@@ -2111,11 +2079,11 @@ Y axis steps come from a fixed list: 5, 10, 15, 30 minutes, 1, 2, 3, 4, 6, 8, 12
 ### 38.7 Comparison
 
 - Periods: week is 7 days, month is 30 days.
-- Current window: the last N days including today. Previous window: the N days before that.
+- Current window: the last N finished days, ending yesterday. Previous window: the N days before that.
 - For each category: current seconds, previous seconds, delta seconds, delta percent.
 - Delta percent is `round((current - previous) / previous * 100)`. It is "none" when previous is 0.
 - Categories sort by current time, then previous time.
-- Subtitle says today is still counting.
+- The subtitle says today is not counted.
 - With too little history the tile shows "Not enough history yet".
 
 ### 38.8 Heatmap
@@ -2209,7 +2177,7 @@ the clipboard. CSV and PNG use the same rows.
 ### 39.3 Budget
 
 - When: every heartbeat. Returns early if notifications are off or no budget exists.
-- Compute today's active seconds per category with the current rules.
+- Compute today's active seconds per category with the current categories.
 - Fire only if: any category reached its budget and no budget notification went out today.
 - State saved: last notified date.
 - Text: "Daily budget reached: {category}" (the first exceeded category).
@@ -2292,7 +2260,7 @@ Merge (`mergeBackup`):
 - Sessions: de-duplicate on `tabKey | start | end | domain | audio`. Local wins on a tie. Database ids are dropped.
 - Daily stats: start from a roll-up of the merged sessions. Then for each `(date, domain)` in local and incoming, take the larger seconds and the larger audio seconds.
 - Monthly stats: for each `(month, domain)` take the larger values.
-- Settings (`mergeSettingsMaps`): rules are added when their pattern is new. Custom categories are added when their name is new (case-insensitive). Existing local entries stay.
+- Settings (`mergeSettingsMaps`): Custom categories are added when their name is new (case-insensitive). Existing local entries stay.
 - Success text: "Merged, {sessions} sessions combined".
 
 Why max, not sum: importing the same backup twice must not double the totals.
@@ -2306,7 +2274,8 @@ See Appendix B and FR-275 to FR-281. Records that break a cap are skipped or the
 - Input: a CSV with date, site, and time columns (a RescueTime export works).
 - Output: daily rows marked as estimated.
 - Caps: 500,000 rows, 90,000 seconds per domain per day.
-- Bad dates are skipped.
+- Dates: ISO (with an optional time), `YYYY/MM/DD`, `DD.MM.YYYY`, and `DD/MM/YYYY` or `MM/DD/YYYY` only when one reading is possible. Ambiguous and bare-number dates are skipped.
+- Time units `min` and `h` are read. Rows past the cap and rows older than 90 days are skipped.
 - Messages: "Imported {count} entries (estimated)", "No usable rows found in that CSV", "Couldn't read that CSV, it needs date, site and time columns".
 
 ### 40.7 Wipe
@@ -2340,7 +2309,7 @@ on tabstyr.com. The file is not uploaded.
 
 ### 41.2 Input
 
-Daily stats, sessions, overrides, rules, the productivity map, custom categories.
+Daily stats, sessions, overrides, the productivity map, custom categories.
 Only web domains with active time above zero count.
 
 ### 41.3 Output fields
@@ -2538,7 +2507,7 @@ Both groups are closed on a first visit. Their state is saved in local storage.
 ### 42.10 Work log
 
 - Title "What did I work on?".
-- Day navigation (previous day, next day).
+- No own day picker. It follows the day picker at the top.
 - Summary "you spent {time} across {count} sites".
 - Rows: favicon, domain, category dot, time. The dot opens the category picker. A row opens the domain detail.
 - Buttons: Copy (changes to "Copied ✓"), CSV, PNG.
@@ -2603,7 +2572,7 @@ Custom panel: see section 18.4.
 - Chart "Last 14 days".
 - Hour chart "Activity by hour".
 - Numbers: Total (90d), Share of all time, Sessions, Avg session, Longest session, Active days, Audio.
-- Top pages list with category dots (set page rules).
+- Top pages list.
 - Closes with Escape or the close button.
 
 ### 42.14 Tab manager modal
@@ -2820,7 +2789,6 @@ Key confirmations (English):
 |---|---|
 | Settings saved | Settings saved |
 | Settings failed | Could not save settings |
-| Rule added | Rule added |
 | Category added | Category added |
 | Category removed | Category removed |
 | Site excluded | Site excluded |
@@ -2912,10 +2880,9 @@ Key confirmations (English):
 | E-14 | The browser restarts with the same tabs | Tab metadata rematches by URL, then by domain |
 | E-15 | Several tabs on one domain after restart | Per-tab attribution may swap. Totals stay right |
 | E-16 | A page URL has a reset token | Token is redacted before storage |
-| E-17 | A custom category is deleted | Its rules go. Overrides that point to it are dropped on read |
+| E-17 | A custom category is deleted | Overrides that point to it are dropped on read |
 | E-18 | A custom category name equals a built-in in another case | Refused |
 | E-19 | 21st custom category | Refused |
-| E-20 | 101st rule | Refused by the sanitizer |
 | E-21 | 201st excluded site | Refused by the sanitizer |
 | E-22 | A settings value is NaN | Falls back to default |
 | E-23 | Two dashboard tabs save settings at once | A lock serializes them, each re-reads before merge |
@@ -2940,7 +2907,6 @@ Key confirmations (English):
 | E-42 | Undo after the window closed | Tab reopens in the current window |
 | E-43 | Undo for an internal page | No Undo offered |
 | E-44 | Duplicate tabs in different windows | Treated as the same page, newest kept |
-| E-45 | Page rule on audio time | Audio seconds are not moved |
 
 ---
 
@@ -3168,22 +3134,11 @@ Success: by step 6 the user sees a real number. Failure signal: an empty popup a
 
 ### 50.2 Add a category rule
 
-1. User types a pattern such as `yandex`.
-2. Picks a category from the select (built-in and custom).
-3. Clicks Add.
-4. If the pattern exists: "That pattern already has a rule."
-5. On success: the rule appears as `pattern → category`, toast "Rule added".
-6. Charts update at once.
-7. Failure toast: "Could not add rule".
+Removed.
 
 ### 50.3 Add a page rule
 
-1. User opens a site's detail view.
-2. Finds a page in "Top pages".
-3. Clicks the dot beside it and picks a category.
-4. The product saves a rule with a path pattern, for example `youtube.com/shorts`.
-5. Time on that path moves to its own row and counts in the chosen category.
-6. Note: only the last 90 days change, because only they have raw sessions.
+Removed.
 
 ### 50.4 Exclude a site
 
@@ -3526,12 +3481,8 @@ Ranges: stale days 1 to 60, idle seconds 15 to 600, focus goal 10 to 90, budget 
 | ID | Scenario | Expected |
 |---|---|---|
 | S-C1 | Change a site's category | All charts update, change persists |
-| S-C2 | Add a rule that matches many domains | All matching domains move |
-| S-C3 | Add a page rule | Only that path moves, within 90 days |
-| S-C4 | Delete a custom category with rules | Rules removed |
 | S-C5 | Rename a built-in | Not possible |
 | S-C6 | Custom category with productive type | Counts toward focus |
-| S-C7 | Two rules match one site | First in list order wins, page rules first |
 | S-C8 | An override and a rule match one site | Override wins |
 | S-C9 | A site with a dev local address | Dev |
 | S-C10 | An unknown site | Other |
@@ -3741,7 +3692,7 @@ Budgets (target):
 | Popup to first data | Under 1 second |
 | Dashboard to first paint | Under 1 second on a typical machine |
 | Event handler | Under a few milliseconds of own work, plus the write |
-| Extension size | Under 1 MB (940 kB at 2.4.0) |
+| Extension size | Under 1 MB (about 946 kB at 2.5.0) |
 
 ---
 
@@ -3875,7 +3826,6 @@ Format: ID, steps, expected result.
 | TC-46 | Add `https://www.reddit.com/r/all` to Excluded | Chip shows `reddit.com` |
 | TC-47 | Add `notadomain` to Excluded | Error "Enter a site like reddit.com." |
 | TC-48 | Resize below 760 px | Custom panel stacks, no clipped borders |
-| TC-49 | Compare the two add rows at wide width | Same vertical position |
 
 ### 60.6 Tab manager
 

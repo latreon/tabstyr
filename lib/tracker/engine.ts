@@ -30,6 +30,8 @@ const ABSOLUTE_MAX_SESSION_MS = 24 * 60 * 60_000;
 // on a laptop slept a few times a day inflated the headline by over an hour.
 const HEARTBEAT_MS = 60_000;
 const STALL_GRACE_MS = HEARTBEAT_MS;
+// A checkpoint later than this after the previous one means the heartbeat was missed.
+const STALL_AFTER_MS = 2 * HEARTBEAT_MS;
 
 // The saved state comes back from storage.session, so check its shape before use.
 function isOpenSession(value: unknown): value is OpenSession {
@@ -65,7 +67,7 @@ export class TrackerEngine {
 
   // forceCap = the close happens because the user is away (idle/locked/sleep), so
   // even a media session must be bounded. Otherwise media sessions are never capped.
-  private closed(open: OpenSession, now: number, forceCap = false): ClosedSession[] {
+  private closed(open: OpenSession, now: number, forceCap = false, isStalled = false): ClosedSession[] {
     const dur = now - open.start;
     // dur < MIN also covers a backward clock jump (now < start → negative dur):
     // the slice is dropped rather than stored with a negative/zero duration.
@@ -76,7 +78,7 @@ export class TrackerEngine {
     const cap = cappable ? MAX_SESSION_MS : ABSOLUTE_MAX_SESSION_MS;
     // Within the cap the span is trustworthy — the heartbeat kept up. Over it, the
     // heartbeat was missed, so credit only STALL_GRACE_MS (see above), not the cap.
-    const end = dur > cap ? open.start + STALL_GRACE_MS : now;
+    const end = dur > cap || isStalled ? open.start + STALL_GRACE_MS : now;
     return [{ ...open, end }];
   }
 
@@ -176,27 +178,27 @@ export class TrackerEngine {
         out.push(...this.closed(this.focused, now, true));
         this.focused = null;
       } else {
-        const emitted = this.closed(this.focused, now, this.stalled(this.focused, now));
+        const emitted = this.closed(this.focused, now, false, this.stalled(this.focused, now));
         out.push(...emitted);
         if (emitted.length) this.focused = { ...this.focused, start: now };
       }
     }
     for (const [tabId, open] of this.audio) {
-      const emitted = this.closed(open, now, this.stalled(open, now));
+      const emitted = this.closed(open, now, false, this.stalled(open, now));
       out.push(...emitted);
       if (emitted.length) this.audio.set(tabId, { ...open, start: now });
     }
     return out;
   }
 
-  // The heartbeat fires ~once a minute. A single slice far longer than that means
-  // the heartbeat didn't fire on schedule — the system slept or the alarm was
-  // heavily throttled, not genuine continuous use. Force-cap even a media session
-  // in that case so a multi-hour nap with a video/audio tab left open can't book
-  // hours of phantom time. Real playback still accrues fully because each on-time
-  // heartbeat emits a ≤1-minute slice (well under this threshold).
+  // The heartbeat fires ~once a minute. A slice longer than two minutes means the
+  // heartbeat didn't fire on schedule — the system slept or the alarm was throttled,
+  // not genuine continuous use. Only one heartbeat is credited, even for a media
+  // session, so a short nap with a video/audio tab left open can't book phantom time.
+  // Real playback still accrues fully because each on-time heartbeat emits a
+  // ≤1-minute slice (well under this threshold).
   private stalled(open: OpenSession, now: number): boolean {
-    return now - open.start > MAX_SESSION_MS;
+    return now - open.start > STALL_AFTER_MS;
   }
 
   /**

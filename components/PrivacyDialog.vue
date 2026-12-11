@@ -19,8 +19,9 @@ const PURPOSE_KEYS: Record<string, string> = {
   downloads: 'privacy.permDownloads',
   favicon: 'privacy.permFavicon',
   unlimitedStorage: 'privacy.permUnlimitedStorage',
-  tabGroups: 'privacy.permTabGroups',
   sidePanel: 'privacy.permSidePanel',
+  scripting: 'privacy.permScripting',
+  '<all_urls>': 'privacy.permAllSites',
 };
 const manifest = browser.runtime.getManifest();
 const permissions = computed(() =>
@@ -64,10 +65,10 @@ onUnmounted(() => {
 
         <h3>{{ t('privacy.storesTitle') }}</h3>
         <ul>
-          <li><strong>{{ t('privacy.store1Label') }}</strong> — {{ t('privacy.store1Body') }}</li>
-          <li><strong>{{ t('privacy.store2Label') }}</strong> — {{ t('privacy.store2Body') }}</li>
-          <li><strong>{{ t('privacy.store3Label') }}</strong> — {{ t('privacy.store3Body') }}</li>
-          <li><strong>{{ t('privacy.store4Label') }}</strong> — {{ t('privacy.store4Body') }}</li>
+          <li><strong>{{ t('privacy.store1Label') }}</strong>: {{ t('privacy.store1Body') }}</li>
+          <li><strong>{{ t('privacy.store2Label') }}</strong>: {{ t('privacy.store2Body') }}</li>
+          <li><strong>{{ t('privacy.store3Label') }}</strong>: {{ t('privacy.store3Body') }}</li>
+          <li><strong>{{ t('privacy.store4Label') }}</strong>: {{ t('privacy.store4Body') }}</li>
         </ul>
         <p>{{ t('privacy.retention') }}</p>
 
@@ -100,9 +101,9 @@ onUnmounted(() => {
 
         <h3>{{ t('privacy.controlTitle') }}</h3>
         <ul>
-          <li><strong>{{ t('privacy.control1Label') }}</strong> — {{ t('privacy.control1Body') }}</li>
-          <li><strong>{{ t('privacy.control2Label') }}</strong> — {{ t('privacy.control2Body') }}</li>
-          <li><strong>{{ t('privacy.control3Label') }}</strong> — {{ t('privacy.control3Body') }}</li>
+          <li><strong>{{ t('privacy.control1Label') }}</strong>: {{ t('privacy.control1Body') }}</li>
+          <li><strong>{{ t('privacy.control2Label') }}</strong>: {{ t('privacy.control2Body') }}</li>
+          <li><strong>{{ t('privacy.control3Label') }}</strong>: {{ t('privacy.control3Body') }}</li>
         </ul>
       </div>
     </div>

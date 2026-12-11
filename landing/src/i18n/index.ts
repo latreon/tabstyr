@@ -177,6 +177,8 @@ export function applyHead(rest: string): void {
   upsertMeta('meta[name="description"]', { name: 'description', content: t(descKey) });
   upsertMeta('meta[property="og:title"]', { property: 'og:title', content: t(titleKey) });
   upsertMeta('meta[property="og:description"]', { property: 'og:description', content: t('meta.ogDescription') });
+  upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: t(titleKey) });
+  upsertMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: t('meta.ogDescription') });
 
   // localizedPath already starts with BASE ('/'), so SITE_URL (no trailing slash) + it = absolute.
   // The /vs-rescuetime alias canonicalizes to the underlying blog post so the two

@@ -44,6 +44,9 @@ export function formatDurationLong(seconds: number): string {
   return parts.join(' ');
 }
 
+/** Raw sessions and daily rows older than this many days are pruned (archived monthly). */
+export const RETENTION_DAYS = 90;
+
 export function dateKey(ts: number): string {
   const d = new Date(ts);
   const mm = String(d.getMonth() + 1).padStart(2, '0');

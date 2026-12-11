@@ -137,6 +137,21 @@ describe('background: heartbeat side-checks survive worker restarts', () => {
     });
   });
 
+  test('the budget alert is also drawn on the active page once access is granted', async () => {
+    await saveSettings({ notificationsEnabled: false, pageToast: true, categoryBudgets: { Social: 1 } });
+    await seedTodaySocialTime(120);
+    vi.spyOn(fakeBrowser.tabs, 'query').mockResolvedValue([{ id: 7, url: 'https://www.youtube.com/', active: true }] as never);
+    const executeScript = vi.fn().mockResolvedValue([]);
+    (fakeBrowser as unknown as { scripting: unknown }).scripting = { executeScript };
+    vi.spyOn(fakeBrowser.permissions, 'contains').mockResolvedValue(true as never);
+
+    background.main();
+    await fakeBrowser.alarms.onAlarm.trigger({ name: 'heartbeat', scheduledTime: Date.now() });
+
+    await vi.waitFor(() => expect(executeScript).toHaveBeenCalledTimes(1));
+    expect(executeScript.mock.calls[0]![0].target.tabId).toBe(7);
+  });
+
   test('the budget nudge still fires at most once a day', async () => {
     await saveSettings({ notificationsEnabled: true, categoryBudgets: { Social: 1 } });
     await seedTodaySocialTime(120);
@@ -330,8 +345,10 @@ describe('background: tab tracking wiring', () => {
     const tab = await fakeBrowser.tabs.create({ url: 'https://example.com/' });
     await fakeBrowser.tabs.onActivated.trigger({ tabId: tab.id!, windowId: tab.windowId! });
 
-    now.mockReturnValue(start + 5 * 60_000); // 5 minutes of active time
-    await fakeBrowser.alarms.onAlarm.trigger({ name: 'heartbeat', scheduledTime: Date.now() });
+    for (let minute = 1; minute <= 5; minute++) { // 5 minutes of active time, one heartbeat per minute
+      now.mockReturnValue(start + minute * 60_000);
+      await fakeBrowser.alarms.onAlarm.trigger({ name: 'heartbeat', scheduledTime: Date.now() });
+    }
 
     await vi.waitFor(async () => {
       const sessions = await repo.getAllSessions();
@@ -503,8 +520,10 @@ describe('background: browser events', () => {
       const { tab, clock } = await startTracking('chrome://newtab/');
       await fakeBrowser.tabs.onUpdated.trigger(tab.id!, { url: 'https://example.com/' }, { ...tab, url: 'https://example.com/', active: true });
 
-      clock.mockReturnValue(START + 3 * MIN);
-      await heartbeat();
+      for (let minute = 1; minute <= 3; minute++) {
+        clock.mockReturnValue(START + minute * MIN);
+        await heartbeat();
+      }
 
       expect(await trackedMs('example.com')).toBe(3 * MIN);
     });
@@ -680,8 +699,10 @@ describe('background: browser events', () => {
 
     clock.mockReturnValue(START + MIN);
     await replace(999, tab.id!);
-    clock.mockReturnValue(START + 3 * MIN);
-    await heartbeat();
+    for (let minute = 2; minute <= 3; minute++) {
+      clock.mockReturnValue(START + minute * MIN);
+      await heartbeat();
+    }
 
     expect(await repo.getTabMeta(tab.id!)).toBeUndefined();
     expect((await repo.getTabMeta(999))?.key).toBe(key);
@@ -833,6 +854,23 @@ describe('background: browser events', () => {
       await heartbeat();
 
       expect(await trackedMs()).toBe(3 * MIN);
+    });
+
+    test('a failed checkpoint write does not make the next worker count committed time twice', async () => {
+      const { clock } = await startTracking();
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      const write = vi.spyOn(fakeBrowser.storage.session, 'set').mockRejectedValueOnce(new Error('write failed'));
+      clock.mockReturnValue(START + MIN);
+      await heartbeat();
+      write.mockRestore();
+
+      fakeBrowser.alarms.onAlarm.removeAllListeners();
+      background.main();
+      clock.mockReturnValue(START + 2 * MIN);
+      await heartbeat();
+
+      // The committed minute stays. Only the open slice after it can be lost.
+      expect(await trackedMs()).toBeLessThanOrEqual(2 * MIN);
     });
 
     test('tracking still works where storage.session does not exist', async () => {

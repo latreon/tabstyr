@@ -15,7 +15,7 @@ beforeEach(() => {
     name: 'TabStyr',
     version: '0.0.0',
     permissions: ['tabs', 'storage', 'idle'],
-    optional_permissions: ['tabGroups'],
+    optional_permissions: ['downloads'],
   });
 });
 

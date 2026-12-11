@@ -174,7 +174,7 @@ const hueThumbStyle = computed(() => ({ left: `${(hsv.value.h / 360) * 100}%` })
     <button
       type="button"
       class="trigger"
-      :aria-label="`${label}: ${safeValue.toUpperCase()}`"
+      :aria-label="t('common.labelValue', { label, value: safeValue.toUpperCase() })"
       :aria-expanded="open"
       aria-haspopup="dialog"
       :aria-controls="`${uid}-panel`"
@@ -281,7 +281,7 @@ const hueThumbStyle = computed(() => ({ left: `${(hsv.value.h / 360) * 100}%` })
   cursor: pointer;
 }
 .trigger:hover { border-color: var(--accent); }
-.trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
 .trigger-swatch {
   width: 22px;
   height: 22px;
@@ -446,6 +446,6 @@ const hueThumbStyle = computed(() => ({ left: `${(hsv.value.h / 360) * 100}%` })
   font-size: var(--text-sm);
   text-transform: uppercase;
 }
-.hex-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hex-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
 .hex-input.invalid { border-color: var(--warn); color: var(--warn); }
 </style>

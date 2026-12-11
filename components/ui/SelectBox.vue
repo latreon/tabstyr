@@ -140,7 +140,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onClickOutside));
   cursor: pointer;
 }
 .trigger:hover { border-color: var(--accent); }
-.trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
 .chevron {
   flex-shrink: 0;
   width: 16px;

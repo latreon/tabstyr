@@ -96,15 +96,28 @@ describe('mergeBackup', () => {
       dailyStats: [daily({ seconds: 60 })],
       monthlyStats: [monthly({ seconds: 300 })],
     };
-    const r = mergeBackup(local, incoming);
+    const r = mergeBackup(local, incoming, T0);
     expect(r.sessions).toHaveLength(2);
     expect(r.dailyStats).toEqual([daily({ seconds: 120 })]);
     expect(r.monthlyStats).toEqual([monthly({ seconds: 300 })]);
   });
 
+  test('drops incoming rows older than the retention window', () => {
+    const empty = { sessions: [], dailyStats: [], monthlyStats: [] };
+    const incoming = {
+      sessions: [session({ start: T0 - 100 * 86_400_000, end: T0 - 100 * 86_400_000 + 60_000 })],
+      dailyStats: [daily({ date: '2026-02-01' })],
+      monthlyStats: [monthly({})],
+    };
+    const r = mergeBackup(empty, incoming, T0);
+    expect(r.sessions).toHaveLength(0);
+    expect(r.dailyStats).toHaveLength(0);
+    expect(r.monthlyStats).toHaveLength(1);
+  });
+
   test('idempotent — merging a backup into itself is a no-op on totals', () => {
     const data = { sessions: [session({})], dailyStats: [daily({ seconds: 60 })], monthlyStats: [monthly({ seconds: 100 })] };
-    const r = mergeBackup(data, data);
+    const r = mergeBackup(data, data, T0);
     expect(r.sessions).toHaveLength(1);
     expect(r.dailyStats).toEqual([daily({ seconds: 60 })]);
     expect(r.monthlyStats).toEqual([monthly({ seconds: 100 })]);
@@ -115,19 +128,13 @@ describe('mergeSettingsMaps', () => {
   const local: Settings = {
     ...DEFAULT_SETTINGS,
     categoryOverrides: { 'a.com': 'Work' },
-    categoryRules: [{ pattern: 'foo', category: 'Dev' }],
   };
 
   test('unions maps with local winning on conflicts, adopts incoming extras', () => {
     const merged = mergeSettingsMaps(local, {
       categoryOverrides: { 'a.com': 'Social', 'b.com': 'News' }, // a.com conflict → local wins
-      categoryRules: [{ pattern: 'foo', category: 'Media' }, { pattern: 'bar', category: 'Finance' }],
     });
     expect(merged.categoryOverrides).toEqual({ 'a.com': 'Work', 'b.com': 'News' });
-    expect(merged.categoryRules).toEqual([
-      { pattern: 'foo', category: 'Dev' }, // local kept, incoming dup ignored
-      { pattern: 'bar', category: 'Finance' }, // incoming extra adopted
-    ]);
   });
 
   test('missing/invalid incoming settings → local maps unchanged', () => {

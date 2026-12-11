@@ -7,7 +7,7 @@ defineProps<{ size?: number }>();
     <defs>
       <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stop-color="#7c3aed" />
-        <stop offset="1" stop-color="#0284c7" />
+        <stop offset="1" stop-color="#0279be" />
       </linearGradient>
     </defs>
     <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" opacity="0.18" stroke-width="9" />

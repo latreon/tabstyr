@@ -38,10 +38,11 @@ export function trendTooltip(
   const locale = getDateLocale();
   const partialLabel = partial ? ` · ${t ? t('trend.partial') : 'partial'}` : '';
   const suffix = `${formatDuration(seconds)}${partialLabel}`;
+  const labelled = (label: string) => (t ? t('common.labelValue', { label, value: suffix }) : `${label}: ${suffix}`);
   if (mode === 'month') {
     const [y, m] = key.split('-').map(Number) as [number, number];
     const name = new Date(y, m - 1, 1).toLocaleString(locale, { month: 'long' });
-    return `${name} ${y} — ${suffix}`;
+    return labelled(`${name} ${y}`);
   }
   const [y, m, d] = key.split('-').map(Number) as [number, number, number];
   const human = new Date(y, m - 1, d).toLocaleString(locale, {
@@ -50,5 +51,5 @@ export function trendTooltip(
     day: 'numeric',
   });
   const prefix = mode === 'week' ? (t ? t('trend.weekOf', { date: human }) : `Week of ${human}`) : human;
-  return `${prefix} — ${suffix}`;
+  return labelled(prefix);
 }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { useI18n } from '@/i18n';
 
 defineProps<{
   src: string;
@@ -8,6 +9,7 @@ defineProps<{
   watchLabel: string;
 }>();
 
+const { t } = useI18n();
 const videoEl = ref<HTMLVideoElement | null>(null);
 const wrapEl = ref<HTMLElement | null>(null);
 const started = ref(false); // has playback ever begun — swaps the poster out for good
@@ -151,7 +153,7 @@ onBeforeUnmount(() => {
     </button>
 
     <!-- Replay overlay once the clip finishes. -->
-    <button v-else-if="ended" type="button" class="cover replay-cover" aria-label="Replay" @click="replay">
+    <button v-else-if="ended" type="button" class="cover replay-cover" :aria-label="t('a11y.replay')" @click="replay">
       <span class="ring" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 4v6h6" /><path d="M4.5 13a8 8 0 1 0 2-8.5L4 8" />
@@ -167,7 +169,7 @@ onBeforeUnmount(() => {
         role="slider"
         :aria-valuenow="Math.round(currentTime)"
         :aria-valuemax="Math.round(duration)"
-        aria-label="Seek"
+        :aria-label="t('a11y.seek')"
         tabindex="0"
         @mousedown="onScrubDown"
       >
@@ -176,7 +178,7 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="row">
-        <button type="button" class="icon-btn" :aria-label="playing ? 'Pause' : 'Play'" @click="togglePlay">
+        <button type="button" class="icon-btn" :aria-label="playing ? t('a11y.pause') : t('a11y.play')" @click="togglePlay">
           <svg v-if="playing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 5v14M16 5v14" />
           </svg>
@@ -187,7 +189,7 @@ onBeforeUnmount(() => {
 
         <span class="spacer" />
 
-        <button type="button" class="icon-btn" :aria-label="muted ? 'Unmute' : 'Mute'" @click="toggleMute">
+        <button type="button" class="icon-btn" :aria-label="muted ? t('a11y.unmute') : t('a11y.mute')" @click="toggleMute">
           <svg v-if="muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M11 5 6 9H3v6h3l5 4V5z" /><path d="M17 9l4 6M21 9l-4 6" />
           </svg>
@@ -196,7 +198,7 @@ onBeforeUnmount(() => {
           </svg>
         </button>
 
-        <button type="button" class="icon-btn" aria-label="Fullscreen" @click="onFullscreen">
+        <button type="button" class="icon-btn" :aria-label="t('a11y.fullscreen')" @click="onFullscreen">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3" />
           </svg>

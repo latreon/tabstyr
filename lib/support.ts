@@ -18,4 +18,14 @@ const POLAR_CHECKOUT_LINK = (import.meta.env.WXT_POLAR_CHECKOUT_URL || '') as st
 
 // $5 prefilled (pay-what-you-want); user can adjust at checkout. Empty when
 // unconfigured — the popup + dashboard hide the support button in that case.
-export const COFFEE_URL = POLAR_CHECKOUT_LINK ? `${POLAR_CHECKOUT_LINK}?amount=500` : '';
+function withPrefilledAmount(link: string): string {
+  try {
+    const url = new URL(link);
+    url.searchParams.set('amount', '500');
+    return url.toString();
+  } catch {
+    return ''; // empty or malformed env value: hide the button
+  }
+}
+
+export const COFFEE_URL = withPrefilledAmount(POLAR_CHECKOUT_LINK);

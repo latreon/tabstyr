@@ -16,8 +16,9 @@ useFocusTrap(panel);
 
 // A real 3-step tour — install (tracking is already on) → use it for a day
 // (nothing to configure) → check the dashboard (where the payoff shows up).
-// Each step is its own icon/title/body; only the CTA advances — Escape and a
-// backdrop click always abandon the tour outright from any step (see close()).
+// Each step is its own icon/title/body; only the CTA advances — Escape and the close
+// button abandon the tour outright from any step (see close()). A backdrop click does
+// not, because dismissing is permanent and an accidental click would lose the tour.
 const STEPS = [
   { icon: 'clock', title: 'step1Title', body: 'step1Body' },
   { icon: 'shield', title: 'step2Title', body: 'step2Body' },
@@ -36,8 +37,7 @@ function back() {
   if (currentStep.value > 0) currentStep.value -= 1;
 }
 
-// Dismiss persists (onboarded flag), so any close path means "never show again" —
-// Escape and a backdrop click abandon the tour from any step, same as before.
+// Dismiss persists (onboarded flag), so any close path means "never show again".
 function close() {
   emit('dismiss');
 }
@@ -58,7 +58,7 @@ onUnmounted(() => {
 
 <template>
   <Teleport to="body">
-  <div class="backdrop" @click.self="close">
+  <div class="backdrop">
     <section ref="panel" class="modal" role="dialog" aria-modal="true" aria-labelledby="onboard-title" tabindex="-1">
       <button class="close" :aria-label="t('onboarding.close')" @click="close">✕</button>
 
@@ -111,7 +111,7 @@ onUnmounted(() => {
 }
 .modal {
   position: relative;
-  width: min(480px, 100%);
+  width: min(600px, 100%);
   /* Stay within the viewport and scroll internally on short screens, while
      remaining centered both ways via the flex backdrop. */
   max-height: calc(100vh - 32px);

@@ -63,7 +63,7 @@ test('screenshots for visual review', async ({ context, extensionId }) => {
         {
           settings: {
             staleDays: 3, idleSeconds: 180, audioEnabled: true, theme: 'system',
-            categoryOverrides: {}, categoryRules: [], onboarded: true, language: 'auto',
+            categoryOverrides: {}, onboarded: true, language: 'auto',
           },
         },
         () => res(),
@@ -151,7 +151,7 @@ test('screenshots for visual review', async ({ context, extensionId }) => {
       await dash.screenshot({ path: `e2e/__screenshots__/modal-${name}-${theme}.png` });
     };
     const closeModal = async () => {
-      await dash.locator('.backdrop').first().click({ position: { x: 6, y: 6 } }).catch(() => {});
+      await dash.keyboard.press('Escape');
       await dash.waitForSelector('.backdrop', { state: 'hidden' }).catch(() => {});
       await dash.waitForTimeout(200);
     };

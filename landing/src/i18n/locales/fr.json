@@ -93,7 +93,7 @@
     "steps": [
       {
         "title": "Ajoutez-le à votre navigateur",
-        "body": "Un clic depuis le Chrome Web Store ou Firefox Add-ons. Pas d'inscription. Chaque permission est expliquée dans la politique de confidentialité, et aucune ne peut lire le contenu des pages."
+        "body": "Un clic depuis le Chrome Web Store ou Firefox Add-ons. Pas d'inscription. Chaque permission est expliquée dans la politique de confidentialité, et aucune ne lit le contenu des pages."
       },
       {
         "title": "Naviguez comme d'habitude",
@@ -158,7 +158,7 @@
       },
       {
         "k": "Aucun traceur",
-        "v": "Aucune analyse, aucune publicité, aucun script tiers."
+        "v": "Aucune analyse, aucune publicité, aucun script tiers dans l'extension."
       },
       {
         "k": "Aucune lecture de page",
@@ -313,11 +313,19 @@
         "why": "Afficher les icônes des sites dans les listes."
       },
       {
+        "perm": "sidePanel (Chromium)",
+        "why": "Affiche la vue du popup dans le panneau latéral du navigateur."
+      },
+      {
+        "perm": "scripting (Chromium)",
+        "why": "Dessine l'alerte de budget optionnelle sur la page consultée. Utilisé seulement après activation des alertes sur la page et autorisation d'accès à tous les sites. Ne lit rien de la page."
+      },
+      {
         "perm": "unlimitedStorage (Chromium)",
         "why": "Protège votre historique : le navigateur ne l'effacera pas pour libérer de l'espace disque. Rien n'est envoyé nulle part."
       }
     ],
-    "noHost": "Aucune autorisation d'hôte n'est demandée — l'extension ne peut pas accéder au contenu des pages que vous visitez.",
+    "noHost": "Aucun accès aux pages par défaut. Si vous activez les alertes sur la page, le navigateur demande l'accès à tous les sites. TabStyr y dessine seulement l'alerte et ne lit rien de la page.",
     "controlTitle": "Votre contrôle",
     "controlItems": [
       "Mettez le suivi en pause à tout moment ou ajoutez des sites à une liste à ne jamais suivre. Les deux n'arrêtent que le suivi futur ; le temps déjà enregistré reste jusqu'à ce que vous l'effaciez.",
@@ -344,7 +352,7 @@
     "thankYou": "Merci !",
     "successBody": "Votre idée est bien reçue — elle arrive directement au créateur. Si vous avez laissé un e-mail, vous aurez peut-être une réponse.",
     "sendAnother": "En envoyer une autre",
-    "notConfigured": "Le formulaire d'idées n'est pas encore connecté. Collez votre point de terminaison Formspree dans landing/src/site.ts (FORMSPREE_ENDPOINT).",
+    "notConfigured": "Le formulaire d'idées n'est pas disponible pour le moment. Réessayez plus tard.",
     "typeLabel": "Type",
     "ideaTypeAria": "Type d'idée",
     "ideaLabel": "Votre idée",
@@ -359,7 +367,8 @@
       "Amélioration",
       "Rapport de bug",
       "Autre"
-    ]
+    ],
+    "captchaFailed": "La vérification anti-spam n'a pas pu se charger. Désactivez votre bloqueur de contenu ou rechargez la page, puis réessayez."
   },
   "categories": {
     "Work": "Travail",
@@ -396,7 +405,8 @@
       "parse": "Ce fichier n'est pas une sauvegarde TabStyr valide.",
       "empty": "Pas encore assez d'activité suivie pour créer une Rétro — revenez après avoir navigué un moment.",
       "wrongPass": "Phrase secrète incorrecte ou fichier corrompu.",
-      "readFailed": "Impossible de lire ces données."
+      "readFailed": "Impossible de lire ces données.",
+      "newerVersion": "Cette sauvegarde provient d'une version plus récente de TabStyr. Mettez d'abord l'extension à jour."
     },
     "slide": {
       "intro": {
@@ -516,7 +526,14 @@
     "cta": "Créez votre Rétro"
   },
   "a11y": {
-    "skipToContent": "Aller au contenu"
+    "skipToContent": "Aller au contenu",
+    "replay": "Rejouer",
+    "seek": "Barre de progression",
+    "play": "Lire",
+    "pause": "Pause",
+    "mute": "Couper le son",
+    "unmute": "Réactiver le son",
+    "fullscreen": "Plein écran"
   },
   "changelogPage": {
     "eyebrow": "Journal des modifications",

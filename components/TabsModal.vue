@@ -17,6 +17,7 @@ const emit = defineEmits<{
   goto: [tabId: number];
   closeTab: [item: TabListItem];
   closeAll: [items: TabListItem[]];
+  snooze: [item: TabListItem];
 }>();
 
 const { t } = useI18n();
@@ -38,12 +39,12 @@ const sortedItems = computed(() =>
     ? props.items
     : [...props.items].sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' })),
 );
-// Extra copies of the same page. The most recently used copy of each page stays open.
+// Extra copies of the same page. A visible tab, else the most recently used copy, stays open.
 const duplicates = computed(() => {
   if (isStale.value) return [];
   const byUrl = new Map<string, TabListItem[]>();
   for (const item of props.items) byUrl.set(item.url, [...(byUrl.get(item.url) ?? []), item]);
-  return [...byUrl.values()].flatMap((copies) => [...copies].sort((a, b) => b.lastActiveAt - a.lastActiveAt).slice(1));
+  return [...byUrl.values()].flatMap((copies) => [...copies].sort((a, b) => Number(!!b.isActive) - Number(!!a.isActive) || b.lastActiveAt - a.lastActiveAt).slice(1));
 });
 const desc = computed(() =>
   isStale.value ? t('tabs.staleDesc', { days: props.staleDays }) : t('tabs.openDesc'),
@@ -87,14 +88,9 @@ onUnmounted(() => {
           <button ref="closeBtn" class="close" :aria-label="t('tabs.closeDialog')" @click="emit('close')">✕</button>
         </header>
 
-        <div v-if="items.length > 1" class="actions">
-          <button
-            type="button"
-            class="close-all"
-            :class="{ warn: isStale }"
-            @click="emit('closeAll', items)"
-          >
-            {{ isStale ? t('tabs.closeAllStale') : t('tabs.closeAll') }}
+        <div v-if="(isStale && items.length > 1) || duplicates.length" class="actions">
+          <button v-if="isStale && items.length > 1" type="button" class="close-all warn" @click="emit('closeAll', items)">
+            {{ t('tabs.closeAllStale') }}
           </button>
           <button v-if="duplicates.length" type="button" class="close-all" @click="emit('closeAll', duplicates)">
             {{ t('tabs.closeDuplicates', { count: duplicates.length }, duplicates.length) }}
@@ -114,6 +110,14 @@ onUnmounted(() => {
               <span class="row-domain">{{ displayDomain(item.domain) }}</span>
             </button>
             <span class="row-time">{{ lastActiveLabel(item.lastActiveAt) }}</span>
+            <button
+              v-if="isStale"
+              type="button"
+              class="row-snooze"
+              :title="t('tabs.snoozeHint', { days: staleDays })"
+              :aria-label="t('common.labelValue', { label: t('tabs.snooze'), value: item.title })"
+              @click="emit('snooze', item)"
+            >{{ t('tabs.snooze') }}</button>
             <button
               type="button"
               class="row-close"
@@ -189,6 +193,7 @@ onUnmounted(() => {
 .close:focus-visible,
 .close-all:focus-visible,
 .row-main:focus-visible,
+.row-snooze:focus-visible,
 .row-close:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -306,6 +311,23 @@ onUnmounted(() => {
   font-size: 12px;
   transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
 }
+.row-snooze {
+  flex: none;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+.row-snooze:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
 .row-close:hover {
   border-color: var(--warn);
   color: var(--warn);
@@ -319,6 +341,6 @@ onUnmounted(() => {
   color: var(--text-3);
 }
 @media (prefers-reduced-motion: reduce) {
-  .close-all, .row-close { transition: none; }
+  .close-all, .row-snooze, .row-close { transition: none; }
 }
 </style>

@@ -562,6 +562,193 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://tabstyr.com/wrapped</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/wrapped" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/wrapped" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/wrapped" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/wrapped" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/wrapped" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/wrapped" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/wrapped" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/wrapped" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/es/wrapped</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/wrapped" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/wrapped" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/wrapped" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/wrapped" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/wrapped" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/wrapped" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/wrapped" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/wrapped" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/de/wrapped</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/wrapped" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/wrapped" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/wrapped" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/wrapped" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/wrapped" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/wrapped" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/wrapped" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/wrapped" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/fr/wrapped</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/wrapped" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/wrapped" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/wrapped" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/wrapped" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/wrapped" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/wrapped" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/wrapped" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/wrapped" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/it/wrapped</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/wrapped" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/wrapped" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/wrapped" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/wrapped" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/wrapped" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/wrapped" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/wrapped" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/wrapped" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/pt-br/wrapped</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/wrapped" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/wrapped" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/wrapped" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/wrapped" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/wrapped" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/wrapped" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/wrapped" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/wrapped" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/ru/wrapped</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/wrapped" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/wrapped" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/wrapped" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/wrapped" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/wrapped" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/wrapped" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/wrapped" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/wrapped" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/tr/wrapped</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/wrapped" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/wrapped" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/wrapped" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/wrapped" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/wrapped" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/wrapped" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/wrapped" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/wrapped" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/ja/wrapped</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/wrapped" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/wrapped" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/wrapped" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/wrapped" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/wrapped" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/wrapped" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/wrapped" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/wrapped" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/ko/wrapped</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/wrapped" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/wrapped" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/wrapped" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/wrapped" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/wrapped" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/wrapped" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/wrapped" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/wrapped" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/zh-cn/wrapped</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/wrapped" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/wrapped" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/wrapped" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/wrapped" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/wrapped" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/wrapped" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/wrapped" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/wrapped" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/wrapped" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://tabstyr.com/changelog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

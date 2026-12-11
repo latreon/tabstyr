@@ -19,7 +19,8 @@ import ComparisonTile from '@/components/ComparisonTile.vue';
 import HeatmapTile from '@/components/HeatmapTile.vue';
 import WorkLog from '@/components/WorkLog.vue';
 import DayNav from '@/components/DayNav.vue';
-import { longDateLabel } from '@/lib/time';
+import { dateKey, longDateLabel } from '@/lib/time';
+import type { CategoryId } from '@/lib/categories';
 import DomainDetail from '@/components/DomainDetail.vue';
 import TabTable from '@/components/TabTable.vue';
 import SettingsPanel from '@/components/SettingsPanel.vue';
@@ -31,6 +32,7 @@ import RingLogo from '@/components/RingLogo.vue';
 import ThemeToggle from '@/components/ThemeToggle.vue';
 import PrivacyDialog from '@/components/PrivacyDialog.vue';
 import { COFFEE_URL } from '@/lib/support';
+import { budgetNotification } from '@/lib/i18n/notify';
 
 const { t, locale: activeLocale } = useI18n();
 const locale = useLocale();
@@ -55,19 +57,20 @@ function readOpenGroups(): Record<DashboardGroup, boolean> {
   }
 }
 function handleGroupToggle(group: DashboardGroup, event: Event) {
-  openGroups.value[group] = (event.target as HTMLDetailsElement).open;
+  const details = event.target as HTMLDetailsElement;
+  const wasOpen = openGroups.value[group];
+  openGroups.value[group] = details.open;
+  if (details.open && !wasOpen) details.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
   try {
     localStorage.setItem(GROUPS_KEY, JSON.stringify(openGroups.value));
   } catch {
     /* storage unavailable: the group just starts collapsed next time */
   }
 }
+const scrollBehavior = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 function showDay(day: string) {
   s.selectedDay.value = day;
-  dayBar.value?.scrollIntoView({
-    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-    block: 'start',
-  });
+  dayBar.value?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
 }
 // The clock every date-bounded tile reads (trend windows, the work-log day, the
 // comparison window). A ref, not a constant, so it advances with each reload —
@@ -79,16 +82,19 @@ const loadedNow = ref(Date.now());
 // A dashboard left open showed whatever was true at mount forever: no polling, no
 // refresh. Reload whenever the tab comes back to the foreground (and it's been a
 // while), which is exactly when someone looks at it again.
-const REFRESH_AFTER_MS = 60_000;
-async function reload(opts: { silent?: boolean } = {}) {
+const REFRESH_AFTER_MS = 10_000;
+const POLL_MS = 15_000;
+async function reload(opts: { silent?: boolean; poll?: boolean } = {}) {
   loadedNow.value = Date.now();
   await s.load(opts);
 }
 function onVisible() {
   if (document.visibilityState !== 'visible') return;
   if (Date.now() - loadedNow.value < REFRESH_AFTER_MS) return;
-  void reload({ silent: true });
+  void reload({ silent: true, poll: true });
 }
+// Quiet refresh while the page is open and visible, so new data shows without a manual reload.
+let refreshTimer: ReturnType<typeof setInterval> | undefined;
 const selected = ref<{ domain: string; now: number } | null>(null);
 const showReviewPrompt = ref(false);
 function onDismissReviewPrompt() {
@@ -166,6 +172,19 @@ async function onCloseAll(items: TabListItem[]) {
   showToast(t('tabs.closed', { count: items.length }, items.length), buildUndo(items));
 }
 
+// One toast per category per day, even if its budget is edited back and forth.
+const budgetToastDates = new Map<CategoryId, string>();
+function handleOverBudget(category: CategoryId) {
+  const today = dateKey(Date.now());
+  if (budgetToastDates.get(category) === today) return;
+  budgetToastDates.set(category, today);
+  showToast(budgetNotification(activeLocale.value, category));
+}
+
+async function onSnooze(item: TabListItem) {
+  await s.snoozeTab(item.tabId);
+}
+
 function onGoto(tabId: number) {
   tabsMode.value = null;
   void focusTab(tabId);
@@ -174,6 +193,7 @@ onMounted(async () => {
   await locale.load();
   await reload();
   document.addEventListener('visibilitychange', onVisible);
+  refreshTimer = setInterval(onVisible, POLL_MS);
   // Deep-linked with #privacy (from the site's privacy page, or a bookmark) — show
   // the in-app overlay rather than a separate page. The dashboard's own privacy
   // badge in the header opens the same dialog directly.
@@ -199,6 +219,7 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   document.removeEventListener('visibilitychange', onVisible);
+  clearInterval(refreshTimer);
   clearTimeout(toastTimer);
 });
 </script>
@@ -218,7 +239,10 @@ onBeforeUnmount(() => {
         </button>
         <a v-if="COFFEE_URL" class="coffee-badge tip-right" :href="COFFEE_URL" target="_blank" rel="noopener"
            :data-tip="t('support.coffee')" :aria-label="t('support.coffee')">
-          <span aria-hidden="true">☕</span>
+          <svg class="coffee-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 2v2M14 2v2M6 2v2" />
+            <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+          </svg>
         </a>
         <ThemeToggle />
       </div>
@@ -239,6 +263,7 @@ onBeforeUnmount(() => {
     </div>
     <template v-else>
       <p v-if="s.storageWarning.value" class="storage-warn" role="alert">{{ t('common.storageFull') }}</p>
+      <p v-if="s.refreshFailed.value" class="storage-warn" role="status">{{ t('common.refreshFailed') }}</p>
       <OnboardingCard v-if="s.showOnboarding.value" @dismiss="s.dismissOnboarding" />
       <ReviewPrompt v-if="showReviewPrompt" @dismiss="onDismissReviewPrompt" />
       <div ref="dayBar" class="day-bar">
@@ -276,12 +301,12 @@ onBeforeUnmount(() => {
         @activate="openTabsModal('stale')"
       />
       <!-- By category fills the space below Open tabs / Stale tabs, beside the tall hero -->
-      <CategoryChart :slices="s.dayByCategory.value" :budgets="s.categoryBudgets.value" :custom="s.customCategories.value" :date-label="dayLabel" />
+      <CategoryChart :slices="s.dayByCategory.value" :budgets="s.categoryBudgets.value" :custom="s.customCategories.value" :date-label="dayLabel" @over-budget="handleOverBudget" />
       <!-- Top sites + Focus for the selected day -->
       <TopSitesChart :domains="s.dayByDomain.value" :date-label="dayLabel" @select="openDetail" />
       <ProductivityTile id="focus" :summary="s.dayProductivity.value" :date-label="dayLabel" />
       <!-- full-width rows -->
-      <WorkLog :stats="s.activeStats.value" :overrides="s.overrides.value" :rules="s.categoryRules.value" :custom="s.customCategories.value" :now="loadedNow" @select="openDetail" @set-category="s.setCategoryOverride" />
+      <WorkLog :stats="s.activeStats.value" :day="s.selectedDay.value" :overrides="s.overrides.value" :custom="s.customCategories.value" :now="loadedNow" @select="openDetail" @set-category="s.setCategoryOverride" />
       </section>
 
       <details class="group" :open="openGroups.trends" @toggle="handleGroupToggle('trends', $event)">
@@ -289,9 +314,9 @@ onBeforeUnmount(() => {
         <section class="bento" :aria-label="t('dashboard.trendsGroup')">
           <InsightsTile :insights="s.insights.value" />
           <TrendChart :stats="s.activeStats.value" :now="loadedNow" :selected-day="s.selectedDay.value" @select-day="showDay" />
-          <FocusTrend :stats="s.categoryStats.value" :overrides="s.overrides.value" :rules="s.categoryRules.value" :productivity="s.categoryProductivity.value" :custom="s.customCategories.value" :now="loadedNow" :target="s.productivity.value.focusTarget" />
-          <ComparisonTile :stats="s.categoryStats.value" :today-key="s.todayKey.value" :overrides="s.overrides.value" :rules="s.categoryRules.value" :custom="s.customCategories.value" />
-          <HeatmapTile :data="s.heatmap.value" />
+          <FocusTrend :stats="s.activeStats.value" :overrides="s.overrides.value" :productivity="s.categoryProductivity.value" :custom="s.customCategories.value" :now="loadedNow" :target="s.productivity.value.focusTarget" />
+          <ComparisonTile :stats="s.activeStats.value" :today-key="s.todayKey.value" :overrides="s.overrides.value" :custom="s.customCategories.value" />
+          <HeatmapTile :data="s.heatmap.value" :now="loadedNow" />
         </section>
       </details>
 
@@ -302,7 +327,7 @@ onBeforeUnmount(() => {
           <!-- row: 2 + 1 — Open tabs by time beside Settings -->
           <TabTable :rows="s.tabRows.value" />
           <SettingsPanel @changed="() => reload({ silent: true })" />
-          <CustomizationPanel :custom="s.customCategories.value" :category-rules="s.categoryRules.value" :excluded-domains="s.excludedDomains.value" @changed="() => reload({ silent: true })" />
+          <CustomizationPanel :custom="s.customCategories.value" :excluded-domains="s.excludedDomains.value" @changed="() => reload({ silent: true })" />
         </section>
       </details>
     </template>
@@ -315,11 +340,10 @@ onBeforeUnmount(() => {
     :sessions="s.recentSessions.value"
     :now="selected.now"
     :overrides="s.overrides.value"
-    :rules="s.categoryRules.value"
+   
     :custom="s.customCategories.value"
     @close="selected = null"
     @set-category="s.setCategoryOverride"
-    @set-page-category="s.addCategoryRule"
   />
 
   <PrivacyDialog v-if="showPrivacy" @close="showPrivacy = false" />
@@ -334,6 +358,7 @@ onBeforeUnmount(() => {
     @goto="onGoto"
     @close-tab="onCloseTab"
     @close-all="onCloseAll"
+    @snooze="onSnooze"
   />
 
   <Teleport to="body">
@@ -355,7 +380,7 @@ onBeforeUnmount(() => {
 }
 .dashboard {
   position: relative;
-  max-width: 1120px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 28px var(--space);
 }
@@ -373,7 +398,7 @@ onBeforeUnmount(() => {
 .head-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
 }
 .privacy-badge {
   display: inline-flex;
@@ -412,6 +437,7 @@ onBeforeUnmount(() => {
 }
 .group {
   margin-top: var(--space);
+  scroll-margin-top: var(--sp-4);
 }
 .group-summary {
   display: flex;
@@ -487,10 +513,17 @@ onBeforeUnmount(() => {
   border: 1px solid var(--border);
   background: var(--card-strong);
   color: var(--text-2);
-  font-size: 16px;
-  line-height: 1;
   text-decoration: none;
   transition: border-color 120ms ease, color 120ms ease;
+}
+.coffee-icon {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .coffee-badge:hover { border-color: var(--accent); color: var(--text); }
 .coffee-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

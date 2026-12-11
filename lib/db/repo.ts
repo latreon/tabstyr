@@ -238,6 +238,43 @@ export async function restoreAll(
   if (txResult.status === 'rejected') throw txResult.reason;
 }
 
+export interface StoredHistory {
+  sessions: Session[];
+  dailyStats: DailyStat[];
+  monthlyStats: MonthlyStat[];
+}
+
+/**
+ * Read the history, combine it with something, and write the result back in ONE
+ * transaction (tabMeta is left alone). Reading outside the transaction let a heartbeat
+ * write land between the read and the clear, and the merge then erased that live data.
+ */
+export async function mergeAll(combine: (local: StoredHistory) => StoredHistory): Promise<StoredHistory> {
+  const db = await getDB();
+  const tx = db.transaction(['sessions', 'dailyDomainStats', 'monthlyDomainStats'], 'readwrite');
+  const sessionStore = tx.objectStore('sessions');
+  const statStore = tx.objectStore('dailyDomainStats');
+  const monthlyStore = tx.objectStore('monthlyDomainStats');
+  const work = (async () => {
+    const merged = combine({
+      sessions: await sessionStore.getAll(),
+      dailyStats: await statStore.getAll(),
+      monthlyStats: await monthlyStore.getAll(),
+    });
+    await sessionStore.clear();
+    await statStore.clear();
+    await monthlyStore.clear();
+    for (const s of merged.sessions) await sessionStore.add(s);
+    for (const d of merged.dailyStats) await statStore.put(d);
+    for (const m of merged.monthlyStats) await monthlyStore.put(m);
+    return merged;
+  })();
+  const [workResult, txResult] = await Promise.allSettled([work, tx.done]);
+  if (workResult.status === 'rejected') throw workResult.reason;
+  if (txResult.status === 'rejected') throw txResult.reason;
+  return workResult.value;
+}
+
 export async function wipeAll(): Promise<void> {
   const db = await getDB();
   const tx = db.transaction(['sessions', 'dailyDomainStats', 'monthlyDomainStats', 'tabMeta'], 'readwrite');

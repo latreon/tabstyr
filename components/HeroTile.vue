@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { dateKey, formatDuration } from '@/lib/time';
+import { trendTooltip } from '@/lib/chart-scale';
 import { buildTrend } from '@/lib/trend';
 import type { DailyStat } from '@/lib/types';
 
@@ -43,7 +44,25 @@ const sparkArea = computed(() => {
   const coords = points.map(
     (p, i) => `${(i / span) * 100},${28 - (p.seconds / max) * 26}`,
   );
-  return { line: coords.join(' '), area: `0,30 ${coords.join(' ')} 100,30` };
+  return { points, max, span, line: coords.join(' '), area: `0,30 ${coords.join(' ')} 100,30` };
+});
+
+const hoveredIndex = ref<number | null>(null);
+function handleSparkMove(event: PointerEvent) {
+  const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+  const { span } = sparkArea.value;
+  hoveredIndex.value = Math.min(span, Math.max(0, Math.round(((event.clientX - rect.left) / rect.width) * span)));
+}
+const hoveredPoint = computed(() => {
+  if (hoveredIndex.value === null) return null;
+  const { points, max, span } = sparkArea.value;
+  const point = points[hoveredIndex.value];
+  if (!point) return null;
+  return {
+    left: (hoveredIndex.value / span) * 100,
+    top: ((28 - (point.seconds / max) * 26) / 30) * 100,
+    text: trendTooltip(point.key, 'day', point.seconds, point.partial, t),
+  };
 });
 </script>
 
@@ -58,16 +77,22 @@ const sparkArea = computed(() => {
         {{ t('hero.vsDailyAvg', { pct: Math.abs(deltaPct) }) }}
       </span>
       <span v-if="todayAudioSeconds > 0" class="hero-audio">{{ t('hero.backgroundAudio', { time: formatDuration(todayAudioSeconds) }) }}</span>
+      <div class="spark-wrap" @pointermove="handleSparkMove" @pointerleave="hoveredIndex = null">
       <svg viewBox="0 0 100 30" preserveAspectRatio="none" class="spark" aria-hidden="true">
         <defs>
           <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#7c3aed" stop-opacity="0.45" />
-            <stop offset="1" stop-color="#0284c7" stop-opacity="0" />
+            <stop offset="0" style="stop-color: var(--accent-from)" stop-opacity="0.45" />
+            <stop offset="1" style="stop-color: var(--accent-to)" stop-opacity="0" />
           </linearGradient>
         </defs>
         <polygon :points="sparkArea.area" fill="url(#sparkFill)" />
-        <polyline :points="sparkArea.line" fill="none" stroke="#7c3aed" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+        <polyline :points="sparkArea.line" fill="none" style="stroke: var(--accent-from)" stroke-width="1.5" vector-effect="non-scaling-stroke" />
       </svg>
+      <template v-if="hoveredPoint">
+        <span class="spark-dot" :style="{ left: `${hoveredPoint.left}%`, top: `${hoveredPoint.top}%` }" />
+        <span class="spark-tip" :style="{ left: `${Math.min(80, Math.max(20, hoveredPoint.left))}%`, top: `${hoveredPoint.top}%` }">{{ hoveredPoint.text }}</span>
+      </template>
+      </div>
     </template>
     <span v-else class="hero-empty">{{ t('hero.empty') }}</span>
   </div>
@@ -112,11 +137,39 @@ const sparkArea = computed(() => {
   margin-top: var(--sp-1);
   max-width: 32ch;
 }
+.spark-wrap {
+  position: relative;
+  width: calc(100% + 2 * var(--sp-5));
+  height: 44px;
+  margin: auto calc(-1 * var(--sp-5)) calc(-1 * var(--sp-5));
+}
 .spark {
   display: block;
-  width: calc(100% + 40px);
-  height: 44px;
-  margin: 10px -20px -20px;
+  width: 100%;
+  height: 100%;
+}
+.spark-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-a);
+  border: 1.5px solid var(--card-strong);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.spark-tip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 12px));
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--popover);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  pointer-events: none;
 }
 .sr-only {
   position: absolute;

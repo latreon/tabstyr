@@ -55,11 +55,19 @@ test('a route change inside an iframe does not move the time', async ({ context,
 });
 
 test('a slow page is tracked once it loads', async ({ context, site }) => {
-  await browse(context, site.url('slow', '/slow'));
+  const url = site.url('slow', '/slow');
+  const tab = await browse(context, url);
+  await tab.close();
+
+  await expect.poll(() => storedPages(context)).toEqual([url]);
 });
 
 test('a page with a strict CSP is tracked like any other', async ({ context, site }) => {
-  await browse(context, site.url('locked', '/csp'));
+  const url = site.url('locked', '/csp');
+  const tab = await browse(context, url);
+  await tab.close();
+
+  await expect.poll(() => storedPages(context)).toEqual([url]);
 });
 
 test('an excluded site is never tracked', async ({ context, site }) => {

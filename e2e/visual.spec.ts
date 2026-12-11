@@ -34,7 +34,8 @@ async function seedFixedData(context: BrowserContext) {
 }
 
 test.beforeEach(async ({ context }) => {
-  test.skip(!existsSync(`e2e/visual.spec.ts-snapshots/popup-en-light-${process.platform}.png`), `No ${process.platform} baselines yet.`);
+  // Locally a platform without baselines is skipped; CI runs the tests and fails on the missing ones.
+  test.skip(!process.env.CI && !existsSync(`e2e/visual.spec.ts-snapshots/popup-en-light-${process.platform}.png`), `No ${process.platform} baselines yet.`);
   await context.clock.setFixedTime(NOW);
   await seedFixedData(context);
 });

@@ -70,8 +70,6 @@ export interface Settings {
   customCategories: import('./categories').CustomCategory[];
   /** User reassignments of domain → category, overriding the default rules. */
   categoryOverrides: Record<string, import('./categories').CategoryId>;
-  /** User-defined substring → category rules, checked before the built-in rules. */
-  categoryRules: import('./categories').CategoryRule[];
   /**
    * How each category counts toward Focus % — productive, distracting, or neutral.
    * Seeded from CATEGORY_PRODUCTIVITY; the user can remap any category (e.g. a
@@ -91,6 +89,8 @@ export interface Settings {
   onboarded: boolean;
   /** Whether the once-a-day stale-tab reminder notification is shown. */
   notificationsEnabled: boolean;
+  /** Show the daily budget alert as a toast on the page being viewed. Needs the optional all-sites permission. */
+  pageToast: boolean;
   /**
    * Minutes of CONTINUOUS time on one distracting-category site before a "you've
    * been on {domain} for a while" nudge fires. 0 disables it. Gated on
