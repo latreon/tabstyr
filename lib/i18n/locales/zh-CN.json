@@ -379,7 +379,9 @@
     "back": "上一步",
     "next": "下一步",
     "gotIt": "知道了",
-    "close": "关闭"
+    "close": "关闭",
+    "step4Title": "帮助改进 TabStyr",
+    "step4Body": "可选且匿名。您的浏览数据绝不会离开设备。可随时在设置中更改。"
   },
   "reviewPrompt": {
     "title": "喜欢 TabStyr 吗？",
@@ -414,5 +416,19 @@
     "busiestDay": "{weekday} 是你最忙的一天",
     "focusHit": "今日专注 {pct}% — 高于目标 {target}%",
     "focusUnder": "今日专注 {pct}% — 目标 {target}%"
+  },
+  "usage": {
+    "label": "分享匿名使用统计",
+    "hint": "可选，默认关闭。为改进 TabStyr，发送使用了哪些按钮、界面加载耗时和基本错误。绝不出售，也不用于广告。",
+    "never": "绝不发送：网站、网址、页面标题、各网站用时或您的 IP 地址。",
+    "showPreview": "查看发送内容",
+    "hidePreview": "隐藏",
+    "previewEmpty": "暂无待发送的数据。",
+    "previewAria": "待发送的数据",
+    "reset": "重置我的匿名 ID",
+    "resetDone": "已创建新的匿名 ID，旧统计已删除。",
+    "turnedOn": "已开启匿名统计。谢谢。",
+    "turnedOff": "已关闭匿名统计。您的匿名 ID 及其数据已删除。",
+    "failed": "无法保存此选择，请重试。"
   }
 }

@@ -2,6 +2,8 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { browser } from 'wxt/browser';
+import UsageConsent from '@/components/UsageConsent.vue';
+import { USAGE_ENDPOINT } from '@/lib/usage/send';
 import { trackFlow } from '@/lib/usage/track';
 import { broadcastSettingsChanged, getSettings, saveSettings } from '@/lib/settings';
 import { useTheme } from '@/composables/useTheme';
@@ -569,6 +571,7 @@ async function confirmWipe() {
       <ToggleSwitch :model-value="pageToast" :label="t('settings.pageToast')" @update:model-value="handlePageToastToggle" />
     </div>
     <p class="field-hint">{{ t('settings.pageToastHint') }}</p>
+    <UsageConsent v-if="USAGE_ENDPOINT" @message="showToast" />
     <div class="field">
       <span class="field-label">{{ t('settings.sessionAlert') }}</span>
       <NumberStepper v-model="sessionAlertMinutes" :min="0" :max="180" :step="5" :label="t('settings.sessionAlert')" />

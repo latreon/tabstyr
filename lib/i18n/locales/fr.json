@@ -379,7 +379,9 @@
     "back": "Retour",
     "next": "Suivant",
     "gotIt": "Compris",
-    "close": "Fermer"
+    "close": "Fermer",
+    "step4Title": "Aidez à améliorer TabStyr",
+    "step4Body": "Facultatif et anonyme. Votre navigation ne quitte jamais votre appareil. Vous pouvez changer cela à tout moment dans les réglages."
   },
   "reviewPrompt": {
     "title": "TabStyr vous plaît ?",
@@ -414,5 +416,19 @@
     "busiestDay": "{weekday} est votre jour le plus actif",
     "focusHit": "Concentration {pct}% aujourd'hui — au-dessus de votre objectif de {target}%",
     "focusUnder": "Concentration {pct}% aujourd'hui — objectif {target}%"
+  },
+  "usage": {
+    "label": "Partager des statistiques d’usage anonymes",
+    "hint": "Facultatif et désactivé par défaut. Envoie les boutons utilisés, le temps de chargement des écrans et les erreurs de base, pour améliorer TabStyr. Jamais vendu, jamais utilisé pour de la publicité.",
+    "never": "Jamais envoyé : sites web, URL, titres de page, temps par site ni votre adresse IP.",
+    "showPreview": "Voir ce qui est envoyé",
+    "hidePreview": "Masquer",
+    "previewEmpty": "Rien n’attend encore d’être envoyé.",
+    "previewAria": "Données en attente d’envoi",
+    "reset": "Réinitialiser mon identifiant anonyme",
+    "resetDone": "Nouvel identifiant anonyme créé. Les anciennes statistiques ont été supprimées.",
+    "turnedOn": "Les statistiques anonymes sont activées. Merci.",
+    "turnedOff": "Les statistiques anonymes sont désactivées. Votre identifiant anonyme et ses données ont été supprimés.",
+    "failed": "Impossible d’enregistrer ce choix. Réessayez."
   }
 }

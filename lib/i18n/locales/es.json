@@ -379,7 +379,9 @@
     "back": "Atrás",
     "next": "Siguiente",
     "gotIt": "Entendido",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "step4Title": "Ayuda a mejorar TabStyr",
+    "step4Body": "Opcional y anónimo. Tu navegación nunca sale de tu dispositivo. Puedes cambiarlo cuando quieras en Ajustes."
   },
   "reviewPrompt": {
     "title": "¿Te gusta TabStyr?",
@@ -414,5 +416,19 @@
     "busiestDay": "{weekday} es tu día más activo",
     "focusHit": "Enfoque {pct}% hoy — por encima de tu meta del {target}%",
     "focusUnder": "Enfoque {pct}% hoy — meta {target}%"
+  },
+  "usage": {
+    "label": "Compartir estadísticas de uso anónimas",
+    "hint": "Opcional y desactivado por defecto. Envía qué botones se usan, cuánto tardan en cargar las pantallas y errores básicos, para mejorar TabStyr. Nunca se vende ni se usa para anuncios.",
+    "never": "Nunca se envía: sitios web, URL, títulos de página, tiempo por sitio ni tu dirección IP.",
+    "showPreview": "Ver qué se envía",
+    "hidePreview": "Ocultar",
+    "previewEmpty": "Aún no hay nada pendiente de envío.",
+    "previewAria": "Datos pendientes de envío",
+    "reset": "Restablecer mi id anónimo",
+    "resetDone": "Nuevo id anónimo creado. Se borraron las estadísticas anteriores.",
+    "turnedOn": "Las estadísticas anónimas están activadas. Gracias.",
+    "turnedOff": "Las estadísticas anónimas están desactivadas. Tu id anónimo y sus datos se borraron.",
+    "failed": "No se pudo guardar esta opción. Inténtalo de nuevo."
   }
 }

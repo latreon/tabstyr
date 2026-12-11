@@ -3,6 +3,9 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CATEGORIES, CATEGORY_META } from '@/lib/categories';
 import { useFocusTrap } from '@/composables/useFocusTrap';
+import UsageConsent from '@/components/UsageConsent.vue';
+import { USAGE_ENDPOINT } from '@/lib/usage/send';
+import { trackFlow } from '@/lib/usage/track';
 
 const emit = defineEmits<{ dismiss: [] }>();
 const { t } = useI18n();
@@ -23,6 +26,8 @@ const STEPS = [
   { icon: 'clock', title: 'step1Title', body: 'step1Body' },
   { icon: 'shield', title: 'step2Title', body: 'step2Body' },
   { icon: 'tag', title: 'step3Title', body: 'step3Body' },
+  // Optional anonymous stats: only in builds that have a stats address, off until chosen.
+  ...(USAGE_ENDPOINT ? [{ icon: 'chart', title: 'step4Title', body: 'step4Body' }] : []),
 ] as const;
 const TOTAL_STEPS = STEPS.length;
 const currentStep = ref(0);
@@ -30,8 +35,10 @@ const isLastStep = computed(() => currentStep.value === TOTAL_STEPS - 1);
 const step = computed(() => STEPS[currentStep.value]!);
 
 function next() {
-  if (isLastStep.value) close();
-  else currentStep.value += 1;
+  if (isLastStep.value) {
+    trackFlow('onboarding', 'done');
+    close();
+  } else currentStep.value += 1;
 }
 function back() {
   if (currentStep.value > 0) currentStep.value -= 1;
@@ -39,6 +46,7 @@ function back() {
 
 // Dismiss persists (onboarded flag), so any close path means "never show again".
 function close() {
+  if (!isLastStep.value) trackFlow('onboarding', 'cancel');
   emit('dismiss');
 }
 function onKey(e: KeyboardEvent) {
@@ -72,6 +80,7 @@ onUnmounted(() => {
         <span class="ico" aria-hidden="true">
           <svg v-if="step.icon === 'clock'" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg>
           <svg v-else-if="step.icon === 'shield'" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4-3 7-7 8.5-4-1.5-7-4.5-7-8.5V6z" /><path d="M9 12l2 2 4-4.5" /></svg>
+          <svg v-else-if="step.icon === 'chart'" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
           <svg v-else viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0l-7-7A2 2 0 0 1 3 12.2V5a2 2 0 0 1 2-2h7.2a2 2 0 0 1 1.4.6l7 7a2 2 0 0 1 0 2.8z" /><circle cx="7.6" cy="7.6" r="1.4" /></svg>
         </span>
         <div>
@@ -80,7 +89,9 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <ul v-if="isLastStep" class="legend" :aria-label="t('onboarding.legendAria')">
+      <UsageConsent v-if="step.icon === 'chart'" class="consent" />
+
+      <ul v-if="step.icon === 'tag'" class="legend" :aria-label="t('onboarding.legendAria')">
         <li v-for="l in legend" :key="l.category">
           <span class="dot" :style="{ background: l.color }" aria-hidden="true" />
           {{ t(`categories.${l.category}`) }}
@@ -207,6 +218,9 @@ onUnmounted(() => {
   font-size: 13px;
   line-height: 1.55;
   color: var(--text-3);
+}
+.consent {
+  margin-top: var(--sp-3);
 }
 .legend {
   list-style: none;

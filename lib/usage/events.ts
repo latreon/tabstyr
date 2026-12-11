@@ -11,7 +11,7 @@ export const USAGE_OS = ['mac', 'windows', 'linux', 'android', 'other'] as const
 export const USAGE_THEMES = ['light', 'dark', 'system'] as const;
 export const USAGE_FLOWS = [
   'onboarding', 'export_json', 'export_csv', 'export_encrypted', 'import_csv', 'restore', 'merge', 'decrypt',
-  'wipe', 'page_toast', 'consent',
+  'wipe', 'page_toast',
 ] as const;
 export const USAGE_STEPS = ['start', 'done', 'fail', 'cancel'] as const;
 export const USAGE_ERROR_CODES = ['js_error', 'promise_rejection', 'load_failed'] as const;

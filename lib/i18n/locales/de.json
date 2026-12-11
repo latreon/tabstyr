@@ -379,7 +379,9 @@
     "back": "Zurück",
     "next": "Weiter",
     "gotIt": "Verstanden",
-    "close": "Schließen"
+    "close": "Schließen",
+    "step4Title": "Helfen Sie, TabStyr zu verbessern",
+    "step4Body": "Optional und anonym. Ihr Browserverlauf verlässt nie Ihr Gerät. Sie können das jederzeit in den Einstellungen ändern."
   },
   "reviewPrompt": {
     "title": "Gefällt dir TabStyr?",
@@ -414,5 +416,19 @@
     "busiestDay": "{weekday} ist dein aktivster Tag",
     "focusHit": "Fokus heute {pct}% — über deinem Ziel von {target}%",
     "focusUnder": "Fokus heute {pct}% — Ziel {target}%"
+  },
+  "usage": {
+    "label": "Anonyme Nutzungsstatistik teilen",
+    "hint": "Optional und standardmäßig aus. Sendet, welche Schaltflächen genutzt werden, wie lange Ansichten laden und einfache Fehler, um TabStyr zu verbessern. Nie verkauft, nie für Werbung genutzt.",
+    "never": "Nie gesendet: Websites, URLs, Seitentitel, Zeit pro Seite oder Ihre IP-Adresse.",
+    "showPreview": "Anzeigen, was gesendet wird",
+    "hidePreview": "Ausblenden",
+    "previewEmpty": "Es wartet noch nichts auf das Senden.",
+    "previewAria": "Daten, die auf das Senden warten",
+    "reset": "Meine anonyme ID zurücksetzen",
+    "resetDone": "Neue anonyme ID erstellt. Alte Statistiken wurden gelöscht.",
+    "turnedOn": "Anonyme Statistik ist an. Danke.",
+    "turnedOff": "Anonyme Statistik ist aus. Ihre anonyme ID und ihre Daten wurden gelöscht.",
+    "failed": "Diese Auswahl konnte nicht gespeichert werden. Versuchen Sie es erneut."
   }
 }

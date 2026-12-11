@@ -379,7 +379,9 @@
     "back": "Geri",
     "next": "İleri",
     "gotIt": "Anladım",
-    "close": "Kapat"
+    "close": "Kapat",
+    "step4Title": "TabStyr’ı geliştirmeye yardım edin",
+    "step4Body": "İsteğe bağlı ve anonimdir. Gezinme verileriniz cihazınızdan asla çıkmaz. Bunu istediğiniz zaman Ayarlar’dan değiştirebilirsiniz."
   },
   "reviewPrompt": {
     "title": "TabStyr'ı beğendiniz mi?",
@@ -414,5 +416,19 @@
     "busiestDay": "{weekday} en yoğun günün",
     "focusHit": "Bugün odak %{pct} — %{target} hedefinin üzerinde",
     "focusUnder": "Bugün odak %{pct} — hedef %{target}"
+  },
+  "usage": {
+    "label": "Anonim kullanım istatistiklerini paylaş",
+    "hint": "İsteğe bağlıdır ve varsayılan olarak kapalıdır. TabStyr’ı geliştirmek için hangi düğmelerin kullanıldığını, ekranların ne kadar sürede yüklendiğini ve temel hataları gönderir. Asla satılmaz, reklam için kullanılmaz.",
+    "never": "Asla gönderilmez: web siteleri, URL’ler, sayfa başlıkları, site başına süre veya IP adresiniz.",
+    "showPreview": "Nelerin gönderildiğini göster",
+    "hidePreview": "Gizle",
+    "previewEmpty": "Gönderilmeyi bekleyen bir şey yok.",
+    "previewAria": "Gönderilmeyi bekleyen veriler",
+    "reset": "Anonim kimliğimi sıfırla",
+    "resetDone": "Yeni anonim kimlik oluşturuldu. Eski istatistikler silindi.",
+    "turnedOn": "Anonim istatistikler açık. Teşekkürler.",
+    "turnedOff": "Anonim istatistikler kapalı. Anonim kimliğiniz ve verileri silindi.",
+    "failed": "Bu seçim kaydedilemedi. Tekrar deneyin."
   }
 }

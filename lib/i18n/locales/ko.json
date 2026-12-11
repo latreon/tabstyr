@@ -379,7 +379,9 @@
     "back": "뒤로",
     "next": "다음",
     "gotIt": "확인",
-    "close": "닫기"
+    "close": "닫기",
+    "step4Title": "TabStyr 개선에 참여",
+    "step4Body": "선택 사항이며 익명입니다. 탐색 기록은 기기를 벗어나지 않습니다. 설정에서 언제든 바꿀 수 있습니다."
   },
   "reviewPrompt": {
     "title": "TabStyr가 마음에 드시나요?",
@@ -414,5 +416,19 @@
     "busiestDay": "가장 바쁜 요일은 {weekday}",
     "focusHit": "오늘 집중 {pct}% — 목표 {target}% 초과",
     "focusUnder": "오늘 집중 {pct}% — 목표 {target}%"
+  },
+  "usage": {
+    "label": "익명 사용 통계 공유",
+    "hint": "선택 사항이며 기본값은 꺼짐입니다. TabStyr 개선을 위해 사용한 버튼, 화면 로딩 시간, 기본 오류를 보냅니다. 판매하거나 광고에 쓰지 않습니다.",
+    "never": "절대 보내지 않음: 웹사이트, URL, 페이지 제목, 사이트별 시간, IP 주소.",
+    "showPreview": "전송 내용 보기",
+    "hidePreview": "숨기기",
+    "previewEmpty": "아직 보낼 데이터가 없습니다.",
+    "previewAria": "전송 대기 중인 데이터",
+    "reset": "익명 ID 초기화",
+    "resetDone": "새 익명 ID를 만들고 이전 통계를 삭제했습니다.",
+    "turnedOn": "익명 통계를 켰습니다. 감사합니다.",
+    "turnedOff": "익명 통계를 껐습니다. 익명 ID와 해당 데이터를 삭제했습니다.",
+    "failed": "이 선택을 저장하지 못했습니다. 다시 시도하세요."
   }
 }

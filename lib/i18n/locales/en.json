@@ -379,7 +379,9 @@
     "back": "Back",
     "next": "Next",
     "gotIt": "Got it",
-    "close": "Close"
+    "close": "Close",
+    "step4Title": "Help improve TabStyr",
+    "step4Body": "Optional and anonymous. Your browsing never leaves your device. You can change this any time in Settings."
   },
   "reviewPrompt": {
     "title": "Enjoying TabStyr?",
@@ -414,5 +416,19 @@
     "busiestDay": "{weekday} is your busiest day",
     "focusHit": "Focus {pct}% today, above your {target}% goal",
     "focusUnder": "Focus {pct}% today, goal is {target}%"
+  },
+  "usage": {
+    "label": "Share anonymous usage stats",
+    "hint": "Optional and off by default. Sends which buttons are used, how long screens take to load and basic errors, to improve TabStyr. Never sold, never used for ads.",
+    "never": "Never sent: websites, URLs, page titles, time per site, or your IP address.",
+    "showPreview": "Show what is sent",
+    "hidePreview": "Hide",
+    "previewEmpty": "Nothing is waiting to be sent yet.",
+    "previewAria": "Data waiting to be sent",
+    "reset": "Reset my anonymous id",
+    "resetDone": "New anonymous id created. Old stats were deleted.",
+    "turnedOn": "Anonymous stats are on. Thank you.",
+    "turnedOff": "Anonymous stats are off. Your anonymous id and its data were deleted.",
+    "failed": "Could not save this choice. Try again."
   }
 }
