@@ -24,10 +24,10 @@
   },
   "privacy": {
     "title": "Confidentialité",
-    "badge": "0 octet ne quitte votre appareil",
-    "badgeTitle": "Aucun serveur, aucun compte, aucune requête réseau. Cliquez pour la politique de confidentialité.",
-    "intro1": "TabStyr ne collecte, ne transmet ni ne partage aucune donnée.",
-    "intro2": "Tout reste sur votre appareil — aucun serveur, aucune analyse, aucun compte et aucune requête réseau.",
+    "badge": "Vos données de navigation restent sur votre appareil",
+    "badgeTitle": "Votre navigation ne quitte jamais votre appareil. Les statistiques d’usage anonymes sont facultatives et désactivées par défaut. Cliquez pour voir la politique de confidentialité.",
+    "intro1": "Vos données de navigation ne quittent jamais votre appareil.",
+    "intro2": "Pas de compte, pas de publicité, rien n’est vendu. Par défaut, aucune requête réseau. Les statistiques d’usage anonymes facultatives restent désactivées tant que vous ne les activez pas.",
     "storesTitle": "Ce qu'il stocke (localement, dans l'IndexedDB de votre navigateur)",
     "store1Label": "Enregistrements de session",
     "store1Body": "heures de début/fin, le domaine de la page et si l'onglet a joué de l'audio.",
@@ -39,7 +39,7 @@
     "store4Body": "seuil d'obsolescence, délai d'inactivité, thème, comptage audio, règles de catégorie.",
     "retention": "Les données sont conservées sur une fenêtre glissante de 90 jours, puis supprimées automatiquement.",
     "notTitle": "Ce qu'il ne fait PAS",
-    "not1": "N'envoie aucune donnée hors de votre appareil et n'utilise ni serveurs, ni synchronisation cloud, ni analyse.",
+    "not1": "N’envoie pas vos données de navigation hors de votre appareil et n’utilise ni synchronisation cloud ni analyse tierce.",
     "not2": "Ne contient ni publicités ni traqueurs.",
     "not3": "Ne lit pas le contenu des pages — uniquement les métadonnées d'onglet (URL/titre) via les API d'extension standard.",
     "accuracyTitle": "Comment le temps est compté",
@@ -70,7 +70,9 @@
     "control3Body": "en un clic ; supprimer l'extension efface tout.",
     "permSidePanel": "Afficher la vue du popup dans le panneau latéral du navigateur",
     "permScripting": "Afficher l'alerte de budget optionnelle sur la page consultée",
-    "permAllSites": "Accès optionnel à tous les sites, uniquement pour afficher l'alerte de budget"
+    "permAllSites": "Accès optionnel à tous les sites, uniquement pour afficher l'alerte de budget",
+    "usageTitle": "Statistiques d’usage anonymes facultatives",
+    "usageBody": "Désactivées par défaut. Si vous les activez, TabStyr envoie des compteurs sur les boutons utilisés, les temps de chargement et les erreurs de base. Jamais de sites, d’URL, de titres, de temps par site ni votre adresse IP. Désactivez-les dans les réglages pour supprimer votre identifiant anonyme et ses données."
   },
   "support": {
     "coffee": "Offre-moi un café"

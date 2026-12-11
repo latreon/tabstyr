@@ -80,8 +80,9 @@ TabStyr is a browser extension that measures active foreground time on tabs and
 websites. It turns that time into a dashboard, trends, an hourly heatmap,
 category and focus breakdowns, daily budgets, and stale tab reminders.
 
-Everything is local. There is no server, no account, no analytics, and no
-network request. Data lives in the browser's IndexedDB and extension storage.
+Browsing data is local. There is no account and no ad. By default the extension
+makes no network request. Data lives in the browser's IndexedDB and extension
+storage. Optional anonymous usage stats are off until the user opts in (section 20.1).
 
 Key facts:
 
@@ -121,7 +122,7 @@ TabStyr fills this gap for browser time only.
 
 A person installs TabStyr, does nothing else, and a day later knows where their
 browser time went. They trust it because the code is open and the extension has
-no network access.
+no network access unless they opt in to anonymous usage stats.
 
 ### 3.2 Positioning statement
 
@@ -139,14 +140,14 @@ in the README and does not claim to replace system-level tools.
 - Mark: a progress ring with clock hands (`assets/icon.svg`, `components/RingLogo.vue`).
 - Ring gradient: violet `#6d28d9` to blue `#1d4ed8`. Hands: `#8b8bfa`.
 - Voice: plain, calm, honest. No hype. No guilt about "wasting time".
-- Badge in the app: "0 bytes leave your device".
+- Badge in the app: "Browsing data stays on your device".
 
 ## 4. Goals
 
 | ID | Goal | How we know |
 |---|---|---|
 | G1 | Track active foreground time per tab and domain with no setup | Install, browse, see data on the next popup open |
-| G2 | Keep all data on the device | Zero network requests, strict CSP, no host permissions |
+| G2 | Keep all browsing data on the device | Zero network requests by default, strict CSP, no host permissions |
 | G3 | Make the main number honest | Headline total equals sum of listed sites, background audio shown apart |
 | G4 | Turn raw time into clear insight | Trends, heatmap, categories, focus, comparisons, insights |
 | G5 | Help users act | Budgets, session alerts, stale tab nudges, tab manager with undo |
@@ -165,7 +166,7 @@ in the README and does not claim to replace system-level tools.
 | NG3 | Team reports or admin views | Single person product |
 | NG4 | Read page content | No host permissions by design |
 | NG5 | Block sites or enforce limits | TabStyr informs, it does not control |
-| NG6 | Ads or analytics | Breaks trust |
+| NG6 | Ads, selling data, or analytics that include browsing data | Breaks trust. Only opt-in anonymous usage stats are allowed |
 | NG7 | Per-site deletion of history | Known limit. Use wipe or wait for the 90 day window |
 | NG8 | Track time across devices | Each browser keeps its own data. Merge import is the manual path |
 | NG9 | Track private or incognito windows by default | Browser setting decides if the extension runs there |
@@ -611,7 +612,7 @@ Source: `entrypoints/popup/App.vue`, `entrypoints/sidepanel/`.
 - FR-91. Show a theme toggle (system, light, dark behavior).
 - FR-92. Show an empty state when nothing is tracked: "No activity tracked yet today."
 - FR-93. Show an error state with a retry hint if stats can't load.
-- FR-94. Show the privacy badge "0 bytes leave your device".
+- FR-94. Show the privacy badge "Browsing data stays on your device".
 
 ### 12.2 Side panel
 
@@ -1089,16 +1090,20 @@ Source: `docs/store/privacy-policy.md`, `wxt.config.ts`, `public/privacy.html`.
 
 ### 20.1 Privacy
 
-- PR-1. The extension collects nothing and sends nothing.
-- PR-2. No servers, no accounts, no cloud sync.
-- PR-3. No analytics, no ads, no third-party code.
+- PR-1. The extension never sends browsing data (sites, URLs, titles, time per site). It sends nothing at all unless the user opts in to anonymous usage stats.
+- PR-2. No accounts, no cloud sync. The only server is the opt-in stats worker.
+- PR-3. No third-party analytics, no ads, no third-party code. Data is never sold or shared.
 - PR-4. It reads only the tab metadata the browser gives to extensions (URL and title).
 - PR-5. It does not read page content.
 - PR-6. It requests no host permissions and ships no content scripts.
 - PR-7. On uninstall, the browser opens a feedback page on tabstyr.com. Sending feedback there is optional. The extension sends no data to that page.
-- PR-8. Firefox manifest declares `data_collection_permissions` with `required: ['none']`, nested under `gecko`.
-- PR-9. The in-app badge "0 bytes leave your device" must stay true.
+- PR-8. Firefox manifest declares `data_collection_permissions` with `required: ['none']`, nested under `gecko`. Builds with a stats address add `optional: ['technicalAndInteraction']`.
+- PR-9. The in-app badge "Browsing data stays on your device" must stay true.
 - PR-10. The policy is viewable inside the app as an overlay.
+- PR-11. Anonymous usage stats are off by default, chosen in the welcome tour or Settings, and kept outside the settings object so a backup restore cannot turn them on.
+- PR-12. Stats hold only ids from our own markup, fixed words and coarse buckets. The shared list in `lib/usage/events.ts` is checked on the device and again by the worker. No site, URL, title, per-site time, exact time of day or IP address is collected or stored.
+- PR-13. Settings shows the exact data waiting to be sent. Turning stats off deletes the local anonymous id and queue and asks the worker to delete that id's rows. Reset starts a new id. The worker deletes rows after 13 months.
+- PR-14. The manifest `connect-src` allows only the stats address, and only in builds that set `WXT_USAGE_ENDPOINT`. At most one send every 5 minutes.
 
 ### 20.2 Security
 
@@ -1127,7 +1132,8 @@ Source: `docs/store/privacy-policy.md`, `wxt.config.ts`, `public/privacy.html`.
 | ID | Given | When | Then |
 |---|---|---|---|
 | AC-48 | A built extension | A reviewer reads the manifest | No host permissions, CSP has `connect-src 'none'` |
-| AC-49 | The network panel is open | The user uses every feature | Zero requests from the extension |
+| AC-49 | The network panel is open and stats are off | The user uses every feature | Zero requests from the extension |
+| AC-49b | Stats are on | The user turns them off | The local id and queue are gone and the worker is asked to delete that id |
 | AC-50 | A crafted backup with huge values | The user restores it | Values are rejected or clamped, no crash |
 
 ---
@@ -1503,7 +1509,7 @@ See section 18.1.
 
 ## 28. Metrics for product success
 
-TabStyr collects no analytics. Success is read from public signals only.
+TabStyr runs no third-party analytics. Success is read from public signals and from the opt-in anonymous usage stats (retention, feature use, errors), which are never sold.
 
 | Signal | Source | Direction |
 |---|---|---|
@@ -1519,7 +1525,7 @@ TabStyr collects no analytics. Success is read from public signals only.
 Quality targets (measured by tests, not by telemetry):
 
 - Zero known data loss bugs open.
-- Zero network requests from the extension.
+- Zero network requests from the extension while usage stats are off.
 - 100 percent of locale keys present in all languages.
 - All e2e tests green on each release.
 
@@ -1577,7 +1583,8 @@ Not committed. Listed to keep the idea trail, ranked by fit with the product pro
 | Low | Import from other trackers by CSV | Yes |
 | Rejected | Cloud sync | No |
 | Rejected | Accounts | No |
-| Rejected | Analytics | No |
+| Rejected | Third-party analytics and ads | No |
+| Accepted | Opt-in anonymous usage stats to our own worker | Yes, off by default |
 
 ---
 
@@ -1702,7 +1709,7 @@ Not committed. Listed to keep the idea trail, ranked by fit with the product pro
 14. Close duplicate tabs and use Undo.
 15. Switch to each of the 11 languages. Scan for raw keys and clipped text.
 16. Run the keyboard path through popup and dashboard.
-17. Check the network panel for zero requests.
+17. Check the network panel for zero requests while stats are off.
 18. Run typecheck, unit tests, and e2e.
 
 ### Appendix H. Approval

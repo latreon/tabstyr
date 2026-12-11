@@ -9,6 +9,7 @@ const home = computed(() => localizedPath(locale.value, ''));
 
 const stores = computed(() => tm<{ label: string; body: string }[]>('privacyPage.stores'));
 const notItems = computed(() => tm<string[]>('privacyPage.notItems'));
+const usageItems = computed(() => tm<string[]>('privacyPage.usageItems'));
 const perms = computed(() => tm<{ perm: string; why: string }[]>('privacyPage.perms'));
 const controlItems = computed(() => tm<string[]>('privacyPage.controlItems'));
 // The captcha and the support link exist only when configured at build time.
@@ -50,6 +51,11 @@ const feedbackItems = computed(() => [
         <h2>{{ t('privacyPage.notTitle') }}</h2>
         <ul>
           <li v-for="(n, i) in notItems" :key="i">{{ n }}</li>
+        </ul>
+
+        <h2>{{ t('privacyPage.usageTitle') }}</h2>
+        <ul>
+          <li v-for="(item, i) in usageItems" :key="i">{{ item }}</li>
         </ul>
 
         <h2>{{ t('privacyPage.permsTitle') }}</h2>

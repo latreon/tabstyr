@@ -4,7 +4,7 @@
     "description": "Tarayıcı zamanınızın gerçekte nereye gittiğini görün: site başına aktif süre, eğilimler, ısı haritaları, odak ve unutulmuş sekme hatırlatmaları. %100 yerel. Tarama verileriniz cihazınızdan asla çıkmaz.",
     "ogDescription": "Site başına aktif süre, eğilimler, ısı haritaları, odak. %100 yerel: tarama verileriniz cihazınızdan asla çıkmaz.",
     "privacyTitle": "Gizlilik politikası — TabStyr",
-    "privacyDescription": "TabStyr uzantısı tarama verisi toplamaz. Sunucu, analiz ve hesap yoktur; uzantı ağ isteği göndermez.",
+    "privacyDescription": "TabStyr uzantısı gezinme verilerinizi hiçbir yere göndermez. Hesap yok, reklam yok; anonim kullanım istatistiklerini açmadıkça ağ isteği de yok.",
     "ideasTitle": "Bir fikir paylaşın — TabStyr",
     "ideasDescription": "TabStyr için bir özellik önerin veya hata bildirin. Hesap gerekmez. Mesajınız Formspree üzerinden geliştiriciye ulaşır.",
     "wrappedTitle": "Tarama Özeti — TabStyr",
@@ -32,7 +32,7 @@
     "lede": "TabStyr, sekme ve site başına aktif süreyi sessizce ölçer ve bunu sakin bir panele dönüştürür — eğilimler, bir aktivite ısı haritası, odak puanlaması ve nazik eskimiş sekme uyarıları. Her byte cihazınızda kalır.",
     "ctaPrimary": "Chrome'a ekle — ücretsiz",
     "ctaComingSoon": "Yakında Chrome'da",
-    "micro": "Hesap yok · sunucu yok · takip yok · MIT lisanslı",
+    "micro": "Hesap yok · reklam yok · cihazınızda kalır · MIT lisansı",
     "previewAlt": "TabStyr panelinin bugünkü aktif süreyi, kategori dağılımını, eğilimleri ve bir aktivite ısı haritasını gösterdiği ekran",
     "stats": [
       {
@@ -149,8 +149,8 @@
     "lede": "Verileriniz tarayıcınızın kendi veritabanında (IndexedDB) durur. Oturumlar ve günlük toplamlar 90 gün sonra, site başına aylık toplamlar 60 ay sonra silinir. İstediğiniz zaman dışa aktarın, geri yükleyin veya silin, hepsi çevrimdışı.",
     "points": [
       {
-        "k": "Sunucu yok",
-        "v": "Hiçbir şey yüklenmez. Veri gönderilecek bir arka uç yoktur."
+        "k": "Gezinme yerelde kalır",
+        "v": "Siteleriniz ve sürelleriniz cihazınızdan asla çıkmaz. İsteğe bağlı anonim istatistikler, açarsanız bile site verisi içermez."
       },
       {
         "k": "Hesap yok",
@@ -158,7 +158,7 @@
       },
       {
         "k": "İzleyici yok",
-        "v": "Uzantıda analiz yok, reklam yok, üçüncü taraf betiği yok."
+        "v": "Uzantıda reklam ve üçüncü taraf betik yok. Anonim kullanım istatistikleri siz açana kadar kapalıdır."
       },
       {
         "k": "Sayfa okuma yok",
@@ -173,7 +173,7 @@
     "items": [
       {
         "q": "Gezinme verilerim gerçekten gizli mi?",
-        "a": "Evet. Uzantı hiçbir ağ isteği yapmaz; içerik güvenlik politikası bunları engeller bile. Her şey tarayıcınızda yerel olarak saklanır. Oturumlar ve günlük toplamlar 90 gün sonra, site başına aylık toplamlar 60 ay sonra silinir. İstediğiniz zaman hepsini dışa aktarabilir veya silebilirsiniz."
+        "a": "Gezinme verileriniz cihazınızdan asla çıkmaz ve varsayılan olarak uzantı ağ isteği yapmaz. İsteğe bağlı anonim kullanım istatistikleri siz açana kadar kapalıdır ve yalnızca düğme kullanımı, yükleme süreleri ve hata sayılarını gönderir; asla site, URL veya başlık göndermez. Geri kalan her şey tarayıcınızda yerel olarak saklanır. Oturumlar ve günlük toplamlar 90 gün sonra, site başına aylık toplamlar 60 ay sonra silinir. İstediğiniz zaman dışa aktarabilir veya hepsini silebilirsiniz."
       },
       {
         "q": "Tam olarak neyi takip eder?",
@@ -245,7 +245,7 @@
     "titleRest": "tarama verisi cihazınızdan çıkar.",
     "updated": "Son güncelleme: 2026-10-07",
     "leadStrong": "TabStyr uzantısı tarama verilerinizi toplamaz, iletmez veya paylaşmaz.",
-    "leadRest": "Kaydettiği her şey cihazınızda kalır. Sunucu, analiz ve hesap yoktur; uzantı ağ isteği göndermez.",
+    "leadRest": "Kaydettiği her şey cihazınızda kalır. Hesap ve reklam yoktur. Varsayılan olarak uzantı ağ isteği yapmaz. İsteğe bağlı anonim kullanım istatistikleri siz açana kadar kapalıdır.",
     "storesTitle": "Neyi saklar (yerel olarak, tarayıcınızın IndexedDB'sinde)",
     "stores": [
       {
@@ -272,7 +272,7 @@
     "retention": "Oturum kayıtları ve günlük toplamlar 90 gün saklanır, sonra otomatik silinir. Alan adı başına aylık toplamlar, uzun vadeli eğilimler için 60 aya kadar saklanır.",
     "notTitle": "Neyi YAPMAZ",
     "notItems": [
-      "Tarama verilerini cihazınızın dışına göndermez; sunucu, bulut eşitleme veya analiz kullanmaz.",
+      "Gezinme verilerini cihazınızdan göndermez; bulut eşitleme veya üçüncü taraf analiz kullanmaz. İsteğe bağlı anonim kullanım istatistikleri yalnızca siz açarsanız TabStyr’ın kendi sunucusuna gider.",
       "Reklam veya izleyici içermez.",
       "Sayfa içeriklerini okumaz — yalnızca standart uzantı API'lerinden gelen sekme meta verileri (URL/başlık)."
     ],
@@ -340,7 +340,15 @@
       "Bu web sitesi analiz veya izleme betiği kullanmaz."
     ],
     "captchaNote": "Spam koruması açıkken form ayrıca bir hCaptcha doğrulaması yükler ve bunu hCaptcha işler.",
-    "supportNote": "“Buy me a coffee” bağlantısı bir Polar ödeme sayfası açar. Ödemeyi seçerseniz ödemeyi Polar yürütür."
+    "supportNote": "“Buy me a coffee” bağlantısı bir Polar ödeme sayfası açar. Ödemeyi seçerseniz ödemeyi Polar yürütür.",
+    "usageTitle": "İsteğe bağlı anonim kullanım istatistikleri",
+    "usageItems": [
+      "Varsayılan olarak kapalıdır. Karşılama turunda veya Ayarlar’da açabilir, istediğiniz zaman kapatabilirsiniz.",
+      "Gönderilenler: hangi düğmelerin ve kutucukların kullanıldığı, aralıklarla yükleme süreleri, ne kadar kaydırdığınız, tekrarlanan tıklamalar, içe aktarma, dışa aktarma ve geri yükleme adımlarının tamamlanıp tamamlanmadığı, hata türleri (yalnızca bir kod), ayarlarınızın kaba bir özeti, uzantı sürümü, tarayıcı adı, sistem adı, dil, pencere boyutu aralığı ve rastgele bir anonim kimlik.",
+      "Asla gönderilmeyenler: web siteleri, alan adları, URL’ler, sayfa başlıkları, site başına süre, kesin saatler veya IP adresiniz. Sunucu IP adreslerini saklamaz.",
+      "Yalnızca TabStyr’ı geliştirmek için kullanılır. Asla satılmaz, paylaşılmaz, reklam için kullanılmaz.",
+      "Ayarlar, gönderilmeyi bekleyen verileri tam olarak gösterir. Kapattığınızda anonim kimliğiniz, gönderilmemiş veriler ve bu kimlik için sunucuda saklanan veriler silinir. Kalanlar 13 ay sonra silinir."
+    ]
   },
   "ideaPage": {
     "back": "← Siteye dön",

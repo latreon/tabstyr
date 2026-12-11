@@ -24,10 +24,10 @@
   },
   "privacy": {
     "title": "Privacy",
-    "badge": "0 bytes leave your device",
-    "badgeTitle": "No servers, no accounts, no network requests. Click for the privacy policy.",
-    "intro1": "TabStyr does not collect, transmit, or share any data.",
-    "intro2": "Everything stays on your device: no servers, no analytics, no accounts, and no network requests.",
+    "badge": "Browsing data stays on your device",
+    "badgeTitle": "Your browsing never leaves your device. Anonymous usage stats are optional and off by default. Click for the privacy policy.",
+    "intro1": "Your browsing data never leaves your device.",
+    "intro2": "No accounts, no ads, nothing sold. By default there are no network requests. Optional anonymous usage stats are off until you turn them on.",
     "storesTitle": "What it stores (locally, in your browser's IndexedDB)",
     "store1Label": "Session records",
     "store1Body": "start/end times, the page's domain, and whether the tab played audio.",
@@ -39,7 +39,7 @@
     "store4Body": "stale threshold, idle timeout, theme, audio counting.",
     "retention": "Data is kept for a rolling 90-day window, then pruned automatically.",
     "notTitle": "What it does NOT do",
-    "not1": "Does not send data off your device, or use servers, cloud sync, or analytics.",
+    "not1": "Does not send your browsing data off your device, or use cloud sync or third-party analytics.",
     "not2": "Does not contain ads or trackers.",
     "not3": "Does not read page contents, only tab metadata (URL/title) from standard extension APIs.",
     "accuracyTitle": "How time is counted",
@@ -70,7 +70,9 @@
     "control3Body": "in one click; removing the extension deletes everything.",
     "permSidePanel": "Show the popup view in the browser's side panel",
     "permScripting": "Show the optional budget alert on the page you are viewing",
-    "permAllSites": "Optional access to all sites, only to show the budget alert"
+    "permAllSites": "Optional access to all sites, only to show the budget alert",
+    "usageTitle": "Optional anonymous usage stats",
+    "usageBody": "Off by default. If you turn it on, TabStyr sends counts of which buttons are used, load times and basic errors. Never sites, URLs, titles, time per site or your IP address. Turn it off in Settings to delete your anonymous id and its data."
   },
   "support": {
     "coffee": "Buy me a coffee"

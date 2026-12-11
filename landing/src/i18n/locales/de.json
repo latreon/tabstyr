@@ -4,7 +4,7 @@
     "description": "Sieh, wohin deine Browserzeit wirklich geht — aktive Zeit pro Website, Trends, Heatmaps, Fokus und Hinweise auf alte Tabs. 100 % lokal. Deine Browserdaten verlassen nie dein Gerät.",
     "ogDescription": "Aktive Zeit pro Website, Trends, Heatmaps, Fokus. 100 % lokal — deine Browserdaten verlassen nie dein Gerät.",
     "privacyTitle": "Datenschutzerklärung — TabStyr",
-    "privacyDescription": "Die TabStyr-Erweiterung sammelt keine Browserdaten. Keine Server, keine Analytics, keine Konten und keine Netzwerkanfragen der Erweiterung.",
+    "privacyDescription": "Die TabStyr-Erweiterung sendet Ihren Browserverlauf nirgendwohin. Keine Konten, keine Werbung und keine Netzwerkanfragen, außer Sie aktivieren anonyme Nutzungsstatistik.",
     "ideasTitle": "Idee teilen — TabStyr",
     "ideasDescription": "Schlag eine Funktion vor oder melde einen Fehler in TabStyr. Kein Konto nötig. Deine Nachricht geht über Formspree an den Entwickler.",
     "wrappedTitle": "Browsing Wrapped — TabStyr",
@@ -32,7 +32,7 @@
     "lede": "TabStyr misst unauffällig die aktive Zeit pro Tab und Seite und macht daraus ein ruhiges Dashboard — Trends, eine Aktivitäts-Heatmap, ein Fokus-Score und sanfte Hinweise auf liegengebliebene Tabs. Jedes Byte bleibt auf deinem Gerät.",
     "ctaPrimary": "Zu Chrome hinzufügen — kostenlos",
     "ctaComingSoon": "Demnächst für Chrome",
-    "micro": "Kein Konto · keine Server · kein Tracking · MIT-lizenziert",
+    "micro": "Kein Konto · keine Werbung · bleibt auf Ihrem Gerät · MIT-Lizenz",
     "previewAlt": "TabStyr-Dashboard mit der heutigen aktiven Zeit, Kategorienaufteilung, Trends und einer Aktivitäts-Heatmap",
     "stats": [
       {
@@ -149,8 +149,8 @@
     "lede": "Deine Daten liegen in der eigenen Datenbank deines Browsers (IndexedDB). Sitzungen und Tagessummen werden nach 90 Tagen gelöscht, monatliche Summen pro Website nach 60 Monaten. Exportieren, wiederherstellen oder löschen kannst du jederzeit, alles offline.",
     "points": [
       {
-        "k": "Keine Server",
-        "v": "Es wird nichts hochgeladen. Es gibt kein Backend, an das Daten gesendet werden."
+        "k": "Browserdaten bleiben lokal",
+        "v": "Ihre Websites und Zeiten verlassen nie Ihr Gerät. Optionale anonyme Statistik enthält, wenn Sie sie einschalten, keine Seitendaten."
       },
       {
         "k": "Keine Konten",
@@ -158,7 +158,7 @@
       },
       {
         "k": "Keine Tracker",
-        "v": "Kein Tracking, keine Werbung, keine Skripte von Drittanbietern in der Erweiterung."
+        "v": "Keine Werbung und keine Drittanbieter-Skripte in der Erweiterung. Anonyme Nutzungsstatistik bleibt aus, bis Sie sie einschalten."
       },
       {
         "k": "Kein Mitlesen von Seiten",
@@ -173,7 +173,7 @@
     "items": [
       {
         "q": "Sind meine Browserdaten wirklich privat?",
-        "a": "Ja. Die Erweiterung stellt keine einzige Netzwerkanfrage, und ihre Content-Security-Policy blockiert sie sogar. Alles wird lokal in deinem Browser gespeichert. Sitzungen und Tagessummen werden nach 90 Tagen gelöscht, monatliche Summen pro Website nach 60 Monaten. Du kannst jederzeit alles exportieren oder löschen."
+        "a": "Ihr Browserverlauf verlässt nie Ihr Gerät, und standardmäßig stellt die Erweiterung keine Netzwerkanfragen. Optionale anonyme Nutzungsstatistik ist aus, bis Sie sie aktivieren, und sendet nur Zählwerte zu Schaltflächen, Ladezeiten und Fehlern, nie Websites, URLs oder Titel. Alles andere wird lokal in Ihrem Browser gespeichert. Sitzungen und Tagessummen werden nach 90 Tagen gelöscht, monatliche Summen pro Seite nach 60 Monaten. Sie können alles jederzeit exportieren oder löschen."
       },
       {
         "q": "Was genau wird erfasst?",
@@ -245,7 +245,7 @@
     "titleRest": "Browserdaten verlassen dein Gerät.",
     "updated": "Zuletzt aktualisiert: 2026-10-07",
     "leadStrong": "Die TabStyr-Erweiterung sammelt, überträgt und teilt keine Browserdaten.",
-    "leadRest": "Alles, was sie aufzeichnet, bleibt auf deinem Gerät. Es gibt keine Server, keine Analytics, keine Konten, und die Erweiterung stellt keine Netzwerkanfragen.",
+    "leadRest": "Alles, was sie aufzeichnet, bleibt auf Ihrem Gerät. Es gibt keine Konten und keine Werbung. Standardmäßig stellt die Erweiterung keine Netzwerkanfragen. Optionale anonyme Nutzungsstatistik bleibt aus, bis Sie sie einschalten.",
     "storesTitle": "Was es speichert (lokal, im IndexedDB deines Browsers)",
     "stores": [
       {
@@ -272,7 +272,7 @@
     "retention": "Sitzungsdaten und Tagessummen werden 90 Tage lang aufbewahrt und dann automatisch gelöscht. Monatliche Summen pro Domain bleiben bis zu 60 Monate für langfristige Trends.",
     "notTitle": "Was es NICHT tut",
     "notItems": [
-      "Sendet keine Browserdaten von deinem Gerät und nutzt keine Server, keine Cloud-Synchronisierung und keine Analytics.",
+      "Sendet keine Browserdaten von Ihrem Gerät und nutzt weder Cloud-Sync noch Analysedienste Dritter. Optionale anonyme Nutzungsstatistik geht an TabStyrs eigenen Server, nur wenn Sie sie einschalten.",
       "Enthält keine Werbung und keine Tracker.",
       "Liest keine Seiteninhalte — nur Tab-Metadaten (URL/Titel) aus den Standard-Erweiterungs-APIs."
     ],
@@ -340,7 +340,15 @@
       "Diese Website nutzt keine Analytics- oder Tracking-Skripte."
     ],
     "captchaNote": "Wenn der Spamschutz aktiv ist, lädt das Formular zusätzlich eine hCaptcha-Prüfung, die hCaptcha verarbeitet.",
-    "supportNote": "Der Link „Buy me a coffee“ öffnet eine Polar-Bezahlseite. Wenn du zahlst, wickelt Polar die Zahlung ab."
+    "supportNote": "Der Link „Buy me a coffee“ öffnet eine Polar-Bezahlseite. Wenn du zahlst, wickelt Polar die Zahlung ab.",
+    "usageTitle": "Optionale anonyme Nutzungsstatistik",
+    "usageItems": [
+      "Standardmäßig aus. Sie können sie in der Einführung oder in den Einstellungen einschalten und jederzeit ausschalten.",
+      "Gesendet: welche Schaltflächen und Kacheln genutzt werden, Ladezeiten in Bereichen, wie weit Sie scrollen, wiederholte Klicks, ob Import-, Export- und Wiederherstellungsschritte abgeschlossen werden, Fehlertypen (nur ein Code), ein grobes Bild Ihrer Einstellungen, die Version der Erweiterung, Browsername, Systemname, Sprache, Fenstergrößenbereich und eine zufällige anonyme ID.",
+      "Nie gesendet: Websites, Domains, URLs, Seitentitel, Zeit pro Seite, genaue Uhrzeiten oder Ihre IP-Adresse. Der Server speichert keine IP-Adressen.",
+      "Wird nur genutzt, um TabStyr zu verbessern. Nie verkauft, nie weitergegeben, nie für Werbung genutzt.",
+      "Die Einstellungen zeigen genau, was auf das Senden wartet. Beim Ausschalten werden Ihre anonyme ID, alles Ungesendete und die für diese ID auf dem Server gespeicherten Daten gelöscht. Alles Übrige wird nach 13 Monaten gelöscht."
+    ]
   },
   "ideaPage": {
     "back": "← Zurück zur Seite",

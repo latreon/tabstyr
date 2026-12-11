@@ -4,7 +4,7 @@
     "description": "Scopri dove va davvero il tuo tempo nel browser: tempo attivo per sito, tendenze, heatmap, concentrazione e promemoria per le schede inattive. 100% locale. I tuoi dati di navigazione non lasciano mai il dispositivo.",
     "ogDescription": "Tempo attivo per sito, tendenze, heatmap, concentrazione. 100% locale: i tuoi dati di navigazione non lasciano mai il dispositivo.",
     "privacyTitle": "Informativa sulla privacy — TabStyr",
-    "privacyDescription": "L'estensione TabStyr non raccoglie dati di navigazione. Niente server, niente analytics, niente account e nessuna richiesta di rete dall'estensione.",
+    "privacyDescription": "L’estensione TabStyr non invia mai i tuoi dati di navigazione da nessuna parte. Nessun account, nessuna pubblicità e nessuna richiesta di rete, a meno che tu non attivi le statistiche d’uso anonime.",
     "ideasTitle": "Condividi un'idea — TabStyr",
     "ideasDescription": "Suggerisci una funzione o segnala un bug di TabStyr. Nessun account necessario. Il tuo messaggio arriva allo sviluppatore tramite Formspree.",
     "wrappedTitle": "Browsing Wrapped — TabStyr",
@@ -32,7 +32,7 @@
     "lede": "TabStyr misura silenziosamente il tempo attivo per ogni scheda e sito, poi lo trasforma in una dashboard serena — andamenti, una mappa di calore delle attività, un punteggio di focus e delicati promemoria per le schede dimenticate. Ogni byte rimane sul tuo dispositivo.",
     "ctaPrimary": "Aggiungi a Chrome — gratis",
     "ctaComingSoon": "Presto su Chrome",
-    "micro": "Nessun account · nessun server · nessun tracciamento · licenza MIT",
+    "micro": "Nessun account · nessuna pubblicità · resta sul tuo dispositivo · licenza MIT",
     "previewAlt": "Dashboard di TabStyr che mostra il tempo attivo di oggi, la suddivisione per categoria, gli andamenti e una mappa di calore delle attività",
     "stats": [
       {
@@ -149,8 +149,8 @@
     "lede": "I tuoi dati vivono nel database del tuo browser (IndexedDB). Sessioni e totali giornalieri vengono eliminati dopo 90 giorni, i totali mensili per sito dopo 60 mesi. Esporta, ripristina o cancella quando vuoi, tutto offline.",
     "points": [
       {
-        "k": "Nessun server",
-        "v": "Niente viene caricato. Non esiste alcun backend a cui inviare dati."
+        "k": "La navigazione resta locale",
+        "v": "I tuoi siti e i tuoi tempi non lasciano mai il dispositivo. Le statistiche anonime facoltative, se le attivi, non contengono dati sui siti."
       },
       {
         "k": "Nessun account",
@@ -158,7 +158,7 @@
       },
       {
         "k": "Nessun tracker",
-        "v": "Nessuna analisi, nessuna pubblicità, nessuno script di terze parti nell'estensione."
+        "v": "Nessuna pubblicità e nessuno script di terze parti nell’estensione. Le statistiche d’uso anonime restano disattivate finché non le attivi."
       },
       {
         "k": "Nessuna lettura delle pagine",
@@ -173,7 +173,7 @@
     "items": [
       {
         "q": "I miei dati di navigazione sono davvero privati?",
-        "a": "Sì. L'estensione non fa alcuna richiesta di rete, e la sua content security policy le blocca persino. Tutto è salvato localmente nel browser. Sessioni e totali giornalieri vengono eliminati dopo 90 giorni, i totali mensili per sito dopo 60 mesi. Puoi esportare o cancellare tutto in qualsiasi momento."
+        "a": "I tuoi dati di navigazione non lasciano mai il dispositivo e, di default, l’estensione non fa richieste di rete. Le statistiche d’uso anonime facoltative sono disattivate finché non le attivi e inviano solo conteggi sull’uso dei pulsanti, tempi di caricamento ed errori, mai siti, URL o titoli. Tutto il resto è salvato localmente nel browser. Le sessioni e i totali giornalieri vengono eliminati dopo 90 giorni, i totali mensili per sito dopo 60 mesi. Puoi esportare o cancellare tutto in qualsiasi momento."
       },
       {
         "q": "Cosa monitora esattamente?",
@@ -245,7 +245,7 @@
     "titleRest": "di dati di navigazione lasciano il tuo dispositivo.",
     "updated": "Ultimo aggiornamento: 2026-10-07",
     "leadStrong": "L'estensione TabStyr non raccoglie, trasmette né condivide i tuoi dati di navigazione.",
-    "leadRest": "Tutto ciò che registra resta sul tuo dispositivo. Non ci sono server, analytics o account, e l'estensione non fa richieste di rete.",
+    "leadRest": "Tutto ciò che registra resta sul tuo dispositivo. Non ci sono account né pubblicità. Di default l’estensione non fa richieste di rete. Le statistiche d’uso anonime facoltative restano disattivate finché non le attivi.",
     "storesTitle": "Cosa memorizza (localmente, nell'IndexedDB del tuo browser)",
     "stores": [
       {
@@ -272,7 +272,7 @@
     "retention": "Le sessioni e i totali giornalieri vengono conservati per 90 giorni, poi eliminati automaticamente. I totali mensili per dominio restano fino a 60 mesi per le tendenze di lungo periodo.",
     "notTitle": "Cosa NON fa",
     "notItems": [
-      "Non invia dati di navigazione fuori dal tuo dispositivo e non usa server, sincronizzazione cloud o analytics.",
+      "Non invia dati di navigazione fuori dal dispositivo e non usa sincronizzazione cloud né analisi di terze parti. Le statistiche d’uso anonime facoltative vanno al server di TabStyr, solo se le attivi.",
       "Non contiene pubblicità né tracker.",
       "Non legge il contenuto delle pagine — solo i metadati delle schede (URL/titolo) dalle API standard delle estensioni."
     ],
@@ -340,7 +340,15 @@
       "Questo sito non usa script di analytics o di tracciamento."
     ],
     "captchaNote": "Quando la protezione antispam è attiva, il modulo carica anche una verifica hCaptcha, gestita da hCaptcha.",
-    "supportNote": "Il link «Buy me a coffee» apre una pagina di pagamento Polar. Se scegli di pagare, il pagamento è gestito da Polar."
+    "supportNote": "Il link «Buy me a coffee» apre una pagina di pagamento Polar. Se scegli di pagare, il pagamento è gestito da Polar.",
+    "usageTitle": "Statistiche d’uso anonime facoltative",
+    "usageItems": [
+      "Disattivate di default. Puoi attivarle nell’introduzione o nelle impostazioni e disattivarle in qualsiasi momento.",
+      "Inviato: quali pulsanti e riquadri vengono usati, tempi di caricamento in intervalli, quanto scorri, clic ripetuti, se i passaggi di importazione, esportazione e ripristino vengono completati, tipi di errore (solo un codice), un quadro approssimativo delle tue impostazioni, la versione dell’estensione, il browser, il sistema, la lingua, l’intervallo della dimensione della finestra e un id anonimo casuale.",
+      "Mai inviato: siti web, domini, URL, titoli delle pagine, tempo per sito, orari esatti o il tuo indirizzo IP. Il server non memorizza indirizzi IP.",
+      "Usato solo per migliorare TabStyr. Mai venduto, mai condiviso, mai usato per pubblicità.",
+      "Le impostazioni mostrano esattamente cosa è in attesa di invio. Disattivandole si eliminano il tuo id anonimo, ciò che non è stato inviato e i dati salvati sul server per quell’id. Il resto viene eliminato dopo 13 mesi."
+    ]
   },
   "ideaPage": {
     "back": "← Torna al sito",

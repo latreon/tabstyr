@@ -24,10 +24,10 @@
   },
   "privacy": {
     "title": "Privacidade",
-    "badge": "0 bytes saem do seu dispositivo",
-    "badgeTitle": "Sem servidores, sem contas, sem requisições de rede. Clique para ver a política de privacidade.",
-    "intro1": "O TabStyr não coleta, transmite nem compartilha nenhum dado.",
-    "intro2": "Tudo permanece no seu dispositivo — sem servidores, sem análises, sem contas e sem requisições de rede.",
+    "badge": "Seus dados de navegação ficam no seu dispositivo",
+    "badgeTitle": "Sua navegação nunca sai do seu dispositivo. As estatísticas de uso anônimas são opcionais e vêm desativadas. Clique para ver a política de privacidade.",
+    "intro1": "Seus dados de navegação nunca saem do seu dispositivo.",
+    "intro2": "Sem contas, sem anúncios, nada é vendido. Por padrão não há requisições de rede. As estatísticas de uso anônimas opcionais ficam desativadas até você ativá-las.",
     "storesTitle": "O que ele armazena (localmente, no IndexedDB do seu navegador)",
     "store1Label": "Registros de sessão",
     "store1Body": "horários de início/fim, o domínio da página e se a aba reproduziu áudio.",
@@ -39,7 +39,7 @@
     "store4Body": "limite de obsolescência, tempo de inatividade, tema, contagem de áudio, regras de categoria.",
     "retention": "Os dados são mantidos por uma janela móvel de 90 dias e depois removidos automaticamente.",
     "notTitle": "O que ele NÃO faz",
-    "not1": "Não envia dados para fora do seu dispositivo nem usa servidores, sincronização na nuvem ou análises.",
+    "not1": "Não envia seus dados de navegação para fora do dispositivo nem usa sincronização na nuvem ou análise de terceiros.",
     "not2": "Não contém anúncios nem rastreadores.",
     "not3": "Não lê o conteúdo das páginas — apenas metadados de abas (URL/título) das APIs padrão de extensões.",
     "accuracyTitle": "Como o tempo é contado",
@@ -70,7 +70,9 @@
     "control3Body": "com um clique; remover a extensão exclui tudo.",
     "permSidePanel": "Mostrar a visão do popup no painel lateral do navegador",
     "permScripting": "Mostrar o alerta opcional de limite na página que você está vendo",
-    "permAllSites": "Acesso opcional a todos os sites, apenas para mostrar o alerta de limite"
+    "permAllSites": "Acesso opcional a todos os sites, apenas para mostrar o alerta de limite",
+    "usageTitle": "Estatísticas de uso anônimas opcionais",
+    "usageBody": "Desativadas por padrão. Se você ativar, o TabStyr envia contagens de quais botões são usados, tempos de carregamento e erros básicos. Nunca sites, URLs, títulos, tempo por site nem seu endereço IP. Desative nas Configurações para apagar seu id anônimo e seus dados."
   },
   "support": {
     "coffee": "Me pague um café"

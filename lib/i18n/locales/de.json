@@ -24,10 +24,10 @@
   },
   "privacy": {
     "title": "Datenschutz",
-    "badge": "0 Bytes verlassen dein Gerät",
-    "badgeTitle": "Keine Server, keine Konten, keine Netzwerkanfragen. Klicken für die Datenschutzerklärung.",
-    "intro1": "TabStyr erfasst, überträgt oder teilt keinerlei Daten.",
-    "intro2": "Alles bleibt auf deinem Gerät — keine Server, keine Analyse, keine Konten und keine Netzwerkanfragen.",
+    "badge": "Browserdaten bleiben auf Ihrem Gerät",
+    "badgeTitle": "Ihr Browserverlauf verlässt nie Ihr Gerät. Anonyme Nutzungsstatistik ist optional und standardmäßig aus. Klicken für die Datenschutzerklärung.",
+    "intro1": "Ihr Browserverlauf verlässt nie Ihr Gerät.",
+    "intro2": "Keine Konten, keine Werbung, nichts wird verkauft. Standardmäßig gibt es keine Netzwerkanfragen. Optionale anonyme Nutzungsstatistik bleibt aus, bis Sie sie einschalten.",
     "storesTitle": "Was lokal gespeichert wird (in der IndexedDB deines Browsers)",
     "store1Label": "Sitzungsdaten",
     "store1Body": "Start-/Endzeiten, die Domain der Seite und ob der Tab Audio abgespielt hat.",
@@ -39,7 +39,7 @@
     "store4Body": "Schwellenwert für veraltete Tabs, Leerlauf-Timeout, Theme, Audiozählung, Kategorieregeln.",
     "retention": "Daten werden in einem gleitenden 90-Tage-Fenster gehalten und danach automatisch gelöscht.",
     "notTitle": "Was es NICHT tut",
-    "not1": "Sendet keine Daten von deinem Gerät und nutzt keine Server, Cloud-Synchronisierung oder Analyse.",
+    "not1": "Sendet Ihren Browserverlauf nicht von Ihrem Gerät und nutzt weder Cloud-Sync noch Analysedienste Dritter.",
     "not2": "Enthält keine Werbung und keine Tracker.",
     "not3": "Liest keine Seiteninhalte — nur Tab-Metadaten (URL/Titel) aus den Standard-Erweiterungs-APIs.",
     "accuracyTitle": "So wird Zeit gezählt",
@@ -70,7 +70,9 @@
     "control3Body": "mit einem Klick; beim Entfernen der Erweiterung wird alles gelöscht.",
     "permSidePanel": "Die Popup-Ansicht in der Seitenleiste des Browsers zeigen",
     "permScripting": "Den optionalen Budget-Hinweis auf der aktuellen Seite anzeigen",
-    "permAllSites": "Optionaler Zugriff auf alle Seiten, nur um den Budget-Hinweis zu zeigen"
+    "permAllSites": "Optionaler Zugriff auf alle Seiten, nur um den Budget-Hinweis zu zeigen",
+    "usageTitle": "Optionale anonyme Nutzungsstatistik",
+    "usageBody": "Standardmäßig aus. Wenn Sie sie einschalten, sendet TabStyr Zählwerte dazu, welche Schaltflächen genutzt werden, Ladezeiten und einfache Fehler. Nie Websites, URLs, Titel, Zeit pro Seite oder Ihre IP-Adresse. In den Einstellungen ausschalten, um Ihre anonyme ID und ihre Daten zu löschen."
   },
   "support": {
     "coffee": "Spendier mir einen Kaffee"

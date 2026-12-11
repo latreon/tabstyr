@@ -16,7 +16,7 @@ and focus. 100% private, all data stays local.
 
 TabStyr tracks your active time per tab and site and turns it into trends, an
 hourly heatmap, category and focus breakdowns, and gentle stale-tab nudges.
-Everything stays on your device — no servers, no accounts, no tracking.
+Your browsing data stays on your device — no accounts, no ads, nothing sold.
 
 ## Detailed description
 
@@ -45,11 +45,13 @@ WHAT YOU GET
 • Week-over-week & month-over-month comparison, with per-category deltas.
 • Export — your full history as JSON, plus passphrase-encrypted backups you can restore on any device.
 
-PRIVACY FIRST — 0 BYTES OF BROWSING DATA LEAVE YOUR DEVICE
+PRIVACY FIRST — YOUR BROWSING DATA NEVER LEAVES YOUR DEVICE
 • 100% local. Stored in your browser (IndexedDB). Detailed history is kept for
   90 days; monthly per-site totals for up to 60 months.
-• No servers, no accounts, no analytics, no ads. The extension makes no automated
-  network requests. Links (the optional "Buy me a coffee" button, the website, the
+• No accounts, no ads, nothing sold. By default the extension makes no network
+  requests. Optional anonymous usage stats are off until you turn them on in the
+  welcome tour or Settings. They send only counts of button use, load times and basic
+  errors, never sites, URLs or titles, and you can see exactly what is sent. Links (the optional "Buy me a coffee" button, the website, the
   review page, sites from your history) open in a new tab only when you click them.
 • Doesn't read page content — only the tab info the browser already provides.
 • Your data is portable without a cloud: passphrase-encrypted backup (AES-256-GCM),

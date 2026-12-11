@@ -24,10 +24,10 @@
   },
   "privacy": {
     "title": "Gizlilik",
-    "badge": "Cihazınızdan 0 bayt ayrılır",
-    "badgeTitle": "Sunucu yok, hesap yok, ağ isteği yok. Gizlilik politikası için tıklayın.",
-    "intro1": "TabStyr hiçbir veriyi toplamaz, iletmez veya paylaşmaz.",
-    "intro2": "Her şey cihazınızda kalır — sunucu yok, analiz yok, hesap yok ve ağ isteği yok.",
+    "badge": "Gezinme verileri cihazınızda kalır",
+    "badgeTitle": "Gezinme verileriniz cihazınızdan asla çıkmaz. Anonim kullanım istatistikleri isteğe bağlıdır ve varsayılan olarak kapalıdır. Gizlilik politikası için tıklayın.",
+    "intro1": "Gezinme verileriniz cihazınızdan asla çıkmaz.",
+    "intro2": "Hesap yok, reklam yok, hiçbir şey satılmaz. Varsayılan olarak ağ isteği yapılmaz. İsteğe bağlı anonim kullanım istatistikleri siz açana kadar kapalıdır.",
     "storesTitle": "Neleri saklar (yerel olarak, tarayıcınızın IndexedDB'sinde)",
     "store1Label": "Oturum kayıtları",
     "store1Body": "başlangıç/bitiş zamanları, sayfanın alan adı ve sekmenin ses çalıp çalmadığı.",
@@ -39,7 +39,7 @@
     "store4Body": "eskime eşiği, boşta kalma zaman aşımı, tema, ses sayımı, kategori kuralları.",
     "retention": "Veriler 90 günlük kayan bir pencerede tutulur, sonra otomatik olarak silinir.",
     "notTitle": "Yapmadıkları",
-    "not1": "Verileri cihazınızın dışına göndermez; sunucu, bulut eşitleme veya analiz kullanmaz.",
+    "not1": "Gezinme verilerinizi cihazınızdan göndermez; bulut eşitleme veya üçüncü taraf analiz kullanmaz.",
     "not2": "Reklam veya izleyici içermez.",
     "not3": "Sayfa içeriğini okumaz — yalnızca standart uzantı API'lerinden sekme meta verilerini (URL/başlık) kullanır.",
     "accuracyTitle": "Süre nasıl sayılır",
@@ -70,7 +70,9 @@
     "control3Body": "tek tıklamayla; uzantıyı kaldırmak her şeyi siler.",
     "permSidePanel": "Açılır pencere görünümünü tarayıcının yan panelinde gösterir",
     "permScripting": "Baktığın sayfada isteğe bağlı bütçe uyarısını göstermek",
-    "permAllSites": "Tüm sitelere isteğe bağlı erişim, yalnızca bütçe uyarısını göstermek için"
+    "permAllSites": "Tüm sitelere isteğe bağlı erişim, yalnızca bütçe uyarısını göstermek için",
+    "usageTitle": "İsteğe bağlı anonim kullanım istatistikleri",
+    "usageBody": "Varsayılan olarak kapalıdır. Açarsanız TabStyr hangi düğmelerin kullanıldığına, yükleme sürelerine ve temel hatalara dair sayıları gönderir. Asla siteler, URL’ler, başlıklar, site başına süre veya IP adresiniz gönderilmez. Anonim kimliğinizi ve verilerini silmek için Ayarlar’dan kapatın."
   },
   "support": {
     "coffee": "Bana bir kahve ısmarla"

@@ -4,7 +4,7 @@
     "description": "Veja para onde vai de verdade o seu tempo no navegador: tempo ativo por site, tendências, mapas de calor, foco e avisos de abas esquecidas. 100% local. Seus dados de navegação nunca saem do seu dispositivo.",
     "ogDescription": "Tempo ativo por site, tendências, mapas de calor, foco. 100% local: seus dados de navegação nunca saem do seu dispositivo.",
     "privacyTitle": "Política de privacidade — TabStyr",
-    "privacyDescription": "A extensão TabStyr não coleta dados de navegação. Sem servidores, sem análises, sem contas e sem requisições de rede da extensão.",
+    "privacyDescription": "A extensão TabStyr nunca envia seus dados de navegação para lugar nenhum. Sem contas, sem anúncios e sem requisições de rede, a menos que você ative as estatísticas de uso anônimas.",
     "ideasTitle": "Compartilhe uma ideia — TabStyr",
     "ideasDescription": "Sugira um recurso ou relate um bug do TabStyr. Não precisa de conta. Sua mensagem chega ao criador pelo Formspree.",
     "wrappedTitle": "Retrospectiva de Navegação — TabStyr",
@@ -32,7 +32,7 @@
     "lede": "O TabStyr mede discretamente o tempo ativo por aba e por site e transforma isso em um painel tranquilo — tendências, um mapa de calor de atividade, pontuação de foco e lembretes suaves de abas esquecidas. Cada byte permanece no seu dispositivo.",
     "ctaPrimary": "Adicionar ao Chrome — grátis",
     "ctaComingSoon": "Em breve no Chrome",
-    "micro": "Sem conta · sem servidores · sem rastreamento · licença MIT",
+    "micro": "Sem conta · sem anúncios · fica no seu dispositivo · licença MIT",
     "previewAlt": "Painel do TabStyr exibindo o tempo ativo de hoje, divisão por categoria, tendências e um mapa de calor de atividade",
     "stats": [
       {
@@ -149,8 +149,8 @@
     "lede": "Seus dados ficam no banco de dados do próprio navegador (IndexedDB). Sessões e totais diários são apagados após 90 dias; totais mensais por site, após 60 meses. Exporte, restaure ou apague quando quiser, tudo offline.",
     "points": [
       {
-        "k": "Sem servidores",
-        "v": "Nada é enviado. Não existe um backend para receber dados."
+        "k": "A navegação fica local",
+        "v": "Seus sites e tempos nunca saem do dispositivo. As estatísticas anônimas opcionais, se você ativar, não incluem dados de sites."
       },
       {
         "k": "Sem contas",
@@ -158,7 +158,7 @@
       },
       {
         "k": "Sem rastreadores",
-        "v": "Sem análises, sem anúncios, sem scripts de terceiros na extensão."
+        "v": "Sem anúncios nem scripts de terceiros na extensão. As estatísticas de uso anônimas ficam desativadas até você ativá-las."
       },
       {
         "k": "Sem leitura de páginas",
@@ -173,7 +173,7 @@
     "items": [
       {
         "q": "Meus dados de navegação são mesmo privados?",
-        "a": "Sim. A extensão não faz nenhuma requisição de rede, e a política de segurança de conteúdo até as bloqueia. Tudo fica armazenado localmente no navegador. Sessões e totais diários são apagados após 90 dias; totais mensais por site, após 60 meses. Você pode exportar ou apagar tudo a qualquer momento."
+        "a": "Seus dados de navegação nunca saem do dispositivo e, por padrão, a extensão não faz requisições de rede. As estatísticas de uso anônimas opcionais ficam desativadas até você ativá-las e enviam apenas contagens de uso de botões, tempos de carregamento e erros, nunca sites, URLs ou títulos. O restante fica salvo localmente no navegador. Sessões e totais diários são apagados após 90 dias, e totais mensais por site após 60 meses. Você pode exportar ou apagar tudo a qualquer momento."
       },
       {
         "q": "O que exatamente ele monitora?",
@@ -245,7 +245,7 @@
     "titleRest": "de dados de navegação saem do seu dispositivo.",
     "updated": "Última atualização: 2026-10-07",
     "leadStrong": "A extensão TabStyr não coleta, transmite nem compartilha seus dados de navegação.",
-    "leadRest": "Tudo o que ela registra fica no seu dispositivo. Não há servidores, análises nem contas, e a extensão não faz requisições de rede.",
+    "leadRest": "Tudo o que ela registra fica no seu dispositivo. Não há contas nem anúncios. Por padrão a extensão não faz requisições de rede. As estatísticas de uso anônimas opcionais ficam desativadas até você ativá-las.",
     "storesTitle": "O que ele armazena (localmente, no IndexedDB do seu navegador)",
     "stores": [
       {
@@ -272,7 +272,7 @@
     "retention": "Registros de sessão e totais diários ficam guardados por 90 dias e depois são apagados automaticamente. Totais mensais por domínio ficam guardados por até 60 meses para as tendências de longo prazo.",
     "notTitle": "O que ele NÃO faz",
     "notItems": [
-      "Não envia dados de navegação para fora do seu dispositivo nem usa servidores, sincronização na nuvem ou análises.",
+      "Não envia dados de navegação para fora do dispositivo nem usa sincronização na nuvem ou análise de terceiros. As estatísticas de uso anônimas opcionais vão para o servidor próprio do TabStyr, somente se você ativar.",
       "Não contém anúncios nem rastreadores.",
       "Não lê o conteúdo das páginas — apenas metadados de abas (URL/título) das APIs padrão de extensões."
     ],
@@ -340,7 +340,15 @@
       "Este site não usa scripts de análise ou rastreamento."
     ],
     "captchaNote": "Quando a proteção contra spam está ativa, o formulário também carrega uma verificação do hCaptcha, processada pelo hCaptcha.",
-    "supportNote": "O link “Buy me a coffee” abre uma página de pagamento da Polar. Se você decidir pagar, a Polar cuida do pagamento."
+    "supportNote": "O link “Buy me a coffee” abre uma página de pagamento da Polar. Se você decidir pagar, a Polar cuida do pagamento.",
+    "usageTitle": "Estatísticas de uso anônimas opcionais",
+    "usageItems": [
+      "Desativadas por padrão. Você pode ativar na introdução ou nas Configurações e desativar a qualquer momento.",
+      "Enviado: quais botões e blocos são usados, tempos de carregamento em faixas, até onde você rola, cliques repetidos, se as etapas de importar, exportar e restaurar terminam, tipos de erro (apenas um código), um retrato aproximado das suas configurações, a versão da extensão, o navegador, o sistema, o idioma, a faixa do tamanho da janela e um id anônimo aleatório.",
+      "Nunca enviado: sites, domínios, URLs, títulos de página, tempo por site, horários exatos nem seu endereço IP. O servidor não guarda endereços IP.",
+      "Usado apenas para melhorar o TabStyr. Nunca vendido, nunca compartilhado, nunca usado para anúncios.",
+      "As Configurações mostram exatamente o que está aguardando envio. Ao desativar, seu id anônimo, o que não foi enviado e os dados guardados no servidor para esse id são apagados. O que restar é apagado após 13 meses."
+    ]
   },
   "ideaPage": {
     "back": "← Voltar ao site",

@@ -82,7 +82,8 @@ export default defineConfig({
       // - a stable add-on id,
       // - strict_min_version 115 — the floor for `storage.session`,
       // - data_collection_permissions: required since Nov 2025 for new listings.
-      //   This extension collects/transmits nothing, so the honest value is 'none'.
+      //   Nothing is collected by default, so 'none'. Builds with a stats address also
+      //   declare the optional anonymous usage stats, which are off until the user opts in.
       ...(browser === 'firefox'
         ? {
             browser_specific_settings: {
@@ -91,8 +92,8 @@ export default defineConfig({
                 strict_min_version: '115.0',
                 // AMO only reads data_collection_permissions when it is NESTED
                 // here under gecko — a top-level key is ignored and fails
-                // validation as "missing". Nothing is collected, so 'none'.
-                data_collection_permissions: { required: ['none'] },
+                // validation as "missing".
+                data_collection_permissions: { required: ['none'], ...(process.env.WXT_USAGE_ENDPOINT ? { optional: ['technicalAndInteraction'] } : {}) },
               },
             },
           }

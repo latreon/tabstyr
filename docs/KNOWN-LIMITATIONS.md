@@ -43,6 +43,12 @@ so they aren't mistaken for defects during review or QA.
   pages). The system notification still fires there. Revoking the all-sites access in the
   browser turns it off without changing the setting.
 
+- **Anonymous usage stats are best effort.** They are off by default. The send runs when
+  a page is hidden, at most once every 5 minutes, so a closed browser can leave a few
+  events unsent until the next visit. Turning the switch off deletes the local id and
+  asks the server to delete that id's rows. If you are offline, the server copy is
+  removed by the 13 month limit instead.
+
 ## Tab manager
 
 - **Undo reopens a fresh tab, not the original.** Closing a tab from the manager

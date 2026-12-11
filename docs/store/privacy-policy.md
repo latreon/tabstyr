@@ -1,13 +1,15 @@
 # TabStyr — Privacy Policy
 
-_Last updated: 2026-10-07_
+_Last updated: 2026-12-11_
 
 ## Summary
 
-**TabStyr does not collect, transmit, or share any data.** Everything it records
-stays on your device. There are no servers, no analytics, no accounts, and the
-extension makes no automated network requests. Outbound connections happen only
-when you click a link: the optional "Buy me a coffee" link (a Polar checkout page,
+**Your browsing data never leaves your device.** Everything TabStyr records about
+the sites you visit stays in your browser. There are no accounts and no ads, and
+nothing is sold or shared. By default the extension makes no network requests. If
+you choose to turn on optional anonymous usage stats (off by default), it sends a
+small set of counts about how the extension itself is used (see below). Other
+outbound connections happen only when you click a link: the optional "Buy me a coffee" link (a Polar checkout page,
 buy.polar.sh), the TabStyr website, the store review page, or a site from your own
 history. Each opens in a new browser tab.
 
@@ -33,13 +35,39 @@ trends. All of it stays on your device.
 
 ## What it does NOT do
 
-- It does **not** send any data off your device.
-- It does **not** use remote servers, cloud sync, or third-party analytics.
+- It does **not** send your browsing data off your device.
+- It does **not** use cloud sync or third-party analytics. The optional anonymous
+  usage stats go to TabStyr's own server, only if you turn them on.
+- It does **not** sell or share any data, and never uses it for ads.
 - It does **not** contain ads or trackers.
 - It does **not** read page contents — only tab metadata (URL/title) provided by
   the browser's standard extension APIs.
-- It does **not** contact any server on its own. The optional "Buy me a coffee"
-  link only opens a Polar checkout page in a new tab when you click it; nothing is sent.
+- It does **not** contact any server on its own unless you turned on the optional
+  usage stats. The optional "Buy me a coffee" link only opens a Polar checkout page
+  in a new tab when you click it; nothing is sent.
+
+## Optional anonymous usage stats (off by default)
+
+You can turn this on in the welcome tour or in Settings, and off at any time. It
+helps improve TabStyr.
+
+- **Sent:** which buttons and tiles are clicked or hovered, how long screens take to
+  load, how far you scroll, repeated clicks, whether import, export and restore
+  steps finish, basic error types (a code only, never the message), a coarse picture
+  of your settings (on or off values and ranges), the extension version, browser
+  name, system name, language, window size range, and a random anonymous id.
+- **Never sent:** websites, domains, URLs, page titles, time per site, exact times of
+  day, or your IP address. The server does not store IP addresses.
+- **Coarse:** times and counts are sent as ranges, such as "3-10 seconds".
+- **Where:** one TabStyr server (a Cloudflare Worker and database). The extension
+  may contact that one address only.
+- **Use:** only to learn what to fix or improve. Never sold, never shared, never
+  used for ads.
+- **See it first:** Settings, "Show what is sent", lists the exact data waiting to be sent.
+- **Delete it:** turning the switch off deletes your anonymous id and anything unsent,
+  and asks the server to delete the data stored for that id. "Reset my anonymous id"
+  does the same and starts a new id. Anything left is deleted after 13 months.
+- **Limits:** at most one send every 5 minutes. Restoring a backup never turns it on.
 
 ## Permissions and why they're needed
 
