@@ -12,7 +12,11 @@
     "changelogTitle": "更新履歴 — TabStyr",
     "changelogDescription": "GitHubから直接届く、TabStyrのすべてのリリース情報。新機能や変更点を確認できます。",
     "blogTitle": "ブログ — TabStyr",
-    "blogDescription": "TabStyrが時間を記録する方法、サーバーを持たない理由、RescueTimeやToggl Trackとの比較。"
+    "blogDescription": "TabStyrが時間を記録する方法、サーバーを持たない理由、RescueTimeやToggl Trackとの比較。",
+    "receiptTitle": "ブラウジングレシート — TabStyr",
+    "receiptDescription": "TabStyrのバックアップをドロップして、好きな日や週を共有できるブラウジングレシートにします。処理はブラウザ内で完結し、何もアップロードされません。",
+    "mergeTitle": "バックアップ統合 — TabStyr",
+    "mergeDescription": "複数のデバイスのTabStyrバックアップを1つのファイルに統合します。処理はブラウザ内で完結し、何もアップロードされません。"
   },
   "nav": {
     "features": "機能",
@@ -520,7 +524,8 @@
       "preparing": "準備中…"
     },
     "page": {
-      "back": "← サイトに戻る"
+      "back": "← サイトに戻る",
+      "more": "ほかのツール:"
     },
     "eyebrow": "あなたのウェブの1年",
     "cta": "Wrappedを作成"
@@ -551,5 +556,43 @@
     "readMore": "続きを読む",
     "backToBlog": "記事一覧に戻る",
     "notFound": "この記事は存在しません。"
+  },
+  "receipt": {
+    "title": "ブラウジングレシート",
+    "lede": "好きな日や週を、共有できるレシートにします。",
+    "heading": "TABSTYR レシート",
+    "range": "期間",
+    "day": "日",
+    "week": "週",
+    "date": "日付",
+    "lastDay": "最終日",
+    "noData": "この期間のブラウジング時間はありません。別の日付を選んでください。",
+    "empty": "このバックアップには、まだ記録された時間がありません。",
+    "another": "別のファイルを使う",
+    "summary": "サイト数: {sites} · 稼働日数: {days}",
+    "site": "サイト {n}",
+    "more": "ほか {count} 件",
+    "subtotal": "小計",
+    "total": "合計",
+    "footer": "tabstyr.com · あなたの端末から出たデータは 0 バイト",
+    "shareText": "TabStyrで作った、私のブラウジングレシート",
+    "fun": {
+      "light": "のんびりした一日。タブも感謝しています。",
+      "steady": "安定した一日。バランス良好です。",
+      "busy": "忙しい一日。タブがぐったりです。",
+      "marathon": "マラソン級の一日。外の空気を吸いましょう。"
+    }
+  },
+  "merge": {
+    "title": "バックアップ統合",
+    "lede": "複数のデバイスのバックアップを1つのファイルにまとめます。",
+    "cta": "TabStyrのエクスポートファイルを2つ以上ここにドロップ",
+    "remove": "{name} を削除",
+    "duplicate": "{name} はすでに追加されています。",
+    "needTwo": "統合するには、あと1つ以上バックアップを追加してください。",
+    "summary": "{files} ファイル · {days} 日 · {sites} サイトを統合",
+    "download": "統合したバックアップをダウンロード",
+    "rule": "2台で同じセッションは1回だけ数えます。両方にある日は大きい方の合計を採用するため、二重に数えることはありません。",
+    "plain": "統合したファイルは暗号化されません。"
   }
 }

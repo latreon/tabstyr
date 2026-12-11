@@ -12,7 +12,11 @@
     "changelogTitle": "Änderungsprotokoll — TabStyr",
     "changelogDescription": "Jede TabStyr-Version, direkt von GitHub — sehen Sie, was neu ist und was sich geändert hat.",
     "blogTitle": "Blog — TabStyr",
-    "blogDescription": "Wie TabStyr die Zeit erfasst, warum es keine Server hat, und wie es sich mit RescueTime und Toggl Track vergleicht."
+    "blogDescription": "Wie TabStyr die Zeit erfasst, warum es keine Server hat, und wie es sich mit RescueTime und Toggl Track vergleicht.",
+    "receiptTitle": "Surf-Kassenbon — TabStyr",
+    "receiptDescription": "Ziehe dein TabStyr-Backup hinein und mach aus jedem Tag oder jeder Woche einen teilbaren Surf-Kassenbon. Alles läuft im Browser, nichts wird hochgeladen.",
+    "mergeTitle": "Backup-Zusammenführung — TabStyr",
+    "mergeDescription": "Führe TabStyr-Backups mehrerer Geräte zu einer Datei zusammen. Alles läuft im Browser, nichts wird hochgeladen."
   },
   "nav": {
     "features": "Funktionen",
@@ -390,7 +394,8 @@
     "play": "Abspielen",
     "startOver": "Von vorn",
     "page": {
-      "back": "← Zurück zur Seite"
+      "back": "← Zurück zur Seite",
+      "more": "Weitere Tools:"
     },
     "drop": {
       "title": "Browsing Wrapped",
@@ -551,5 +556,43 @@
     "readMore": "Weiterlesen",
     "backToBlog": "Zurück zu allen Beiträgen",
     "notFound": "Diesen Beitrag gibt es nicht."
+  },
+  "receipt": {
+    "title": "Surf-Kassenbon",
+    "lede": "Mach aus jedem Tag oder jeder Woche einen Kassenbon zum Teilen.",
+    "heading": "TABSTYR-KASSENBON",
+    "range": "Zeitraum",
+    "day": "Tag",
+    "week": "Woche",
+    "date": "Datum",
+    "lastDay": "Letzter Tag",
+    "noData": "In diesem Zeitraum gibt es keine Browserzeit. Wähle ein anderes Datum.",
+    "empty": "Dieses Backup enthält noch keine erfasste Zeit.",
+    "another": "Andere Datei verwenden",
+    "summary": "Seiten: {sites} · Aktive Tage: {days}",
+    "site": "Seite {n}",
+    "more": "+ {count} weitere",
+    "subtotal": "Zwischensumme",
+    "total": "SUMME",
+    "footer": "tabstyr.com · 0 Byte haben dein Gerät verlassen",
+    "shareText": "Mein Surf-Kassenbon, erstellt mit TabStyr",
+    "fun": {
+      "light": "Ruhiger Tag. Deine Tabs sagen danke.",
+      "steady": "Ein gleichmäßiger Tag. Schön ausgewogen.",
+      "busy": "Voller Tag. Tabs wurden verletzt.",
+      "marathon": "Marathon-Sitzung. Geh mal an die frische Luft."
+    }
+  },
+  "merge": {
+    "title": "Backup-Zusammenführung",
+    "lede": "Führe Backups mehrerer Geräte zu einer Datei zusammen.",
+    "cta": "Lege zwei oder mehr TabStyr-Exporte hier ab",
+    "remove": "{name} entfernen",
+    "duplicate": "{name} wurde schon hinzugefügt.",
+    "needTwo": "Füge mindestens ein weiteres Backup hinzu.",
+    "summary": "{files} Dateien · {days} Tage · {sites} Seiten zusammengeführt",
+    "download": "Zusammengeführtes Backup herunterladen",
+    "rule": "Dieselbe Sitzung auf zwei Geräten zählt nur einmal. Bei einem Tag auf beiden Geräten gilt die größere Summe, nichts wird doppelt gezählt.",
+    "plain": "Die zusammengeführte Datei ist nicht verschlüsselt."
   }
 }

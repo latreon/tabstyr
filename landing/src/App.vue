@@ -29,6 +29,8 @@ import WrappedSection from '@/components/WrappedSection.vue';
 const PrivacyPage = defineAsyncComponent(() => import('@/components/PrivacyPage.vue'));
 const IdeaPage = defineAsyncComponent(() => import('@/components/IdeaPage.vue'));
 const WrappedPage = defineAsyncComponent(() => import('@/components/WrappedPage.vue'));
+const ReceiptPage = defineAsyncComponent(() => import('@/components/ReceiptPage.vue'));
+const MergePage = defineAsyncComponent(() => import('@/components/MergePage.vue'));
 const ChangelogPage = defineAsyncComponent(() => import('@/components/ChangelogPage.vue'));
 const BlogIndexPage = defineAsyncComponent(() => import('@/components/BlogIndexPage.vue'));
 const BlogPostPage = defineAsyncComponent(() => import('@/components/BlogPostPage.vue'));
@@ -50,6 +52,8 @@ const rest = ref(splitLocale(pathFromBase()).rest);
 const isPrivacy = computed(() => rest.value === 'privacy');
 const isIdeas = computed(() => rest.value === 'ideas');
 const isWrapped = computed(() => rest.value === 'wrapped');
+const isReceipt = computed(() => rest.value === 'receipt');
+const isMerge = computed(() => rest.value === 'merge');
 const isChangelog = computed(() => rest.value === 'changelog');
 const isBlogIndex = computed(() => rest.value === 'blog');
 // Clean marketing alias: '/vs-rescuetime' renders the full comparison article
@@ -159,6 +163,8 @@ onBeforeUnmount(() => {
     <PrivacyPage v-if="isPrivacy" />
     <IdeaPage v-else-if="isIdeas" />
     <WrappedPage v-else-if="isWrapped" />
+    <ReceiptPage v-else-if="isReceipt" />
+    <MergePage v-else-if="isMerge" />
     <ChangelogPage v-else-if="isChangelog" />
     <BlogIndexPage v-else-if="isBlogIndex" />
     <BlogPostPage v-else-if="isVs" :slug="VS_SLUG" />

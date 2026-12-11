@@ -749,6 +749,380 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://tabstyr.com/receipt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/receipt" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/receipt" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/receipt" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/receipt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/receipt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/receipt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/receipt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/receipt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/receipt" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/receipt" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/receipt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/receipt" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/es/receipt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/receipt" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/receipt" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/receipt" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/receipt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/receipt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/receipt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/receipt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/receipt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/receipt" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/receipt" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/receipt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/receipt" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/de/receipt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/receipt" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/receipt" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/receipt" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/receipt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/receipt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/receipt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/receipt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/receipt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/receipt" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/receipt" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/receipt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/receipt" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/fr/receipt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/receipt" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/receipt" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/receipt" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/receipt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/receipt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/receipt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/receipt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/receipt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/receipt" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/receipt" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/receipt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/receipt" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/it/receipt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/receipt" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/receipt" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/receipt" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/receipt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/receipt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/receipt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/receipt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/receipt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/receipt" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/receipt" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/receipt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/receipt" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/pt-br/receipt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/receipt" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/receipt" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/receipt" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/receipt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/receipt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/receipt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/receipt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/receipt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/receipt" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/receipt" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/receipt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/receipt" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/ru/receipt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/receipt" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/receipt" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/receipt" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/receipt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/receipt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/receipt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/receipt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/receipt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/receipt" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/receipt" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/receipt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/receipt" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/tr/receipt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/receipt" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/receipt" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/receipt" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/receipt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/receipt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/receipt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/receipt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/receipt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/receipt" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/receipt" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/receipt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/receipt" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/ja/receipt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/receipt" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/receipt" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/receipt" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/receipt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/receipt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/receipt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/receipt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/receipt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/receipt" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/receipt" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/receipt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/receipt" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/ko/receipt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/receipt" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/receipt" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/receipt" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/receipt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/receipt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/receipt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/receipt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/receipt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/receipt" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/receipt" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/receipt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/receipt" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/zh-cn/receipt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/receipt" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/receipt" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/receipt" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/receipt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/receipt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/receipt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/receipt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/receipt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/receipt" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/receipt" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/receipt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/receipt" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/merge</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/merge" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/merge" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/merge" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/merge" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/merge" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/merge" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/merge" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/merge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/merge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/merge" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/merge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/merge" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/es/merge</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/merge" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/merge" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/merge" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/merge" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/merge" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/merge" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/merge" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/merge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/merge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/merge" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/merge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/merge" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/de/merge</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/merge" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/merge" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/merge" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/merge" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/merge" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/merge" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/merge" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/merge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/merge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/merge" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/merge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/merge" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/fr/merge</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/merge" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/merge" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/merge" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/merge" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/merge" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/merge" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/merge" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/merge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/merge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/merge" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/merge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/merge" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/it/merge</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/merge" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/merge" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/merge" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/merge" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/merge" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/merge" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/merge" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/merge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/merge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/merge" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/merge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/merge" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/pt-br/merge</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/merge" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/merge" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/merge" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/merge" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/merge" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/merge" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/merge" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/merge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/merge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/merge" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/merge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/merge" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/ru/merge</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/merge" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/merge" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/merge" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/merge" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/merge" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/merge" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/merge" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/merge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/merge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/merge" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/merge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/merge" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/tr/merge</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/merge" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/merge" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/merge" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/merge" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/merge" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/merge" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/merge" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/merge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/merge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/merge" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/merge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/merge" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/ja/merge</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/merge" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/merge" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/merge" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/merge" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/merge" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/merge" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/merge" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/merge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/merge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/merge" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/merge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/merge" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/ko/merge</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/merge" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/merge" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/merge" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/merge" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/merge" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/merge" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/merge" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/merge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/merge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/merge" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/merge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/merge" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tabstyr.com/zh-cn/merge</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabstyr.com/merge" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tabstyr.com/es/merge" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tabstyr.com/de/merge" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tabstyr.com/fr/merge" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://tabstyr.com/it/merge" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tabstyr.com/pt-br/merge" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tabstyr.com/ru/merge" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tabstyr.com/tr/merge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tabstyr.com/ja/merge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko/merge" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn/merge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tabstyr.com/merge" />
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://tabstyr.com/changelog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

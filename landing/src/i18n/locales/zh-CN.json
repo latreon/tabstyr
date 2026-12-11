@@ -12,7 +12,11 @@
     "changelogTitle": "更新日志 — TabStyr",
     "changelogDescription": "TabStyr 的每个版本，直接来自 GitHub —— 查看新功能和变更内容。",
     "blogTitle": "博客 — TabStyr",
-    "blogDescription": "TabStyr 如何统计时间、为何没有服务器，以及它与 RescueTime 和 Toggl Track 的比较。"
+    "blogDescription": "TabStyr 如何统计时间、为何没有服务器，以及它与 RescueTime 和 Toggl Track 的比较。",
+    "receiptTitle": "浏览小票 — TabStyr",
+    "receiptDescription": "拖入你的 TabStyr 备份，把任意一天或一周变成可分享的浏览小票。全部在浏览器中完成，不会上传任何内容。",
+    "mergeTitle": "备份合并 — TabStyr",
+    "mergeDescription": "把多台设备的 TabStyr 备份合并为一个文件。全部在浏览器中完成，不会上传任何内容。"
   },
   "nav": {
     "features": "功能",
@@ -520,7 +524,8 @@
       "preparing": "准备中…"
     },
     "page": {
-      "back": "← 返回站点"
+      "back": "← 返回站点",
+      "more": "更多工具："
     },
     "eyebrow": "你的网络年度",
     "cta": "生成你的年度回顾"
@@ -551,5 +556,43 @@
     "readMore": "阅读更多",
     "backToBlog": "返回文章列表",
     "notFound": "该文章不存在。"
+  },
+  "receipt": {
+    "title": "浏览小票",
+    "lede": "把任意一天或一周变成可分享的小票。",
+    "heading": "TABSTYR 小票",
+    "range": "范围",
+    "day": "日",
+    "week": "周",
+    "date": "日期",
+    "lastDay": "最后一天",
+    "noData": "此范围内没有浏览时间。请选择其他日期。",
+    "empty": "这份备份还没有记录的时间。",
+    "another": "使用其他文件",
+    "summary": "网站：{sites} · 活跃天数：{days}",
+    "site": "网站 {n}",
+    "more": "另有 {count} 个",
+    "subtotal": "小计",
+    "total": "合计",
+    "footer": "tabstyr.com · 没有任何数据离开你的设备",
+    "shareText": "我用 TabStyr 生成的浏览小票",
+    "fun": {
+      "light": "轻松的一天。你的标签页表示感谢。",
+      "steady": "平稳的一天。很均衡。",
+      "busy": "忙碌的一天。标签页都累坏了。",
+      "marathon": "马拉松式的一天。出去透透气吧。"
+    }
+  },
+  "merge": {
+    "title": "备份合并",
+    "lede": "把多台设备的备份合并为一个文件。",
+    "cta": "把两个或更多 TabStyr 导出文件拖到这里",
+    "remove": "移除 {name}",
+    "duplicate": "{name} 已添加。",
+    "needTwo": "至少再添加一份备份才能合并。",
+    "summary": "已合并 {files} 个文件 · {days} 天 · {sites} 个网站",
+    "download": "下载合并后的备份",
+    "rule": "两台设备上相同的会话只计一次。同一天出现在两份备份中时，取较大的总时长，因此不会重复计算。",
+    "plain": "合并后的文件不加密。"
   }
 }
