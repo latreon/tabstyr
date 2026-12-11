@@ -11,7 +11,8 @@
     "decrease": "Decrease {label}",
     "increase": "Increase {label}",
     "refreshFailed": "Could not refresh. Showing the last data.",
-    "labelValue": "{label}: {value}"
+    "labelValue": "{label}: {value}",
+    "cancel": "Cancel"
   },
   "breakdown": {
     "title": "Daily breakdown"
@@ -85,7 +86,15 @@
     "topSitesAria": "Top sites today",
     "openAria": "Open {domain}, {time} today",
     "pauseTracking": "Pause tracking",
-    "resumeTracking": "Resume tracking"
+    "resumeTracking": "Resume tracking",
+    "stashAria": "Stash",
+    "stashName": "Stash name",
+    "stashSave": "Stash",
+    "stashWindow": "Stash this window",
+    "stashStale": "Stash stale tabs",
+    "stashNothing": "No tabs to stash. Pinned tabs and private windows are skipped.",
+    "stashDone": "Stashed “{name}”. Tabs saved: {count}.",
+    "stashError": "Could not save the stash. Your tabs are still open."
   },
   "hero": {
     "todayActive": "Today · active",
@@ -313,7 +322,7 @@
     "restoreFailed": "Restore failed",
     "confirmRestoreAria": "Confirm restore",
     "wipeTitle": "Delete all data?",
-    "wipeBody": "This permanently removes every session, daily total, and tab record stored on this device. Settings are kept. This cannot be undone.",
+    "wipeBody": "This permanently removes every session, daily total, tab record, and stash stored on this device. Settings are kept. This cannot be undone.",
     "deleteEverything": "Delete everything",
     "wiping": "Wiping…",
     "wiped": "All data wiped",
@@ -414,5 +423,19 @@
     "busiestDay": "{weekday} is your busiest day",
     "focusHit": "Focus {pct}% today, above your {target}% goal",
     "focusUnder": "Focus {pct}% today, goal is {target}%"
+  },
+  "stash": {
+    "title": "Stash",
+    "sub": "Tab groups you packed away. Reopen one link or the whole group.",
+    "empty": "Nothing stashed yet. Use “Stash this window” in the TabStyr popup to pack your tabs into a list.",
+    "tabCount": "{count} tab | {count} tabs",
+    "openAll": "Open all",
+    "rename": "Rename",
+    "save": "Save",
+    "delete": "Delete",
+    "confirmDelete": "Confirm delete",
+    "removeLink": "Remove",
+    "nameAria": "Stash name",
+    "toggleAria": "Show or hide the links in {name}"
   }
 }

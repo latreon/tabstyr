@@ -1,6 +1,6 @@
 import { activeSeconds } from './metrics';
 import { csvField } from './report';
-import type { DailyStat, MonthlyStat, Session, Settings, TabMeta } from './types';
+import type { DailyStat, MonthlyStat, Session, Settings, Stash, TabMeta } from './types';
 
 // JSON is the single, canonical export/restore format. It's the complete dataset
 // (daily stats, the monthly rollup archive, raw sessions with URLs + timestamps,
@@ -12,6 +12,8 @@ export interface BackupData {
   sessions: Session[];
   tabMeta: TabMeta[];
   settings: Settings;
+  // Absent in backups from builds before the tab stash.
+  stashes?: Stash[];
 }
 
 // Backup file format version. Bump when the on-disk shape changes in a way that

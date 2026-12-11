@@ -11,7 +11,8 @@
     "decrease": "Diminuer {label}",
     "increase": "Augmenter {label}",
     "refreshFailed": "Actualisation impossible. Les dernières données sont affichées.",
-    "labelValue": "{label} : {value}"
+    "labelValue": "{label} : {value}",
+    "cancel": "Annuler"
   },
   "breakdown": {
     "title": "Détail du jour"
@@ -85,7 +86,15 @@
     "topSitesAria": "Sites les plus visités aujourd'hui",
     "openAria": "Ouvrir {domain} — {time} aujourd'hui",
     "pauseTracking": "Mettre le suivi en pause",
-    "resumeTracking": "Reprendre le suivi"
+    "resumeTracking": "Reprendre le suivi",
+    "stashAria": "Onglets mis de côté",
+    "stashName": "Nom du groupe",
+    "stashSave": "Mettre de côté",
+    "stashWindow": "Mettre cette fenêtre de côté",
+    "stashStale": "Mettre de côté les onglets inactifs",
+    "stashNothing": "Aucun onglet à mettre de côté. Les onglets épinglés et les fenêtres privées sont ignorés.",
+    "stashDone": "« {name} » mis de côté. Onglets enregistrés : {count}.",
+    "stashError": "Impossible d’enregistrer le groupe. Vos onglets restent ouverts."
   },
   "hero": {
     "todayActive": "Aujourd'hui · actif",
@@ -313,7 +322,7 @@
     "restoreFailed": "Échec de la restauration",
     "confirmRestoreAria": "Confirmer la restauration",
     "wipeTitle": "Supprimer toutes les données ?",
-    "wipeBody": "Cela supprime définitivement chaque session, total quotidien et enregistrement d'onglet stocké sur cet appareil. Les paramètres sont conservés. Cette action est irréversible.",
+    "wipeBody": "Cela supprime définitivement chaque session, total quotidien enregistrement d'onglet et groupe mis de côté stocké sur cet appareil. Les paramètres sont conservés. Cette action est irréversible.",
     "deleteEverything": "Tout supprimer",
     "wiping": "Effacement…",
     "wiped": "Toutes les données effacées",
@@ -414,5 +423,19 @@
     "busiestDay": "{weekday} est votre jour le plus actif",
     "focusHit": "Concentration {pct}% aujourd'hui — au-dessus de votre objectif de {target}%",
     "focusUnder": "Concentration {pct}% aujourd'hui — objectif {target}%"
+  },
+  "stash": {
+    "title": "Onglets mis de côté",
+    "sub": "Groupes d’onglets que vous avez rangés. Rouvrez un lien ou le groupe entier.",
+    "empty": "Rien de mis de côté pour l’instant. Utilisez « Mettre cette fenêtre de côté » dans la popup TabStyr pour ranger vos onglets dans une liste.",
+    "tabCount": "{count} onglet | {count} onglets",
+    "openAll": "Tout ouvrir",
+    "rename": "Renommer",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "confirmDelete": "Confirmer la suppression",
+    "removeLink": "Retirer",
+    "nameAria": "Nom du groupe",
+    "toggleAria": "Afficher ou masquer les liens de {name}"
   }
 }

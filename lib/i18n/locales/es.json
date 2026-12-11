@@ -11,7 +11,8 @@
     "decrease": "Disminuir {label}",
     "increase": "Aumentar {label}",
     "refreshFailed": "No se pudo actualizar. Se muestran los últimos datos.",
-    "labelValue": "{label}: {value}"
+    "labelValue": "{label}: {value}",
+    "cancel": "Cancelar"
   },
   "breakdown": {
     "title": "Desglose diario"
@@ -85,7 +86,15 @@
     "topSitesAria": "Sitios principales de hoy",
     "openAria": "Abrir {domain} — {time} hoy",
     "pauseTracking": "Pausar seguimiento",
-    "resumeTracking": "Reanudar seguimiento"
+    "resumeTracking": "Reanudar seguimiento",
+    "stashAria": "Pestañas guardadas",
+    "stashName": "Nombre del grupo",
+    "stashSave": "Guardar",
+    "stashWindow": "Guardar esta ventana",
+    "stashStale": "Guardar pestañas inactivas",
+    "stashNothing": "No hay pestañas que guardar. Se omiten las pestañas fijadas y las ventanas privadas.",
+    "stashDone": "«{name}» guardado. Pestañas guardadas: {count}.",
+    "stashError": "No se pudo guardar el grupo. Tus pestañas siguen abiertas."
   },
   "hero": {
     "todayActive": "Hoy · activo",
@@ -313,7 +322,7 @@
     "restoreFailed": "La restauración falló",
     "confirmRestoreAria": "Confirmar restauración",
     "wipeTitle": "¿Eliminar todos los datos?",
-    "wipeBody": "Esto elimina permanentemente todas las sesiones, totales diarios y registros de pestañas almacenados en este dispositivo. Los ajustes se conservan. Esto no se puede deshacer.",
+    "wipeBody": "Esto elimina permanentemente todas las sesiones, totales diarios registros de pestañas y grupos guardados almacenados en este dispositivo. Los ajustes se conservan. Esto no se puede deshacer.",
     "deleteEverything": "Eliminar todo",
     "wiping": "Borrando…",
     "wiped": "Todos los datos borrados",
@@ -414,5 +423,19 @@
     "busiestDay": "{weekday} es tu día más activo",
     "focusHit": "Enfoque {pct}% hoy — por encima de tu meta del {target}%",
     "focusUnder": "Enfoque {pct}% hoy — meta {target}%"
+  },
+  "stash": {
+    "title": "Pestañas guardadas",
+    "sub": "Grupos de pestañas que has guardado. Vuelve a abrir un enlace o el grupo entero.",
+    "empty": "Aún no hay nada guardado. Usa «Guardar esta ventana» en el popup de TabStyr para reunir tus pestañas en una lista.",
+    "tabCount": "{count} pestaña | {count} pestañas",
+    "openAll": "Abrir todas",
+    "rename": "Renombrar",
+    "save": "Guardar",
+    "delete": "Eliminar",
+    "confirmDelete": "Confirmar eliminación",
+    "removeLink": "Quitar",
+    "nameAria": "Nombre del grupo",
+    "toggleAria": "Mostrar u ocultar los enlaces de {name}"
   }
 }

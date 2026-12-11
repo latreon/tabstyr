@@ -10,6 +10,7 @@ import { addDays, dateKey, formatDuration } from '@/lib/time';
 import { isWebDomain, displayDomain } from '@/lib/domain';
 import { activeSeconds as active } from '@/lib/metrics';
 import { openDomain } from '@/lib/navigate';
+import { defaultStashName, pickStashable, stashTabs } from '@/lib/stash';
 import { COFFEE_URL } from '@/lib/support';
 import FaviconChip from '@/components/FaviconChip.vue';
 import RingLogo from '@/components/RingLogo.vue';
@@ -22,7 +23,8 @@ const weeklyAvgSeconds = ref(0);
 const weeklyActiveDays = ref(0);
 const topDomains = ref<Array<{ domain: string; seconds: number }>>([]);
 const tabCount = ref(0);
-const staleCount = ref(0);
+const staleTabIds = ref<number[]>([]);
+const staleCount = computed(() => staleTabIds.value.length);
 const loading = ref(true);
 const loadError = ref(false);
 const trackingPaused = ref(false);
@@ -80,12 +82,12 @@ async function load({ silent = false } = {}) {
     const realTabs = tabs.filter((t) => t.url && !t.incognito && !t.url.startsWith(ownPrefix));
     tabCount.value = realTabs.length;
     const liveIds = new Set(realTabs.flatMap((t) => (t.id ? [t.id] : [])));
-    staleCount.value = findStale(
+    staleTabIds.value = findStale(
       metas.filter((m) => liveIds.has(m.tabId)),
       Date.now(),
       settings.staleDays,
       settings.excludedDomains,
-    ).length;
+    ).map((m) => m.tabId);
     trackingPaused.value = settings.trackingPaused;
   } catch (e) {
     if (token !== loadToken) return;
@@ -121,6 +123,53 @@ async function togglePause() {
   } catch (e) {
     console.error('[popup] pause toggle failed', e);
     trackingPaused.value = !next;
+  }
+}
+
+// --- Stash: pack a window or the stale tabs into a named group, then close them ---
+type StashScope = 'window' | 'stale';
+// Private windows are never saved to normal storage, so stashing is off there.
+const canStash = !browser.extension?.inIncognitoContext;
+const stashScope = ref<StashScope | null>(null);
+const stashName = ref('');
+const isStashing = ref(false);
+const stashMessage = ref('');
+
+async function stashCandidates(scope: StashScope) {
+  const tabs = await browser.tabs.query(scope === 'window' ? { currentWindow: true } : {});
+  const stashable = pickStashable(tabs, browser.runtime.getURL(''));
+  return scope === 'stale' ? stashable.filter((tab) => staleTabIds.value.includes(tab.id)) : stashable;
+}
+
+async function startStash(scope: StashScope) {
+  stashMessage.value = '';
+  const candidates = await stashCandidates(scope);
+  if (!candidates.length) {
+    stashMessage.value = t('popup.stashNothing');
+    return;
+  }
+  stashName.value = defaultStashName(candidates, Date.now());
+  stashScope.value = scope;
+}
+
+async function saveStash() {
+  if (!stashScope.value || isStashing.value) return;
+  isStashing.value = true;
+  try {
+    const candidates = await stashCandidates(stashScope.value);
+    if (!candidates.length) {
+      stashMessage.value = t('popup.stashNothing');
+    } else {
+      const stash = await stashTabs(candidates, stashName.value);
+      stashMessage.value = t('popup.stashDone', { count: stash.tabs.length, name: stash.name });
+    }
+    stashScope.value = null;
+    void load({ silent: true });
+  } catch (e) {
+    console.error('[popup] stash failed', e);
+    stashMessage.value = t('popup.stashError');
+  } finally {
+    isStashing.value = false;
   }
 }
 </script>
@@ -193,6 +242,19 @@ async function togglePause() {
         <button class="cta" @click="openDashboard()">{{ t('popup.dashboard') }}</button>
         <button v-if="staleCount" class="stale-btn" @click="openDashboard('#stale')">{{ t('popup.stale', { count: staleCount }) }}</button>
       </footer>
+
+      <section v-if="canStash && tabCount" class="stash" :aria-label="t('popup.stashAria')">
+        <form v-if="stashScope" class="stash-form" @submit.prevent="saveStash" @keydown.esc="stashScope = null">
+          <input v-model="stashName" class="stash-input" maxlength="80" :aria-label="t('popup.stashName')" autofocus />
+          <button type="submit" class="stash-btn stash-save" :disabled="isStashing">{{ t('popup.stashSave') }}</button>
+          <button type="button" class="stash-btn" @click="stashScope = null">{{ t('common.cancel') }}</button>
+        </form>
+        <div v-else class="stash-actions">
+          <button type="button" class="stash-btn" @click="startStash('window')">{{ t('popup.stashWindow') }}</button>
+          <button v-if="staleCount" type="button" class="stash-btn" @click="startStash('stale')">{{ t('popup.stashStale') }}</button>
+        </div>
+        <p v-if="stashMessage" class="label stash-message" role="status">{{ stashMessage }}</p>
+      </section>
 
       <button v-if="COFFEE_URL" class="coffee" :aria-label="t('support.coffee')" @click="openCoffee">
         <svg class="coffee-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -385,6 +447,38 @@ async function togglePause() {
   font-family: inherit;
 }
 .stale-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stash { position: relative; display: flex; flex-direction: column; gap: var(--sp-2); }
+.stash-actions, .stash-form { display: flex; gap: var(--sp-2); }
+.stash-btn {
+  flex: 1;
+  background: var(--card-strong);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-2) 10px;
+  color: var(--text-2);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.stash-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--text); }
+.stash-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stash-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.stash-form .stash-btn { flex: none; }
+.stash-input {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  background: var(--card-strong);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-2) 10px;
+  font-size: var(--text-xs);
+  font-family: inherit;
+}
+.stash-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.stash-message { margin: 0; text-transform: none; letter-spacing: 0; font-size: var(--text-xs); }
 .coffee {
   position: relative;
   display: flex;

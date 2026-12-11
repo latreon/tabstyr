@@ -55,6 +55,21 @@ export interface TabMeta {
   snoozedUntil?: number;
 }
 
+/** A tab saved into a stash. The URL keeps its query so the page reopens as it was. */
+export interface StashTab {
+  url: string;
+  title: string;
+  domain: string;
+}
+
+/** A named group of closed tabs, kept until the user deletes it. */
+export interface Stash {
+  id: string;
+  name: string;
+  savedAt: number;
+  tabs: StashTab[];
+}
+
 export type ThemeSetting = 'system' | 'dark' | 'light';
 
 export interface Settings {
