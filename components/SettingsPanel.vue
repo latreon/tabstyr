@@ -522,7 +522,7 @@ async function confirmWipe() {
 </script>
 
 <template>
-  <div class="tile settings-tile">
+  <div class="tile settings-tile" data-track-area="settings" data-track-view="settings">
     <h2 class="label">{{ t('settings.title') }}</h2>
     <div class="field">
       <span class="field-label">{{ t('settings.language') }}</span>
@@ -589,7 +589,7 @@ async function confirmWipe() {
 
     </div>
 
-    <div class="tile settings-tile backup-tile">
+    <div class="tile settings-tile backup-tile" data-track-area="backup" data-track-view="backup">
       <h2 class="label">{{ t('settings.backupRestore') }}</h2>
       <div class="backup-row">
         <span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5" /></svg></span>
@@ -648,7 +648,7 @@ async function confirmWipe() {
       <p class="rules-hint backup-foot">{{ t('settings.backupNote') }} {{ t('settings.uninstallHint') }}</p>
     </div>
 
-    <div class="tile settings-tile wrapped-tile">
+    <div class="tile settings-tile wrapped-tile" data-track-area="wrapped" data-track-view="wrapped">
       <svg class="wrapped-art" viewBox="0 0 64 64" aria-hidden="true">
         <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="9" opacity="0.18" />
         <path d="M 32 10 A 22 22 0 1 1 13.4 43" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" />

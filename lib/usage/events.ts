@@ -14,7 +14,7 @@ export const USAGE_FLOWS = [
   'wipe', 'page_toast',
 ] as const;
 export const USAGE_STEPS = ['start', 'done', 'fail', 'cancel'] as const;
-export const USAGE_ERROR_CODES = ['js_error', 'promise_rejection', 'load_failed'] as const;
+export const USAGE_ERROR_CODES = ['js_error', 'promise_rejection'] as const;
 const BACKUP_VALUES = ['off', 'weekly', 'biweekly', 'monthly'] as const;
 const FOCUS_VALUES = ['10-30', '35-50', '55-70', '75-90'] as const;
 

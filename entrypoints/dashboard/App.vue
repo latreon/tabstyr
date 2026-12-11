@@ -327,7 +327,7 @@ onBeforeUnmount(() => {
           <FocusCategoriesTile :productivity="s.categoryProductivity.value" :custom="s.customCategories.value" :budgets="s.categoryBudgets.value" @set="s.setCategoryProductivity" @set-custom="s.setCustomProductivity" @set-budget="s.setCategoryBudget" />
           <!-- row: 2 + 1 — Open tabs by time beside Settings -->
           <TabTable :rows="s.tabRows.value" />
-          <SettingsPanel data-track-area="settings" data-track-view="settings" @changed="() => reload({ silent: true })" />
+          <SettingsPanel @changed="() => reload({ silent: true })" />
           <CustomizationPanel data-track-area="customization" data-track-view="customization" :custom="s.customCategories.value" :excluded-domains="s.excludedDomains.value" @changed="() => reload({ silent: true })" />
         </section>
       </details>

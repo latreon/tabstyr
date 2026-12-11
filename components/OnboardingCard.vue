@@ -220,7 +220,7 @@ onUnmounted(() => {
   color: var(--text-3);
 }
 .consent {
-  margin-top: var(--sp-3);
+  margin: var(--sp-3) 0 var(--sp-4);
 }
 .legend {
   list-style: none;

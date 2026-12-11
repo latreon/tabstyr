@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { browser } from 'wxt/browser';
 import ToggleSwitch from '@/components/ui/ToggleSwitch.vue';
 import { buildUsageContext, disableUsage, resetUsageIdAndData } from '@/lib/usage/send';
-import { getUsageState, setUsageConsent } from '@/lib/usage/store';
+import { USAGE_STORAGE_KEY, getUsageState, setUsageConsent } from '@/lib/usage/store';
 
 const emit = defineEmits<{ message: [text: string] }>();
 const { t } = useI18n();
@@ -42,15 +43,23 @@ async function handleReset() {
   if (isPreviewOpen.value) await loadPreview();
 }
 
+// The same switch can be on screen twice (welcome tour and Settings), so follow storage.
+function handleStorageChange(changes: Record<string, { newValue?: unknown }>, area: string) {
+  const change = area === 'local' ? changes[USAGE_STORAGE_KEY] : undefined;
+  if (change) isEnabled.value = (change.newValue as { enabled?: boolean } | undefined)?.enabled === true;
+}
+
 onMounted(async () => {
+  browser.storage.onChanged.addListener(handleStorageChange);
   isEnabled.value = (await getUsageState()).enabled;
 });
+onBeforeUnmount(() => browser.storage.onChanged.removeListener(handleStorageChange));
 </script>
 
 <template>
   <div class="usage" data-track-area="usage_consent">
     <div class="row">
-      <span class="label">{{ t('usage.label') }}</span>
+      <span class="row-label">{{ t('usage.label') }}</span>
       <ToggleSwitch :model-value="isEnabled" :label="t('usage.label')" @update:model-value="handleToggle" />
     </div>
     <p class="hint">{{ t('usage.hint') }}</p>
@@ -77,7 +86,7 @@ onMounted(async () => {
   min-height: 32px;
   font-size: var(--text-sm);
 }
-.label {
+.row-label {
   color: var(--text-2);
 }
 .hint {
