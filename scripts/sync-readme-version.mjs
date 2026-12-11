@@ -67,7 +67,12 @@ const expected = badgeSvg(version);
 
 if (write) {
   mkdirSync(dirname(badgePath), { recursive: true });
-  const current = existsSync(badgePath) ? readFileSync(badgePath, 'utf8') : '';
+  let current = '';
+  try {
+    current = readFileSync(badgePath, 'utf8');
+  } catch {
+    // No badge yet, so it gets written below.
+  }
   if (current !== expected) {
     writeFileSync(badgePath, expected);
     console.log(`[sync-readme-version] version badge regenerated for ${version}`);

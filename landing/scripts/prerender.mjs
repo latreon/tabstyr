@@ -45,18 +45,10 @@ function startServer() {
   return new Promise((resolve) => {
     const server = createServer(async (req, res) => {
       const urlPath = decodeURIComponent(req.url.split('?')[0]);
+      const relative = urlPath.endsWith('/') || !extname(urlPath) ? `${urlPath}/index.html` : urlPath;
+      let filePath = resolvePath(DIST, `.${relative}`);
       // Only paths inside dist are served, so a crafted URL can't read other files.
-      const inDist = (relative) => {
-        const full = resolvePath(DIST, `.${relative}`);
-        return full === DIST || full.startsWith(DIST + sep) ? full : join(DIST, 'index.html');
-      };
-      const shell = join(DIST, 'index.html');
-      let filePath = inDist(urlPath);
-      if (urlPath.endsWith('/') || !extname(urlPath)) {
-        filePath = inDist(`${urlPath}/index.html`);
-        if (!existsSync(filePath)) filePath = shell;
-      }
-      if (!existsSync(filePath)) filePath = shell;
+      if (!filePath.startsWith(DIST + sep) || !existsSync(filePath)) filePath = join(DIST, 'index.html');
       try {
         const body = await readFile(filePath);
         res.writeHead(200, { 'Content-Type': MIME[extname(filePath)] || 'application/octet-stream' });
