@@ -98,6 +98,25 @@ describe('SettingsPanel does not save on mount', () => {
       vi.useRealTimers();
     }
   });
+
+  test('picking a sleep-after time saves it in minutes', async () => {
+    vi.useFakeTimers();
+    try {
+      (browser.tabs as unknown as { discard: unknown }).discard ??= vi.fn();
+      await saveSettings({ autoSleepEnabled: true });
+      wrapper = mount(SettingsPanel);
+      await flush();
+      await settleAutoSave();
+
+      const select = wrapper.findAllComponents({ name: 'SelectBox' }).find((box) => box.props('options').some((option: { value: string }) => option.value === '240'))!;
+      select.vm.$emit('update:modelValue', '240');
+      await settleAutoSave();
+
+      expect((await getSettings()).autoSleepMinutes).toBe(240);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
 
 describe('SettingsPanel destructive actions', () => {
