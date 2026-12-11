@@ -19,7 +19,3 @@ coverage/
 
 # Netlify CLI local state (created by `netlify link` / `netlify deploy`)
 .netlify/
-
-# Cloudflare Worker local state
-.wrangler/
-usage-worker/node_modules/

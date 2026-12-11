@@ -2,7 +2,6 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { browser } from 'wxt/browser';
-import { trackFlow } from '@/lib/usage/track';
 import { broadcastSettingsChanged, getSettings, saveSettings } from '@/lib/settings';
 import { useTheme } from '@/composables/useTheme';
 import { useLocale } from '@/composables/useLocale';
@@ -156,7 +155,6 @@ for (const key of Object.keys(settingRefs) as SettingKey[]) {
 async function handlePageToastToggle(isOn: boolean) {
   try {
     if (isOn && !(await browser.permissions.request({ origins: ['<all_urls>'] }))) {
-      trackFlow('page_toast', 'fail');
       showToast(t('settings.pageToastDenied'));
       return;
     }
@@ -164,13 +162,11 @@ async function handlePageToastToggle(isOn: boolean) {
     pageToast.value = isOn;
     await saveSettings({ pageToast: isOn });
     await broadcastSettingsChanged();
-    trackFlow('page_toast', 'done');
     showToast(t('settings.saved'));
   } catch (error) {
     // The browser throws when the manifest lacks the optional access, which happens
     // until the extension is reloaded after an update.
     console.error('[settings] page access failed', error);
-    trackFlow('page_toast', 'fail');
     showToast(t('settings.pageToastError'));
   }
 }
@@ -206,16 +202,13 @@ async function downloadBackup(fileName: string, isEmptySkipped = false): Promise
 }
 
 async function exportData() {
-  trackFlow('export_json', 'start');
   if (exporting.value) return;
   exporting.value = true;
   try {
     await downloadBackup(`tabstyr-backup-${dateKey(Date.now())}.json`);
-    trackFlow('export_json', 'done');
     showToast(t('settings.exportedJson'));
   } catch (e) {
     console.error('[settings] export failed', e);
-    trackFlow('export_json', 'fail');
     showToast(t('settings.exportFailed'));
   } finally {
     exporting.value = false;
@@ -223,16 +216,13 @@ async function exportData() {
 }
 
 async function exportCsv() {
-  trackFlow('export_csv', 'start');
   if (exporting.value) return;
   exporting.value = true;
   try {
     downloadCsv(`tabstyr-backup-${dateKey(Date.now())}.csv`, toCsvBackup(await repo.getAllDailyStats()));
-    trackFlow('export_csv', 'done');
     showToast(t('settings.exportedCsv'));
   } catch (e) {
     console.error('[settings] csv export failed', e);
-    trackFlow('export_csv', 'fail');
     showToast(t('settings.exportFailed'));
   } finally {
     exporting.value = false;
@@ -257,7 +247,6 @@ async function buildBackupJson(): Promise<string> {
 }
 
 async function exportEncrypted() {
-  trackFlow('export_encrypted', 'start');
   encError.value = '';
   if ([...encPass.value].length < MIN_PASSPHRASE) {
     encError.value = t('settings.passTooShort');
@@ -272,14 +261,12 @@ async function exportEncrypted() {
   try {
     const envelope = await encryptToEnvelope(await buildBackupJson(), encPass.value);
     downloadFile(`tabstyr-backup-${dateKey(Date.now())}.enc.json`, envelope, 'application/json');
-    trackFlow('export_encrypted', 'done');
     showToast(t('settings.exportedEncrypted'));
     showEncrypt.value = false;
     encPass.value = '';
     encPass2.value = '';
   } catch (e) {
     console.error('[settings] encrypted export failed', e);
-    trackFlow('export_encrypted', 'fail');
     showToast(t('settings.encryptionFailed'));
   } finally {
     exporting.value = false;
@@ -295,7 +282,6 @@ const pendingRestore = ref<ParsedBackup | null>(null); // parsed, awaiting confi
 const restoring = ref(false);
 
 function pickRestoreFile() {
-  trackFlow('restore', 'start');
   restoreError.value = '';
   fileInput.value?.click();
 }
@@ -303,7 +289,6 @@ function pickRestoreFile() {
 // --- CSV import (seed day-1 data from another tracker; estimated, non-destructive) ---
 const csvInput = ref<HTMLInputElement | null>(null);
 function pickCsvFile() {
-  trackFlow('import_csv', 'start');
   csvInput.value?.click();
 }
 async function onCsvFile(e: Event) {
@@ -312,7 +297,6 @@ async function onCsvFile(e: Event) {
   input.value = ''; // allow re-picking the same file
   if (!file) return;
   if (file.size > MAX_BACKUP_BYTES) {
-    trackFlow('import_csv', 'fail');
     showToast(t('settings.restoreTooLarge'));
     return;
   }
@@ -322,7 +306,6 @@ async function onCsvFile(e: Event) {
     const oldestDate = addDays(dateKey(Date.now()), -RETENTION_DAYS);
     const stats = parseCsvImport(await file.text()).stats.filter((stat) => stat.date >= oldestDate);
     if (!stats.length) {
-      trackFlow('import_csv', 'fail');
       showToast(t('settings.importEmpty'));
       return;
     }
@@ -331,11 +314,9 @@ async function onCsvFile(e: Event) {
     await repo.applyDailyStatsMax(stats);
     await broadcastSettingsChanged();
     emit('changed');
-    trackFlow('import_csv', 'done');
     showToast(t('settings.imported', { count: stats.length }));
   } catch (e) {
     console.error('[settings] csv import failed', e);
-    trackFlow('import_csv', 'fail');
     showToast(t('settings.importInvalid'));
   }
 }
@@ -377,13 +358,11 @@ async function onRestoreFile(e: Event) {
 }
 
 async function decryptRestore() {
-  trackFlow('decrypt', 'start');
   restoreError.value = '';
   if (!restoreRaw.value) return;
   try {
     const json = await decryptFromEnvelope(restoreRaw.value, restorePass.value);
     stageParsed(json);
-    trackFlow('decrypt', 'done');
     if (pendingRestore.value) {
       restoreRaw.value = null;
       restorePass.value = '';
@@ -392,12 +371,10 @@ async function decryptRestore() {
     // Wrong passphrase or a corrupted/tampered envelope — one generic message.
     console.error('[settings] decrypt backup failed', e);
     restoreError.value = t('settings.restoreWrongPass');
-    trackFlow('decrypt', 'fail');
   }
 }
 
 function cancelRestore() {
-  trackFlow('restore', 'cancel');
   restoreRaw.value = null;
   restorePass.value = '';
   pendingRestore.value = null;
@@ -429,11 +406,9 @@ async function confirmMerge() {
     pendingRestore.value = null;
     await broadcastSettingsChanged();
     emit('changed');
-    trackFlow('merge', 'done');
     showToast(t('settings.merged', { sessions: merged.sessions.length }));
   } catch (e) {
     console.error('[settings] merge failed', e);
-    trackFlow('merge', 'fail');
     showToast(t('settings.restoreFailed'));
   } finally {
     restoring.value = false;
@@ -451,11 +426,9 @@ async function confirmRestore() {
     pendingRestore.value = null;
     await broadcastSettingsChanged();
     emit('changed');
-    trackFlow('restore', 'done');
     showToast(t('settings.restored', { days: res.dailyStats, sessions: res.sessions }));
   } catch (e) {
     console.error('[settings] restore failed', e);
-    trackFlow('restore', 'fail');
     showToast(t('settings.restoreFailed'));
   } finally {
     restoring.value = false;
@@ -500,18 +473,15 @@ onMounted(() => document.addEventListener('keydown', onModalKey));
 onBeforeUnmount(() => document.removeEventListener('keydown', onModalKey));
 
 async function confirmWipe() {
-  trackFlow('wipe', 'start');
   if (wiping.value) return;
   wiping.value = true;
   try {
     await browser.runtime.sendMessage({ type: 'wipe-data' });
     showWipeModal.value = false;
-    trackFlow('wipe', 'done');
     showToast(t('settings.wiped'));
     emit('changed'); // reload the dashboard so the cleared state shows
   } catch (e) {
     console.error('[settings] wipe failed', e);
-    trackFlow('wipe', 'fail');
     showToast(t('settings.wipeFailed'));
   } finally {
     wiping.value = false;

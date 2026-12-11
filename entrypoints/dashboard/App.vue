@@ -230,14 +230,14 @@ onBeforeUnmount(() => {
     <header class="head">
       <h1 class="brand"><RingLogo :size="24" /> TabStyr</h1>
       <div class="head-right">
-        <button type="button" class="privacy-badge" data-track="privacy_badge" :title="t('privacy.badgeTitle')" @click="showPrivacy = true">
+        <button type="button" class="privacy-badge" :title="t('privacy.badgeTitle')" @click="showPrivacy = true">
           <svg class="shield" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3l7 3v5.5c0 4-3 7-7 8.5-4-1.5-7-4.5-7-8.5V6z" />
             <path d="M9 12l2 2 4-4.5" />
           </svg>
           {{ t('privacy.badge') }}
         </button>
-        <a v-if="COFFEE_URL" class="coffee-badge tip-right" data-track="coffee" :href="COFFEE_URL" target="_blank" rel="noopener"
+        <a v-if="COFFEE_URL" class="coffee-badge tip-right" :href="COFFEE_URL" target="_blank" rel="noopener"
            :data-tip="t('support.coffee')" :aria-label="t('support.coffee')">
           <svg class="coffee-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M10 2v2M14 2v2M6 2v2" />
@@ -259,7 +259,7 @@ onBeforeUnmount(() => {
     </div>
     <div v-else-if="s.loadError.value" class="load-error" role="alert">
       <p class="label">{{ t('common.loadError') }}</p>
-      <button type="button" class="btn btn-primary btn-sm" data-track="dashboard_retry" @click="reload()">{{ t('common.retry') }}</button>
+      <button type="button" class="btn btn-primary btn-sm" @click="reload()">{{ t('common.retry') }}</button>
     </div>
     <template v-else>
       <p v-if="s.storageWarning.value" class="storage-warn" role="alert">{{ t('common.storageFull') }}</p>
@@ -269,13 +269,12 @@ onBeforeUnmount(() => {
       <div ref="dayBar" class="day-bar">
         <h2 class="label">{{ t('breakdown.title') }}</h2>
         <div class="day-bar-controls">
-          <button v-if="!isTodaySelected" type="button" class="btn btn-ghost btn-sm" data-track="back_to_today" @click="s.selectedDay.value = s.todayKey.value">{{ t('common.today') }}</button>
-          <DayNav data-track-area="day_nav" v-model="s.selectedDay.value" :min="s.firstDay.value" :max="s.todayKey.value" />
+          <button v-if="!isTodaySelected" type="button" class="btn btn-ghost btn-sm" @click="s.selectedDay.value = s.todayKey.value">{{ t('common.today') }}</button>
+          <DayNav v-model="s.selectedDay.value" :min="s.firstDay.value" :max="s.todayKey.value" />
         </div>
       </div>
       <section class="bento" :aria-label="t('dashboard.statsAria')">
       <HeroTile
-        data-track-area="hero" data-track-hover="hero" data-track-view="hero"
         :today-seconds="s.selectedDaySeconds.value"
         :weekly-avg-seconds="s.selectedDayWeeklyAvgSeconds.value"
         :weekly-active-days="s.selectedDayWeeklyActiveDays.value"
@@ -302,22 +301,22 @@ onBeforeUnmount(() => {
         @activate="openTabsModal('stale')"
       />
       <!-- By category fills the space below Open tabs / Stale tabs, beside the tall hero -->
-      <CategoryChart data-track-area="categories" data-track-hover="categories" data-track-view="categories" :slices="s.dayByCategory.value" :budgets="s.categoryBudgets.value" :custom="s.customCategories.value" :date-label="dayLabel" @over-budget="handleOverBudget" />
+      <CategoryChart :slices="s.dayByCategory.value" :budgets="s.categoryBudgets.value" :custom="s.customCategories.value" :date-label="dayLabel" @over-budget="handleOverBudget" />
       <!-- Top sites + Focus for the selected day -->
-      <TopSitesChart data-track-area="top_sites" data-track-hover="top_sites" data-track-view="top_sites" :domains="s.dayByDomain.value" :date-label="dayLabel" @select="openDetail" />
+      <TopSitesChart :domains="s.dayByDomain.value" :date-label="dayLabel" @select="openDetail" />
       <ProductivityTile id="focus" :summary="s.dayProductivity.value" :date-label="dayLabel" />
       <!-- full-width rows -->
-      <WorkLog data-track-area="work_log" data-track-hover="work_log" data-track-view="work_log" :stats="s.activeStats.value" :day="s.selectedDay.value" :overrides="s.overrides.value" :custom="s.customCategories.value" :now="loadedNow" @select="openDetail" @set-category="s.setCategoryOverride" />
+      <WorkLog :stats="s.activeStats.value" :day="s.selectedDay.value" :overrides="s.overrides.value" :custom="s.customCategories.value" :now="loadedNow" @select="openDetail" @set-category="s.setCategoryOverride" />
       </section>
 
       <details class="group" :open="openGroups.trends" @toggle="handleGroupToggle('trends', $event)">
         <summary class="group-summary"><h2 class="label">{{ t('dashboard.trendsGroup') }}</h2></summary>
         <section class="bento" :aria-label="t('dashboard.trendsGroup')">
           <InsightsTile :insights="s.insights.value" />
-          <TrendChart data-track-area="trend" data-track-hover="trend" data-track-view="trend" :stats="s.activeStats.value" :now="loadedNow" :selected-day="s.selectedDay.value" @select-day="showDay" />
-          <FocusTrend data-track-area="focus_trend" data-track-hover="focus_trend" data-track-view="focus_trend" :stats="s.activeStats.value" :overrides="s.overrides.value" :productivity="s.categoryProductivity.value" :custom="s.customCategories.value" :now="loadedNow" :target="s.productivity.value.focusTarget" />
-          <ComparisonTile data-track-area="comparison" data-track-hover="comparison" data-track-view="comparison" :stats="s.activeStats.value" :today-key="s.todayKey.value" :overrides="s.overrides.value" :custom="s.customCategories.value" />
-          <HeatmapTile data-track-area="heatmap" data-track-hover="heatmap" data-track-view="heatmap" :data="s.heatmap.value" :now="loadedNow" />
+          <TrendChart :stats="s.activeStats.value" :now="loadedNow" :selected-day="s.selectedDay.value" @select-day="showDay" />
+          <FocusTrend :stats="s.activeStats.value" :overrides="s.overrides.value" :productivity="s.categoryProductivity.value" :custom="s.customCategories.value" :now="loadedNow" :target="s.productivity.value.focusTarget" />
+          <ComparisonTile :stats="s.activeStats.value" :today-key="s.todayKey.value" :overrides="s.overrides.value" :custom="s.customCategories.value" />
+          <HeatmapTile :data="s.heatmap.value" :now="loadedNow" />
         </section>
       </details>
 
@@ -327,8 +326,8 @@ onBeforeUnmount(() => {
           <FocusCategoriesTile :productivity="s.categoryProductivity.value" :custom="s.customCategories.value" :budgets="s.categoryBudgets.value" @set="s.setCategoryProductivity" @set-custom="s.setCustomProductivity" @set-budget="s.setCategoryBudget" />
           <!-- row: 2 + 1 — Open tabs by time beside Settings -->
           <TabTable :rows="s.tabRows.value" />
-          <SettingsPanel data-track-area="settings" data-track-view="settings" @changed="() => reload({ silent: true })" />
-          <CustomizationPanel data-track-area="customization" data-track-view="customization" :custom="s.customCategories.value" :excluded-domains="s.excludedDomains.value" @changed="() => reload({ silent: true })" />
+          <SettingsPanel @changed="() => reload({ silent: true })" />
+          <CustomizationPanel :custom="s.customCategories.value" :excluded-domains="s.excludedDomains.value" @changed="() => reload({ silent: true })" />
         </section>
       </details>
     </template>
