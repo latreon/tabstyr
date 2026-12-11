@@ -14,6 +14,7 @@ const props = defineProps<{
   custom?: CustomCategory[];
   now: number;
   target?: number;
+  workHours?: boolean; // the score counts only time inside the work-hours schedule
 }>();
 const { t } = useI18n();
 const mode = ref<TrendMode>('day');
@@ -50,7 +51,10 @@ const hideTip = () => (tooltip.value = null);
 <template>
   <div class="tile focus-trend">
     <div class="ft-head">
-      <h2 class="label">{{ t('focus.trendTitle') }}</h2>
+      <h2 class="label">
+        {{ t('focus.trendTitle') }}
+        <span v-if="workHours" class="scope">· {{ t('focus.workHoursTag') }}</span>
+      </h2>
       <div class="toggle" role="group" :aria-label="t('trend.granularityAria')">
         <button
           v-for="m in MODES"
@@ -151,6 +155,10 @@ const hideTip = () => (tooltip.value = null);
 .toggle button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+.scope {
+  font-weight: 600;
+  color: var(--text-3);
 }
 .empty {
   margin: 0;

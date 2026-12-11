@@ -2,6 +2,14 @@
 
 All notable changes to TabStyr. Generated from [GitHub Releases](https://github.com/latreon/tabstyr/releases) — the release page is the source of truth; run `npm run changelog:fetch && node scripts/generate-changelog.mjs` to refresh this file after a new release.
 
+## v2.10.0 — 2026-12-11
+
+#### TabStyr 2.10.0
+
+#### New
+
+- **Work hours** (optional, off by default): pick your work days and start and end time in Settings. Focus alerts (the continuous-session alert and the budget alert) only fire inside them, and the Focus score, trend and streak count only time inside them. Total time and every other stat still show everything. Days outside your schedule do not break the streak. The schedule applies to all days that still have session detail (90 days).
+
 ## v2.5.0 — 2026-12-11
 
 #### TabStyr 2.5.0

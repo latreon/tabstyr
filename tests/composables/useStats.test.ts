@@ -187,6 +187,32 @@ describe('useStats tab lists', () => {
   });
 });
 
+describe('useStats work-hours focus', () => {
+  const todayAt = (hour: number) => new Date().setHours(hour, 0, 0, 0);
+  const daySessions = [
+    session({ domain: 'github.com', start: todayAt(10), end: todayAt(11) }),
+    session({ domain: 'reddit.com', start: todayAt(20), end: todayAt(21), tabKey: 'k2' }),
+  ];
+  const dailyRows: DailyStat[] = [
+    { date: TODAY, domain: 'github.com', seconds: 3600, audioSeconds: 0 },
+    { date: TODAY, domain: 'reddit.com', seconds: 3600, audioSeconds: 0 },
+  ];
+
+  test('focus counts every hour while the schedule is off', async () => {
+    const s = await loaded(dailyRows, { sessions: daySessions });
+    expect(s.productivity.value.todayFocusPct).toBe(50);
+    expect(s.workHours.value.enabled).toBe(false);
+  });
+
+  test('focus drops evening time but total time stays', async () => {
+    await saveSettings({ workHours: { enabled: true, days: [0, 1, 2, 3, 4, 5, 6], start: '09:00', end: '18:00' } });
+    const s = await loaded(dailyRows, { sessions: daySessions });
+    expect(s.productivity.value.todayFocusPct).toBe(100);
+    expect(s.dayProductivity.value.distractingSeconds).toBe(0);
+    expect(s.todaySeconds.value).toBe(7200);
+  });
+});
+
 describe('useStats load robustness', () => {
   test('a failed load surfaces an error flag and clears the spinner', async () => {
     vi.spyOn(repo, 'getStatsRange').mockRejectedValue(new Error('db down'));

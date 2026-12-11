@@ -29,6 +29,13 @@ so they aren't mistaken for defects during review or QA.
   stable per-tab key can be assigned to the wrong one of them. This only scrambles
   per-tab display attribution after a restart, not totals.
 
+- **Work hours cover foreground web sessions only and need session detail.**
+  The schedule is applied to stored sessions, which are kept for 90 days, so it
+  covers every day the focus views show. Overnight ranges (end before start) are
+  rejected, one schedule applies to every chosen day, and the score can lag the
+  live tab by up to a minute (sessions are stored on the heartbeat). A timezone change moves the windows
+  with the device clock, and a daylight-saving day uses the wall-clock window.
+
 ## Privacy controls
 
 - **Never-track entries cover subdomains.** An entry for `reddit.com` also skips

@@ -122,4 +122,9 @@ export interface Settings {
    * tracked separately in storage.local (internal state, not a preference).
    */
   autoExportDays: number;
+  /**
+   * Optional weekly work schedule. When enabled, focus alerts fire only inside it
+   * and the Focus Score counts only time inside it. Total time is never filtered.
+   */
+  workHours: import('./work-hours').WorkHours;
 }

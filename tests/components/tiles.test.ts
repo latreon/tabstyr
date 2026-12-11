@@ -174,6 +174,12 @@ describe('ProductivityTile', () => {
     expect(w.text()).toContain('4');
   });
 
+  test('labels the score as work hours only when the schedule is on', () => {
+    expect(mount(ProductivityTile, { props: { summary } }).find('.scope').exists()).toBe(false);
+    const w = mount(ProductivityTile, { props: { summary, workHours: true } });
+    expect(w.find('.scope').text()).toContain('Work hours');
+  });
+
   test('shows an empty state when there is nothing judged', () => {
     const w = mount(ProductivityTile, {
       props: { summary: { ...summary, productiveSeconds: 0, distractingSeconds: 0, todayFocusPct: 0 } },

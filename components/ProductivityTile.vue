@@ -7,6 +7,7 @@ import type { ProductivitySummary } from '@/lib/productivity';
 const props = defineProps<{
   summary: ProductivitySummary;
   dateLabel?: string; // set when showing a past day instead of today
+  workHours?: boolean; // the score counts only time inside the work-hours schedule
 }>();
 const { t } = useI18n();
 
@@ -16,7 +17,10 @@ const prodWidth = computed(() => `${props.summary.todayFocusPct}%`);
 
 <template>
   <div class="tile prod-tile">
-    <h2 class="label">{{ dateLabel ? t('focus.titleOn', { date: dateLabel }) : t('focus.title') }}</h2>
+    <h2 class="label">
+      {{ dateLabel ? t('focus.titleOn', { date: dateLabel }) : t('focus.title') }}
+      <span v-if="workHours" class="scope">· {{ t('focus.workHoursTag') }}</span>
+    </h2>
 
     <template v-if="hasData">
       <div class="figure">
@@ -57,6 +61,10 @@ const prodWidth = computed(() => `${props.summary.todayFocusPct}%`);
   font-weight: 700;
   letter-spacing: 0.5px;
   color: var(--text-2);
+}
+.scope {
+  font-weight: 600;
+  color: var(--text-3);
 }
 .figure {
   display: flex;

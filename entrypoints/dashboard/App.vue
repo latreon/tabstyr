@@ -304,7 +304,7 @@ onBeforeUnmount(() => {
       <CategoryChart :slices="s.dayByCategory.value" :budgets="s.categoryBudgets.value" :custom="s.customCategories.value" :date-label="dayLabel" @over-budget="handleOverBudget" />
       <!-- Top sites + Focus for the selected day -->
       <TopSitesChart :domains="s.dayByDomain.value" :date-label="dayLabel" @select="openDetail" />
-      <ProductivityTile id="focus" :summary="s.dayProductivity.value" :date-label="dayLabel" />
+      <ProductivityTile id="focus" :summary="s.dayProductivity.value" :date-label="dayLabel" :work-hours="s.workHours.value.enabled" />
       <!-- full-width rows -->
       <WorkLog :stats="s.activeStats.value" :day="s.selectedDay.value" :overrides="s.overrides.value" :custom="s.customCategories.value" :now="loadedNow" @select="openDetail" @set-category="s.setCategoryOverride" />
       </section>
@@ -314,7 +314,7 @@ onBeforeUnmount(() => {
         <section class="bento" :aria-label="t('dashboard.trendsGroup')">
           <InsightsTile :insights="s.insights.value" />
           <TrendChart :stats="s.activeStats.value" :now="loadedNow" :selected-day="s.selectedDay.value" @select-day="showDay" />
-          <FocusTrend :stats="s.activeStats.value" :overrides="s.overrides.value" :productivity="s.categoryProductivity.value" :custom="s.customCategories.value" :now="loadedNow" :target="s.productivity.value.focusTarget" />
+          <FocusTrend :stats="s.focusStats.value" :work-hours="s.workHours.value.enabled" :overrides="s.overrides.value" :productivity="s.categoryProductivity.value" :custom="s.customCategories.value" :now="loadedNow" :target="s.productivity.value.focusTarget" />
           <ComparisonTile :stats="s.activeStats.value" :today-key="s.todayKey.value" :overrides="s.overrides.value" :custom="s.customCategories.value" />
           <HeatmapTile :data="s.heatmap.value" :now="loadedNow" />
         </section>
