@@ -8,6 +8,8 @@ const { t } = useI18n();
 const year = 2026;
 const ideasHref = computed(() => localizedPath(locale.value, 'ideas'));
 const changelogHref = computed(() => localizedPath(locale.value, 'changelog'));
+const receiptHref = computed(() => localizedPath(locale.value, 'receipt'));
+const mergeHref = computed(() => localizedPath(locale.value, 'merge'));
 const blogHref = computed(() => localizedPath(locale.value, 'blog'));
 </script>
 
@@ -26,6 +28,8 @@ const blogHref = computed(() => localizedPath(locale.value, 'blog'));
           <a href="#showcase">{{ t('nav.dashboard') }}</a>
           <a href="#privacy">{{ t('nav.privacy') }}</a>
           <a href="#faq">{{ t('nav.faq') }}</a>
+          <a :href="receiptHref">{{ t('receipt.title') }}</a>
+          <a :href="mergeHref">{{ t('merge.title') }}</a>
           <a :href="blogHref">{{ t('blogPage.eyebrow') }}</a>
           <a :href="changelogHref">{{ t('changelogPage.eyebrow') }}</a>
           <a :href="LINKS.github" target="_blank" rel="noopener">GitHub</a>

@@ -160,6 +160,8 @@ export function applyHead(rest: string): void {
     rest === 'privacy' ? 'meta.privacyTitle'
     : rest === 'ideas' ? 'meta.ideasTitle'
     : rest === 'wrapped' ? 'meta.wrappedTitle'
+    : rest === 'receipt' ? 'meta.receiptTitle'
+    : rest === 'merge' ? 'meta.mergeTitle'
     : rest === 'changelog' ? 'meta.changelogTitle'
     : isBlog ? 'meta.blogTitle'
     : 'meta.title';
@@ -167,6 +169,8 @@ export function applyHead(rest: string): void {
     rest === 'privacy' ? 'meta.privacyDescription'
     : rest === 'ideas' ? 'meta.ideasDescription'
     : rest === 'wrapped' ? 'meta.wrappedDescription'
+    : rest === 'receipt' ? 'meta.receiptDescription'
+    : rest === 'merge' ? 'meta.mergeDescription'
     : rest === 'changelog' ? 'meta.changelogDescription'
     : isBlog ? 'meta.blogDescription'
     : 'meta.description';

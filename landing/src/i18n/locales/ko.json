@@ -12,7 +12,11 @@
     "changelogTitle": "변경 내역 — TabStyr",
     "changelogDescription": "GitHub에서 직접 가져온 TabStyr의 모든 릴리스 — 새로운 점과 변경된 점을 확인하세요.",
     "blogTitle": "블로그 — TabStyr",
-    "blogDescription": "TabStyr가 시간을 추적하는 방법, 서버가 없는 이유, RescueTime 및 Toggl Track과의 비교."
+    "blogDescription": "TabStyr가 시간을 추적하는 방법, 서버가 없는 이유, RescueTime 및 Toggl Track과의 비교.",
+    "receiptTitle": "브라우징 영수증 — TabStyr",
+    "receiptDescription": "TabStyr 백업을 끌어다 놓고 원하는 하루나 한 주를 공유할 수 있는 브라우징 영수증으로 만드세요. 모든 처리는 브라우저에서 이루어지며 아무것도 업로드되지 않습니다.",
+    "mergeTitle": "백업 병합 — TabStyr",
+    "mergeDescription": "여러 기기의 TabStyr 백업을 하나의 파일로 병합하세요. 모든 처리는 브라우저에서 이루어지며 아무것도 업로드되지 않습니다."
   },
   "nav": {
     "features": "기능",
@@ -390,7 +394,8 @@
     "play": "재생",
     "startOver": "처음부터 다시",
     "page": {
-      "back": "← 사이트로 돌아가기"
+      "back": "← 사이트로 돌아가기",
+      "more": "다른 도구:"
     },
     "drop": {
       "title": "브라우징 결산",
@@ -551,5 +556,43 @@
     "readMore": "더 읽기",
     "backToBlog": "모든 글로 돌아가기",
     "notFound": "이 글은 존재하지 않습니다."
+  },
+  "receipt": {
+    "title": "브라우징 영수증",
+    "lede": "원하는 하루나 한 주를 공유할 수 있는 영수증으로 만드세요.",
+    "heading": "TABSTYR 영수증",
+    "range": "기간",
+    "day": "일",
+    "week": "주",
+    "date": "날짜",
+    "lastDay": "마지막 날",
+    "noData": "이 기간에는 브라우징 시간이 없습니다. 다른 날짜를 선택하세요.",
+    "empty": "이 백업에는 아직 기록된 시간이 없습니다.",
+    "another": "다른 파일 사용",
+    "summary": "사이트: {sites} · 활동일: {days}",
+    "site": "사이트 {n}",
+    "more": "외 {count}개",
+    "subtotal": "소계",
+    "total": "합계",
+    "footer": "tabstyr.com · 기기 밖으로 나간 데이터 0바이트",
+    "shareText": "TabStyr로 만든 나의 브라우징 영수증",
+    "fun": {
+      "light": "여유로운 하루. 탭들이 고마워합니다.",
+      "steady": "꾸준한 하루. 균형이 좋네요.",
+      "busy": "바쁜 하루. 탭이 지쳤어요.",
+      "marathon": "마라톤 세션. 바깥 공기 좀 쐬세요."
+    }
+  },
+  "merge": {
+    "title": "백업 병합",
+    "lede": "여러 기기의 백업을 하나의 파일로 합치세요.",
+    "cta": "TabStyr 내보내기 파일을 두 개 이상 여기에 놓으세요",
+    "remove": "{name} 제거",
+    "duplicate": "{name} 파일은 이미 추가되었습니다.",
+    "needTwo": "병합하려면 백업을 하나 이상 더 추가하세요.",
+    "summary": "파일 {files}개 · {days}일 · 사이트 {sites}개 병합됨",
+    "download": "병합된 백업 다운로드",
+    "rule": "두 기기에 있는 같은 세션은 한 번만 계산합니다. 양쪽에 있는 날은 더 큰 합계를 사용하므로 중복 계산되지 않습니다.",
+    "plain": "병합된 파일은 암호화되지 않습니다."
   }
 }

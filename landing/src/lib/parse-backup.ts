@@ -6,11 +6,13 @@
 
 import { domainOf, isWebDomain, pageOf } from '@ext/domain';
 import { SCHEMA_VERSION } from '@ext/export';
+import { MAX_MONTHLY_RETENTION_MONTHS, monthKeyBefore } from '@ext/monthly';
 import { isCategory, isProductivity, type CategoryId, type CustomCategory } from '@ext/categories';
-import type { DailyStat, Session } from '@ext/types';
+import type { DailyStat, MonthlyStat, Session } from '@ext/types';
 
 export interface ParsedBackup {
   dailyStats: DailyStat[];
+  monthlyStats: MonthlyStat[];
   sessions: Session[];
   settings?: Record<string, unknown>;
   exportedAt?: string;
@@ -19,6 +21,7 @@ export interface ParsedBackup {
 // Hard caps — a legitimate 90-day backup is far below these; they bound memory and
 // parse cost against a crafted file.
 const MAX_STATS = 200_000;
+const MAX_MONTHLY = 200_000;
 const MAX_SESSIONS = 1_000_000;
 const MAX_SETTINGS_KEYS = 1_000;
 /** A parse failure the UI can show in the visitor's language through `key`. */
@@ -34,6 +37,8 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_TS = 4_102_444_800_000; // ~year 2100 (ms)
 const MAX_DURATION_MS = 24 * 60 * 60_000;
 const MAX_DAY_SECONDS = 90_000;
+const MAX_MONTH_SECONDS = 31 * MAX_DAY_SECONDS;
+const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
 const MAX_URL_LEN = 4_096;
 const MAX_KEY_LEN = 256;
 const MAX_OVERRIDES = 5_000;
@@ -54,6 +59,17 @@ function isStat(v: unknown): v is DailyStat {
     isBoundedStr(o.date, 10) && DATE_RE.test(o.date) &&
     isBoundedStr(o.domain, MAX_KEY_LEN) && isWebDomain(o.domain) &&
     isNum(o.seconds) && o.seconds >= 0 && o.seconds <= MAX_DAY_SECONDS &&
+    isNum(o.audioSeconds) && o.audioSeconds >= 0 && o.audioSeconds <= o.seconds
+  );
+}
+
+function isMonthlyStat(v: unknown): v is MonthlyStat {
+  const o = v as MonthlyStat;
+  return (
+    !!o &&
+    isBoundedStr(o.month, 7) && MONTH_RE.test(o.month) &&
+    isBoundedStr(o.domain, MAX_KEY_LEN) && isWebDomain(o.domain) &&
+    isNum(o.seconds) && o.seconds >= 0 && o.seconds <= MAX_MONTH_SECONDS &&
     isNum(o.audioSeconds) && o.audioSeconds >= 0 && o.audioSeconds <= o.seconds
   );
 }
@@ -95,8 +111,17 @@ export function parseBackup(text: string): ParsedBackup {
   if (typeof fileVersion === 'number' && fileVersion > SCHEMA_VERSION) {
     throw new BackupParseError('This backup was made by a newer version of TabStyr. Please update first.', 'newerVersion');
   }
+  const now = Date.now();
+  const oldestMonth = monthKeyBefore(now, MAX_MONTHLY_RETENTION_MONTHS);
+  const currentMonth = monthKeyBefore(now, 0);
   return {
     dailyStats: Array.isArray(o.dailyStats) ? o.dailyStats.filter(isStat).slice(0, MAX_STATS) : [],
+    monthlyStats: Array.isArray(o.monthlyStats)
+      ? o.monthlyStats
+          .filter(isMonthlyStat)
+          .filter((month) => month.month >= oldestMonth && month.month <= currentMonth)
+          .slice(0, MAX_MONTHLY)
+      : [],
     // Re-derive `domain` from the normalized url so a crafted backup can't pair a
     // spoofed domain with an unrelated url (isSession validates them independently).
     sessions: Array.isArray(o.sessions)

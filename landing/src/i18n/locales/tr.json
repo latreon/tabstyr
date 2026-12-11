@@ -12,7 +12,11 @@
     "changelogTitle": "Değişiklik günlüğü — TabStyr",
     "changelogDescription": "TabStyr'ın her sürümü, doğrudan GitHub'dan — yenilikleri ve değişiklikleri görün.",
     "blogTitle": "Blog — TabStyr",
-    "blogDescription": "TabStyr zamanı nasıl izler, neden sunucusu yoktur ve RescueTime ile Toggl Track ile nasıl karşılaştırılır."
+    "blogDescription": "TabStyr zamanı nasıl izler, neden sunucusu yoktur ve RescueTime ile Toggl Track ile nasıl karşılaştırılır.",
+    "receiptTitle": "Gezinme Fişi — TabStyr",
+    "receiptDescription": "TabStyr yedeğini bırak ve istediğin günü ya da haftayı paylaşılabilir bir gezinme fişine çevir. Her şey tarayıcında olur, hiçbir şey yüklenmez.",
+    "mergeTitle": "Yedek Birleştirici — TabStyr",
+    "mergeDescription": "Birden fazla cihazdaki TabStyr yedeklerini tek dosyada birleştir. Her şey tarayıcında olur, hiçbir şey yüklenmez."
   },
   "nav": {
     "features": "Özellikler",
@@ -520,7 +524,8 @@
       "preparing": "Hazırlanıyor…"
     },
     "page": {
-      "back": "← Siteye dön"
+      "back": "← Siteye dön",
+      "more": "Diğer araçlar:"
     },
     "eyebrow": "Web’deki yılınız",
     "cta": "Özetini oluştur"
@@ -551,5 +556,43 @@
     "readMore": "Devamını oku",
     "backToBlog": "Tüm yazılara dön",
     "notFound": "Bu yazı mevcut değil."
+  },
+  "receipt": {
+    "title": "Gezinme Fişi",
+    "lede": "İstediğin günü ya da haftayı paylaşabileceğin bir fişe çevir.",
+    "heading": "TABSTYR FİŞİ",
+    "range": "Aralık",
+    "day": "Gün",
+    "week": "Hafta",
+    "date": "Tarih",
+    "lastDay": "Son gün",
+    "noData": "Bu aralıkta gezinme süresi yok. Başka bir tarih seç.",
+    "empty": "Bu yedekte henüz kaydedilmiş süre yok.",
+    "another": "Başka dosya kullan",
+    "summary": "Siteler: {sites} · Aktif günler: {days}",
+    "site": "Site {n}",
+    "more": "+ {count} tane daha",
+    "subtotal": "Ara toplam",
+    "total": "TOPLAM",
+    "footer": "tabstyr.com · Cihazından 0 bayt çıktı",
+    "shareText": "TabStyr ile hazırladığım gezinme fişim",
+    "fun": {
+      "light": "Hafif bir gün. Sekmelerin teşekkür ediyor.",
+      "steady": "Düzenli bir gün. Güzel dengelenmiş.",
+      "busy": "Yoğun gün. Sekmeler yaralandı.",
+      "marathon": "Maraton oturumu. Biraz dışarı çık."
+    }
+  },
+  "merge": {
+    "title": "Yedek Birleştirici",
+    "lede": "Birden fazla cihazın yedeğini tek dosyada birleştir.",
+    "cta": "İki veya daha fazla TabStyr dışa aktarımını buraya bırak",
+    "remove": "{name} dosyasını kaldır",
+    "duplicate": "{name} zaten eklendi.",
+    "needTwo": "Birleştirmek için en az bir yedek daha ekle.",
+    "summary": "{files} dosya · {days} gün · {sites} site birleştirildi",
+    "download": "Birleştirilmiş yedeği indir",
+    "rule": "İki cihazdaki aynı oturum bir kez sayılır. İki dosyada da bulunan günde büyük olan toplam geçerlidir, yani hiçbir şey iki kez sayılmaz.",
+    "plain": "Birleştirilmiş dosya şifreli değildir."
   }
 }

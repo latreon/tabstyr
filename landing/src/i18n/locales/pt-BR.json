@@ -12,7 +12,11 @@
     "changelogTitle": "Changelog — TabStyr",
     "changelogDescription": "Cada versão do TabStyr, direto do GitHub — veja o que há de novo e o que mudou.",
     "blogTitle": "Blog — TabStyr",
-    "blogDescription": "Como o TabStyr rastreia o tempo, por que não tem servidores e como se compara ao RescueTime e ao Toggl Track."
+    "blogDescription": "Como o TabStyr rastreia o tempo, por que não tem servidores e como se compara ao RescueTime e ao Toggl Track.",
+    "receiptTitle": "Recibo de navegação — TabStyr",
+    "receiptDescription": "Solte seu backup do TabStyr e transforme qualquer dia ou semana em um recibo de navegação para compartilhar. Tudo acontece no seu navegador, nada é enviado.",
+    "mergeTitle": "Unir backups — TabStyr",
+    "mergeDescription": "Una os backups do TabStyr de vários dispositivos em um só arquivo. Tudo acontece no seu navegador, nada é enviado."
   },
   "nav": {
     "features": "Recursos",
@@ -390,7 +394,8 @@
     "play": "Reproduzir",
     "startOver": "Recomeçar",
     "page": {
-      "back": "← Voltar ao site"
+      "back": "← Voltar ao site",
+      "more": "Mais ferramentas:"
     },
     "drop": {
       "title": "Retrospectiva de Navegação",
@@ -551,5 +556,43 @@
     "readMore": "Leia mais",
     "backToBlog": "Voltar para todos os posts",
     "notFound": "Este post não existe."
+  },
+  "receipt": {
+    "title": "Recibo de navegação",
+    "lede": "Transforme qualquer dia ou semana em um recibo para compartilhar.",
+    "heading": "RECIBO TABSTYR",
+    "range": "Período",
+    "day": "Dia",
+    "week": "Semana",
+    "date": "Data",
+    "lastDay": "Último dia",
+    "noData": "Não há tempo de navegação neste período. Escolha outra data.",
+    "empty": "Este backup ainda não tem tempo registrado.",
+    "another": "Usar outro arquivo",
+    "summary": "Sites: {sites} · Dias ativos: {days}",
+    "site": "Site {n}",
+    "more": "+ {count} a mais",
+    "subtotal": "Subtotal",
+    "total": "TOTAL",
+    "footer": "tabstyr.com · 0 bytes saíram do seu dispositivo",
+    "shareText": "Meu recibo de navegação, feito com o TabStyr",
+    "fun": {
+      "light": "Dia leve. Suas abas agradecem.",
+      "steady": "Um dia constante. Bem equilibrado.",
+      "busy": "Dia cheio. Abas foram feridas.",
+      "marathon": "Sessão maratona. Vá tomar um ar."
+    }
+  },
+  "merge": {
+    "title": "Unir backups",
+    "lede": "Junte backups de vários dispositivos em um só arquivo.",
+    "cta": "Solte aqui dois ou mais arquivos exportados do TabStyr",
+    "remove": "Remover {name}",
+    "duplicate": "{name} já foi adicionado.",
+    "needTwo": "Adicione pelo menos mais um backup para unir.",
+    "summary": "{files} arquivos · {days} dias · {sites} sites unidos",
+    "download": "Baixar backup unido",
+    "rule": "A mesma sessão em dois dispositivos conta uma vez. Para um dia nos dois, vale o maior total, então nada é contado em dobro.",
+    "plain": "O arquivo unido não é criptografado."
   }
 }

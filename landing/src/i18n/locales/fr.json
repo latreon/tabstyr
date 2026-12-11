@@ -12,7 +12,11 @@
     "changelogTitle": "Journal des modifications — TabStyr",
     "changelogDescription": "Chaque version de TabStyr, directement depuis GitHub — découvrez les nouveautés et les changements.",
     "blogTitle": "Blog — TabStyr",
-    "blogDescription": "Comment TabStyr suit le temps, pourquoi il n'a pas de serveurs, et comment il se compare à RescueTime et Toggl Track."
+    "blogDescription": "Comment TabStyr suit le temps, pourquoi il n'a pas de serveurs, et comment il se compare à RescueTime et Toggl Track.",
+    "receiptTitle": "Ticket de navigation — TabStyr",
+    "receiptDescription": "Déposez votre sauvegarde TabStyr et transformez n'importe quel jour ou semaine en ticket de navigation à partager. Tout se fait dans votre navigateur, rien n'est envoyé.",
+    "mergeTitle": "Fusion de sauvegardes — TabStyr",
+    "mergeDescription": "Fusionnez les sauvegardes TabStyr de plusieurs appareils en un seul fichier. Tout se fait dans votre navigateur, rien n'est envoyé."
   },
   "nav": {
     "features": "Fonctionnalités",
@@ -520,7 +524,8 @@
       "preparing": "Préparation…"
     },
     "page": {
-      "back": "← Retour au site"
+      "back": "← Retour au site",
+      "more": "Autres outils :"
     },
     "eyebrow": "Votre année sur le web",
     "cta": "Créez votre Rétro"
@@ -551,5 +556,43 @@
     "readMore": "Lire la suite",
     "backToBlog": "Retour à tous les articles",
     "notFound": "Cet article n'existe pas."
+  },
+  "receipt": {
+    "title": "Ticket de navigation",
+    "lede": "Transformez n'importe quel jour ou semaine en ticket à partager.",
+    "heading": "TICKET TABSTYR",
+    "range": "Période",
+    "day": "Jour",
+    "week": "Semaine",
+    "date": "Date",
+    "lastDay": "Dernier jour",
+    "noData": "Aucun temps de navigation sur cette période. Choisissez une autre date.",
+    "empty": "Cette sauvegarde ne contient pas encore de temps suivi.",
+    "another": "Utiliser un autre fichier",
+    "summary": "Sites : {sites} · Jours actifs : {days}",
+    "site": "Site {n}",
+    "more": "+ {count} de plus",
+    "subtotal": "Sous-total",
+    "total": "TOTAL",
+    "footer": "tabstyr.com · 0 octet n'a quitté votre appareil",
+    "shareText": "Mon ticket de navigation, fait avec TabStyr",
+    "fun": {
+      "light": "Journée calme. Vos onglets vous remercient.",
+      "steady": "Une journée régulière. Bien équilibrée.",
+      "busy": "Journée chargée. Des onglets ont souffert.",
+      "marathon": "Session marathon. Allez prendre l'air."
+    }
+  },
+  "merge": {
+    "title": "Fusion de sauvegardes",
+    "lede": "Réunissez les sauvegardes de plusieurs appareils en un seul fichier.",
+    "cta": "Déposez ici deux exports TabStyr ou plus",
+    "remove": "Retirer {name}",
+    "duplicate": "{name} est déjà ajouté.",
+    "needTwo": "Ajoutez au moins une autre sauvegarde à fusionner.",
+    "summary": "{files} fichiers · {days} jours · {sites} sites fusionnés",
+    "download": "Télécharger la sauvegarde fusionnée",
+    "rule": "Une même session sur deux appareils compte une seule fois. Pour un jour présent sur les deux, le total le plus grand l'emporte, donc rien n'est compté deux fois.",
+    "plain": "Le fichier fusionné n'est pas chiffré."
   }
 }

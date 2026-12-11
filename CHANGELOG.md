@@ -2,6 +2,19 @@
 
 All notable changes to TabStyr. Generated from [GitHub Releases](https://github.com/latreon/tabstyr/releases) — the release page is the source of truth; run `npm run changelog:fetch && node scripts/generate-changelog.mjs` to refresh this file after a new release.
 
+## v2.12.0 — 2026-12-11
+
+#### TabStyr 2.12.0
+
+#### New
+
+- **Browsing Receipt** on tabstyr.com/receipt: drop a backup and turn any day or week into a shareable receipt image, with an option to hide site names.
+- **Backup Merger** on tabstyr.com/merge: combine backups from several devices into one file, with the same rules as the extension merge.
+
+#### Other
+
+- Both tools run in your browser. Nothing is uploaded.
+
 ## v2.5.0 — 2026-12-11
 
 #### TabStyr 2.5.0

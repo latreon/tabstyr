@@ -24,7 +24,7 @@ const PORT = 5099;
 
 const LOCALE_SLUGS = ['', 'es', 'de', 'fr', 'it', 'pt-br', 'ru', 'tr', 'ja', 'ko', 'zh-cn'];
 const PAGES = [
-  '', 'privacy', 'ideas', 'wrapped', 'changelog', 'blog', 'vs-rescuetime',
+  '', 'privacy', 'ideas', 'wrapped', 'receipt', 'merge', 'changelog', 'blog', 'vs-rescuetime',
   'blog/how-tabstyr-counts-active-time',
   'blog/why-tabstyr-has-no-servers',
   'blog/tabstyr-vs-rescuetime-vs-toggl',
