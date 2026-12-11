@@ -107,8 +107,8 @@ export const i18n = createI18n({
   missingWarn: false,
   fallbackWarn: false,
   // Only locales whose plural rule differs from the built-in one/other split need an
-  // entry. Turkish/Japanese/Korean/Chinese have a single form (their catalogs repeat
-  // it), and the Romance/Germanic locales match the default.
+  // entry. Japanese/Korean/Chinese have a single form (their catalogs repeat it), and
+  // Turkish plus the Romance/Germanic locales use the default one/other split.
   pluralRules: { ru: russianPluralRule },
 });
 

@@ -23,6 +23,21 @@ export function isExcludedDomain(domain: string, excluded: readonly string[]): b
   return excluded.some((e) => domainMatches(d, e));
 }
 
+// A pasted address or hand-edited backup entry reduced to its bare host: no scheme,
+// path, port, leading dots or "www." (the entry already covers every subdomain).
+function normalizeEntry(item: string): string {
+  return item
+    .trim()
+    .toLowerCase()
+    .replace(/^[a-z][a-z0-9+.-]*:\/\//, '')
+    .replace(/[/?#].*$/, '')
+    .replace(/:\d+$/, '')
+    .replace(/^\.+/, '')
+    .replace(/^www\./, '')
+    .replace(/\.+$/, '')
+    .slice(0, MAX_PATTERN_LEN);
+}
+
 // Keep only well-formed, deduplicated entries, capped so a crafted/imported
 // settings value can't bloat storage or the UI.
 export function sanitizeExcludedDomains(raw: unknown): string[] {
@@ -31,7 +46,7 @@ export function sanitizeExcludedDomains(raw: unknown): string[] {
   const out: string[] = [];
   for (const item of raw) {
     if (typeof item !== 'string') continue;
-    const trimmed = item.trim().toLowerCase().slice(0, MAX_PATTERN_LEN);
+    const trimmed = normalizeEntry(item);
     if (!trimmed || seen.has(trimmed)) continue;
     seen.add(trimmed);
     out.push(trimmed);

@@ -32,11 +32,13 @@ test('first-run settings are the defaults, and the panel shows them', async ({ c
 test('the manifest asks only for the expected permissions and no host access', async ({ context }) => {
   const manifest = await inWorker(context, () => chrome.runtime.getManifest());
   expect([...manifest.permissions].sort()).toEqual(
-    ['alarms', 'downloads', 'favicon', 'idle', 'notifications', 'sidePanel', 'storage', 'tabs', 'unlimitedStorage', 'webNavigation'].sort(),
+    ['alarms', 'downloads', 'favicon', 'idle', 'notifications', 'scripting', 'sidePanel', 'storage', 'tabs', 'unlimitedStorage', 'webNavigation'].sort(),
   );
   expect(manifest.host_permissions ?? []).toEqual([]);
   expect(manifest.content_scripts ?? []).toEqual([]);
   expect(manifest.optional_permissions ?? []).toEqual([]);
+  // Page access is optional and only requested when the user turns on page alerts.
+  expect(manifest.optional_host_permissions).toEqual(['<all_urls>']);
 });
 
 test('the install date is recorded once', async ({ context }) => {

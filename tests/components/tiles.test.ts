@@ -70,6 +70,18 @@ describe('CategoryChart', () => {
     const w = mount(CategoryChart, { props: { slices, budgets: { Social: 60 } } });
     expect(w.get('.budget-pill').classes()).not.toContain('over');
   });
+
+  test('emits overBudget on a live crossing, not when returning from a past day', async () => {
+    const over = [{ category: 'Social', seconds: 4000, audioSeconds: 0 }];
+    const under = [{ category: 'Social', seconds: 600, audioSeconds: 0 }];
+    const w = mount(CategoryChart, { props: { slices: under, budgets: { Social: 30 } } });
+    await w.setProps({ slices: over });
+    expect(w.emitted('overBudget')).toHaveLength(1);
+
+    await w.setProps({ slices: under, dateLabel: 'Jun 1' });
+    await w.setProps({ slices: over, dateLabel: undefined });
+    expect(w.emitted('overBudget')).toHaveLength(1);
+  });
 });
 
 describe('HeroTile', () => {

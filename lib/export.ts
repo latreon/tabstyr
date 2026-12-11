@@ -1,3 +1,5 @@
+import { activeSeconds } from './metrics';
+import { csvField } from './report';
 import type { DailyStat, MonthlyStat, Session, Settings, TabMeta } from './types';
 
 // JSON is the single, canonical export/restore format. It's the complete dataset
@@ -56,6 +58,12 @@ export function downloadFile(filename: string, content: string, mime: string): v
 // UTF-8. Kept out of the pure CSV builders (their output stays byte-exact for
 // tests and re-use) — the BOM belongs to the download, not the data.
 const UTF8_BOM = "\uFEFF";
+
+/** Daily per-site active seconds as CSV. Uses the columns the CSV importer reads, so it round-trips. */
+export function toCsvBackup(dailyStats: DailyStat[]): string {
+  const rows = dailyStats.map((stat) => `${stat.date},${csvField(stat.domain)},${activeSeconds(stat)}`);
+  return ['date,site,active_seconds', ...rows].join('\n');
+}
 
 /** Download a string as a UTF-8 CSV, BOM-prefixed so Excel reads non-ASCII correctly. */
 export function downloadCsv(filename: string, csv: string): void {

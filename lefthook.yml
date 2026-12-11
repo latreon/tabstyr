@@ -11,3 +11,10 @@ pre-push:
     landing-test:
       root: landing/
       run: npm test
+
+# Rebuilds the landing dashboard web demo when extension UI source is committed.
+pre-commit:
+  commands:
+    dashboard:
+      glob: "{assets,components,composables,entrypoints,lib,web-demo,public}/**/*"
+      run: npm run build:web-demo && git add landing/public/dashboard

@@ -10,7 +10,11 @@ import type { DailyStat } from './types';
 
 const MAX_ROWS = 500_000; // bound parse cost on a crafted file
 const MAX_DAY_SECONDS = 90_000; // per-domain per-day ceiling (matches restore.ts)
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})(?:[T ]\d{2}:\d{2}.*)?$/;
+const YEAR_FIRST_SLASH_RE = /^(\d{4})\/(\d{1,2})\/(\d{1,2})$/;
+const YEAR_LAST_RE = /^(\d{1,2})([/.])(\d{1,2})\2(\d{4})$/;
+const MINUTE_UNIT_RE = /\b(?:min|mins|minutes?)\b/;
+const HOUR_UNIT_RE = /\b(?:h|hr|hrs|hours?)\b/;
 
 export interface CsvImportResult {
   stats: DailyStat[]; // aggregated per (date, domain), ready to merge
@@ -123,14 +127,29 @@ function parseDurationCell(raw: string, unit: number): number | null {
     : Number(a) * 3600 + Number(b) * 60 + Number(c);
 }
 
-/** Normalize a cell to a YYYY-MM-DD local date key, or null if unparseable. */
+function toCalendarKey(year: string, month: string, day: string): string | null {
+  const key = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+  return isCalendarDate(key) ? key : null;
+}
+
+/**
+ * Normalize a cell to a YYYY-MM-DD date key, or null if unparseable. Only explicit
+ * formats are read: ISO (with an optional time), YYYY/MM/DD, DD.MM.YYYY, and
+ * DD/MM/YYYY or MM/DD/YYYY when one part is above 12. Bare numbers and ambiguous
+ * slash dates (06/10/2026) are rejected rather than guessed.
+ */
 function toDateKey(raw: string): string | null {
-  if (DATE_RE.test(raw)) return isCalendarDate(raw) ? raw : null;
-  const t = Date.parse(raw);
-  if (!Number.isFinite(t)) return null;
-  const d = new Date(t);
-  const p = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  const value = raw.trim();
+  const iso = ISO_DATE_RE.exec(value);
+  if (iso) return toCalendarKey(iso[1]!, iso[2]!, iso[3]!);
+  const yearFirst = YEAR_FIRST_SLASH_RE.exec(value);
+  if (yearFirst) return toCalendarKey(yearFirst[1]!, yearFirst[2]!, yearFirst[3]!);
+  const yearLast = YEAR_LAST_RE.exec(value);
+  if (!yearLast) return null;
+  const [, first, separator, second, year] = yearLast as unknown as [string, string, string, string, string];
+  if (separator === '.' || Number(first) > 12) return toCalendarKey(year, second, first);
+  if (Number(second) > 12 || first === second) return toCalendarKey(year, first, second);
+  return null;
 }
 
 /**
@@ -159,7 +178,7 @@ export function parseCsvImport(text: string): CsvImportResult {
   if (dateIdx < 0 || domainIdx < 0 || timeIdx < 0) throw new Error('columns');
 
   const unitHeader = header[timeIdx]!;
-  const unit = unitHeader.includes('hour') ? 3600 : unitHeader.includes('minute') ? 60 : 1;
+  const unit = HOUR_UNIT_RE.test(unitHeader) ? 3600 : MINUTE_UNIT_RE.test(unitHeader) ? 60 : 1;
 
   const byKey = new Map<string, DailyStat>();
   let imported = 0;
@@ -183,5 +202,6 @@ export function parseCsvImport(text: string): CsvImportResult {
     imported++;
   }
 
+  skipped += lines.length - 1 - rows;
   return { stats: [...byKey.values()], imported, skipped };
 }

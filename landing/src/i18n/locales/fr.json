@@ -4,7 +4,7 @@
     "description": "Découvrez où passe vraiment votre temps de navigation : temps actif par site, tendances, cartes de chaleur, concentration et rappels d'onglets oubliés. 100 % local. Vos données de navigation ne quittent jamais votre appareil.",
     "ogDescription": "Temps actif par site, tendances, cartes de chaleur, concentration. 100 % local : vos données de navigation ne quittent jamais votre appareil.",
     "privacyTitle": "Politique de confidentialité — TabStyr",
-    "privacyDescription": "L'extension TabStyr ne collecte aucune donnée de navigation. Pas de serveurs, pas d'analytique, pas de comptes et aucune requête réseau de l'extension.",
+    "privacyDescription": "L’extension TabStyr n’envoie jamais vos données de navigation. Pas de compte, pas de publicité et aucune requête réseau, sauf si vous activez les statistiques d’usage anonymes.",
     "ideasTitle": "Partager une idée — TabStyr",
     "ideasDescription": "Proposez une fonctionnalité ou signalez un bug dans TabStyr. Aucun compte requis. Votre message parvient au créateur via Formspree.",
     "wrappedTitle": "Rétro de navigation — TabStyr",
@@ -32,7 +32,7 @@
     "lede": "TabStyr mesure discrètement le temps actif par onglet et par site, puis le transforme en un tableau de bord apaisant — tendances, carte de chaleur d'activité, score de concentration et rappels en douceur pour les onglets oubliés. Chaque byte reste sur votre appareil.",
     "ctaPrimary": "Ajouter à Chrome — gratuit",
     "ctaComingSoon": "Bientôt disponible sur Chrome",
-    "micro": "Aucun compte · aucun serveur · aucun suivi · sous licence MIT",
+    "micro": "Sans compte · sans publicité · reste sur votre appareil · licence MIT",
     "previewAlt": "Tableau de bord TabStyr affichant le temps actif du jour, la répartition par catégorie, les tendances et une carte de chaleur d'activité",
     "stats": [
       {
@@ -93,7 +93,7 @@
     "steps": [
       {
         "title": "Ajoutez-le à votre navigateur",
-        "body": "Un clic depuis le Chrome Web Store ou Firefox Add-ons. Pas d'inscription. Chaque permission est expliquée dans la politique de confidentialité, et aucune ne peut lire le contenu des pages."
+        "body": "Un clic depuis le Chrome Web Store ou Firefox Add-ons. Pas d'inscription. Chaque permission est expliquée dans la politique de confidentialité, et aucune ne lit le contenu des pages."
       },
       {
         "title": "Naviguez comme d'habitude",
@@ -149,8 +149,8 @@
     "lede": "Vos données vivent dans la base de données de votre navigateur (IndexedDB). Les sessions et les totaux quotidiens sont supprimés après 90 jours, les totaux mensuels par site après 60 mois. Exportez, restaurez ou effacez-les à tout moment, hors ligne.",
     "points": [
       {
-        "k": "Aucun serveur",
-        "v": "Rien n'est téléversé. Il n'existe aucun backend vers lequel envoyer des données."
+        "k": "La navigation reste locale",
+        "v": "Vos sites et vos temps ne quittent jamais votre appareil. Les statistiques anonymes facultatives, si vous les activez, ne contiennent aucune donnée de site."
       },
       {
         "k": "Aucun compte",
@@ -158,7 +158,7 @@
       },
       {
         "k": "Aucun traceur",
-        "v": "Aucune analyse, aucune publicité, aucun script tiers."
+        "v": "Pas de publicité ni de scripts tiers dans l’extension. Les statistiques d’usage anonymes restent désactivées tant que vous ne les activez pas."
       },
       {
         "k": "Aucune lecture de page",
@@ -173,7 +173,7 @@
     "items": [
       {
         "q": "Mes données de navigation sont-elles vraiment privées ?",
-        "a": "Oui. L'extension ne fait aucune requête réseau, et sa politique de sécurité du contenu les bloque même. Tout est stocké localement dans votre navigateur. Les sessions et les totaux quotidiens sont supprimés après 90 jours, les totaux mensuels par site après 60 mois. Vous pouvez tout exporter ou effacer à tout moment."
+        "a": "Vos données de navigation ne quittent jamais votre appareil et, par défaut, l’extension ne fait aucune requête réseau. Les statistiques d’usage anonymes facultatives sont désactivées tant que vous ne les activez pas et n’envoient que des compteurs d’usage des boutons, des temps de chargement et des erreurs, jamais de sites, d’URL ni de titres. Tout le reste est stocké localement dans votre navigateur. Les sessions et totaux quotidiens sont supprimés après 90 jours, les totaux mensuels par site après 60 mois. Vous pouvez tout exporter ou effacer à tout moment."
       },
       {
         "q": "Que suit-il exactement ?",
@@ -245,7 +245,7 @@
     "titleRest": "de données de navigation quittent votre appareil.",
     "updated": "Dernière mise à jour : 2026-10-07",
     "leadStrong": "L'extension TabStyr ne collecte, ne transmet ni ne partage vos données de navigation.",
-    "leadRest": "Tout ce qu'elle enregistre reste sur votre appareil. Il n'y a ni serveurs, ni analytique, ni comptes, et l'extension ne fait aucune requête réseau.",
+    "leadRest": "Tout ce qu’elle enregistre reste sur votre appareil. Il n’y a ni compte ni publicité. Par défaut, l’extension ne fait aucune requête réseau. Les statistiques d’usage anonymes facultatives restent désactivées tant que vous ne les activez pas.",
     "storesTitle": "Ce qu'il stocke (localement, dans l'IndexedDB de votre navigateur)",
     "stores": [
       {
@@ -272,7 +272,7 @@
     "retention": "Les sessions et les totaux quotidiens sont conservés 90 jours, puis supprimés automatiquement. Les totaux mensuels par domaine sont conservés jusqu'à 60 mois pour les tendances à long terme.",
     "notTitle": "Ce qu'il ne fait PAS",
     "notItems": [
-      "N'envoie aucune donnée de navigation hors de votre appareil et n'utilise ni serveurs, ni synchronisation cloud, ni analytique.",
+      "N’envoie pas de données de navigation hors de votre appareil et n’utilise ni synchronisation cloud ni analyse tierce. Les statistiques d’usage anonymes facultatives vont sur le serveur propre de TabStyr, uniquement si vous les activez.",
       "Ne contient ni publicités ni traceurs.",
       "Ne lit pas le contenu des pages — uniquement les métadonnées des onglets (URL/titre) issues des API standard d'extension."
     ],
@@ -313,11 +313,19 @@
         "why": "Afficher les icônes des sites dans les listes."
       },
       {
+        "perm": "sidePanel (Chromium)",
+        "why": "Affiche la vue du popup dans le panneau latéral du navigateur."
+      },
+      {
+        "perm": "scripting (Chromium)",
+        "why": "Dessine l'alerte de budget optionnelle sur la page consultée. Utilisé seulement après activation des alertes sur la page et autorisation d'accès à tous les sites. Ne lit rien de la page."
+      },
+      {
         "perm": "unlimitedStorage (Chromium)",
         "why": "Protège votre historique : le navigateur ne l'effacera pas pour libérer de l'espace disque. Rien n'est envoyé nulle part."
       }
     ],
-    "noHost": "Aucune autorisation d'hôte n'est demandée — l'extension ne peut pas accéder au contenu des pages que vous visitez.",
+    "noHost": "Aucun accès aux pages par défaut. Si vous activez les alertes sur la page, le navigateur demande l'accès à tous les sites. TabStyr y dessine seulement l'alerte et ne lit rien de la page.",
     "controlTitle": "Votre contrôle",
     "controlItems": [
       "Mettez le suivi en pause à tout moment ou ajoutez des sites à une liste à ne jamais suivre. Les deux n'arrêtent que le suivi futur ; le temps déjà enregistré reste jusqu'à ce que vous l'effaciez.",
@@ -332,7 +340,15 @@
       "Ce site n'utilise aucun script d'analytique ou de suivi."
     ],
     "captchaNote": "Quand la protection anti-spam est active, le formulaire charge aussi une vérification hCaptcha, traitée par hCaptcha.",
-    "supportNote": "Le lien « Buy me a coffee » ouvre une page de paiement Polar. Si vous choisissez de payer, Polar gère le paiement."
+    "supportNote": "Le lien « Buy me a coffee » ouvre une page de paiement Polar. Si vous choisissez de payer, Polar gère le paiement.",
+    "usageTitle": "Statistiques d’usage anonymes facultatives",
+    "usageItems": [
+      "Désactivées par défaut. Vous pouvez les activer dans la présentation ou dans les réglages, et les désactiver à tout moment.",
+      "Envoyé : quels boutons et tuiles sont utilisés, temps de chargement par plages, jusqu’où vous défilez, clics répétés, si les étapes d’import, d’export et de restauration aboutissent, types d’erreur (un code seulement), un aperçu approximatif de vos réglages, la version de l’extension, le navigateur, le système, la langue, la plage de taille de fenêtre et un identifiant anonyme aléatoire.",
+      "Jamais envoyé : sites web, domaines, URL, titres de page, temps par site, heures exactes ni votre adresse IP. Le serveur ne stocke pas les adresses IP.",
+      "Utilisé uniquement pour améliorer TabStyr. Jamais vendu, jamais partagé, jamais utilisé pour de la publicité.",
+      "Les réglages montrent exactement ce qui attend d’être envoyé. La désactivation supprime votre identifiant anonyme, ce qui n’a pas été envoyé et les données stockées pour cet identifiant sur le serveur. Le reste est supprimé après 13 mois."
+    ]
   },
   "ideaPage": {
     "back": "← Retour au site",
@@ -344,7 +360,7 @@
     "thankYou": "Merci !",
     "successBody": "Votre idée est bien reçue — elle arrive directement au créateur. Si vous avez laissé un e-mail, vous aurez peut-être une réponse.",
     "sendAnother": "En envoyer une autre",
-    "notConfigured": "Le formulaire d'idées n'est pas encore connecté. Collez votre point de terminaison Formspree dans landing/src/site.ts (FORMSPREE_ENDPOINT).",
+    "notConfigured": "Le formulaire d'idées n'est pas disponible pour le moment. Réessayez plus tard.",
     "typeLabel": "Type",
     "ideaTypeAria": "Type d'idée",
     "ideaLabel": "Votre idée",
@@ -359,7 +375,8 @@
       "Amélioration",
       "Rapport de bug",
       "Autre"
-    ]
+    ],
+    "captchaFailed": "La vérification anti-spam n'a pas pu se charger. Désactivez votre bloqueur de contenu ou rechargez la page, puis réessayez."
   },
   "categories": {
     "Work": "Travail",
@@ -396,7 +413,8 @@
       "parse": "Ce fichier n'est pas une sauvegarde TabStyr valide.",
       "empty": "Pas encore assez d'activité suivie pour créer une Rétro — revenez après avoir navigué un moment.",
       "wrongPass": "Phrase secrète incorrecte ou fichier corrompu.",
-      "readFailed": "Impossible de lire ces données."
+      "readFailed": "Impossible de lire ces données.",
+      "newerVersion": "Cette sauvegarde provient d'une version plus récente de TabStyr. Mettez d'abord l'extension à jour."
     },
     "slide": {
       "intro": {
@@ -516,7 +534,14 @@
     "cta": "Créez votre Rétro"
   },
   "a11y": {
-    "skipToContent": "Aller au contenu"
+    "skipToContent": "Aller au contenu",
+    "replay": "Rejouer",
+    "seek": "Barre de progression",
+    "play": "Lire",
+    "pause": "Pause",
+    "mute": "Couper le son",
+    "unmute": "Réactiver le son",
+    "fullscreen": "Plein écran"
   },
   "changelogPage": {
     "eyebrow": "Journal des modifications",

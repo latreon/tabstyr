@@ -65,9 +65,15 @@ provide('route', rest);
 
 const { run: runReveal } = useReveal();
 
+// After a link navigation: jump to the URL's #hash once the new page has rendered,
+// or to the top when there is none.
 const afterNav = () => {
-  window.scrollTo(0, 0);
-  void nextTick(() => runReveal());
+  void nextTick(() => {
+    const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+    runReveal();
+  });
 };
 
 // Apply the locale dictated by the current URL (URL is the source of truth), then
@@ -114,8 +120,10 @@ const onClick = (e: MouseEvent) => {
   const { code, rest: r } = splitLocale(href.slice(BASE.length));
   void go(code, r);
 };
+// Back/forward: the browser restores the scroll position itself, so only re-run the
+// reveal animations.
 const onPop = () => {
-  void syncFromUrl().then(afterNav);
+  void syncFromUrl().then(() => nextTick(() => runReveal()));
 };
 
 onMounted(() => {
@@ -130,7 +138,9 @@ onMounted(() => {
     void syncFromUrl();
   } else {
     const pref = preferredLocale();
-    if (pref !== DEFAULT_LOCALE) {
+    // Only the bare root adopts the stored language. An explicit English route such as
+    // /privacy stays English instead of being rewritten under the visitor.
+    if (pref !== DEFAULT_LOCALE && r === '') {
       history.replaceState(null, '', localizedPath(pref, r));
     }
     void syncFromUrl();
@@ -180,7 +190,7 @@ onBeforeUnmount(() => {
   content: '';
   position: fixed;
   inset: 0;
-  background: radial-gradient(ellipse 90% 50% at 50% -5%, rgba(124, 92, 240, 0.06), transparent 60%);
+  background: radial-gradient(ellipse 90% 50% at 50% -5%, rgba(99, 102, 241, 0.06), transparent 60%);
   pointer-events: none;
   z-index: 0;
 }

@@ -135,6 +135,7 @@ function hideTip() {
 }
 .toggle button.active {
   background: var(--accent-grad-strong);
+  background-origin: border-box;
   color: var(--on-accent);
   border-color: transparent;
   font-weight: 700;

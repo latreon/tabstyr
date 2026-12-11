@@ -1,5 +1,5 @@
 import { addDays } from './time';
-import { makeCategorizer, type CategoryId, type CategoryRule } from './categories';
+import { makeCategorizer, type CategoryId } from './categories';
 import type { DailyStat } from './types';
 
 export type ComparePeriod = 'week' | 'month';
@@ -39,22 +39,22 @@ function windowKeys(end: string, days: number): Set<string> {
  * before it (previous). `stats` should already be the active web-only daily
  * rows (see useStats.activeStats). Categorization respects user overrides.
  *
- * week  → last 7 days vs the previous 7 days.
- * month → last 30 days vs the previous 30 days.
+ * week  → last 7 full days vs the previous 7 days.
+ * month → last 30 full days vs the previous 30 days.
  *
- * The current window includes today, which is still in progress — labels in the
- * UI make the "so far" nature explicit.
+ * Only finished days count: both windows end yesterday, so today's partial total
+ * can't make the current window look smaller than the full days before it.
  */
 export function buildComparison(
   stats: DailyStat[],
   todayKey: string,
   period: ComparePeriod,
   overrides: Record<string, CategoryId> = {},
-  rules: readonly CategoryRule[] = [],
 ): Comparison {
   const days = PERIOD_DAYS[period];
-  const currentDays = windowKeys(todayKey, days);
-  const previousDays = windowKeys(addDays(todayKey, -days), days);
+  const lastFullDay = addDays(todayKey, -1);
+  const currentDays = windowKeys(lastFullDay, days);
+  const previousDays = windowKeys(addDays(lastFullDay, -days), days);
 
   let currentSeconds = 0;
   let previousSeconds = 0;
@@ -62,7 +62,7 @@ export function buildComparison(
   const cur = new Map<CategoryId, number>();
   const prev = new Map<CategoryId, number>();
 
-  const categoryOf = makeCategorizer(overrides, rules);
+  const categoryOf = makeCategorizer(overrides);
   for (const s of stats) {
     const inCurrent = currentDays.has(s.date);
     const inPrevious = previousDays.has(s.date);

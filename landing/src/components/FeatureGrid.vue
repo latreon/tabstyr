@@ -71,8 +71,8 @@ const features = computed(() =>
 }
 .card.big {
   grid-column: span 1;
-  background: linear-gradient(160deg, rgba(124, 92, 240, 0.12), var(--card));
-  border-color: rgba(124, 92, 240, 0.22);
+  background: linear-gradient(160deg, rgba(99, 102, 241, 0.12), var(--card));
+  border-color: rgba(99, 102, 241, 0.22);
 }
 .icon {
   display: inline-flex;

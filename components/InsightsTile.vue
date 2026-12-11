@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import type { Insight } from '@/lib/insights';
 import { categoryLabel } from '@/lib/categories';
 import { getDateLocale } from '@/lib/locale';
+import { formatDuration } from '@/lib/time';
 
 const props = defineProps<{ insights: Insight[]; max?: number }>();
 const { t } = useI18n();
@@ -22,6 +23,7 @@ function localizedParams(insight: Insight): Record<string, string | number> {
   if (typeof out.category === 'string') out.category = categoryLabel(out.category, t);
   if (typeof out.weekday === 'number') out.weekday = weekdayName(out.weekday);
   if (typeof out.hour === 'number') out.hour = `${pad(out.hour)}:00`;
+  if (typeof out.seconds === 'number') out.time = formatDuration(out.seconds);
   return out;
 }
 

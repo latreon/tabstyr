@@ -57,6 +57,11 @@ function fromBase64(b64: string): Uint8Array {
   return out;
 }
 
+// Counted in code points so an emoji or accented letter is one character, not two.
+const passphraseLength = (passphrase: string) => [...passphrase].length;
+// NFC so the same typed passphrase gives the same key on every keyboard and OS.
+const normalizePassphrase = (passphrase: string) => passphrase.normalize('NFC');
+
 async function deriveKey(passphrase: string, salt: Uint8Array, iterations: number): Promise<CryptoKey> {
   const baseKey = await crypto.subtle.importKey(
     'raw',
@@ -76,12 +81,12 @@ async function deriveKey(passphrase: string, salt: Uint8Array, iterations: numbe
 
 /** Encrypt `plaintext` under `passphrase`, returning a JSON envelope string. */
 export async function encryptToEnvelope(plaintext: string, passphrase: string): Promise<string> {
-  if (!passphrase || passphrase.length < MIN_PASSPHRASE) {
+  if (!passphrase || passphraseLength(passphrase) < MIN_PASSPHRASE) {
     throw new Error(`Passphrase must be at least ${MIN_PASSPHRASE} characters`);
   }
   const salt = crypto.getRandomValues(new Uint8Array(SALT_BYTES));
   const iv = crypto.getRandomValues(new Uint8Array(IV_BYTES));
-  const key = await deriveKey(passphrase, salt, KDF_ITERATIONS);
+  const key = await deriveKey(normalizePassphrase(passphrase), salt, KDF_ITERATIONS);
   // Hold the encoded plaintext in a named buffer so we can zero it after the
   // encrypt completes. (The source `plaintext` string is immutable and can't be
   // wiped — JS strings live until GC — but the byte view is mutable, so we clear
@@ -136,14 +141,33 @@ export async function decryptFromEnvelope(envelopeText: string, passphrase: stri
   // Clamp the file-supplied iteration count: never below MIN (downgrade attack),
   // never above MAX (CPU-exhaustion via a crafted envelope).
   const iterations = Math.min(Math.max(Number(env.iterations) || KDF_ITERATIONS, MIN_ITERATIONS), MAX_ITERATIONS);
-  const key = await deriveKey(passphrase, fromBase64(env.salt), iterations);
+  let salt: Uint8Array;
+  let iv: Uint8Array;
+  let ciphertext: Uint8Array;
+  try {
+    salt = fromBase64(env.salt);
+    iv = fromBase64(env.iv);
+    ciphertext = fromBase64(env.ciphertext);
+  } catch {
+    throw new Error('Malformed backup file.');
+  }
+  if (salt.length !== SALT_BYTES || iv.length !== IV_BYTES) throw new Error('Malformed backup file.');
+  const decryptWith = async (candidate: string): Promise<ArrayBuffer> =>
+    crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: iv as BufferSource },
+      await deriveKey(candidate, salt, iterations),
+      ciphertext as BufferSource,
+    );
+  const normalized = normalizePassphrase(passphrase);
   let plain: ArrayBuffer;
   try {
-    plain = await crypto.subtle.decrypt(
-      { name: 'AES-GCM', iv: fromBase64(env.iv) as BufferSource },
-      key,
-      fromBase64(env.ciphertext) as BufferSource,
-    );
+    try {
+      plain = await decryptWith(normalized);
+    } catch (error) {
+      // Backups written before normalization used the passphrase exactly as typed.
+      if (normalized === passphrase) throw error;
+      plain = await decryptWith(passphrase);
+    }
   } catch {
     throw new Error('Wrong passphrase or corrupted file.');
   }

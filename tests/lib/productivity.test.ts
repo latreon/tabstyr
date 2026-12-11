@@ -34,7 +34,6 @@ describe('dailyFocus', () => {
     const f = dailyFocus(
       [stat('2026-06-11', 'github.com', 60), stat('2026-06-11', 'youtube.com', 40)],
       {},
-      [],
       prod,
     ).get('2026-06-11')!;
     expect(f.productive).toBe(40); // youtube/Media now productive
@@ -157,7 +156,7 @@ describe('summarizeProductivity', () => {
     // Media → productive flips youtube's time from distracting to productive.
     const prod: Record<Category, Productivity> = { ...CATEGORY_PRODUCTIVITY, Media: 'productive' };
     const stats = [stat('2026-06-11', 'youtube.com', 60), stat('2026-06-11', 'github.com', 40)];
-    const sum = summarizeProductivity(stats, '2026-06-11', {}, [], 50, prod);
+    const sum = summarizeProductivity(stats, '2026-06-11', {}, 50, prod);
     expect(sum.todayFocusPct).toBe(100);
     expect(sum.distractingSeconds).toBe(0);
     expect(sum.productiveSeconds).toBe(100);

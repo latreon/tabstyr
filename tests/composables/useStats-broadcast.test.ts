@@ -29,8 +29,6 @@ describe('useStats settings mutators broadcast settings-changed', () => {
     ['setCategoryOverride', (s) => s.setCategoryOverride('example.com', 'Work')],
     ['setCategoryProductivity', (s) => s.setCategoryProductivity('Social', 'productive')],
     ['setCategoryBudget', (s) => s.setCategoryBudget('Social', 30)],
-    ['addCategoryRule', (s) => s.addCategoryRule('mybank', 'Finance')],
-    ['removeCategoryRule', (s) => s.removeCategoryRule('mybank')],
     ['dismissOnboarding', (s) => s.dismissOnboarding()],
   ];
 

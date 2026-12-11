@@ -1,3 +1,4 @@
+import { addDays, dateKey, RETENTION_DAYS } from './time';
 import { rollup } from './tracker/aggregate';
 import type { DailyStat, MonthlyStat, Session, Settings } from './types';
 
@@ -95,13 +96,25 @@ export function mergeDaily(local: DailyStat[], incoming: DailyStat[], mergedSess
   return [...out.values()];
 }
 
-/** Merge an imported backup's data into the local data (tabMeta handled by caller). */
-export function mergeBackup(local: MergeInput, incoming: MergeInput): MergeResult {
-  const sessions = mergeSessions(local.sessions, incoming.sessions);
+/**
+ * Merge an imported backup's data into the local data (tabMeta handled by caller).
+ * Incoming sessions and daily rows older than the retention window are dropped: the
+ * next prune would archive them into the monthly rows again, double counting days
+ * the local archive (or the backup's own) already holds.
+ */
+export function mergeBackup(local: MergeInput, incoming: MergeInput, now = Date.now()): MergeResult {
+  const cutoffTs = now - RETENTION_DAYS * 86_400_000;
+  const cutoffDate = addDays(dateKey(now), -RETENTION_DAYS);
+  const recent: MergeInput = {
+    sessions: incoming.sessions.filter((s) => s.start >= cutoffTs),
+    dailyStats: incoming.dailyStats.filter((d) => d.date >= cutoffDate),
+    monthlyStats: incoming.monthlyStats,
+  };
+  const sessions = mergeSessions(local.sessions, recent.sessions);
   return {
     sessions,
-    dailyStats: mergeDaily(local.dailyStats, incoming.dailyStats, sessions),
-    monthlyStats: maxMonthly(local.monthlyStats, incoming.monthlyStats),
+    dailyStats: mergeDaily(local.dailyStats, recent.dailyStats, sessions),
+    monthlyStats: maxMonthly(local.monthlyStats, recent.monthlyStats),
   };
 }
 
@@ -117,15 +130,6 @@ const obj = (v: unknown): Record<string, unknown> =>
  */
 export function mergeSettingsMaps(local: Settings, incoming: unknown): Record<string, unknown> {
   const inc = obj(incoming);
-  const rulesIn = Array.isArray(inc.categoryRules) ? (inc.categoryRules as Array<{ pattern?: unknown }>) : [];
-  const seen = new Set(local.categoryRules.map((r) => r.pattern));
-  const mergedRules = [...local.categoryRules];
-  for (const r of rulesIn) {
-    if (r && typeof r.pattern === 'string' && !seen.has(r.pattern)) {
-      seen.add(r.pattern);
-      mergedRules.push(r as { pattern: string; category: never });
-    }
-  }
   // Union custom categories, local winning on a name clash (case-insensitive), so a
   // restore adopts the other device's extra categories without clobbering ours.
   const catsIn = Array.isArray(inc.customCategories) ? (inc.customCategories as Array<{ name?: unknown }>) : [];
@@ -141,6 +145,5 @@ export function mergeSettingsMaps(local: Settings, incoming: unknown): Record<st
     customCategories: mergedCats,
     categoryOverrides: { ...obj(inc.categoryOverrides), ...local.categoryOverrides },
     categoryBudgets: { ...obj(inc.categoryBudgets), ...local.categoryBudgets },
-    categoryRules: mergedRules,
   };
 }

@@ -70,7 +70,7 @@ const href = computed(() => localizedPath(locale.value, 'wrapped'));
 .title {
   font-size: clamp(34px, 5vw, 52px);
   font-weight: 700;
-  background: var(--accent-grad);
+  background: var(--accent-text-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -103,8 +103,8 @@ const href = computed(() => localizedPath(locale.value, 'wrapped'));
   border-radius: 26px;
   padding: 28px 24px;
   color: #fff;
-  background: linear-gradient(160deg, #7c5cf0, #4f86f7);
-  box-shadow: var(--shadow-lg), 0 0 60px -16px rgba(124, 92, 240, 0.55);
+  background: var(--accent-grad);
+  box-shadow: var(--shadow-lg), 0 0 60px -16px rgba(99, 102, 241, 0.55);
   transform: rotate(-2.5deg);
   transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms ease;
   position: relative;
@@ -119,7 +119,7 @@ const href = computed(() => localizedPath(locale.value, 'wrapped'));
 }
 .card-mock:hover {
   transform: rotate(0deg) translateY(-4px);
-  box-shadow: var(--shadow-lg), 0 0 80px -10px rgba(124, 92, 240, 0.7);
+  box-shadow: var(--shadow-lg), 0 0 80px -10px rgba(99, 102, 241, 0.7);
 }
 .mock-inner {
   position: relative;

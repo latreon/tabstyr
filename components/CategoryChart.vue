@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { categoryColor, categoryLabel, type CategoryId, type CategorySlice, type CustomCategory } from '@/lib/categories';
 import { budgetProgress } from '@/lib/budgets';
@@ -11,6 +11,7 @@ const props = defineProps<{
   custom?: CustomCategory[];
   dateLabel?: string; // set when showing a past day instead of today
 }>();
+const emit = defineEmits<{ overBudget: [category: CategoryId] }>();
 const { t } = useI18n();
 
 // Category the pointer is over — used to highlight its segment + chip together.
@@ -43,12 +44,24 @@ const items = computed(() =>
     }),
 );
 
+// Tell the dashboard when a category crosses its budget while it is open. A category
+// missing from the previous list is the first load, which is not a crossing. Past
+// days never count, and the baseline is the last live list so returning from a past
+// day does not look like a crossing.
+let liveItems = props.dateLabel ? [] : items.value;
+watch(items, (current) => {
+  if (props.dateLabel) return;
+  const crossed = current.find(
+    (item) => item.overBudget && liveItems.some((old) => old.category === item.category && !old.overBudget),
+  );
+  liveItems = current;
+  if (crossed) emit('overBudget', crossed.category);
+});
+
 // Screen-reader label for the (purely visual) stacked bar — spells out each
 // category's share so the role="img" conveys the data, not just "chart".
 const stackSummary = computed(() =>
-  `${t('category.shareAria')}: ${items.value
-    .map((i) => `${i.label} ${i.pct}%`)
-    .join(', ')}`,
+  t('common.labelValue', { label: t('category.shareAria'), value: items.value.map((i) => `${i.label} ${i.pct}%`).join(', ') }),
 );
 </script>
 

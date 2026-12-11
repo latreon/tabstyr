@@ -50,7 +50,7 @@ const onBudget = (c: CategoryId, minutes: number) => emit('setBudget', c, minute
               :model-value="budgetOf(c)"
               :min="0"
               :max="MAX_BUDGET_MINUTES"
-              :step="15"
+              :step="5"
               :label="t('settings.budgetForAria', { category: t(`categories.${c}`) })"
               @update:model-value="onBudget(c, $event)"
             />
@@ -77,7 +77,7 @@ const onBudget = (c: CategoryId, minutes: number) => emit('setBudget', c, minute
               :model-value="budgetOf(c.name)"
               :min="0"
               :max="MAX_BUDGET_MINUTES"
-              :step="15"
+              :step="5"
               :label="t('settings.budgetForAria', { category: c.name })"
               @update:model-value="onBudget(c.name, $event)"
             />

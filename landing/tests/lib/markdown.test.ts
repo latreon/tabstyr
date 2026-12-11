@@ -44,6 +44,22 @@ describe('renderMarkdown', () => {
     expect(renderMarkdown('[privacy policy](/privacy)')).toBe('<p><a href="/privacy">privacy policy</a></p>');
   });
 
+  test('keeps a quote in a link target from breaking out of the attribute', () => {
+    expect(renderMarkdown('[x](https://a.com/"onmouseover="alert)')).toContain('href="https://a.com/&quot;onmouseover=&quot;alert"');
+  });
+
+  test('drops links that are not http(s), mailto or relative, keeping their text', () => {
+    expect(renderMarkdown('[a](javascript:alert)')).toBe('<p>a</p>');
+    expect(renderMarkdown('[a](java\tscript:alert)')).toBe('<p>a</p>');
+    expect(renderMarkdown('[a](data:text/html,x)')).toBe('<p>a</p>');
+    expect(renderMarkdown('[a](//evil.com)')).toBe('<p>a</p>');
+    expect(renderMarkdown('[a](mailto:hi@tabstyr.com)')).toBe('<p><a href="mailto:hi@tabstyr.com">a</a></p>');
+  });
+
+  test('underscores and asterisks inside a URL are not read as emphasis', () => {
+    expect(renderMarkdown('[x](https://a.com/a_b_c)')).toBe('<p><a href="https://a.com/a_b_c" target="_blank" rel="noopener">x</a></p>');
+  });
+
   test('escapes HTML-significant characters so raw markup cannot leak through', () => {
     expect(renderMarkdown('a < b & c > d')).toBe('<p>a &lt; b &amp; c &gt; d</p>');
   });

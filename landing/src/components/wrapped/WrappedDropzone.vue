@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useI18n } from '@/i18n';
-import { parseBackup, sanitizeCategoryConfig, MAX_BACKUP_BYTES } from '@/lib/parse-backup';
+import { BackupParseError, parseBackup, sanitizeCategoryConfig, MAX_BACKUP_BYTES } from '@/lib/parse-backup';
 import { isEncryptedEnvelope, decryptFromEnvelope } from '@ext/crypto';
 import { buildWrapped, type WrappedData } from '@ext/wrapped';
 import type { CustomCategory } from '@ext/categories';
@@ -24,16 +24,17 @@ function fail(key: string): void {
 }
 
 function finishFromText(text: string): void {
-  let parsed;
+  let data: WrappedData | null;
+  let customCategories: CustomCategory[];
   try {
-    parsed = parseBackup(text);
+    const parsed = parseBackup(text);
+    const config = sanitizeCategoryConfig(parsed.settings);
+    customCategories = config.customCategories;
+    data = buildWrapped({ dailyStats: parsed.dailyStats, sessions: parsed.sessions, overrides: config.overrides, customCategories });
   } catch (e) {
-    error.value = e instanceof Error ? e.message : t('wrapped.error.parse');
-    busy.value = false;
+    fail(`wrapped.error.${e instanceof BackupParseError ? e.key : 'parse'}`);
     return;
   }
-  const { overrides, rules, customCategories } = sanitizeCategoryConfig(parsed.settings);
-  const data = buildWrapped({ dailyStats: parsed.dailyStats, sessions: parsed.sessions, overrides, rules, customCategories });
   if (!data) {
     fail('wrapped.error.empty');
     return;
@@ -51,31 +52,37 @@ async function readFile(file: File): Promise<void> {
     return;
   }
   busy.value = true;
+  let text: string;
   try {
-    const text = await file.text();
-    if (isEncryptedEnvelope(text)) {
-      pendingEnvelope.value = text;
-      busy.value = false;
-      return;
-    }
-    finishFromText(text);
+    text = await file.text();
   } catch {
     fail('wrapped.error.readFailed');
+    return;
   }
+  if (isEncryptedEnvelope(text)) {
+    pendingEnvelope.value = text;
+    busy.value = false;
+    return;
+  }
+  finishFromText(text);
 }
 
 async function unlock(): Promise<void> {
   if (!pendingEnvelope.value || !passphrase.value) return;
   busy.value = true;
   error.value = '';
+  // Only a failed decrypt means a wrong passphrase; a parse problem in the decrypted
+  // text is reported by finishFromText.
+  let plaintext: string;
   try {
-    const plaintext = await decryptFromEnvelope(pendingEnvelope.value, passphrase.value);
-    pendingEnvelope.value = null;
-    passphrase.value = '';
-    finishFromText(plaintext);
+    plaintext = await decryptFromEnvelope(pendingEnvelope.value, passphrase.value);
   } catch {
     fail('wrapped.error.wrongPass');
+    return;
   }
+  pendingEnvelope.value = null;
+  passphrase.value = '';
+  finishFromText(plaintext);
 }
 
 function cancelUnlock(): void {
@@ -237,7 +244,7 @@ function onPick(e: Event): void {
 }
 .btn-primary {
   background: var(--accent-grad);
-  color: #0a0a0f;
+  color: #fff;
   border: none;
 }
 .btn-ghost { background: var(--surface); color: var(--text-2); }

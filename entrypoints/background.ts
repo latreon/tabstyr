@@ -3,31 +3,26 @@ import { TrackerEngine } from '@/lib/tracker/engine';
 import { rollup } from '@/lib/tracker/aggregate';
 import { findStale, rematchTabMeta, shouldNotify } from '@/lib/tracker/stale';
 import { advanceSessionAlertState, shouldNotifySessionAlert, type SessionAlertState } from '@/lib/tracker/session-alert';
-import { staleNotification, storageFullNotification, budgetNotification, sessionAlertNotification } from '@/lib/i18n/notify';
+import { staleNotification, storageFullNotification, budgetNotification, sessionAlertNotification, pageToastLabels } from '@/lib/i18n/notify';
+import { PAGE_TOAST_SECONDS, renderPageToast } from '@/lib/page-toast';
 import { getSettings, invalidateSettings } from '@/lib/settings';
 import { categorize, categoryProductivityOf, groupByCategory } from '@/lib/categories';
 import { activeSeconds } from '@/lib/metrics';
 import { exceededBudgets, shouldNotifyBudget } from '@/lib/budgets';
 import * as repo from '@/lib/db/repo';
 import { isQuotaError } from '@/lib/db/errors';
-import { addDays, dateKey } from '@/lib/time';
-import { monthKeyBefore } from '@/lib/monthly';
+import { addDays, dateKey, RETENTION_DAYS } from '@/lib/time';
+import { MAX_MONTHLY_RETENTION_MONTHS, monthKeyBefore } from '@/lib/monthly';
 import { toJsonBackup } from '@/lib/export';
 import { domainOf, isWebDomain, pageOf } from '@/lib/domain';
 import { isExcludedDomain } from '@/lib/excluded-domains';
 import { UNINSTALL_FEEDBACK_URL } from '@/lib/links';
 import { recordInstallDate } from '@/lib/review-prompt';
-import type { ClosedSession, EngineState, Session } from '@/lib/types';
+import type { ClosedSession, EngineState, Session, Settings } from '@/lib/types';
 
 // Firefox MV2 builds expose browserAction; Chromium MV3 exposes action.
 const actionApi = browser.action ?? (browser as unknown as { browserAction: typeof browser.action }).browserAction;
 
-const RETENTION_DAYS = 90;
-// The monthly rollup archive has no other retention (unlike sessions/daily
-// stats' 90-day window), so it's capped separately — 5 years of monthly-level
-// history per domain is far more range than the dashboard's trend views ever
-// show, while still bounding otherwise-unbounded growth for a long-term user.
-const MAX_MONTHLY_RETENTION_MONTHS = 60;
 const DAY_MS = 86_400_000;
 // Stale-tab staleness is a days-granularity threshold, so the badge doesn't need a
 // full tabMeta scan + tabs.query every heartbeat minute. Refresh it on real
@@ -167,7 +162,14 @@ export default defineBackground(() => {
     // Advance the durable checkpoint only after history is safely committed. If a
     // commit fails, the old state remains available and the elapsed slice is retried
     // after the next worker wake instead of being permanently forgotten.
-    await sessionStore.set({ engineState: eng.getState() });
+    try {
+      await browser.storage.session?.set({ engineState: eng.getState() });
+    } catch (error) {
+      // The old checkpoint predates the sessions just committed. Drop it, because a
+      // cold start would credit that time a second time.
+      await sessionStore.remove('engineState');
+      throw error;
+    }
   }
 
   // Commit sessions, recovering from a full disk instead of silently dropping
@@ -310,7 +312,7 @@ export default defineBackground(() => {
       browser.tabs.query({}),
     ]);
     const liveIds = new Set(tabs.flatMap((t) => (t.id ? [t.id] : [])));
-    const stale = findStale(metas.filter((m) => liveIds.has(m.tabId)), Date.now(), settings.staleDays);
+    const stale = findStale(metas.filter((m) => liveIds.has(m.tabId)), Date.now(), settings.staleDays, settings.excludedDomains);
     // Paused overrides the stale count — it's the more important thing for the
     // user to notice at a glance, and this is the only always-visible signal
     // that nothing is being tracked right now.
@@ -323,6 +325,25 @@ export default defineBackground(() => {
     await actionApi.setBadgeBackgroundColor({ color: '#b0552f' });
   }
 
+  // Shows the budget alert on the page the user is looking at. It needs the optional
+  // all-sites permission, which the user grants in Settings and can revoke any time.
+  async function showPageToast(message: string, language: string): Promise<void> {
+    try {
+      if (!(await browser.permissions.contains({ origins: ['<all_urls>'] }))) return;
+      const [tab] = await browser.tabs.query({ active: true, lastFocusedWindow: true });
+      if (!tab?.id || !/^https?:/.test(tab.url ?? '')) return;
+      const args = { message, ...pageToastLabels(language) };
+      if (browser.scripting) {
+        await browser.scripting.executeScript({ target: { tabId: tab.id }, func: renderPageToast, args: [args, PAGE_TOAST_SECONDS] });
+      } else {
+        await browser.tabs.executeScript(tab.id, { code: `(${renderPageToast.toString()})(${JSON.stringify(args)}, ${PAGE_TOAST_SECONDS})` });
+      }
+    } catch (error) {
+      // Pages the browser protects (store pages, PDF viewer) refuse injection. The system notification still fired.
+      console.warn('[background] page toast failed', error);
+    }
+  }
+
   // Per-category daily budget nudge. Sums today's active time per category and, if a
   // budget is crossed, fires at most ONE gentle notification per day (same throttle
   // shape as stale nudges). Analytics only — it never blocks a site. Runs on every
@@ -331,7 +352,8 @@ export default defineBackground(() => {
   // longevity, which MV3 does not provide.
   async function checkBudgets(now: number): Promise<void> {
     const settings = await getSettings();
-    if (!settings.notificationsEnabled || !browser.notifications) return;
+    const canNotify = settings.notificationsEnabled && !!browser.notifications;
+    if (!canNotify && !settings.pageToast) return;
     const budgets = settings.categoryBudgets;
     if (!budgets || Object.keys(budgets).length === 0) return;
     const today = dateKey(now);
@@ -341,20 +363,24 @@ export default defineBackground(() => {
     const domains = stats
       .filter((s) => isWebDomain(s.domain))
       .map((s) => ({ domain: s.domain, seconds: activeSeconds(s), audioSeconds: 0 }));
-    const slices = groupByCategory(domains, settings.categoryOverrides, settings.categoryRules);
+    const slices = groupByCategory(domains, settings.categoryOverrides);
     const exceeded = exceededBudgets(slices, budgets);
     if (!exceeded.length) return;
     const { budgetNotifyState } = await browser.storage.local.get('budgetNotifyState');
     const prev = (budgetNotifyState as { lastDate: string }) ?? { lastDate: '' };
     if (!shouldNotifyBudget(exceeded, prev.lastDate, today)) return;
     // One nudge per day — name the first over-budget category (usually the only one).
-    await browser.notifications.create('tab-time-budget', {
-      type: 'basic',
-      iconUrl: browser.runtime.getURL('/icon/128.png'),
-      title: 'TabStyr',
-      message: budgetNotification(settings.language, exceeded[0]!),
-    });
-    await browser.storage.local.set({ budgetNotifyState: { lastDate: today, ids: exceeded } });
+    const message = budgetNotification(settings.language, exceeded[0]!);
+    if (canNotify) {
+      await browser.notifications.create('tab-time-budget', {
+        type: 'basic',
+        iconUrl: browser.runtime.getURL('/icon/128.png'),
+        title: 'TabStyr',
+        message,
+      });
+    }
+    if (settings.pageToast) await showPageToast(message, settings.language);
+    await browser.storage.local.set({ budgetNotifyState: { lastDate: today } });
   }
 
   // Continuous-session nudge: fires (at most once per uninterrupted visit) once the
@@ -371,7 +397,7 @@ export default defineBackground(() => {
     const { sessionAlertState } = await browser.storage.local.get('sessionAlertState');
     const prev = (sessionAlertState as SessionAlertState | undefined) ?? null;
     const state = advanceSessionAlertState(domain, prev, now);
-    const category = domain ? categorize(domain, settings.categoryOverrides, settings.categoryRules) : null;
+    const category = domain ? categorize(domain, settings.categoryOverrides) : null;
     const isDistracting = !!category && categoryProductivityOf(category, settings.categoryProductivity, settings.customCategories) === 'distracting';
     const fire = shouldNotifySessionAlert(state, isDistracting, settings.sessionAlertMinutes, now);
     if (fire) {
@@ -440,7 +466,7 @@ export default defineBackground(() => {
       browser.tabs.query({}),
     ]);
     const liveIds = new Set(tabs.flatMap((t) => (t.id ? [t.id] : [])));
-    const stale = findStale(metas.filter((m) => liveIds.has(m.tabId)), now, settings.staleDays);
+    const stale = findStale(metas.filter((m) => liveIds.has(m.tabId)), now, settings.staleDays, settings.excludedDomains);
 
     const { notifyState } = await browser.storage.local.get('notifyState');
     const prev = (notifyState as { lastDate: string; ids: number[] }) ?? { lastDate: '', ids: [] };
@@ -557,7 +583,7 @@ export default defineBackground(() => {
   }));
 
   browser.tabs.onUpdated.addListener(guard(async (tabId, changeInfo, tab) => {
-    if (changeInfo.url === undefined && changeInfo.audible === undefined) return;
+    if (changeInfo.url === undefined && changeInfo.audible === undefined && changeInfo.title === undefined) return;
     if (tab.incognito) return; // never track private windows
     const eng = await getEngine();
     const now = Date.now();
@@ -565,11 +591,13 @@ export default defineBackground(() => {
     if (changeInfo.url) {
       const settings = await getSettings();
       const excluded = settings.trackingPaused || isExcludedDomain(domainOf(changeInfo.url), settings.excludedDomains);
-      const focusedTabId = eng.getState().focused?.tabId;
+      const { focused, isIdle } = eng.getState();
       // `tab.active` alone is per-window — require the genuinely focused window so
       // a background window's active tab can't hijack the focused session.
       const inFocusedWin = !!tab.active && (await isInFocusedWindow(tab.windowId));
-      if (inFocusedWin && focusedTabId !== tabId && isWebDomain(domainOf(changeInfo.url))) {
+      // While the user is idle the navigation is background activity (a reload, a
+      // redirect), so counting starts at the idle-to-active event instead.
+      if (inFocusedWin && focused?.tabId !== tabId && !isIdle && isWebDomain(domainOf(changeInfo.url))) {
         // The active tab navigated from an untracked page (new-tab/internal/redirect)
         // to a real web page. The engine isn't tracking it yet, and no onActivated
         // will fire for an in-tab navigation — so start the session here. Without
@@ -582,9 +610,13 @@ export default defineBackground(() => {
     }
     if (changeInfo.audible !== undefined) {
       // Only the focused window's active tab is the "focused media" tab.
-      if (tab.active && (await isInFocusedWindow(tab.windowId))) eng.setFocusedAudible(changeInfo.audible);
+      if (tab.active && eng.getState().focused?.tabId === tabId && (await isInFocusedWindow(tab.windowId))) {
+        eng.setFocusedAudible(changeInfo.audible);
+      }
       closed.push(...(await syncAudioSessions(eng, now)));
     }
+    // A title-only change (e.g. an unread-count prefix) keeps the stored title fresh.
+    if (changeInfo.title !== undefined && changeInfo.url === undefined && tab.active) await touchTab(tabId, now, tab);
     await persist(eng, closed);
   }));
 
@@ -649,6 +681,7 @@ export default defineBackground(() => {
   async function ensureAlarms(): Promise<void> {
     // alarms.create with an existing name REPLACES it — re-running this on every
     // worker wake would perpetually re-arm the 'daily' alarm. Create only if absent.
+    if (!browser.alarms) return; // absent on some platforms — nothing can be scheduled
     if (!(await browser.alarms.get('heartbeat'))) {
       browser.alarms.create('heartbeat', { periodInMinutes: 1 });
     }
@@ -680,14 +713,16 @@ export default defineBackground(() => {
   }
   void migrateLegacySessionKeys();
 
-  browser.alarms.onAlarm.addListener(guard(async (alarm) => {
+  browser.alarms?.onAlarm.addListener(guard(async (alarm) => {
     const now = Date.now();
     if (alarm.name === 'heartbeat') {
       const eng = await getEngine();
       // Refresh the focused tab's media state so an ongoing video keeps counting.
       const [tab] = await browser.tabs.query({ active: true, lastFocusedWindow: true });
-      if (tab) eng.setFocusedAudible(!!tab.audible);
+      if (tab?.id && tab.id === eng.getState().focused?.tabId) eng.setFocusedAudible(!!tab.audible);
       await persist(eng, eng.checkpoint(now));
+      // Reading one tab for days is activity, so keep it from turning stale.
+      if (tab?.id && tab.id === eng.getState().focused?.tabId) await touchTab(tab.id, now, tab);
       // Every heartbeat, not the coarser badge cadence — a continuous-session nudge
       // needs to fire promptly once the threshold is crossed, not up to ~10 min late.
       await checkSessionAlert(eng, now);
@@ -742,19 +777,31 @@ export default defineBackground(() => {
   // isn't lost. Best-effort: the write may not finish if the worker is killed
   // immediately, but it's strictly better than dropping the tail every time.
   browser.runtime.onSuspend?.addListener(() => {
-    if (!enginePromise) return; // engine never woke this session — nothing open
+    const pendingEngine = enginePromise; // captured now: a wipe may null it before the queue runs
+    if (!pendingEngine) return; // engine never woke this session — nothing open
     // Chain after any in-flight handler so the flush sees committed state, not a
     // half-applied mutation (same queue the guarded handlers use).
     queue = queue
       .catch(() => {})
       .then(async () => {
-        const eng = await enginePromise!;
+        const eng = await pendingEngine;
         await persist(eng, eng.checkpoint(Date.now()));
       })
       .catch((e) => {
         console.error('[tab-time] suspend flush failed', e);
       });
   });
+
+  // Starts counting the tab that is active right now. A no-op if the engine already
+  // tracks that tab+page (handleFocus's same-tab guard), or while the user is idle.
+  async function refocusActiveTab(eng: TrackerEngine, settings: Settings, now: number): Promise<ClosedSession[]> {
+    if (eng.getState().isIdle) return [];
+    const [tab] = await browser.tabs.query({ active: true, lastFocusedWindow: true });
+    if (!tab?.id || !tab.url || tab.incognito) return [];
+    const closed = eng.handleFocus(tab.id, tab.url, now, !!tab.audible, isExcludedDomain(domainOf(tab.url), settings.excludedDomains));
+    await touchTab(tab.id, now, tab);
+    return closed;
+  }
 
   // Adaptation: onMessage listener receives (message: unknown, sender: MessageSender).
   // The async variant (OnMessageListenerAsync) matches this shape and returns Promise<unknown>.
@@ -770,27 +817,19 @@ export default defineBackground(() => {
       browser.idle?.setDetectionInterval?.(settings.idleSeconds);
       const eng = await getEngine();
       const now = Date.now();
-      let closed: ClosedSession[] = [];
-      if (settings.trackingPaused) {
-        // Stop counting the instant the user pauses, rather than waiting for a
-        // tab switch or the next heartbeat to notice.
-        closed = eng.handleBlur(now);
-      } else {
-        // Resuming: re-focus whatever tab is actually active right now so
-        // un-pausing while staying on the same tab starts counting immediately
-        // instead of waiting for the next tab switch. A no-op if the engine was
-        // already tracking this exact tab+page (handleFocus's same-tab guard).
-        const [tab] = await browser.tabs.query({ active: true, lastFocusedWindow: true });
-        if (tab?.id && tab.url && !tab.incognito) {
-          closed = eng.handleFocus(tab.id, tab.url, now, !!tab.audible, isExcludedDomain(domainOf(tab.url), settings.excludedDomains));
-          await touchTab(tab.id, now, tab);
-        }
-      }
+      // Pausing stops counting the instant it happens, rather than at the next tab
+      // switch or heartbeat. Resuming re-focuses whatever tab is active right now.
+      const closed = settings.trackingPaused ? eng.handleBlur(now) : await refocusActiveTab(eng, settings, now);
       // Apply audio on/off immediately rather than waiting for the next heartbeat.
       closed.push(...(await syncAudioSessions(eng, now)));
       await persist(eng, closed);
       await updateBadge();
+    } else if (msg?.type === 'open-dashboard') {
+      await browser.tabs.create({ url: browser.runtime.getURL('/dashboard.html') });
     } else if (msg?.type === 'wipe-data') {
+      // Drop the in-memory engine first so its open session can't be written back
+      // by the next heartbeat after the stores are cleared.
+      enginePromise = null;
       await repo.wipeAll();
       await sessionStore.remove('engineState');
       // Everything derived from the wiped data goes too, so "delete everything"
@@ -808,7 +847,8 @@ export default defineBackground(() => {
         'storageWarnDate',
       ]);
       storageWarned = null; // drop the in-memory mirror of the flag we just cleared
-      enginePromise = null;
+      const eng = await getEngine();
+      await persist(eng, await refocusActiveTab(eng, await getSettings(), Date.now()));
       await updateBadge();
     }
   }));

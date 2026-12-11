@@ -49,7 +49,7 @@ describe('OnboardingCard', () => {
     w.unmount();
   });
 
-  test('Escape and backdrop click abandon the tour immediately from any step', async () => {
+  test('Escape abandons the tour from any step, but a backdrop click does not', async () => {
     const w1 = mountCard();
     await w1.get('.btn-primary').trigger('click'); // now on step 2, mid-tour
     await w1.get('.backdrop').trigger('keydown', { key: 'Escape' });
@@ -57,8 +57,8 @@ describe('OnboardingCard', () => {
     w1.unmount();
 
     const w2 = mountCard();
-    await w2.get('.backdrop').trigger('click'); // self-click on backdrop, still step 1
-    expect(w2.emitted('dismiss')).toHaveLength(1);
+    await w2.get('.backdrop').trigger('click'); // a stray click outside must not end the tour for good
+    expect(w2.emitted('dismiss')).toBeUndefined();
     w2.unmount();
   });
 

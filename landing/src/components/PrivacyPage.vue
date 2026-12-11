@@ -9,6 +9,7 @@ const home = computed(() => localizedPath(locale.value, ''));
 
 const stores = computed(() => tm<{ label: string; body: string }[]>('privacyPage.stores'));
 const notItems = computed(() => tm<string[]>('privacyPage.notItems'));
+const usageItems = computed(() => tm<string[]>('privacyPage.usageItems'));
 const perms = computed(() => tm<{ perm: string; why: string }[]>('privacyPage.perms'));
 const controlItems = computed(() => tm<string[]>('privacyPage.controlItems'));
 // The captcha and the support link exist only when configured at build time.
@@ -52,6 +53,11 @@ const feedbackItems = computed(() => [
           <li v-for="(n, i) in notItems" :key="i">{{ n }}</li>
         </ul>
 
+        <h2>{{ t('privacyPage.usageTitle') }}</h2>
+        <ul>
+          <li v-for="(item, i) in usageItems" :key="i">{{ item }}</li>
+        </ul>
+
         <h2>{{ t('privacyPage.permsTitle') }}</h2>
         <table>
           <thead><tr><th>{{ t('privacyPage.permCol') }}</th><th>{{ t('privacyPage.purposeCol') }}</th></tr></thead>
@@ -82,7 +88,7 @@ const feedbackItems = computed(() => [
 .orb {
   position: fixed; top: -160px; left: 50%; transform: translateX(-50%);
   width: 640px; height: 420px; pointer-events: none; z-index: 0;
-  background: radial-gradient(ellipse, rgba(124, 92, 240, 0.22), transparent 70%);
+  background: radial-gradient(ellipse, rgba(99, 102, 241, 0.22), transparent 70%);
   filter: blur(130px);
 }
 .bar {

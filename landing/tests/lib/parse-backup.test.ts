@@ -110,8 +110,8 @@ describe('parseBackup', () => {
 
 describe('sanitizeCategoryConfig', () => {
   test('returns empty config for non-object input', () => {
-    expect(sanitizeCategoryConfig(null)).toEqual({ overrides: {}, rules: [], customCategories: [] });
-    expect(sanitizeCategoryConfig('nope')).toEqual({ overrides: {}, rules: [], customCategories: [] });
+    expect(sanitizeCategoryConfig(null)).toEqual({ overrides: {}, customCategories: [] });
+    expect(sanitizeCategoryConfig('nope')).toEqual({ overrides: {}, customCategories: [] });
   });
 
   test('keeps a valid custom category and drops a bad hex color', () => {
@@ -136,20 +136,5 @@ describe('sanitizeCategoryConfig', () => {
       categoryOverrides: { 'a.com': 'Work', 'b.com': 'NotACategory' },
     });
     expect(overrides).toEqual({ 'a.com': 'Work' });
-  });
-
-  test('keeps a rule pointing at a valid custom category and normalizes its pattern', () => {
-    const { rules } = sanitizeCategoryConfig({
-      customCategories: [{ name: 'Learning', color: '#123abc', productivity: 'neutral' }],
-      categoryRules: [{ pattern: '  Coursera ', category: 'Learning' }],
-    });
-    expect(rules).toEqual([{ pattern: 'coursera', category: 'Learning' }]);
-  });
-
-  test('drops a rule pointing at a category that is neither built-in nor a defined custom', () => {
-    const { rules } = sanitizeCategoryConfig({
-      categoryRules: [{ pattern: 'udemy', category: 'Learning' }], // Learning not defined here
-    });
-    expect(rules).toEqual([]);
   });
 });

@@ -20,7 +20,6 @@ import {
   CATEGORY_PRODUCTIVITY,
   type Category,
   type CategoryId,
-  type CategoryRule,
   type CustomCategory,
   type Productivity,
 } from './categories';
@@ -31,7 +30,6 @@ export interface WrappedInput {
   dailyStats: DailyStat[];
   sessions: Session[];
   overrides?: Record<string, CategoryId>;
-  rules?: readonly CategoryRule[];
   /** Per-category productive/distracting split; defaults to CATEGORY_PRODUCTIVITY. */
   productivity?: Record<Category, Productivity>;
   /** User-added categories, so their productivity classification is honoured. */
@@ -313,7 +311,7 @@ function pickPersona(top: WrappedCategory | null, totalSeconds: number): Wrapped
  * state on null.
  */
 export function buildWrapped(input: WrappedInput): WrappedData | null {
-  const categoryOf = makeCategorizer(input.overrides ?? {}, input.rules ?? []);
+  const categoryOf = makeCategorizer(input.overrides ?? {});
   const stats = input.dailyStats;
 
   const sites = topDomains(stats, categoryOf);

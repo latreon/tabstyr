@@ -33,3 +33,11 @@ if ((await db.count('dailyDomainStats')) === 0) {
 }
 
 await import('@/entrypoints/dashboard/main');
+
+// The numbers above are made up, so say so on the page.
+const banner = document.createElement('div');
+banner.setAttribute('role', 'note');
+banner.textContent = 'Sample data for demonstration. Nothing here is real browsing.';
+banner.style.cssText =
+  'position:sticky;top:0;z-index:60;padding:6px 12px;text-align:center;font:600 12px system-ui,sans-serif;background:#1e1b4b;color:#e0e7ff';
+document.body.prepend(banner);

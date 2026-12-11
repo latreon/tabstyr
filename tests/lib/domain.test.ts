@@ -121,6 +121,8 @@ describe('pageOf', () => {
   test('keeps a #/ hash route (hash-router SPA) but drops its query', () => {
     expect(pageOf('https://mail.app/#/inbox')).toBe('https://mail.app/#/inbox');
     expect(pageOf('https://mail.app/#/cb?token=secret')).toBe('https://mail.app/#/cb');
+    expect(pageOf('https://mail.app/#/cb&token=secret')).toBe('https://mail.app/#/cb');
+    expect(pageOf('https://mail.app/#/cb#token=secret')).toBe('https://mail.app/#/cb');
   });
 
   test('drops bare anchors and OAuth-token fragments (never a sub-page)', () => {

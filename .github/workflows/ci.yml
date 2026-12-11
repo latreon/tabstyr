@@ -16,12 +16,12 @@ jobs:
     name: Lint · type-check · test · build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # No job here performs authenticated git operations, so don't leave the
           # workflow token in .git/config for later steps (zizmor: artipacked).
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -38,7 +38,7 @@ jobs:
       # additionally writes coverage/lcov.info for the Codecov upload below.
       - run: npm run test:coverage
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v7
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           files: ./coverage/lcov.info
           flags: extension
@@ -54,16 +54,16 @@ jobs:
   e2e:
     name: End-to-end (Chromium)
     runs-on: ubuntu-latest
-    # Extension e2e needs a headed browser via xvfb; keep it non-blocking so
-    # environment quirks never gate a merge. The check job is the gate.
-    continue-on-error: true
+    # Same image the Linux visual baselines were made in, so fonts and rendering match.
+    # Keep its version equal to @playwright/test in package.json.
+    container: mcr.microsoft.com/playwright:v1.65.1-noble
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # No job here performs authenticated git operations, so don't leave the
           # workflow token in .git/config for later steps (zizmor: artipacked).
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -72,7 +72,6 @@ jobs:
       - run: npm ci || (sleep 5 && npm ci) || (sleep 15 && npm ci)
       - run: node scripts/make-icons.mjs
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
       - run: xvfb-run -a npm run e2e
 
   landing:
@@ -82,12 +81,12 @@ jobs:
       run:
         working-directory: landing
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # No job here performs authenticated git operations, so don't leave the
           # workflow token in .git/config for later steps (zizmor: artipacked).
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm

@@ -1,11 +1,10 @@
-import { isLocalDevHost, pagePath } from './domain';
-import { dateKey } from './time';
+import { isLocalDevHost } from './domain';
 
 export const CATEGORIES = ['Work', 'Dev', 'AI', 'Finance', 'Social', 'Media', 'News', 'Shopping', 'Other'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 // A stored category VALUE: either a built-in Category name or a user-defined custom
-// category name. Data (overrides, rules, slices, categorize results) uses this
+// category name. Data (overrides, slices, categorize results) uses this
 // widened type; built-in-only maps (CATEGORY_META, CATEGORY_PRODUCTIVITY) stay keyed
 // by Category. Resolve display/behaviour via the helpers below.
 export type CategoryId = string;
@@ -65,13 +64,6 @@ export function categoryProductivityOf(
 ): Productivity {
   if (isCategory(id)) return mapping[id];
   return custom.find((c) => c.name === id)?.productivity ?? 'neutral';
-}
-
-/** A user-defined rule: any domain containing `pattern` (case-insensitive
- * substring) maps to `category`. Checked before the built-in rules. */
-export interface CategoryRule {
-  pattern: string;
-  category: CategoryId;
 }
 
 // Built-in substring rules, first match wins. Order matters: Dev/Work before
@@ -192,70 +184,16 @@ const RULES: ReadonlyArray<readonly [Category, readonly string[]]> = [
   ]],
 ];
 
-/** Apply user rules (substring, case-insensitive, first match). Page rules (with a "/") win over site rules. */
-function matchUserRule(domain: string, rules: readonly CategoryRule[]): CategoryId | undefined {
-  const matches = (r: CategoryRule): boolean => {
-    const p = r.pattern.trim().toLowerCase();
-    return !!p && domain.includes(p);
-  };
-  return (rules.find((r) => r.pattern.includes('/') && matches(r)) ?? rules.find(matches))?.category;
-}
-
-/**
- * Move time spent on pages that match a page rule (pattern with a "/") into its own
- * `domain/path` row, so category totals follow the rule. Works only where raw
- * sessions exist (the last 90 days).
- */
-export function splitByPageRules<T extends { date: string; domain: string; seconds: number; audioSeconds: number }>(
-  stats: T[],
-  sessions: ReadonlyArray<{ url: string; domain: string; start: number; end: number; audio: boolean }>,
-  rules: readonly CategoryRule[],
-): T[] {
-  const pageRules = rules.filter((r) => r.pattern.includes('/'));
-  if (!pageRules.length) return stats;
-  const movedPages = new Map<string, { date: string; domain: string; page: string; seconds: number }>();
-  for (const s of sessions) {
-    // `stats` holds active time only, so background audio must not be moved out of it.
-    if (s.audio) continue;
-    const page = s.domain + pagePath(s.url).toLowerCase();
-    if (!pageRules.some((r) => page.includes(r.pattern))) continue;
-    const date = dateKey(s.start);
-    const key = JSON.stringify([date, s.domain, page]);
-    const moved = movedPages.get(key) ?? { date, domain: s.domain, page, seconds: 0 };
-    moved.seconds += (s.end - s.start) / 1000;
-    movedPages.set(key, moved);
-  }
-  if (!movedPages.size) return stats;
-  const rows = stats.map((s) => ({ ...s }));
-  for (const { date, domain, page, seconds } of movedPages.values()) {
-    const source = rows.find((row) => row.date === date && row.domain === domain);
-    if (!source) continue;
-    // Never move more than the stored day total, as sessions can run past midnight.
-    const moved = Math.min(Math.round(seconds), source.seconds);
-    if (moved <= 0) continue;
-    source.seconds -= moved;
-    rows.push({ ...source, domain: page, seconds: moved, audioSeconds: 0 });
-  }
-  return rows;
-}
-
 /**
  * Resolve a domain to a category. Precedence:
  *   1. explicit per-domain override (exact match)
- *   2. user-defined substring rules (in order)
- *   3. built-in rules
- *   4. "Other"
+ *   2. built-in rules
+ *   3. "Other"
  */
-export function categorize(
-  domain: string,
-  overrides: Record<string, CategoryId> = {},
-  rules: readonly CategoryRule[] = [],
-): CategoryId {
+export function categorize(domain: string, overrides: Record<string, CategoryId> = {}): CategoryId {
   const override = overrides[domain];
   if (override) return override;
   const d = domain.toLowerCase();
-  const userMatch = matchUserRule(d, rules);
-  if (userMatch) return userMatch;
   // Local-dev hosts (localhost / bare IPv4) are dev work — group them under Dev
   // instead of letting each raw IP fall through to "Other".
   if (isLocalDevHost(d)) return 'Dev';
@@ -282,20 +220,17 @@ function domainMatches(domain: string, needle: string): boolean {
 }
 
 /**
- * A categorizer bound to a fixed (overrides, rules) set with a per-domain cache.
+ * A categorizer bound to a fixed overrides set with a per-domain cache.
  * Aggregations run categorize() once per stats row, but the same ~dozens of
  * domains repeat across hundreds/thousands of rows — caching collapses the work
  * to one categorize() call per distinct domain. Build one per aggregation pass.
  */
-export function makeCategorizer(
-  overrides: Record<string, CategoryId> = {},
-  rules: readonly CategoryRule[] = [],
-): (domain: string) => CategoryId {
+export function makeCategorizer(overrides: Record<string, CategoryId> = {}): (domain: string) => CategoryId {
   const cache = new Map<string, CategoryId>();
   return (domain: string): CategoryId => {
     const hit = cache.get(domain);
     if (hit !== undefined) return hit;
-    const c = categorize(domain, overrides, rules);
+    const c = categorize(domain, overrides);
     cache.set(domain, c);
     return c;
   };
@@ -336,11 +271,10 @@ export interface CategorySlice {
 export function groupByCategory(
   domains: Array<{ domain: string; seconds: number; audioSeconds: number }>,
   overrides: Record<string, CategoryId> = {},
-  rules: readonly CategoryRule[] = [],
 ): CategorySlice[] {
   const map = new Map<CategoryId, CategorySlice>();
   for (const d of domains) {
-    const category = categorize(d.domain, overrides, rules);
+    const category = categorize(d.domain, overrides);
     const cur = map.get(category) ?? { category, seconds: 0, audioSeconds: 0 };
     cur.seconds += d.seconds;
     cur.audioSeconds += d.audioSeconds;

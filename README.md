@@ -7,7 +7,7 @@
 **See how you really use your browser — privately.**
 
 Active time per tab and site, trends, an hourly heatmap, category & focus
-breakdowns, and gentle stale-tab nudges. Every byte stays on your device.
+breakdowns, and gentle stale-tab nudges. Your browsing data stays on your device.
 
 [Features](#features) · [Privacy](#privacy) · [Browser support](#browser-support) ·
 [Install](#install) · [How metrics work](#how-the-metrics-work) ·
@@ -43,8 +43,9 @@ and websites, then turns it into clear, useful insights — a dashboard, trends,
 when-you-browse heatmap, work/distraction breakdowns, and reminders about tabs
 you've forgotten.
 
-It is **100% local**. There are no servers, no accounts, no analytics, and no
-network requests. Your data lives in your browser's database and never leaves it.
+Your browsing data is **100% local**. There are no accounts and no ads. By default the
+extension makes no network requests. Your data lives in your browser's database and
+never leaves it. Optional anonymous usage stats are off until you turn them on.
 
 > **The honest metric.** The headline number is your *active foreground time*.
 > Background audio is counted and shown **separately**, so your totals never
@@ -76,21 +77,18 @@ network requests. Your data lives in your browser's database and never leaves it
 - **Today** — active time with a sparkline and a vs-weekly-average delta.
 - **Open / stale tab counts** — click either tile to open a tab manager (below).
 - **Trend** — day, week, and month views.
-- **This week vs last week** — period comparison (week or month) broken down by
-  category, with per-category deltas.
+- **Last 7 days vs the 7 before** — period comparison (7 or 30 finished days,
+  today not counted) broken down by category, with per-category deltas.
 - **Activity heatmap** — which hours of which days you browse most.
 - **By category** — Work, Dev, AI, Finance, Social, Media, News, Shopping, Other.
   **Click any site's category dot to re-classify it instantly** (a quick colored
   picker); the change applies everywhere.
-- **Category rules** — any address containing your text goes to the category you
-  pick, for sites the built-in list doesn't know yet.
-- **Page rules** — give one part of a site its own category, like
-  `youtube.com/shorts`. Set it from the dot next to a page in the site's detail
-  view. Applies to the last 90 days, where page history is kept.
 - **Custom categories** — add your own categories with a name, color, and focus
-  type, then assign sites or rules to them.
+  type, then assign sites to them.
 - **Daily budgets** — set a minute limit per category; the dashboard marks
-  categories that go over, and one gentle notification fires per day.
+  categories that go over, and one gentle notification fires per day. Optionally
+  the same alert shows as a toast on the page you are viewing, with a link to the
+  dashboard (needs the optional all-sites permission; nothing is read from pages).
 - **Focus** — your own productive-vs-distracting split: you choose which categories
   count and set the target. A daily streak shows for today.
 - **Top sites** with a per-domain detail view (its own trend, sessions, share,
@@ -99,11 +97,11 @@ network requests. Your data lives in your browser's database and never leaves it
   the last 90 days, sortable, with a per-site open-tab count.
 - **Tab manager** — click the **Open tabs** or **Stale tabs** tile for a centered
   modal listing those tabs alphabetically, each with its favicon, domain, and
-  last-active time. Jump to any tab, close one, or close them all — every close
-  shows an **Undo** toast that reopens the tabs in their original window.
-  When the same page is open more than once, **Close duplicates** keeps the most
-  recently used copy and closes the rest.
-- **What did I work on?** — pick any day and copy a clean site list for standups
+  last-active time. Jump to any tab or close one. In the stale list you can also **Snooze** a tab or
+  **Close all stale**. Every close shows an **Undo** toast that reopens the tabs in
+  their original window. When the same page is open more than once, **Close
+  duplicates** keeps the visible tab (or the most recently used copy) and closes the rest.
+- **What did I work on?** — follows the day you picked at the top; copy a clean site list for standups
   or invoices, or export the day as CSV or a PNG report card.
 - **Compact layout** — today's view comes first; **Trends and patterns** and
   **Tabs, categories and settings** are collapsible groups that remember whether
@@ -180,28 +178,34 @@ without an account or your data leaving the device, that's what TabStyr is for.
 
 ## Privacy
 
-TabStyr collects **nothing** and sends **nothing**. All activity is stored locally
+TabStyr never sends your browsing data anywhere. All activity is stored locally
 in your browser's IndexedDB. Raw sessions and daily totals are pruned to a 90-day
 window; a compact per-domain monthly roll-up (no URLs, no timestamps) is kept for up
 to 60 months so long-range trends survive pruning — and it never leaves your device
 either. When you remove the extension, the browser opens a feedback page on tabstyr.com;
 sending feedback there is optional.
 
-- No servers, no cloud sync, no accounts.
-- No analytics, no ads, no third-party code.
+- No cloud sync, no accounts, no ads, no third-party code.
+- **Optional anonymous usage stats, off by default.** If you opt in (welcome tour or
+  Settings), the extension sends counts of button use, load times and basic errors to
+  TabStyr's own Cloudflare Worker. Never sites, URLs, titles, time per site or IP
+  addresses. Settings shows what is sent, and turning it off deletes your anonymous id
+  and its server data. See [usage-worker/README.md](usage-worker/README.md).
 - It does **not** read page content — only the tab metadata (URL/title) the
   browser already provides to extensions.
 
 Full policy: [docs/store/privacy-policy.md](docs/store/privacy-policy.md). The
-policy is also viewable in-app — the **0 bytes leave your device** badge opens it
+policy is also viewable in-app — the **Browsing data stays on your device** badge opens it
 as an overlay (no new tab, no page navigation).
 
 ### Security
 
-- **No network surface** — zero `fetch`/XHR, no remote scripts, no content
-  scripts, no cross-origin messaging.
-- **Strict CSP** on Chromium extension pages: `script-src 'self'`, `object-src
-  'self'`, `connect-src 'none'`.
+- **Small network surface** — no requests by default. A build with
+  `WXT_USAGE_ENDPOINT` can send the opt-in anonymous stats to that one address, and
+  nothing else. No remote scripts, no cross-origin messaging.
+- **Strict CSP** on extension pages in every build: `default-src 'self'`,
+  `script-src 'self'`, `connect-src 'none'` (or only the stats address when the build
+  has one), `frame-src 'none'`.
 - **Hardened backup import** — every record is type-checked and capped; the
   passphrase KDF iteration count is clamped to a safe range to block downgrade and
   CPU-exhaustion from a crafted file.
@@ -221,9 +225,10 @@ as an overlay (no new tab, no page navigation).
 | `webNavigation` | Detect in-page (SPA) route changes on the active tab so time is credited to the right page |
 | `downloads` | Optional scheduled backup export (off by default) — saves a JSON file locally, no upload |
 | `favicon` (Chromium only) | Show site icons in lists |
+| `scripting` (Chromium only) | Draw the optional budget alert on the page you are viewing, only after you allow all-sites access |
 | `unlimitedStorage` (Chromium only) | Keep the history from being cleared by the browser when the disk runs low; no install warning |
 
-No host permissions are requested — the extension cannot access page contents.
+No page access by default. If you turn on "Budget alerts on the page" in Settings, the browser asks for all-sites access (an optional permission). TabStyr only draws the alert there and reads nothing from the page.
 
 ## Browser support
 
@@ -319,7 +324,7 @@ Deliberate design choices — listed so the behaviour reads as intended, not as 
   "browser-session" reset mode. Closing every window does **not** erase history.
 - **No content blocking.** TabStyr measures and reports; it does not block sites or
   enforce focus limits. The Focus % and streak are analytics, not a blocker. (No
-  blocking permissions, content scripts, or network rules are requested.)
+  blocking permissions or network rules are requested. The only page code is the optional budget alert, which draws a message and reads nothing.)
 - **Local-dev hosts.** `localhost` and bare IPv4 addresses (e.g. `127.0.0.1`,
   `192.168.x.y`) are treated as real pages and grouped under **Dev**. IPv6 literals
   (`[::1]`) are not tracked.
@@ -355,6 +360,7 @@ npm run zip              # Chromium store-ready zip
 npm run zip:firefox      # Firefox store-ready zip
 node scripts/make-promo.mjs   # regenerate promo images
 npm run promo:video           # regenerate the demo video (docs/store/promo/)
+npm run build:web-demo        # landing dashboard demo (CI rebuilds it on deploy)
 npm run changelog:fetch && npm run changelog:md   # refresh CHANGELOG.md after a release
 ```
 

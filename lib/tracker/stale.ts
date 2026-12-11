@@ -1,11 +1,15 @@
 import type { TabMeta } from '../types';
 import { domainOf } from '../domain';
+import { isExcludedDomain } from '../excluded-domains';
 
 const DAY_MS = 86_400_000;
 
-export function findStale(metas: TabMeta[], now: number, thresholdDays: number): TabMeta[] {
+export function findStale(metas: TabMeta[], now: number, thresholdDays: number, excludedDomains: string[] = []): TabMeta[] {
   return metas.filter(
-    (m) => now - m.lastActiveAt > thresholdDays * DAY_MS && (!m.snoozedUntil || m.snoozedUntil <= now),
+    (m) =>
+      now - m.lastActiveAt > thresholdDays * DAY_MS &&
+      (!m.snoozedUntil || m.snoozedUntil <= now) &&
+      !isExcludedDomain(domainOf(m.url), excludedDomains),
   );
 }
 

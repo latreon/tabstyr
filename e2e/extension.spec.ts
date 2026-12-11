@@ -44,8 +44,8 @@ test('settings export buttons are present', async ({ context, extensionId }) => 
   // SettingsPanel sits deep in the dashboard and mounts after data load; give it
   // the same headroom the other post-load assertions use.
   await expect(page.getByRole('button', { name: 'Export JSON', exact: true })).toBeVisible({ timeout: 10_000 });
-  // JSON is the only export format now (CSV removed). Restore is the other action.
-  await expect(page.getByRole('button', { name: 'Restore' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Export CSV', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Import JSON', exact: true })).toBeVisible();
 });
 
 test('theme toggle flips data-theme', async ({ context, extensionId }) => {

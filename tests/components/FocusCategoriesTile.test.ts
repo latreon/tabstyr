@@ -44,9 +44,9 @@ describe('FocusCategoriesTile', () => {
   });
 
   test('stepping a budget down to zero clears it (null, not 0)', async () => {
-    const w = makeWrapper({ Social: 15 });
+    const w = makeWrapper({ Social: 5 });
     const social = CATEGORIES.indexOf('Social');
-    // step is 15 and min is 0, so one press of − lands exactly on zero.
+    // step is 5 and min is 0, so one press of − lands exactly on zero.
     await w.findAll('.prod-row')[social]!.findAll('.budget button')[0]!.trigger('click');
     expect(w.emitted('setBudget')?.at(-1)).toEqual(['Social', null]);
   });

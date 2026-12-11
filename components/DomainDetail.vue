@@ -8,12 +8,11 @@ import { topSubPages } from '@/lib/subpages';
 import { formatDuration } from '@/lib/time';
 import { openDomain, openPage } from '@/lib/navigate';
 import { isWebDomain, displayDomain } from '@/lib/domain';
-import { allCategoryIds, categorize, categoryLabel, type CategoryId, type CategoryRule, type CustomCategory } from '@/lib/categories';
+import { allCategoryIds, categorize, categoryLabel, type CategoryId, type CustomCategory } from '@/lib/categories';
 import type { DailyStat, Session } from '@/lib/types';
 import FaviconChip from '@/components/FaviconChip.vue';
 // import HeatmapTile from '@/components/HeatmapTile.vue'; // Activity heatmap hidden in the site modal (commented out, not removed)
 import SelectBox from '@/components/ui/SelectBox.vue';
-import CategoryPicker from '@/components/CategoryPicker.vue';
 import { useFocusTrap } from '@/composables/useFocusTrap';
 
 const props = defineProps<{
@@ -22,18 +21,16 @@ const props = defineProps<{
   sessions: Session[];
   now: number;
   overrides: Record<string, CategoryId>;
-  rules?: CategoryRule[];
   custom?: CustomCategory[];
 }>();
 const emit = defineEmits<{
   close: [];
   setCategory: [domain: string, category: CategoryId];
-  setPageCategory: [pattern: string, category: CategoryId];
 }>();
 
 const { t } = useI18n();
 const CATEGORY_OPTIONS = computed(() => allCategoryIds(props.custom).map((c) => ({ value: c, label: categoryLabel(c, t) })));
-const currentCategory = computed(() => categorize(props.domain, props.overrides, props.rules ?? []));
+const currentCategory = computed(() => categorize(props.domain, props.overrides));
 
 const closeBtn = ref<HTMLButtonElement | null>(null);
 const panel = ref<HTMLElement | null>(null);
@@ -75,10 +72,6 @@ const subPages = computed(() => topSubPages(domainSessions.value));
 const hasSubPages = computed(() => subPages.value.pages.length > 1);
 const subPageMax = computed(() => Math.max(1, ...subPages.value.pages.map((p) => p.seconds)));
 const pageLabel = (path: string) => (path === '/' ? t('domainDetail.homePath') : path);
-const pagePattern = (path: string) => `${props.domain}${path}`.toLowerCase();
-// A page follows its site's category until a page rule matches it.
-const pageCategory = (path: string) =>
-  props.rules?.find((rule) => rule.pattern.includes('/') && pagePattern(path).includes(rule.pattern))?.category ?? currentCategory.value;
 
 const trend = computed(() => buildTrend(domainStats.value, 'day', props.now, 14));
 const trendMax = computed(() => Math.max(1, ...trend.value.map((p) => p.seconds)));
@@ -96,7 +89,7 @@ function showTip(e: Event, label: string, seconds: number) {
   const fillH = fill ? fill.getBoundingClientRect().height : 0;
   const halfW = 64;
   tip.value = {
-    text: `${label} — ${formatDuration(seconds)}`,
+    text: t('common.labelValue', { label, value: formatDuration(seconds) }),
     x: Math.max(halfW, Math.min(rect.left - hostRect.left + rect.width / 2, hostRect.width - halfW)),
     bottom: fillH + 8,
   };
@@ -175,7 +168,7 @@ onUnmounted(() => {
             class="bar-col"
             tabindex="0"
             role="img"
-            :aria-label="`${p.label} — ${formatDuration(p.seconds)}`"
+            :aria-label="t('common.labelValue', { label: p.label, value: formatDuration(p.seconds) })"
             @mouseenter="showTip($event, p.label, p.seconds)"
             @mouseleave="hideTip"
             @focus="showTip($event, p.label, p.seconds)"
@@ -195,14 +188,6 @@ onUnmounted(() => {
         <span class="label">{{ t('domainDetail.topPages') }}</span>
         <ul class="pages">
           <li v-for="p in subPages.pages" :key="p.path" class="page-row">
-            <!-- The site root has no page rule: its pattern would match every page. -->
-            <span v-if="p.path === '/'" aria-hidden="true" />
-            <CategoryPicker
-              v-else
-              :current="pageCategory(p.path)"
-              :custom="custom"
-              @select="(category) => emit('setPageCategory', pagePattern(p.path), category)"
-            />
             <button
               v-if="isWebDomain(domain)"
               type="button"
@@ -238,15 +223,15 @@ onUnmounted(() => {
   inset: 0;
   z-index: 50;
   display: flex;
-  align-items: flex-start;
   justify-content: center;
-  padding: 6vh var(--sp-4) var(--sp-4);
+  padding: var(--sp-4);
   background: var(--backdrop);
   backdrop-filter: blur(3px);
   overflow-y: auto;
 }
 .panel {
   width: min(720px, 100%);
+  margin: auto;
   background: var(--popover);
   padding: 20px;
   display: flex;
@@ -273,7 +258,9 @@ onUnmounted(() => {
   color: var(--on-accent);
   border: none;
   border-radius: var(--radius-sm);
-  padding: 6px var(--sp-3);
+  box-sizing: border-box;
+  height: 28px;
+  padding: 0 var(--sp-3);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -284,8 +271,8 @@ onUnmounted(() => {
   border: 1px solid var(--border);
   color: var(--text-2);
   border-radius: var(--radius-sm);
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   cursor: pointer;
   font-size: var(--text-sm);
 }
@@ -346,7 +333,7 @@ onUnmounted(() => {
   cursor: default;
   border-radius: 3px;
 }
-.bar-col:hover { background: var(--row-hover); }
+.bar-col:hover .bar-fill { opacity: 1; filter: brightness(1.2); }
 .bar-col:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .bar-tip {
   position: absolute;
@@ -385,7 +372,7 @@ onUnmounted(() => {
      the SAME width down the list — otherwise a per-row grid sizes the auto time
      column to each row's own text, and the bar tracks end at ragged x positions. */
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) minmax(60px, 90px) max-content;
+  grid-template-columns: minmax(0, 1fr) minmax(60px, 90px) max-content;
   /* Same height as the category picker, so the Home row without one is not shorter. */
   grid-auto-rows: 24px;
   align-items: center;

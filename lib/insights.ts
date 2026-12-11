@@ -80,6 +80,11 @@ export function buildInsights(input: InsightsInput): Insight[] {
     });
   }
 
+  // 2b. The absolute number behind the percentage.
+  if (week.currentSeconds > 0) {
+    out.push({ id: 'weekTotal', key: 'weekTotal', params: { seconds: week.currentSeconds, days: week.days } });
+  }
+
   // 3. Biggest category shift vs last week.
   const shift = biggestCategoryShift(week);
   if (shift) {

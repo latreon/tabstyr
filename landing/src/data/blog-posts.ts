@@ -80,7 +80,7 @@ The whole point of "no servers" as a claim rather than a slogan is that it's che
   {
     slug: 'tabstyr-vs-rescuetime-vs-toggl',
     title: 'TabStyr vs. RescueTime vs. Toggl Track: which one do you actually need?',
-    date: '2026-07-13',
+    date: '2026-10-06',
     excerpt:
       "They all show you where your time went, but they solve different problems for different people. A quick breakdown of who each tool is actually for.",
     body: `*Prices and features checked on October 6, 2026. Links to each source are below.*

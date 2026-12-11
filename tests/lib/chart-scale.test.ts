@@ -29,12 +29,12 @@ describe('xTickEvery', () => {
 
 describe('trendTooltip', () => {
   test('day mode shows weekday and date', () => {
-    expect(trendTooltip('2026-06-11', 'day', 15120)).toBe('Thu, Jun 11 — 4h 12m');
+    expect(trendTooltip('2026-06-11', 'day', 15120)).toBe('Thu, Jun 11: 4h 12m');
   });
   test('week mode shows week start', () => {
-    expect(trendTooltip('2026-06-08', 'week', 3600)).toBe('Week of Mon, Jun 8 — 1h');
+    expect(trendTooltip('2026-06-08', 'week', 3600)).toBe('Week of Mon, Jun 8: 1h');
   });
   test('month mode shows month name', () => {
-    expect(trendTooltip('2026-06', 'month', 60)).toBe('June 2026 — 1m');
+    expect(trendTooltip('2026-06', 'month', 60)).toBe('June 2026: 1m');
   });
 });

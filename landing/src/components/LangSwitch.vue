@@ -12,8 +12,16 @@ const open = ref(false);
 const root = ref<HTMLElement | null>(null);
 const current = computed(() => localeForCode(locale.value));
 
+const trigger = ref<HTMLButtonElement | null>(null);
+
 function toggle() {
   open.value = !open.value;
+}
+// Escape closes the list and hands focus back to the button.
+function onEscape() {
+  if (!open.value) return;
+  open.value = false;
+  trigger.value?.focus();
 }
 function onClickOutside(e: MouseEvent) {
   if (root.value && !root.value.contains(e.target as Node)) open.value = false;
@@ -26,24 +34,26 @@ onBeforeUnmount(() => document.removeEventListener('click', onClickOutside));
 </script>
 
 <template>
-  <div ref="root" class="lang">
+  <div ref="root" class="lang" @keydown.esc="onEscape">
     <button
+      ref="trigger"
       type="button"
       class="trigger"
       :aria-label="t('nav.language')"
       :aria-expanded="open"
-      aria-haspopup="listbox"
+      aria-controls="lang-menu"
       @click="toggle"
     >
       <span class="flag" aria-hidden="true">{{ current.flag }}</span>
       <span class="code">{{ current.code.split('-')[0].toUpperCase() }}</span>
       <svg class="chev" :class="{ open }" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
     </button>
-    <ul v-if="open" class="menu" role="listbox" :aria-label="t('nav.language')">
-      <li v-for="l in LOCALES" :key="l.code" role="option" :aria-selected="l.code === locale">
+    <ul v-if="open" id="lang-menu" class="menu" :aria-label="t('nav.language')">
+      <li v-for="l in LOCALES" :key="l.code">
         <a
           :href="hrefFor(l.code)"
           :hreflang="l.hreflang"
+          :aria-current="l.code === locale ? 'true' : undefined"
           :class="{ selected: l.code === locale }"
           @click="open = false"
         >

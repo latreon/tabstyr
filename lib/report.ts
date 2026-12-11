@@ -1,5 +1,5 @@
 import { isWebDomain } from './domain';
-import { categorize, type CategoryId, type CategoryRule, type CategorySlice } from './categories';
+import { categorize, type CategoryId, type CategorySlice } from './categories';
 import type { DailyStat } from './types';
 
 // Builds a per-site activity report over a date range, plus CSV serialization.
@@ -44,7 +44,6 @@ export function buildReport(
   from: string,
   to: string,
   overrides: Record<string, CategoryId> = {},
-  rules: readonly CategoryRule[] = [],
 ): ReportData {
   const byDomain = new Map<string, number>();
   for (const s of stats) {
@@ -55,7 +54,7 @@ export function buildReport(
   }
 
   const domains: ReportDomain[] = [...byDomain.entries()]
-    .map(([domain, seconds]) => ({ domain, seconds, category: categorize(domain, overrides, rules) }))
+    .map(([domain, seconds]) => ({ domain, seconds, category: categorize(domain, overrides) }))
     .sort((a, b) => b.seconds - a.seconds);
 
   const catMap = new Map<CategoryId, number>();
@@ -80,14 +79,14 @@ export function hm(secs: number): string {
 /**
  * Escape one CSV field per RFC 4180 (quote when it contains "," / quote / newline)
  * AND neutralize spreadsheet formula injection: a TEXT cell starting with = + - @
- * TAB or CR is executed as a formula by Excel/Sheets, so a hostile value (e.g. a
+ * (after any whitespace, TAB or CR included) is executed as a formula by Excel/Sheets, so a hostile value (e.g. a
  * user-authored category name) could run on open in a shared file. Prefix such a
  * value with a single quote so it renders as literal text. Numbers are never
  * treated as formulas — leave them untouched so the numeric columns stay parseable.
  */
 export function csvField(value: string | number): string {
   const s = String(value);
-  const guarded = typeof value === 'string' && /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+  const guarded = typeof value === 'string' && /^(?:\s*[=+\-@]|[\t\r])/.test(s) ? `'${s}` : s;
   return /[",\n\r]/.test(guarded) ? `"${guarded.replace(/"/g, '""')}"` : guarded;
 }
 

@@ -1,19 +1,10 @@
 {
-  "newsletter": {
-    "title": "Get updates",
-    "sub": "New features and store launches — a short note now and then. Your email goes to the maker through Formspree. No spam, unsubscribe anytime.",
-    "placeholder": "you@example.com",
-    "button": "Subscribe",
-    "sending": "Subscribing…",
-    "done": "You're in — we'll email you when there's news.",
-    "error": "Something went wrong. Please try again."
-  },
   "meta": {
     "title": "TabStyr — Private browser time tracking",
     "description": "See where your browser time really goes — active time per site, trends, heatmaps, focus, and stale-tab nudges. 100% local. Your browsing data never leaves your device.",
     "ogDescription": "Active time per site, trends, heatmaps, focus. 100% local — your browsing data never leaves your device.",
     "privacyTitle": "Privacy policy — TabStyr",
-    "privacyDescription": "The TabStyr extension collects no browsing data. No servers, no analytics, no accounts, and no network requests from the extension.",
+    "privacyDescription": "The TabStyr extension never sends your browsing data anywhere. No accounts, no ads, and no network requests unless you opt in to anonymous usage stats.",
     "ideasTitle": "Share an idea — TabStyr",
     "ideasDescription": "Suggest a feature or report a bug for TabStyr. No account needed. Your message goes to the maker through Formspree.",
     "wrappedTitle": "Browsing Wrapped — TabStyr",
@@ -41,7 +32,7 @@
     "lede": "TabStyr quietly measures active time per tab and site, then turns it into a calm dashboard — trends, an activity heatmap, focus scoring, and gentle stale-tab nudges. Every byte stays on your device.",
     "ctaPrimary": "Add to Chrome — free",
     "ctaComingSoon": "Coming soon to Chrome",
-    "micro": "No account · no servers · no tracking · MIT licensed",
+    "micro": "No account · no ads · stays on your device · MIT licensed",
     "previewAlt": "TabStyr dashboard showing today's active time, category breakdown, trends and an activity heatmap",
     "stats": [
       {
@@ -102,7 +93,7 @@
     "steps": [
       {
         "title": "Add it to your browser",
-        "body": "One click from the Chrome Web Store or Firefox Add-ons. No sign-up. Every permission is explained in the privacy policy, and none of them can read page content."
+        "body": "One click from the Chrome Web Store or Firefox Add-ons. No sign-up. Every permission is explained in the privacy policy, and none of them reads page content."
       },
       {
         "title": "Browse like you normally do",
@@ -158,8 +149,8 @@
     "lede": "Your data lives in your browser's own database (IndexedDB). Sessions and daily totals are deleted after 90 days, monthly per-site totals after 60 months. Export, restore, or wipe it any time, all offline.",
     "points": [
       {
-        "k": "No servers",
-        "v": "Nothing is uploaded. There is no backend to send data to."
+        "k": "Browsing stays local",
+        "v": "Your sites and time never leave your device. Optional anonymous stats, if you opt in, carry no site data."
       },
       {
         "k": "No accounts",
@@ -167,7 +158,7 @@
       },
       {
         "k": "No trackers",
-        "v": "No analytics, no ads, no third-party scripts."
+        "v": "No ads and no third-party scripts in the extension. Anonymous usage stats are off until you turn them on."
       },
       {
         "k": "No page reading",
@@ -182,7 +173,7 @@
     "items": [
       {
         "q": "Is my browsing data really private?",
-        "a": "Yes. The extension makes zero network requests, and its content-security policy even blocks them. Everything is stored locally in your browser. Sessions and daily totals are deleted after 90 days, monthly per-site totals after 60 months. You can export or wipe it all at any time."
+        "a": "Your browsing data never leaves your device, and by default the extension makes no network requests. Optional anonymous usage stats are off until you opt in and send only counts of button use, load times and errors, never sites, URLs or titles. Everything else is stored locally in your browser. Sessions and daily totals are deleted after 90 days, monthly per-site totals after 60 months. You can export or wipe it all at any time."
       },
       {
         "q": "What exactly does it track?",
@@ -254,7 +245,7 @@
     "titleRest": "of browsing data leave your device.",
     "updated": "Last updated: 2026-10-07",
     "leadStrong": "The TabStyr extension does not collect, transmit, or share your browsing data.",
-    "leadRest": "Everything it records stays on your device. There are no servers, no analytics, no accounts, and the extension makes no network requests.",
+    "leadRest": "Everything it records stays on your device. There are no accounts and no ads. By default the extension makes no network requests. Optional anonymous usage stats are off until you turn them on.",
     "storesTitle": "What it stores (locally, in your browser's IndexedDB)",
     "stores": [
       {
@@ -275,13 +266,13 @@
       },
       {
         "label": "Settings",
-        "body": "stale threshold, idle timeout, theme, audio counting, category rules."
+        "body": "stale threshold, idle timeout, theme, audio counting."
       }
     ],
     "retention": "Session records and daily totals are kept for 90 days, then pruned automatically. Monthly per-domain totals are kept for up to 60 months to power long-range trends.",
     "notTitle": "What it does NOT do",
     "notItems": [
-      "Does not send browsing data off your device, or use servers, cloud sync, or analytics.",
+      "Does not send browsing data off your device, or use cloud sync or third-party analytics. Optional anonymous usage stats go to TabStyr’s own server, only if you turn them on.",
       "Does not contain ads or trackers.",
       "Does not read page contents — only tab metadata (URL/title) from standard extension APIs."
     ],
@@ -322,11 +313,19 @@
         "why": "Show site icons in lists."
       },
       {
+        "perm": "sidePanel (Chromium)",
+        "why": "Show the popup view in the browser's side panel."
+      },
+      {
+        "perm": "scripting (Chromium)",
+        "why": "Draw the optional budget alert on the page you are viewing. Only used after you turn on page alerts and allow all-sites access. It reads nothing from the page."
+      },
+      {
         "perm": "unlimitedStorage (Chromium)",
         "why": "Keep your history safe: the browser won't clear it to free up disk space. Nothing is sent anywhere."
       }
     ],
-    "noHost": "No host permissions are requested — the extension cannot access the content of the pages you visit.",
+    "noHost": "No page access by default. If you turn on page alerts, the browser asks for all-sites access. TabStyr only draws the alert there and reads nothing from the page.",
     "controlTitle": "Your control",
     "controlItems": [
       "Pause tracking at any time, or add sites to a never-track list. Both stop future tracking only; time already recorded stays until you wipe it.",
@@ -341,7 +340,15 @@
       "This website uses no analytics or tracking scripts."
     ],
     "captchaNote": "When spam protection is on, the form also loads an hCaptcha check, which hCaptcha processes.",
-    "supportNote": "The “Buy me a coffee” link opens a Polar checkout page. If you choose to pay, Polar handles the payment."
+    "supportNote": "The “Buy me a coffee” link opens a Polar checkout page. If you choose to pay, Polar handles the payment.",
+    "usageTitle": "Optional anonymous usage stats",
+    "usageItems": [
+      "Off by default. You can turn it on in the welcome tour or in Settings, and off at any time.",
+      "Sent: which buttons and tiles are used, load times in ranges, how far you scroll, repeated clicks, whether import, export and restore steps finish, error types (a code only), a coarse picture of your settings, the extension version, browser name, system name, language, window size range and a random anonymous id.",
+      "Never sent: websites, domains, URLs, page titles, time per site, exact times of day or your IP address. The server does not store IP addresses.",
+      "Used only to improve TabStyr. Never sold, never shared, never used for ads.",
+      "Settings shows exactly what is waiting to be sent. Turning it off deletes your anonymous id, anything unsent, and the data stored for that id on the server. Anything left is deleted after 13 months."
+    ]
   },
   "ideaPage": {
     "back": "← Back to site",
@@ -353,7 +360,7 @@
     "thankYou": "Thank you!",
     "successBody": "Your idea is in — it goes straight to the maker. If you left an email, you might hear back.",
     "sendAnother": "Send another",
-    "notConfigured": "The idea form isn't connected yet. Paste your Formspree endpoint in landing/src/site.ts (FORMSPREE_ENDPOINT).",
+    "notConfigured": "The idea form isn't available right now. Please try again later.",
     "typeLabel": "Type",
     "ideaTypeAria": "Idea type",
     "ideaLabel": "Your idea",
@@ -368,7 +375,8 @@
       "Improvement",
       "Bug report",
       "Other"
-    ]
+    ],
+    "captchaFailed": "The spam check could not load. Turn off your content blocker or reload the page, then try again."
   },
   "categories": {
     "Work": "Work",
@@ -408,7 +416,8 @@
       "parse": "That file isn't a valid TabStyr backup.",
       "empty": "Not enough tracked activity in that export to build a Wrapped yet.",
       "wrongPass": "Wrong passphrase or corrupted file.",
-      "readFailed": "Could not read that file."
+      "readFailed": "Could not read that file.",
+      "newerVersion": "That backup was made by a newer version of TabStyr. Update the extension first."
     },
     "slide": {
       "intro": {
@@ -525,7 +534,14 @@
     "cta": "Create your Wrapped"
   },
   "a11y": {
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "replay": "Replay",
+    "seek": "Seek",
+    "play": "Play",
+    "pause": "Pause",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "fullscreen": "Fullscreen"
   },
   "changelogPage": {
     "eyebrow": "Changelog",

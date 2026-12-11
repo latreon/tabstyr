@@ -4,21 +4,40 @@
 // bullets (one level of nesting), **bold**, *italic*/_italic_, `code`,
 // [text](url) links, blank-line paragraphs.
 
-function renderInline(text: string): string {
+// Only web, mail and site-relative targets become links. Whitespace and control
+// characters are stripped before the check because browsers ignore them inside a
+// URL, so "java\tscript:" would otherwise pass as a relative path.
+function isSafeHref(href: string): boolean {
+  const compact = href.replace(/[\p{Cc}\s]/gu, '');
+  if (/^[a-z][a-z0-9+.-]*:/i.test(compact)) return /^(?:https?|mailto):/i.test(compact);
+  return !compact.startsWith('//');
+}
+
+function renderLink(label: string, href: string): string {
+  if (!isSafeHref(href)) return label;
+  const safeHref = href.replace(/"/g, '&quot;');
+  return /^https?:\/\//i.test(href)
+    ? `<a href="${safeHref}" target="_blank" rel="noopener">${label}</a>`
+    : `<a href="${safeHref}">${label}</a>`;
+}
+
+function renderEmphasis(text: string): string {
   return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>') // bold first, so a lone * pair below can't split it
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-    .replace(/_([^_]+)_/g, '<em>$1</em>')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label, href) => {
-      const external = /^https?:\/\//.test(href);
-      return external
-        ? `<a href="${href}" target="_blank" rel="noopener">${label}</a>`
-        : `<a href="${href}">${label}</a>`;
-    });
+    .replace(/_([^_]+)_/g, '<em>$1</em>');
+}
+
+function renderInline(text: string): string {
+  const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Links are lifted out first so the * and _ inside a URL are never read as emphasis.
+  const anchors: string[] = [];
+  const withPlaceholders = escaped.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, label: string, href: string) => {
+    anchors.push(renderLink(renderEmphasis(label), href));
+    return `\uE000${anchors.length - 1}\uE000`;
+  });
+  return renderEmphasis(withPlaceholders).replace(/\uE000(\d+)\uE000/g, (_match, index: string) => anchors[Number(index)]!);
 }
 
 export function renderMarkdown(md: string): string {

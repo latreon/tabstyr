@@ -26,8 +26,8 @@ few engine APIs** — summarized here.
   chaining so it no-ops where unavailable. Only affects the tab-id→key remap.
 - **`idle`, `notifications`, `runtime.onSuspend`** — all optional-chained; the
   features degrade silently if an engine lacks them.
-- **CSP** — the explicit `content_security_policy` object is emitted for Chromium MV3
-  only. Firefox (MV2) and Safari keep their platform defaults.
+- **CSP** — the same policy (see `wxt.config.ts`) is emitted for every build: an
+  `extension_pages` object on Chromium MV3, a string on Firefox and Safari MV2.
 
 ## Firefox (AMO)
 
@@ -37,7 +37,8 @@ few engine APIs** — summarized here.
   fork),
 - `strict_min_version` = `115.0` (floor for `storage.session`),
 - `data_collection_permissions: { required: ["none"] }` — required for new AMO
-  listings since Nov 2025; honest here because the extension transmits nothing.
+  listings since Nov 2025. Builds made with `WXT_USAGE_ENDPOINT` also declare
+  `optional: ["technicalAndInteraction"]` for the opt-in anonymous usage stats.
 
 Dev: `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → pick
 `dist/firefox-mv2/manifest.json`. Publish: `npm run zip:firefox` and upload to AMO.
@@ -48,12 +49,12 @@ AMO doesn't enforce a specific screenshot pixel size (unlike Chrome Web Store) �
 
 ## Safari (requires macOS + Xcode)
 
-Safari does **not** load a web-extension folder directly. Convert the Chromium build
+Safari does **not** load a web-extension folder directly. Convert the Safari build
 into an Xcode project, then build/sign it like any Mac/iOS app:
 
 ```sh
-npm run build            # produces dist/chrome-mv3 (or: npm run build:safari)
-xcrun safari-web-extension-converter dist/chrome-mv3 \
+npm run build:safari     # produces dist/safari-mv2
+xcrun safari-web-extension-converter dist/safari-mv2 \
   --app-name "TabStyr" \
   --bundle-identifier io.github.latreon.tabstyr \
   --macos-only          # drop this flag to also generate an iOS target
