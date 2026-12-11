@@ -207,6 +207,50 @@ describe('SettingsPanel controls', () => {
     expect(await getSettings()).toMatchObject(expected);
   });
 
+  describe('page budget alert switch', () => {
+    const pageSwitch = () => wrapper!.findAll('[role="switch"]')[3]!;
+
+    test('turns on after the browser grants page access', async () => {
+      vi.spyOn(browser.permissions, 'request').mockResolvedValue(true as never);
+      await mountPanel();
+      await pageSwitch().trigger('click');
+      await waitForSave();
+      invalidateSettings();
+      expect((await getSettings()).pageToast).toBe(true);
+    });
+
+    test('stays off when the access is refused', async () => {
+      vi.spyOn(browser.permissions, 'request').mockResolvedValue(false as never);
+      await mountPanel();
+      await pageSwitch().trigger('click');
+      await waitForSave();
+      expect(toast()).toBe(tr('settings.pageToastDenied'));
+      invalidateSettings();
+      expect((await getSettings()).pageToast).toBe(false);
+    });
+
+    test('says to reload when the browser rejects the request', async () => {
+      vi.spyOn(browser.permissions, 'request').mockRejectedValue(new Error('not in manifest'));
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      await mountPanel();
+      await pageSwitch().trigger('click');
+      await waitForSave();
+      expect(toast()).toBe(tr('settings.pageToastError'));
+    });
+
+    test('turning it off removes the access', async () => {
+      await saveSettings({ pageToast: true });
+      vi.spyOn(browser.permissions, 'contains').mockResolvedValue(true as never);
+      const remove = vi.spyOn(browser.permissions, 'remove').mockResolvedValue(true as never);
+      await mountPanel();
+      await pageSwitch().trigger('click');
+      await waitForSave();
+      expect(remove).toHaveBeenCalledWith({ origins: ['<all_urls>'] });
+      invalidateSettings();
+      expect((await getSettings()).pageToast).toBe(false);
+    });
+  });
+
   test('the scheduled backup picker saves the interval', async () => {
     await mountPanel();
     const picker = wrapper!.findAllComponents({ name: 'SelectBox' })[2]!;

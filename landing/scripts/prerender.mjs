@@ -15,7 +15,7 @@ import { chromium } from 'playwright';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { extname, join, dirname } from 'node:path';
+import { extname, join, dirname, resolve as resolvePath, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -45,12 +45,18 @@ function startServer() {
   return new Promise((resolve) => {
     const server = createServer(async (req, res) => {
       const urlPath = decodeURIComponent(req.url.split('?')[0]);
-      let filePath = join(DIST, urlPath);
+      // Only paths inside dist are served, so a crafted URL can't read other files.
+      const inDist = (relative) => {
+        const full = resolvePath(DIST, `.${relative}`);
+        return full === DIST || full.startsWith(DIST + sep) ? full : join(DIST, 'index.html');
+      };
+      const shell = join(DIST, 'index.html');
+      let filePath = inDist(urlPath);
       if (urlPath.endsWith('/') || !extname(urlPath)) {
-        filePath = join(DIST, urlPath, 'index.html');
-        if (!existsSync(filePath)) filePath = join(DIST, 'index.html');
+        filePath = inDist(`${urlPath}/index.html`);
+        if (!existsSync(filePath)) filePath = shell;
       }
-      if (!existsSync(filePath)) filePath = join(DIST, 'index.html');
+      if (!existsSync(filePath)) filePath = shell;
       try {
         const body = await readFile(filePath);
         res.writeHead(200, { 'Content-Type': MIME[extname(filePath)] || 'application/octet-stream' });

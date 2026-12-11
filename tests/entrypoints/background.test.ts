@@ -8,6 +8,7 @@ import * as repo from '@/lib/db/repo';
 import { invalidateSettings, saveSettings } from '@/lib/settings';
 import { dateKey } from '@/lib/time';
 import background from '@/entrypoints/background';
+import { renderPageToast } from '@/lib/page-toast';
 
 const DAY_MS = 86_400_000;
 
@@ -150,6 +151,47 @@ describe('background: heartbeat side-checks survive worker restarts', () => {
 
     await vi.waitFor(() => expect(executeScript).toHaveBeenCalledTimes(1));
     expect(executeScript.mock.calls[0]![0].target.tabId).toBe(7);
+  });
+
+  describe('page toast markup', () => {
+    afterEach(() => {
+      document.getElementById('tabstyr-page-toast')?.remove();
+      vi.restoreAllMocks();
+      vi.useRealTimers();
+    });
+
+    function drawToast() {
+      const attach = vi.spyOn(Element.prototype, 'attachShadow');
+      renderPageToast({ message: 'Daily budget reached: Media', openLabel: 'Open dashboard', closeLabel: 'Close' }, 15);
+      return attach.mock.results.at(-1)!.value as ShadowRoot;
+    }
+
+    test('shows the message and opens the dashboard from the link', () => {
+      const sendMessage = vi.fn();
+      (globalThis as unknown as { chrome: unknown }).chrome = { runtime: { sendMessage } };
+      const root = drawToast();
+
+      expect(root.textContent).toContain('Daily budget reached: Media');
+      root.querySelector<HTMLButtonElement>('button:not([aria-label])')!.click();
+      expect(sendMessage).toHaveBeenCalledWith({ type: 'open-dashboard' });
+      expect(document.getElementById('tabstyr-page-toast')).toBeNull();
+    });
+
+    test('replaces an older toast and closes from the close button', () => {
+      drawToast();
+      const root = drawToast();
+      expect(document.querySelectorAll('#tabstyr-page-toast')).toHaveLength(1);
+
+      root.querySelector<HTMLButtonElement>('[aria-label="Close"]')!.click();
+      expect(document.getElementById('tabstyr-page-toast')).toBeNull();
+    });
+
+    test('dismisses itself after the timeout', () => {
+      vi.useFakeTimers();
+      drawToast();
+      vi.advanceTimersByTime(15_000);
+      expect(document.getElementById('tabstyr-page-toast')).toBeNull();
+    });
   });
 
   test('the budget nudge still fires at most once a day', async () => {
