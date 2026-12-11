@@ -124,6 +124,21 @@
     "snooze": "Ertele",
     "snoozeHint": "Bu sekmeyi {days} gün boyunca eski sekmeler listesinden gizle"
   },
+  "snapshots": {
+    "title": "Pencereleri kurtar",
+    "desc": "Açık pencerelerinin bir anlık görüntüsü her 15 dakikada bir, yalnızca bu cihazda saklanır.",
+    "empty": "Henüz anlık görüntü yok. TabStyr her 15 dakikada bir tane kaydeder.",
+    "emptyOff": "Pencere anlık görüntüleri kapalı. Ayarlar’dan aç.",
+    "windows": "{count} pencere | {count} pencere",
+    "tabs": "{count} sekme | {count} sekme",
+    "windowLabel": "Pencere {number}",
+    "restoreWindow": "Pencereyi geri yükle",
+    "restoreAll": "Tüm pencereleri geri yükle",
+    "pinned": "Sabitlenmiş",
+    "toggle": "Pencereleri ve sekmeleri göster",
+    "restored": "{count} pencere geri yüklendi | {count} pencere geri yüklendi",
+    "restoreFailed": "Pencere geri yüklenemedi. Tarayıcın buna izin vermiyor olabilir."
+  },
   "categories": {
     "Work": "İş",
     "Dev": "Geliştirme",
@@ -364,7 +379,9 @@
     "pageToast": "Sayfada bütçe uyarıları",
     "pageToastHint": "Günlük bütçe uyarısını baktığın sayfada, panoya bağlantıyla gösterir. Tüm sitelere erişim gerekir. TabStyr yalnızca uyarıyı çizer, sayfalardan hiçbir şey okumaz.",
     "pageToastDenied": "Sayfa erişimi verilmedi.",
-    "pageToastError": "Sayfa erişimi istenemedi. Uzantıyı yeniden yükleyip tekrar dene."
+    "pageToastError": "Sayfa erişimi istenemedi. Uzantıyı yeniden yükleyip tekrar dene.",
+    "windowSnapshots": "Pencere anlık görüntülerini kaydet",
+    "windowSnapshotsHint": "TabStyr her 15 dakikada bir açık pencerelerini ve sekmelerini bu cihaza kaydeder; böylece bir çökmeden ya da kapatılan bir pencereden sonra geri getirebilirsin. Gizli pencereler asla kaydedilmez. Bunu kapatırsan kayıtlı anlık görüntüler silinir."
   },
   "onboarding": {
     "title": "TabStyr'a hoş geldiniz",

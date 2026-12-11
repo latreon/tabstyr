@@ -124,6 +124,21 @@
     "snooze": "Reporter",
     "snoozeHint": "Masquer cet onglet de la liste des onglets inactifs pendant {days} jours"
   },
+  "snapshots": {
+    "title": "Récupérer des fenêtres",
+    "desc": "Un instantané de vos fenêtres ouvertes est enregistré toutes les 15 minutes, sur cet appareil uniquement.",
+    "empty": "Aucun instantané pour le moment. TabStyr en enregistre un toutes les 15 minutes.",
+    "emptyOff": "Les instantanés de fenêtres sont désactivés. Activez-les dans les Réglages.",
+    "windows": "{count} fenêtre | {count} fenêtres",
+    "tabs": "{count} onglet | {count} onglets",
+    "windowLabel": "Fenêtre {number}",
+    "restoreWindow": "Restaurer la fenêtre",
+    "restoreAll": "Restaurer toutes les fenêtres",
+    "pinned": "Épinglé",
+    "toggle": "Afficher les fenêtres et les onglets",
+    "restored": "{count} fenêtre restaurée | {count} fenêtres restaurées",
+    "restoreFailed": "Impossible de restaurer la fenêtre. Votre navigateur ne le permet peut-être pas."
+  },
   "categories": {
     "Work": "Travail",
     "Dev": "Développement",
@@ -364,7 +379,9 @@
     "pageToast": "Alertes de budget sur la page",
     "pageToastHint": "Affiche l'alerte de budget quotidien sur la page consultée, avec un lien vers le tableau de bord. Demande l'accès à tous les sites. TabStyr dessine seulement l'alerte et ne lit rien des pages.",
     "pageToastDenied": "L'accès aux pages n'a pas été accordé.",
-    "pageToastError": "Impossible de demander l'accès aux pages. Rechargez l'extension et réessayez."
+    "pageToastError": "Impossible de demander l'accès aux pages. Rechargez l'extension et réessayez.",
+    "windowSnapshots": "Enregistrer des instantanés de fenêtres",
+    "windowSnapshotsHint": "Toutes les 15 minutes, TabStyr enregistre vos fenêtres et onglets ouverts sur cet appareil, pour les retrouver après un plantage ou une fenêtre fermée. Les fenêtres privées ne sont jamais enregistrées. Désactiver cette option supprime les instantanés enregistrés."
   },
   "onboarding": {
     "title": "Bienvenue dans TabStyr",

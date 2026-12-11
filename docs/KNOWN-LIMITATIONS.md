@@ -64,6 +64,25 @@ so they aren't mistaken for defects during review or QA.
   profile sync, which the extension can neither read nor target, so it can't know
   or restore which device/sync session a tab belonged to.
 
+## Window snapshots
+
+- **A snapshot can be up to 15 minutes old.** Tabs opened or closed since the last
+  snapshot are not in it. A window closed by mistake is not saved at that moment
+  (its tabs can't be read after it closes); the last snapshot taken before the close
+  is the one to restore from, and history is kept for 24 hours (up to 100).
+
+- **Restore opens the saved pages fresh.** Only URL, title, and pinned state are
+  saved. Scroll position, form state, tab groups, and history are not. Pages that
+  are already open are opened again, and very large windows open all tabs at once.
+
+- **Only `http(s)` tabs in normal windows.** Private windows, popups, and browser or
+  extension pages are skipped. Snapshots are not in backups and are deleted by
+  "Wipe all data" or by turning the setting off.
+
+- **After a crash the first snapshot may be partial.** If the browser is still
+  restoring windows when the next snapshot is taken, that partial state is saved as
+  a new snapshot. The earlier one stays in the list.
+
 ## Data
 
 - **The focus streak stops at 90 days.** Daily rows are pruned after 90 days (the

@@ -122,4 +122,10 @@ export interface Settings {
    * tracked separately in storage.local (internal state, not a preference).
    */
   autoExportDays: number;
+  /**
+   * Save a snapshot of every open normal window every 15 minutes, so a crashed
+   * browser or a closed window can be brought back from the dashboard. Local only;
+   * turning it off deletes the saved snapshots. Private windows are never saved.
+   */
+  windowSnapshots: boolean;
 }

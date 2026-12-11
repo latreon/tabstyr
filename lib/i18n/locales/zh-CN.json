@@ -124,6 +124,21 @@
     "snooze": "稍后提醒",
     "snoozeHint": "在 {days} 天内将此标签页从闲置列表中隐藏"
   },
+  "snapshots": {
+    "title": "恢复窗口",
+    "desc": "每 15 分钟保存一次已打开窗口的快照，仅保存在此设备上。",
+    "empty": "还没有快照。TabStyr 每 15 分钟保存一个。",
+    "emptyOff": "窗口快照已关闭。请在设置中开启。",
+    "windows": "{count} 个窗口 | {count} 个窗口",
+    "tabs": "{count} 个标签页 | {count} 个标签页",
+    "windowLabel": "窗口 {number}",
+    "restoreWindow": "恢复窗口",
+    "restoreAll": "恢复所有窗口",
+    "pinned": "已固定",
+    "toggle": "显示窗口和标签页",
+    "restored": "已恢复 {count} 个窗口 | 已恢复 {count} 个窗口",
+    "restoreFailed": "无法恢复该窗口。你的浏览器可能不允许。"
+  },
   "categories": {
     "Work": "工作",
     "Dev": "开发",
@@ -364,7 +379,9 @@
     "pageToast": "在页面上显示预算提醒",
     "pageToastHint": "在你正在浏览的页面上显示每日预算提醒，并附带仪表板链接。需要访问所有网站的权限。TabStyr 只绘制提醒，不会读取页面内容。",
     "pageToastDenied": "未授予页面访问权限。",
-    "pageToastError": "无法请求页面访问权限。请重新加载扩展后再试。"
+    "pageToastError": "无法请求页面访问权限。请重新加载扩展后再试。",
+    "windowSnapshots": "保存窗口快照",
+    "windowSnapshotsHint": "TabStyr 每 15 分钟会把已打开的窗口和标签页保存在此设备上，崩溃或误关窗口后可以找回。无痕窗口不会被保存。关闭此项会删除已保存的快照。"
   },
   "onboarding": {
     "title": "欢迎使用 TabStyr",

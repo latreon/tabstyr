@@ -18,6 +18,7 @@ import { domainOf, isWebDomain, pageOf } from '@/lib/domain';
 import { isExcludedDomain } from '@/lib/excluded-domains';
 import { UNINSTALL_FEEDBACK_URL } from '@/lib/links';
 import { recordInstallDate } from '@/lib/review-prompt';
+import { SNAPSHOTS_KEY, SNAPSHOT_INTERVAL_MS, addSnapshot, buildSnapshot, loadSnapshots } from '@/lib/snapshots';
 import type { ClosedSession, EngineState, Session, Settings } from '@/lib/types';
 
 // Firefox MV2 builds expose browserAction; Chromium MV3 exposes action.
@@ -676,6 +677,21 @@ export default defineBackground(() => {
     await persist(eng, []);
   }));
 
+  // Due 15 minutes after the last check, tracked in storage because a per-worker
+  // timer would be reset by the worker eviction between heartbeats. The check time
+  // lives in storage.session so an unchanged state is not re-read every minute and
+  // a browser restart still snapshots right away.
+  async function takeWindowSnapshotIfDue(now: number): Promise<void> {
+    if (!browser.windows?.getAll || !(await getSettings()).windowSnapshots) return;
+    const history = await loadSnapshots();
+    const { snapshotCheckedAt } = await sessionStore.get('snapshotCheckedAt');
+    const lastCheckAt = Math.max(history[0]?.takenAt ?? 0, typeof snapshotCheckedAt === 'number' ? snapshotCheckedAt : 0);
+    if (now - lastCheckAt < SNAPSHOT_INTERVAL_MS) return;
+    const next = addSnapshot(history, buildSnapshot(await browser.windows.getAll({ populate: true }), now), now);
+    if (next !== history) await browser.storage.local.set({ [SNAPSHOTS_KEY]: next });
+    await sessionStore.set({ snapshotCheckedAt: now });
+  }
+
   // --- alarms ---
 
   async function ensureAlarms(): Promise<void> {
@@ -731,6 +747,7 @@ export default defineBackground(() => {
       await checkBudgets(now);
       // Badge is days-granularity — refresh at most every BADGE_REFRESH_MS.
       await updateBadgeThrottled(now);
+      await takeWindowSnapshotIfDue(now);
     } else if (alarm.name === 'daily') {
       await runDailyMaintenance(now);
     }
@@ -824,6 +841,7 @@ export default defineBackground(() => {
       closed.push(...(await syncAudioSessions(eng, now)));
       await persist(eng, closed);
       await updateBadge();
+      if (!settings.windowSnapshots) await browser.storage.local.remove(SNAPSHOTS_KEY);
     } else if (msg?.type === 'open-dashboard') {
       await browser.tabs.create({ url: browser.runtime.getURL('/dashboard.html') });
     } else if (msg?.type === 'wipe-data') {
@@ -845,6 +863,7 @@ export default defineBackground(() => {
         'autoExportState',
         'storageWarning',
         'storageWarnDate',
+        SNAPSHOTS_KEY,
       ]);
       storageWarned = null; // drop the in-memory mirror of the flag we just cleared
       const eng = await getEngine();

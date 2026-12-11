@@ -124,6 +124,21 @@
     "snooze": "Snooze",
     "snoozeHint": "Hide this tab from the stale list for {days} days"
   },
+  "snapshots": {
+    "title": "Recover windows",
+    "desc": "A snapshot of your open windows is saved every 15 minutes, on this device only.",
+    "empty": "No snapshots yet. TabStyr saves one every 15 minutes.",
+    "emptyOff": "Window snapshots are off. Turn them on in Settings.",
+    "windows": "{count} window | {count} windows",
+    "tabs": "{count} tab | {count} tabs",
+    "windowLabel": "Window {number}",
+    "restoreWindow": "Restore window",
+    "restoreAll": "Restore all windows",
+    "pinned": "Pinned",
+    "toggle": "Show windows and tabs",
+    "restored": "Restored {count} window | Restored {count} windows",
+    "restoreFailed": "Could not restore the window. Your browser may not allow it."
+  },
   "categories": {
     "Work": "Work",
     "Dev": "Dev",
@@ -364,7 +379,9 @@
     "pageToast": "Budget alerts on the page",
     "pageToastHint": "Show the daily budget alert on the page you are viewing, with a link to the dashboard. Needs access to all sites. TabStyr only draws the alert and reads nothing from pages.",
     "pageToastDenied": "Page access was not granted.",
-    "pageToastError": "Could not ask for page access. Reload the extension and try again."
+    "pageToastError": "Could not ask for page access. Reload the extension and try again.",
+    "windowSnapshots": "Save window snapshots",
+    "windowSnapshotsHint": "Every 15 minutes TabStyr saves your open windows and tabs on this device, so you can bring them back after a crash or a closed window. Private windows are never saved. Turning this off deletes the saved snapshots."
   },
   "onboarding": {
     "title": "Welcome to TabStyr",

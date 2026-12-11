@@ -42,6 +42,7 @@ export const DEFAULT_SETTINGS: Settings = {
   excludedDomains: [],
   trackingPaused: false,
   autoExportDays: 0,
+  windowSnapshots: true,
 };
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
@@ -165,6 +166,7 @@ function coerce(raw: unknown): Partial<Settings> {
     excludedDomains: sanitizeExcludedDomains(r.excludedDomains),
     ...(typeof r.trackingPaused === 'boolean' && { trackingPaused: r.trackingPaused }),
     ...(isNum(r.autoExportDays) && { autoExportDays: r.autoExportDays <= 0 ? 0 : clamp(Math.round(r.autoExportDays), 1, 365) }),
+    ...(typeof r.windowSnapshots === 'boolean' && { windowSnapshots: r.windowSnapshots }),
   };
 }
 

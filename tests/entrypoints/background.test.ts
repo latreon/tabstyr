@@ -354,6 +354,119 @@ describe('background: scheduled export', () => {
   });
 });
 
+describe('background: window snapshots', () => {
+  const MINUTE = 60_000;
+  // fake-browser's windows.create ignores `url`, so the tabs are added one by one.
+  const openWindow = async (urls: string[]) => {
+    const created = await fakeBrowser.windows.create({});
+    for (const url of urls) await fakeBrowser.tabs.create({ windowId: created?.id, url });
+    return created;
+  };
+  const stored = async () => ((await fakeBrowser.storage.local.get('windowSnapshots')).windowSnapshots ?? []) as { takenAt: number; windows: { tabs: { url: string }[] }[] }[];
+  const heartbeat = async () => {
+    await fakeBrowser.alarms.onAlarm.trigger({ name: 'heartbeat', scheduledTime: Date.now() });
+    await new Promise((resolve) => setTimeout(resolve, 30));
+  };
+
+  test('the first heartbeat saves a snapshot of the open web tabs', async () => {
+    await openWindow(['https://a.com/', 'https://b.com/']);
+    background.main();
+    await heartbeat();
+    const snapshots = await stored();
+    expect(snapshots).toHaveLength(1);
+    expect(snapshots[0]!.windows.flatMap((win) => win.tabs.map((tab) => tab.url))).toEqual(expect.arrayContaining(['https://a.com/', 'https://b.com/']));
+  });
+
+  test('does not snapshot again before 15 minutes have passed, even in a fresh worker', async () => {
+    await openWindow(['https://a.com/']);
+    background.main();
+    await heartbeat();
+    await openWindow(['https://b.com/']);
+    background.main(); // a woken worker has no in-memory timer
+    await heartbeat();
+    expect(await stored()).toHaveLength(1);
+  });
+
+  test('saves a new snapshot once 15 minutes passed and the tabs changed, keeping the old one', async () => {
+    await openWindow(['https://a.com/']);
+    const realNow = Date.now();
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(realNow);
+    background.main();
+    await heartbeat();
+    await openWindow(['https://b.com/']);
+    clock.mockReturnValue(realNow + 16 * MINUTE);
+    await heartbeat();
+    expect(await stored()).toHaveLength(2);
+  });
+
+  test('an unchanged state adds nothing but is not re-read every minute', async () => {
+    await openWindow(['https://a.com/']);
+    const realNow = Date.now();
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(realNow);
+    background.main();
+    await heartbeat();
+    clock.mockReturnValue(realNow + 16 * MINUTE);
+    const getAll = vi.spyOn(fakeBrowser.windows, 'getAll');
+    await heartbeat();
+    await heartbeat();
+    expect(await stored()).toHaveLength(1);
+    expect(getAll).toHaveBeenCalledTimes(1);
+  });
+
+  test('an empty browser start does not overwrite the pre-crash snapshot', async () => {
+    const before = { takenAt: Date.now() - 60 * MINUTE, windows: [{ focused: true, tabs: [{ url: 'https://a.com/', title: 'A', pinned: false }] }] };
+    await fakeBrowser.storage.local.set({ windowSnapshots: [before] });
+    await openWindow(['chrome://newtab']);
+    background.main();
+    await heartbeat();
+    expect(await stored()).toEqual([before]);
+  });
+
+  test('takes nothing when the setting is off', async () => {
+    await saveSettings({ windowSnapshots: false });
+    await openWindow(['https://a.com/']);
+    background.main();
+    await heartbeat();
+    expect(await stored()).toEqual([]);
+  });
+
+  test('turning the setting off deletes the saved snapshots', async () => {
+    await fakeBrowser.storage.local.set({ windowSnapshots: [{ takenAt: 1, windows: [] }] });
+    background.main();
+    await saveSettings({ windowSnapshots: false });
+    await fakeBrowser.runtime.onMessage.trigger({ type: 'settings-changed' }, { id: fakeBrowser.runtime.id }, () => {});
+    await vi.waitFor(async () => expect(await stored()).toEqual([]));
+  });
+
+  test('a failed storage write is logged and retried on the next heartbeat', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    await openWindow(['https://a.com/']);
+    const set = vi.spyOn(fakeBrowser.storage.local, 'set').mockRejectedValueOnce(new Error('quota'));
+    background.main();
+    await heartbeat();
+    expect(await stored()).toEqual([]);
+    set.mockRestore();
+    await heartbeat();
+    expect(await stored()).toHaveLength(1);
+  });
+
+  test('does nothing where the windows API is missing', async () => {
+    const original = fakeBrowser.windows.getAll;
+    (fakeBrowser.windows as { getAll?: unknown }).getAll = undefined;
+    background.main();
+    await heartbeat();
+    fakeBrowser.windows.getAll = original;
+    expect(await stored()).toEqual([]);
+  });
+
+  test('wipe-data deletes the snapshots too', async () => {
+    await fakeBrowser.storage.local.set({ windowSnapshots: [{ takenAt: 1, windows: [] }] });
+    background.main();
+    await fakeBrowser.runtime.onMessage.trigger({ type: 'wipe-data' }, { id: fakeBrowser.runtime.id }, () => {});
+    await vi.waitFor(async () => expect(await stored()).toEqual([]));
+  });
+});
+
 describe('background: onMessage', () => {
   test('wipe-data from the extension itself clears all stored data', async () => {
     await repo.upsertTabMeta({ tabId: 1, key: 'k1', url: 'https://a.com', title: 'A', lastActiveAt: Date.now(), createdAt: Date.now() });

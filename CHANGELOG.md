@@ -2,6 +2,15 @@
 
 All notable changes to TabStyr. Generated from [GitHub Releases](https://github.com/latreon/tabstyr/releases) — the release page is the source of truth; run `npm run changelog:fetch && node scripts/generate-changelog.mjs` to refresh this file after a new release.
 
+## v2.8.0 — 2026-12-11
+
+#### TabStyr 2.8.0
+
+#### New
+
+- **Crash-proof window snapshots**: every 15 minutes TabStyr saves the tabs of your open windows on this device. After a crash, an overnight update or a window closed by mistake, open **Recover windows** on the dashboard and bring a window, or all windows, back in one click. Pinned tabs stay pinned.
+- Snapshots keep the last 24 hours, up to 100. Private windows and TabStyr pages are never saved. Turn it off in Settings and the saved snapshots are deleted.
+
 ## v2.5.0 — 2026-12-11
 
 #### TabStyr 2.5.0

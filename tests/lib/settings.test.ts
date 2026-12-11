@@ -267,6 +267,17 @@ describe('settings', () => {
     });
   });
 
+  describe('windowSnapshots', () => {
+    test('is on by default, saves, and ignores a non-boolean', async () => {
+      expect((await getSettings()).windowSnapshots).toBe(true);
+      await saveSettings({ windowSnapshots: false });
+      expect((await getSettings()).windowSnapshots).toBe(false);
+      await fakeBrowser.storage.local.set({ settings: { windowSnapshots: 'no' } });
+      invalidateSettings();
+      expect((await getSettings()).windowSnapshots).toBe(true);
+    });
+  });
+
   describe('autoExportDays', () => {
     test('defaults to 0 (off)', async () => {
       expect((await getSettings()).autoExportDays).toBe(0);

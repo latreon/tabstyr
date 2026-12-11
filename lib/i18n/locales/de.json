@@ -124,6 +124,21 @@
     "snooze": "Zurückstellen",
     "snoozeHint": "Diesen Tab {days} Tage lang aus der Liste veralteter Tabs ausblenden"
   },
+  "snapshots": {
+    "title": "Fenster wiederherstellen",
+    "desc": "Alle 15 Minuten wird ein Schnappschuss deiner offenen Fenster gespeichert, nur auf diesem Gerät.",
+    "empty": "Noch keine Schnappschüsse. TabStyr speichert alle 15 Minuten einen.",
+    "emptyOff": "Fenster-Schnappschüsse sind aus. Aktiviere sie in den Einstellungen.",
+    "windows": "{count} Fenster | {count} Fenster",
+    "tabs": "{count} Tab | {count} Tabs",
+    "windowLabel": "Fenster {number}",
+    "restoreWindow": "Fenster wiederherstellen",
+    "restoreAll": "Alle Fenster wiederherstellen",
+    "pinned": "Angeheftet",
+    "toggle": "Fenster und Tabs anzeigen",
+    "restored": "{count} Fenster wiederhergestellt | {count} Fenster wiederhergestellt",
+    "restoreFailed": "Das Fenster konnte nicht wiederhergestellt werden. Dein Browser erlaubt es eventuell nicht."
+  },
   "categories": {
     "Work": "Arbeit",
     "Dev": "Entwicklung",
@@ -364,7 +379,9 @@
     "pageToast": "Budget-Hinweise auf der Seite",
     "pageToastHint": "Zeigt den Tagesbudget-Hinweis auf der aktuellen Seite, mit Link zum Dashboard. Braucht Zugriff auf alle Seiten. TabStyr zeichnet nur den Hinweis und liest nichts von Seiten.",
     "pageToastDenied": "Seitenzugriff wurde nicht erteilt.",
-    "pageToastError": "Seitenzugriff konnte nicht angefragt werden. Lade die Erweiterung neu und versuche es erneut."
+    "pageToastError": "Seitenzugriff konnte nicht angefragt werden. Lade die Erweiterung neu und versuche es erneut.",
+    "windowSnapshots": "Fenster-Schnappschüsse speichern",
+    "windowSnapshotsHint": "Alle 15 Minuten speichert TabStyr deine offenen Fenster und Tabs auf diesem Gerät, damit du sie nach einem Absturz oder einem geschlossenen Fenster zurückholen kannst. Private Fenster werden nie gespeichert. Wenn du das ausschaltest, werden die gespeicherten Schnappschüsse gelöscht."
   },
   "onboarding": {
     "title": "Willkommen bei TabStyr",
