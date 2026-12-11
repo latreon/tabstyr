@@ -272,6 +272,17 @@
     "excludeAddFailed": "사이트를 제외할 수 없습니다",
     "excludeRemoveFailed": "제외를 해제할 수 없습니다",
     "removeExcludedAria": "{domain} 제외 해제",
+    "siteLimits": "사이트 제한",
+    "siteLimitsHint": "사이트별로 하루 사용 시간 제한을 설정합니다. 제한에 도달하면 사이트를 열기 전에 TabStyr가 짧은 휴식 화면을 보여 줍니다. 언제든 계속할 수 있습니다.",
+    "noSiteLimits": "아직 사이트 제한이 없습니다.",
+    "siteLimitPlaceholder": "예: youtube.com",
+    "siteLimitExists": "이 사이트에는 이미 제한이 있습니다.",
+    "siteLimitInvalid": "youtube.com 같은 사이트를 입력하세요.",
+    "siteLimitAdded": "제한을 추가했습니다",
+    "siteLimitAddFailed": "제한을 추가할 수 없습니다",
+    "siteLimitRemoveFailed": "제한을 삭제할 수 없습니다",
+    "removeSiteLimitAria": "{domain} 제한 삭제",
+    "siteLimitMinutesAria": "하루 제한(분)",
     "customCategories": "사용자 지정 카테고리",
     "customCategoriesHint": "나만의 카테고리를 추가하고 사이트를 지정하세요.",
     "noCustomCategories": "아직 사용자 지정 카테고리가 없습니다.",
@@ -391,6 +402,14 @@
     "statsAria": "브라우저 사용 통계",
     "trendsGroup": "추세와 패턴",
     "settingsGroup": "탭, 카테고리, 설정"
+  },
+  "pause": {
+    "message": "오늘 {domain}에서 {time} 사용했습니다.",
+    "breathe": "잠시 숨을 고르세요. 앞으로의 시간을 이렇게 쓰고 싶으신가요?",
+    "countdown": "{seconds}초 후 계속",
+    "extend": "5분 더 사용",
+    "close": "탭 닫기",
+    "invalid": "이 휴식 링크는 더 이상 유효하지 않습니다."
   },
   "notification": {
     "stale": "{count}개 탭이 {days}일 이상 사용되지 않음",

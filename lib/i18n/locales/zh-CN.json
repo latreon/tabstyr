@@ -272,6 +272,17 @@
     "excludeAddFailed": "无法排除该网站",
     "excludeRemoveFailed": "无法移除该排除项",
     "removeExcludedAria": "取消排除 {domain}",
+    "siteLimits": "网站限额",
+    "siteLimitsHint": "为网站设置每日使用时长上限。用完后，TabStyr 会在打开网站前显示一次短暂的暂停。你随时可以继续。",
+    "noSiteLimits": "还没有网站限额。",
+    "siteLimitPlaceholder": "例如 youtube.com",
+    "siteLimitExists": "该网站已有限额。",
+    "siteLimitInvalid": "请输入类似 youtube.com 的网站。",
+    "siteLimitAdded": "已添加限额",
+    "siteLimitAddFailed": "无法添加限额",
+    "siteLimitRemoveFailed": "无法移除限额",
+    "removeSiteLimitAria": "移除 {domain} 的限额",
+    "siteLimitMinutesAria": "每日限额（分钟）",
     "customCategories": "自定义分类",
     "customCategoriesHint": "添加自己的类别，然后为其分配网站。",
     "noCustomCategories": "暂无自定义分类。",
@@ -391,6 +402,14 @@
     "statsAria": "浏览器使用统计",
     "trendsGroup": "趋势与规律",
     "settingsGroup": "标签页、分类和设置"
+  },
+  "pause": {
+    "message": "今天你已在 {domain} 上用了 {time}。",
+    "breathe": "深呼吸一下。你想把接下来的时间这样度过吗？",
+    "countdown": "{seconds} 秒后继续",
+    "extend": "再用 5 分钟",
+    "close": "关闭标签页",
+    "invalid": "此暂停链接已失效。"
   },
   "notification": {
     "stale": "{count} 个标签页已 {days} 天以上未使用",

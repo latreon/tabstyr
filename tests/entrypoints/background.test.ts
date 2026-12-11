@@ -9,6 +9,7 @@ import { invalidateSettings, saveSettings } from '@/lib/settings';
 import { dateKey } from '@/lib/time';
 import background from '@/entrypoints/background';
 import { renderPageToast } from '@/lib/page-toast';
+import { grantGrace } from '@/lib/site-limits';
 
 const DAY_MS = 86_400_000;
 
@@ -937,5 +938,110 @@ describe('background: browser events', () => {
 
       expect(await trackedMs()).toBe(2 * MIN);
     });
+  });
+});
+
+describe('background: site limits', () => {
+  const NOW = Date.parse('2026-07-15T10:00:00Z');
+  let update: ReturnType<typeof vi.spyOn>;
+
+  async function seedYoutube(seconds: number) {
+    await repo.applyDailyStatsMax([{ date: dateKey(NOW), domain: 'youtube.com', seconds, audioSeconds: 0 }]);
+  }
+
+  // fake-browser has no tabs.update, so record the navigation the worker asks for.
+  const pausedTo = () =>
+    update.mock.calls.map((call: unknown[]) => {
+      const url = new URL((call[1] as { url: string }).url);
+      return url.pathname === '/pause.html' ? url.searchParams.get('to') : null;
+    });
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 30));
+  // fake-browser cannot answer lastFocusedWindow queries, so serve the active tab directly.
+  function serveActiveTab(tab: Browser.tabs.Tab) {
+    const realQuery = fakeBrowser.tabs.query.bind(fakeBrowser.tabs);
+    vi.spyOn(fakeBrowser.tabs, 'query').mockImplementation(((query: { active?: boolean; lastFocusedWindow?: boolean }) =>
+      query?.active && query?.lastFocusedWindow ? Promise.resolve([tab]) : realQuery(query)) as never);
+  }
+
+  beforeEach(() => {
+    vi.spyOn(Date, 'now').mockReturnValue(NOW);
+    focusWindow(0);
+    update = vi.spyOn(fakeBrowser.tabs, 'update').mockResolvedValue(undefined as never);
+  });
+
+  test('activating a tab on a limited site that is over its limit opens the pause page', async () => {
+    await saveSettings({ siteLimits: { 'youtube.com': 30 } });
+    await seedYoutube(1800);
+    background.main();
+    await fakeBrowser.tabs.create({ url: 'https://www.youtube.com/watch?v=1', active: true });
+    await vi.waitFor(() => expect(pausedTo()).toEqual(['https://www.youtube.com/watch?v=1']));
+  });
+
+  test('stays untouched under the limit and on other sites', async () => {
+    await saveSettings({ siteLimits: { 'youtube.com': 30 } });
+    await seedYoutube(1799);
+    background.main();
+    await fakeBrowser.tabs.create({ url: 'https://www.youtube.com/', active: true });
+    await fakeBrowser.tabs.create({ url: 'https://example.com/', active: true });
+    await settle();
+    expect(update).not.toHaveBeenCalled();
+  });
+
+  test('does not pause while tracking is paused or the site is excluded', async () => {
+    await seedYoutube(5000);
+    await saveSettings({ siteLimits: { 'youtube.com': 30 }, trackingPaused: true });
+    background.main();
+    await fakeBrowser.tabs.create({ url: 'https://www.youtube.com/', active: true });
+    await settle();
+    expect(update).not.toHaveBeenCalled();
+    await saveSettings({ trackingPaused: false, excludedDomains: ['youtube.com'] });
+    invalidateSettings();
+    await fakeBrowser.tabs.create({ url: 'https://www.youtube.com/other', active: true });
+    await settle();
+    expect(update).not.toHaveBeenCalled();
+  });
+
+  test('an active grace allows the site and a used-up grace pauses again', async () => {
+    await saveSettings({ siteLimits: { 'youtube.com': 30 } });
+    await seedYoutube(1850);
+    await grantGrace('youtube.com', 1850, dateKey(NOW));
+    background.main();
+    const tab = await fakeBrowser.tabs.create({ url: 'https://www.youtube.com/', active: true });
+    serveActiveTab(tab);
+    await settle();
+    expect(update).not.toHaveBeenCalled();
+    await seedYoutube(2150);
+    await fakeBrowser.alarms.onAlarm.trigger({ name: 'heartbeat', scheduledTime: NOW });
+    await vi.waitFor(() => expect(pausedTo()).toEqual(['https://www.youtube.com/']));
+  });
+
+  test('the heartbeat pauses the active tab once the limit is reached', async () => {
+    await saveSettings({ siteLimits: { 'youtube.com': 30 } });
+    background.main();
+    const tab = await fakeBrowser.tabs.create({ url: 'https://m.youtube.com/', active: true });
+    serveActiveTab(tab);
+    await settle();
+    expect(update).not.toHaveBeenCalled();
+    await seedYoutube(1800);
+    await fakeBrowser.alarms.onAlarm.trigger({ name: 'heartbeat', scheduledTime: NOW });
+    await vi.waitFor(() => expect(pausedTo()).toEqual(['https://m.youtube.com/']));
+  });
+
+  test('navigating the active tab to a limited site that is used up opens the pause page', async () => {
+    await saveSettings({ siteLimits: { 'youtube.com': 30 } });
+    await seedYoutube(1800);
+    background.main();
+    const tab = await fakeBrowser.tabs.create({ url: 'https://example.com/', active: true });
+    await settle();
+    expect(update).not.toHaveBeenCalled();
+    await fakeBrowser.tabs.onUpdated.trigger(tab.id!, { url: 'https://www.youtube.com/' }, { ...tab, url: 'https://www.youtube.com/', active: true });
+    await vi.waitFor(() => expect(pausedTo()).toEqual(['https://www.youtube.com/']));
+  });
+
+  test('wipe-data forgets the grace so it cannot outlive the deleted time', async () => {
+    await grantGrace('youtube.com', 1850, dateKey(NOW));
+    background.main();
+    await fakeBrowser.runtime.onMessage.trigger({ type: 'wipe-data' }, { id: fakeBrowser.runtime.id }, () => {});
+    await vi.waitFor(async () => expect((await fakeBrowser.storage.local.get('siteLimitGrace')).siteLimitGrace).toBeUndefined());
   });
 });

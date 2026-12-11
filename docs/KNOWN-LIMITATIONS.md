@@ -43,6 +43,22 @@ so they aren't mistaken for defects during review or QA.
   pages). The system notification still fires there. Revoking the all-sites access in the
   browser turns it off without changing the setting.
 
+## Site limits
+
+- **A pause, not a block.** The pause page shows for 10 seconds, then "Take 5 more
+  minutes" opens the site. It can be taken again after each 5 minutes. Removing
+  the limit in Custom also ends it.
+- **Checked on visit and every minute.** Time is counted from saved sessions, so the
+  pause can come up to a minute after the limit is reached. A tab that stays on the
+  site is paused at the next 1-minute check.
+- **Only the active tab is paused.** Background tabs of a limited site, and tabs
+  restored at browser start, open normally and pause when you switch to them.
+- **Back button.** Going back from the pause page can land on the limited site
+  again, which pauses again.
+- **No limit without tracking.** Private windows, excluded sites and the paused
+  state record no time, so they are never paused.
+- **Safari.** The pause page opens through `tabs.update`. It is not tested on Safari.
+
 ## Tab manager
 
 - **Undo reopens a fresh tab, not the original.** Closing a tab from the manager

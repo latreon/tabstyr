@@ -25,7 +25,7 @@ export function isExcludedDomain(domain: string, excluded: readonly string[]): b
 
 // A pasted address or hand-edited backup entry reduced to its bare host: no scheme,
 // path, port, leading dots or "www." (the entry already covers every subdomain).
-function normalizeEntry(item: string): string {
+export function normalizeEntry(item: string): string {
   return item
     .trim()
     .toLowerCase()

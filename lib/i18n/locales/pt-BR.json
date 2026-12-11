@@ -272,6 +272,17 @@
     "excludeAddFailed": "Não foi possível excluir esse site",
     "excludeRemoveFailed": "Não foi possível remover essa exclusão",
     "removeExcludedAria": "Parar de excluir {domain}",
+    "siteLimits": "Limites por site",
+    "siteLimitsHint": "Defina um limite diário de tempo para um site. Quando acabar, o TabStyr mostra uma breve pausa antes de abrir o site. Você sempre pode continuar.",
+    "noSiteLimits": "Nenhum limite de site ainda.",
+    "siteLimitPlaceholder": "ex.: youtube.com",
+    "siteLimitExists": "Esse site já tem um limite.",
+    "siteLimitInvalid": "Digite um site como youtube.com.",
+    "siteLimitAdded": "Limite adicionado",
+    "siteLimitAddFailed": "Não foi possível adicionar o limite",
+    "siteLimitRemoveFailed": "Não foi possível remover o limite",
+    "removeSiteLimitAria": "Remover o limite de {domain}",
+    "siteLimitMinutesAria": "Limite diário em minutos",
     "customCategories": "Categorias personalizadas",
     "customCategoriesHint": "Crie suas categorias e atribua sites a elas.",
     "noCustomCategories": "Ainda não há categorias personalizadas.",
@@ -391,6 +402,14 @@
     "statsAria": "Estatísticas de uso do navegador",
     "trendsGroup": "Tendências e padrões",
     "settingsGroup": "Abas, categorias e configurações"
+  },
+  "pause": {
+    "message": "Hoje você usou {time} em {domain}.",
+    "breathe": "Respire um pouco. É assim que você quer passar os próximos minutos?",
+    "countdown": "Continuar em {seconds} s",
+    "extend": "Mais 5 minutos",
+    "close": "Fechar aba",
+    "invalid": "Este link de pausa não é mais válido."
   },
   "notification": {
     "stale": "{count} abas sem uso por {days}+ dias",

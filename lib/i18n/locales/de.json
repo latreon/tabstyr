@@ -272,6 +272,17 @@
     "excludeAddFailed": "Seite konnte nicht ausgeschlossen werden",
     "excludeRemoveFailed": "Ausschluss konnte nicht entfernt werden",
     "removeExcludedAria": "Ausschluss von {domain} aufheben",
+    "siteLimits": "Limits pro Seite",
+    "siteLimitsHint": "Lege ein tägliches Zeitlimit für eine Seite fest. Ist es aufgebraucht, zeigt TabStyr eine kurze Pause, bevor die Seite öffnet. Du kannst immer weitermachen.",
+    "noSiteLimits": "Noch keine Seitenlimits.",
+    "siteLimitPlaceholder": "z. B. youtube.com",
+    "siteLimitExists": "Diese Seite hat bereits ein Limit.",
+    "siteLimitInvalid": "Gib eine Seite wie youtube.com ein.",
+    "siteLimitAdded": "Limit hinzugefügt",
+    "siteLimitAddFailed": "Limit konnte nicht hinzugefügt werden",
+    "siteLimitRemoveFailed": "Limit konnte nicht entfernt werden",
+    "removeSiteLimitAria": "Limit für {domain} entfernen",
+    "siteLimitMinutesAria": "Tageslimit in Minuten",
     "customCategories": "Eigene Kategorien",
     "customCategoriesHint": "Eigene Kategorien hinzufügen und Seiten zuweisen.",
     "noCustomCategories": "Noch keine eigenen Kategorien.",
@@ -391,6 +402,14 @@
     "statsAria": "Browser-Nutzungsstatistiken",
     "trendsGroup": "Trends und Muster",
     "settingsGroup": "Tabs, Kategorien und Einstellungen"
+  },
+  "pause": {
+    "message": "Du hast heute {time} auf {domain} verbracht.",
+    "breathe": "Atme kurz durch. Möchtest du die nächsten Minuten so verbringen?",
+    "countdown": "Weiter in {seconds} s",
+    "extend": "5 weitere Minuten nehmen",
+    "close": "Tab schließen",
+    "invalid": "Dieser Pausenlink ist nicht mehr gültig."
   },
   "notification": {
     "stale": "{count} Tabs seit über {days} Tagen unberührt",

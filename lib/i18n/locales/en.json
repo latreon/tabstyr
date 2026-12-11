@@ -272,6 +272,17 @@
     "excludeAddFailed": "Could not exclude that site",
     "excludeRemoveFailed": "Could not remove that exclusion",
     "removeExcludedAria": "Stop excluding {domain}",
+    "siteLimits": "Site limits",
+    "siteLimitsHint": "Set a daily time limit for a site. When it is used up, TabStyr shows a short pause before the site opens. You can always continue.",
+    "noSiteLimits": "No site limits yet.",
+    "siteLimitPlaceholder": "e.g. youtube.com",
+    "siteLimitExists": "That site already has a limit.",
+    "siteLimitInvalid": "Enter a site like youtube.com.",
+    "siteLimitAdded": "Limit added",
+    "siteLimitAddFailed": "Could not add that limit",
+    "siteLimitRemoveFailed": "Could not remove that limit",
+    "removeSiteLimitAria": "Remove the limit for {domain}",
+    "siteLimitMinutesAria": "Daily limit in minutes",
     "customCategories": "Custom categories",
     "customCategoriesHint": "Add your own categories, then assign sites to them.",
     "noCustomCategories": "No custom categories yet.",
@@ -391,6 +402,14 @@
     "statsAria": "Browser usage statistics",
     "trendsGroup": "Trends and patterns",
     "settingsGroup": "Tabs, categories and settings"
+  },
+  "pause": {
+    "message": "You've used {time} on {domain} today.",
+    "breathe": "Take a breath. Is this how you want to spend the next few minutes?",
+    "countdown": "Continue in {seconds}s",
+    "extend": "Take 5 more minutes",
+    "close": "Close tab",
+    "invalid": "This pause link is no longer valid."
   },
   "notification": {
     "stale": "{count} tabs untouched for {days}+ days",
