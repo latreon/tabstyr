@@ -9,6 +9,7 @@ import { getSettings, invalidateSettings } from '@/lib/settings';
 import { categorize, categoryProductivityOf, groupByCategory } from '@/lib/categories';
 import { activeSeconds } from '@/lib/metrics';
 import { exceededBudgets, shouldNotifyBudget } from '@/lib/budgets';
+import { isWorkTime } from '@/lib/work-hours';
 import * as repo from '@/lib/db/repo';
 import { isQuotaError } from '@/lib/db/errors';
 import { addDays, dateKey, RETENTION_DAYS } from '@/lib/time';
@@ -354,6 +355,7 @@ export default defineBackground(() => {
     const settings = await getSettings();
     const canNotify = settings.notificationsEnabled && !!browser.notifications;
     if (!canNotify && !settings.pageToast) return;
+    if (!isWorkTime(now, settings.workHours)) return;
     const budgets = settings.categoryBudgets;
     if (!budgets || Object.keys(budgets).length === 0) return;
     const today = dateKey(now);
@@ -392,6 +394,7 @@ export default defineBackground(() => {
   async function checkSessionAlert(eng: TrackerEngine, now: number): Promise<void> {
     const settings = await getSettings();
     if (!settings.notificationsEnabled || !browser.notifications || settings.sessionAlertMinutes <= 0) return;
+    if (!isWorkTime(now, settings.workHours)) return;
     const focused = eng.getState().focused;
     const domain = focused && isWebDomain(focused.domain) ? focused.domain : null;
     const { sessionAlertState } = await browser.storage.local.get('sessionAlertState');

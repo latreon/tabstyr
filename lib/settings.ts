@@ -11,6 +11,7 @@ import {
 } from './categories';
 import { sanitizeExcludedDomains } from './excluded-domains';
 import type { Settings } from './types';
+import { DEFAULT_WORK_HOURS, sanitizeWorkHours } from './work-hours';
 
 // Guardrails so a corrupt or hostile stored value can't bloat memory or break the UI.
 const MAX_OVERRIDES = 5_000;
@@ -42,6 +43,7 @@ export const DEFAULT_SETTINGS: Settings = {
   excludedDomains: [],
   trackingPaused: false,
   autoExportDays: 0,
+  workHours: DEFAULT_WORK_HOURS,
 };
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
@@ -165,6 +167,7 @@ function coerce(raw: unknown): Partial<Settings> {
     excludedDomains: sanitizeExcludedDomains(r.excludedDomains),
     ...(typeof r.trackingPaused === 'boolean' && { trackingPaused: r.trackingPaused }),
     ...(isNum(r.autoExportDays) && { autoExportDays: r.autoExportDays <= 0 ? 0 : clamp(Math.round(r.autoExportDays), 1, 365) }),
+    workHours: sanitizeWorkHours(r.workHours),
   };
 }
 

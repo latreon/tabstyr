@@ -210,6 +210,22 @@ describe('background: heartbeat side-checks survive worker restarts', () => {
     expect(Object.keys(await fakeBrowser.notifications.getAll())).not.toContain('tab-time-budget');
   });
 
+  test('no budget nudge outside the work hours', async () => {
+    const now = new Date();
+    const hour = String((now.getHours() + 12) % 24).padStart(2, '0');
+    await saveSettings({
+      notificationsEnabled: true,
+      categoryBudgets: { Social: 1 },
+      workHours: { enabled: true, days: [0, 1, 2, 3, 4, 5, 6], start: `${hour}:00`, end: `${hour}:01` },
+    });
+    await seedTodaySocialTime(120);
+
+    background.main();
+    await fakeBrowser.alarms.onAlarm.trigger({ name: 'heartbeat', scheduledTime: Date.now() });
+    await new Promise((r) => setTimeout(r, 20));
+    expect(Object.keys(await fakeBrowser.notifications.getAll())).not.toContain('tab-time-budget');
+  });
+
   test('no nudge when no budget is configured', async () => {
     await saveSettings({ notificationsEnabled: true });
     await seedTodaySocialTime(3600);
@@ -822,6 +838,26 @@ describe('background: browser events', () => {
     test('does not fire for a productive site', async () => {
       await saveSettings({ notificationsEnabled: true, sessionAlertMinutes: 30 });
       expect(await browseFor('https://github.com/', 41)).not.toContain('tab-time-session');
+    });
+
+    // A one-minute-wide window twelve hours away from the (mocked) browsing time.
+    const awayFromBrowsing = () => {
+      const hour = String(new Date(START + 12 * 60 * MIN).getHours()).padStart(2, '0');
+      return { enabled: true, days: [0, 1, 2, 3, 4, 5, 6], start: `${hour}:00`, end: `${hour}:01` };
+    };
+
+    test('stays quiet outside the work hours', async () => {
+      await saveSettings({ notificationsEnabled: true, sessionAlertMinutes: 30, workHours: awayFromBrowsing() });
+      expect(await browseFor('https://www.reddit.com/', 41)).not.toContain('tab-time-session');
+    });
+
+    test('still fires inside the work hours', async () => {
+      await saveSettings({
+        notificationsEnabled: true,
+        sessionAlertMinutes: 30,
+        workHours: { enabled: true, days: [0, 1, 2, 3, 4, 5, 6], start: '00:00', end: '23:59' },
+      });
+      expect(await browseFor('https://www.reddit.com/', 41)).toContain('tab-time-session');
     });
 
     test('does not fire when notifications are off', async () => {

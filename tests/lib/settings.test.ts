@@ -267,6 +267,23 @@ describe('settings', () => {
     });
   });
 
+  describe('workHours', () => {
+    test('is off with a Monday to Friday 09:00-18:00 default', async () => {
+      expect((await getSettings()).workHours).toEqual({ enabled: false, days: [1, 2, 3, 4, 5], start: '09:00', end: '18:00' });
+    });
+
+    test('a saved schedule round-trips', async () => {
+      const workHours = { enabled: true, days: [1, 3], start: '08:00', end: '16:30' };
+      await saveSettings({ workHours });
+      expect((await getSettings()).workHours).toEqual(workHours);
+    });
+
+    test('an invalid stored schedule falls back to the default', async () => {
+      await fakeBrowser.storage.local.set({ settings: { workHours: { enabled: true, days: [1], start: '18:00', end: '09:00' } } });
+      expect((await getSettings()).workHours.enabled).toBe(false);
+    });
+  });
+
   describe('autoExportDays', () => {
     test('defaults to 0 (off)', async () => {
       expect((await getSettings()).autoExportDays).toBe(0);

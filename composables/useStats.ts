@@ -6,6 +6,7 @@ import { findStale } from '@/lib/tracker/stale';
 import { broadcastSettingsChanged, getSettings, updateSettings } from '@/lib/settings';
 import { addDays, dateKey } from '@/lib/time';
 import { buildHourlyHeatmap, type HeatmapData } from '@/lib/heatmap';
+import { DEFAULT_WORK_HOURS, workHoursStats } from '@/lib/work-hours';
 import { groupByCategory, CATEGORY_PRODUCTIVITY, type Category, type CategoryId, type CustomCategory, type Productivity } from '@/lib/categories';
 import { activeSeconds } from '@/lib/metrics';
 import { summarizeProductivity } from '@/lib/productivity';
@@ -156,9 +157,16 @@ export function useStats() {
     groupByCategory(activeStats.value.filter((stat) => stat.date === selectedDay.value && stat.seconds > 0), overrides.value),
   );
 
+  // Focus counts only work-hours time when a schedule is on. Rebuilt from the raw
+  // sessions (the only data with a time of day), so it applies to every retained day.
+  const workHours = computed(() => settings.value?.workHours ?? DEFAULT_WORK_HOURS);
+  const focusStats = computed(() =>
+    workHours.value.enabled ? workHoursStats(recentSessions.value, workHours.value) : activeStats.value,
+  );
+
   // Focus %, productive/distracting split, and the current focus streak.
   const productivity = computed(() =>
-    summarizeProductivity(activeStats.value, todayKey.value, overrides.value, focusTarget.value, categoryProductivity.value, customCategories.value),
+    summarizeProductivity(focusStats.value, todayKey.value, overrides.value, focusTarget.value, categoryProductivity.value, customCategories.value),
   );
 
   // Short "insight" lines derived from data already computed above (heatmap, a
@@ -176,7 +184,7 @@ export function useStats() {
   });
 
   const dayProductivity = computed(() =>
-    summarizeProductivity(activeStats.value, selectedDay.value, overrides.value, focusTarget.value, categoryProductivity.value, customCategories.value),
+    summarizeProductivity(focusStats.value, selectedDay.value, overrides.value, focusTarget.value, categoryProductivity.value, customCategories.value),
   );
 
   // "Open tabs by time" — one row per DOMAIN that has an open tab, showing that
@@ -417,7 +425,7 @@ export function useStats() {
   }
 
   return {
-    stats, activeStats, tabRows, staleTabs, staleTabItems, openTabsList, openTabCount, settings, heatmap, recentSessions,
+    stats, activeStats, focusStats, workHours, tabRows, staleTabs, staleTabItems, openTabsList, openTabCount, settings, heatmap, recentSessions,
     loading, loadError, refreshFailed, storageWarning, todayKey, selectedDay, firstDay,
     todaySeconds, todayAudioSeconds, weeklyAvgSeconds, weeklyActiveDays,
     selectedDaySeconds, selectedDayAudioSeconds, selectedDayWeeklyAvgSeconds, selectedDayWeeklyActiveDays,

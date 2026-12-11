@@ -251,6 +251,47 @@ describe('SettingsPanel controls', () => {
     });
   });
 
+  describe('work hours', () => {
+    const workHoursSwitch = () => wrapper!.findAll('[role="switch"]').at(-1)!;
+    const timeInputs = () => wrapper!.findAll('input[type="time"]');
+
+    test('the schedule is hidden until the switch is on', async () => {
+      await mountPanel();
+      expect(timeInputs()).toHaveLength(0);
+      await workHoursSwitch().trigger('click');
+      expect(timeInputs()).toHaveLength(2);
+      expect(wrapper!.findAll('.work-day.active')).toHaveLength(5);
+    });
+
+    test('saves the chosen days and times', async () => {
+      await mountPanel();
+      await workHoursSwitch().trigger('click');
+      await wrapper!.findAll('.work-day').at(-2)!.trigger('click'); // Saturday
+      await timeInputs()[0]!.setValue('08:30');
+      await waitForSave();
+      invalidateSettings();
+      expect((await getSettings()).workHours).toEqual({ enabled: true, days: [1, 2, 3, 4, 5, 6], start: '08:30', end: '18:00' });
+    });
+
+    test('shows a message and does not save an end before the start', async () => {
+      await mountPanel();
+      await workHoursSwitch().trigger('click');
+      await waitForSave();
+      await timeInputs()[1]!.setValue('08:00');
+      expect(wrapper!.find('.rule-error').text()).toBe(tr('settings.workHoursBadRange'));
+      await new Promise((r) => setTimeout(r, 600));
+      invalidateSettings();
+      expect((await getSettings()).workHours.end).toBe('18:00');
+    });
+
+    test('shows a message when no day is selected', async () => {
+      await mountPanel();
+      await workHoursSwitch().trigger('click');
+      for (const day of wrapper!.findAll('.work-day.active')) await day.trigger('click');
+      expect(wrapper!.find('.rule-error').text()).toBe(tr('settings.workHoursNoDays'));
+    });
+  });
+
   test('the scheduled backup picker saves the interval', async () => {
     await mountPanel();
     const picker = wrapper!.findAllComponents({ name: 'SelectBox' })[2]!;

@@ -17,6 +17,7 @@ import { parseCsvImport } from '@/lib/import-csv';
 import { addDays, dateKey, RETENTION_DAYS } from '@/lib/time';
 import { getDateLocale } from '@/lib/locale';
 import type { Settings } from '@/lib/types';
+import { DEFAULT_WORK_HOURS, workHoursError } from '@/lib/work-hours';
 import SelectBox from '@/components/ui/SelectBox.vue';
 import ToggleSwitch from '@/components/ui/ToggleSwitch.vue';
 import NumberStepper from '@/components/ui/NumberStepper.vue';
@@ -58,6 +59,32 @@ const AUTO_EXPORT_OPTIONS = computed(() => [
 ]);
 const sessionAlertMinutes = ref(30);
 const focusTarget = ref(50);
+const workHoursEnabled = ref(false);
+const workHoursDays = ref<number[]>([...DEFAULT_WORK_HOURS.days]);
+const workHoursStart = ref(DEFAULT_WORK_HOURS.start);
+const workHoursEnd = ref(DEFAULT_WORK_HOURS.end);
+const workHours = computed(() => ({
+  enabled: workHoursEnabled.value,
+  days: [...workHoursDays.value],
+  start: workHoursStart.value,
+  end: workHoursEnd.value,
+}));
+// Monday first; each value is a Date.getDay() number. 2023-01-01 was a Sunday.
+const WORK_WEEKDAYS = computed(() =>
+  [1, 2, 3, 4, 5, 6, 0].map((day) => ({
+    value: day,
+    label: new Date(2023, 0, 1 + day).toLocaleString(getDateLocale(), { weekday: 'short' }),
+  })),
+);
+const workHoursProblem = computed(() => {
+  const problem = workHoursError(workHours.value);
+  return problem && t(problem === 'noDays' ? 'settings.workHoursNoDays' : 'settings.workHoursBadRange');
+});
+function toggleWorkDay(day: number) {
+  workHoursDays.value = workHoursDays.value.includes(day)
+    ? workHoursDays.value.filter((value) => value !== day)
+    : [...workHoursDays.value, day];
+}
 const themeChoice = ref<'light' | 'dark'>('light');
 // Gate auto-save until the initial values are loaded, so seeding the refs in
 // onMounted doesn't immediately persist what we just read back.
@@ -95,6 +122,10 @@ onMounted(async () => {
   // If still on the implicit "system" default, show the resolved theme in the picker.
   themeChoice.value = s.theme === 'system' ? (systemPrefersDark() ? 'dark' : 'light') : s.theme;
   focusTarget.value = s.focusTarget;
+  workHoursEnabled.value = s.workHours.enabled;
+  workHoursDays.value = [...s.workHours.days];
+  workHoursStart.value = s.workHours.start;
+  workHoursEnd.value = s.workHours.end;
   // Let the seeding watcher run (and bail on `loaded === false`) before opening the gate.
   await nextTick();
   loaded.value = true;
@@ -119,7 +150,7 @@ async function setTheme(next: 'light' | 'dark') {
 
 // Auto-save the numeric/toggle preferences. Debounced so rapid stepper clicks
 // collapse into one write + one toast, and one settings-changed broadcast.
-const settingRefs = { staleDays, idleSeconds, audioEnabled, notificationsEnabled, trackingPaused, autoExportDays, sessionAlertMinutes, focusTarget };
+const settingRefs = { staleDays, idleSeconds, audioEnabled, notificationsEnabled, trackingPaused, autoExportDays, sessionAlertMinutes, focusTarget, workHours };
 type SettingKey = keyof typeof settingRefs;
 // Only keys the user changed here are saved, so a stale value of an untouched key
 // (e.g. pause toggled in the popup) is never written back.
@@ -143,7 +174,8 @@ async function persistSettings() {
 
 for (const key of Object.keys(settingRefs) as SettingKey[]) {
   watch(settingRefs[key], () => {
-    if (!loaded.value) return;
+    // An unusable schedule stays on screen with its message and is not saved.
+    if (!loaded.value || (key === 'workHours' && workHoursEnabled.value && workHoursProblem.value)) return;
     changedKeys.add(key);
     clearTimeout(saveTimer);
     saveTimer = setTimeout(persistSettings, 400);
@@ -549,6 +581,33 @@ async function confirmWipe() {
       <NumberStepper v-model="focusTarget" :min="10" :max="90" :step="5" :label="t('settings.focusTarget')" />
     </div>
     <p class="field-hint">{{ t('settings.focusTargetHint') }}</p>
+    <div class="field check">
+      <span class="field-label">{{ t('settings.workHours') }}</span>
+      <ToggleSwitch v-model="workHoursEnabled" :label="t('settings.workHours')" />
+    </div>
+    <p class="field-hint">{{ t('settings.workHoursHint') }}</p>
+    <template v-if="workHoursEnabled">
+      <div class="work-days" role="group" :aria-label="t('settings.workHoursDays')">
+        <button
+          v-for="day in WORK_WEEKDAYS"
+          :key="day.value"
+          type="button"
+          class="work-day"
+          :class="{ active: workHoursDays.includes(day.value) }"
+          :aria-pressed="workHoursDays.includes(day.value)"
+          @click="toggleWorkDay(day.value)"
+        >{{ day.label }}</button>
+      </div>
+      <div class="field">
+        <span class="field-label">{{ t('settings.workHoursStart') }}</span>
+        <input v-model="workHoursStart" type="time" class="rule-input time-input" :aria-label="t('settings.workHoursStart')" />
+      </div>
+      <div class="field">
+        <span class="field-label">{{ t('settings.workHoursEnd') }}</span>
+        <input v-model="workHoursEnd" type="time" class="rule-input time-input" :aria-label="t('settings.workHoursEnd')" />
+      </div>
+      <p v-if="workHoursProblem" class="rule-error" role="alert">{{ workHoursProblem }}</p>
+    </template>
     <div class="actions">
       <button type="button" class="btn btn-ghost btn-sm" @click="replayOnboarding">{{ t('settings.showIntro') }}</button>
       <button class="btn btn-danger btn-sm" @click="showWipeModal = true">{{ t('settings.wipe') }}</button>
@@ -752,6 +811,28 @@ button:focus-visible {
 .rule-input:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 0;
+}
+.time-input {
+  flex: none;
+}
+.work-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+.work-days button.work-day {
+  flex: 1;
+  padding: 5px 4px;
+  border: 1px solid var(--border);
+  background: var(--card-strong);
+  color: var(--text-2);
+  font-size: var(--text-xs);
+}
+.work-days button.work-day.active {
+  background: var(--accent-grad-strong);
+  background-origin: border-box;
+  color: var(--on-accent);
+  border-color: transparent;
 }
 .rule-error {
   margin: 0;
