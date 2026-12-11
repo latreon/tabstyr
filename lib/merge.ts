@@ -145,5 +145,6 @@ export function mergeSettingsMaps(local: Settings, incoming: unknown): Record<st
     customCategories: mergedCats,
     categoryOverrides: { ...obj(inc.categoryOverrides), ...local.categoryOverrides },
     categoryBudgets: { ...obj(inc.categoryBudgets), ...local.categoryBudgets },
+    siteLimits: { ...obj(inc.siteLimits), ...local.siteLimits },
   };
 }

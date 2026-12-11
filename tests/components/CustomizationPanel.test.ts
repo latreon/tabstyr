@@ -117,3 +117,39 @@ describe('CustomizationPanel: staying in sync', () => {
     expect(w.text()).toContain('from-parent.example');
   });
 });
+
+describe('CustomizationPanel: site limits', () => {
+  const limitForm = (w: VueWrapper) => w.findAll('form')[2]!;
+  async function addLimit(w: VueWrapper, site: string) {
+    await limitForm(w).get('input[type="text"]').setValue(site);
+    await limitForm(w).trigger('submit');
+  }
+
+  test('adding a site stores a normalized limit with the chosen minutes', async () => {
+    const w = await panel();
+    await addLimit(w, 'https://www.YouTube.com/watch');
+    await vi.waitFor(async () => expect((await getSettings()).siteLimits).toEqual({ 'youtube.com': 30 }));
+    expect(sendMessage).toHaveBeenCalledWith({ type: 'settings-changed' });
+    expect(w.text()).toContain('youtube.com');
+  });
+
+  test('an invalid site or a duplicate shows an error and stores nothing new', async () => {
+    const w = await panel();
+    await addLimit(w, 'not a site');
+    await vi.waitFor(() => expect(w.find('.rule-error').exists()).toBe(true));
+    expect((await getSettings()).siteLimits).toEqual({});
+    await saveSettings({ siteLimits: { 'reddit.com': 20 } });
+    const fresh = await panel();
+    await addLimit(fresh, 'reddit.com');
+    await vi.waitFor(() => expect(fresh.find('.rule-error').exists()).toBe(true));
+    expect((await getSettings()).siteLimits).toEqual({ 'reddit.com': 20 });
+  });
+
+  test('removing a site drops its limit', async () => {
+    await saveSettings({ siteLimits: { 'reddit.com': 20, 'youtube.com': 30 } });
+    const w = await panel();
+    await vi.waitFor(() => expect(w.text()).toContain('reddit.com'));
+    await w.get('button[aria-label*="reddit.com"]').trigger('click');
+    await vi.waitFor(async () => expect((await getSettings()).siteLimits).toEqual({ 'youtube.com': 30 }));
+  });
+});

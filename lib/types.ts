@@ -85,6 +85,12 @@ export interface Settings {
    * Absent/zero = no budget. Analytics-only — never blocks a site.
    */
   categoryBudgets: Partial<Record<import('./categories').CategoryId, number>>;
+  /**
+   * Daily allowance in MINUTES per site, keyed by normalized domain (an entry for
+   * "youtube.com" also covers "m.youtube.com"). Once today's time reaches it, opening
+   * the site shows a 10-second pause screen. It never locks the site.
+   */
+  siteLimits: Record<string, number>;
   /** Whether the first-run onboarding intro has been dismissed. */
   onboarded: boolean;
   /** Whether the once-a-day stale-tab reminder notification is shown. */

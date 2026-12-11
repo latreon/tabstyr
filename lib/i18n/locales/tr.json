@@ -272,6 +272,17 @@
     "excludeAddFailed": "Bu site hariç tutulamadı",
     "excludeRemoveFailed": "Bu hariç tutma kaldırılamadı",
     "removeExcludedAria": "{domain} hariç tutmayı durdur",
+    "siteLimits": "Site sınırları",
+    "siteLimitsHint": "Bir site için günlük süre sınırı belirleyin. Süre dolunca TabStyr siteyi açmadan önce kısa bir mola gösterir. Her zaman devam edebilirsiniz.",
+    "noSiteLimits": "Henüz site sınırı yok.",
+    "siteLimitPlaceholder": "örn. youtube.com",
+    "siteLimitExists": "Bu sitenin zaten bir sınırı var.",
+    "siteLimitInvalid": "youtube.com gibi bir site girin.",
+    "siteLimitAdded": "Sınır eklendi",
+    "siteLimitAddFailed": "Sınır eklenemedi",
+    "siteLimitRemoveFailed": "Sınır kaldırılamadı",
+    "removeSiteLimitAria": "{domain} sınırını kaldır",
+    "siteLimitMinutesAria": "Dakika cinsinden günlük sınır",
     "customCategories": "Özel kategoriler",
     "customCategoriesHint": "Kendi kategorilerini ekle, sonra sitelere ata.",
     "noCustomCategories": "Henüz özel kategori yok.",
@@ -391,6 +402,14 @@
     "statsAria": "Tarayıcı kullanım istatistikleri",
     "trendsGroup": "Eğilimler ve kalıplar",
     "settingsGroup": "Sekmeler, kategoriler ve ayarlar"
+  },
+  "pause": {
+    "message": "Bugün {domain} sitesinde {time} geçirdiniz.",
+    "breathe": "Bir nefes alın. Sonraki dakikaları böyle geçirmek istiyor musunuz?",
+    "countdown": "{seconds} sn sonra devam",
+    "extend": "5 dakika daha al",
+    "close": "Sekmeyi kapat",
+    "invalid": "Bu mola bağlantısı artık geçerli değil."
   },
   "notification": {
     "stale": "{count} sekme {days}+ gündür kullanılmadı",

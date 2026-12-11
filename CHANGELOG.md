@@ -2,6 +2,15 @@
 
 All notable changes to TabStyr. Generated from [GitHub Releases](https://github.com/latreon/tabstyr/releases) — the release page is the source of truth; run `npm run changelog:fetch && node scripts/generate-changelog.mjs` to refresh this file after a new release.
 
+## v2.9.0 — 2026-12-11
+
+#### TabStyr 2.9.0
+
+#### New
+
+- **Site limits**: set a daily time limit for a site, for example 30 minutes on youtube.com. When the time is used up, opening the site shows a calm 10-second pause with the time used today. After the countdown you can take 5 more minutes or close the tab. It never locks the site, needs no new permission and works without network.
+- Site limits are included in backups and follow your theme and language.
+
 ## v2.5.0 — 2026-12-11
 
 #### TabStyr 2.5.0

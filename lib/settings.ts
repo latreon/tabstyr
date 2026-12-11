@@ -10,6 +10,7 @@ import {
   type Productivity,
 } from './categories';
 import { sanitizeExcludedDomains } from './excluded-domains';
+import { sanitizeSiteLimits } from './site-limits';
 import type { Settings } from './types';
 
 // Guardrails so a corrupt or hostile stored value can't bloat memory or break the UI.
@@ -32,6 +33,7 @@ export const DEFAULT_SETTINGS: Settings = {
   categoryProductivity: { ...CATEGORY_PRODUCTIVITY },
   focusTarget: 50,
   categoryBudgets: {},
+  siteLimits: {},
   onboarded: false,
   notificationsEnabled: true,
   pageToast: false,
@@ -157,6 +159,7 @@ function coerce(raw: unknown): Partial<Settings> {
     categoryProductivity: sanitizeProductivity(r.categoryProductivity),
     ...(isNum(r.focusTarget) && { focusTarget: clamp(Math.round(r.focusTarget), 10, 90) }),
     categoryBudgets: sanitizeBudgets(r.categoryBudgets, isValid),
+    siteLimits: sanitizeSiteLimits(r.siteLimits),
     ...(typeof r.onboarded === 'boolean' && { onboarded: r.onboarded }),
     ...(typeof r.notificationsEnabled === 'boolean' && { notificationsEnabled: r.notificationsEnabled }),
     ...(typeof r.pageToast === 'boolean' && { pageToast: r.pageToast }),

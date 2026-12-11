@@ -10,6 +10,8 @@ import {
   type Productivity,
 } from '@/lib/categories';
 import ColorPicker from '@/components/ui/ColorPicker.vue';
+import NumberStepper from '@/components/ui/NumberStepper.vue';
+import { MAX_SITE_LIMIT_MINUTES, MIN_SITE_LIMIT_MINUTES } from '@/lib/site-limits';
 
 const { t } = useI18n();
 const emit = defineEmits<{ changed: [] }>();
@@ -38,6 +40,11 @@ const customCategories = ref<CustomCategory[]>([]);
 const excludedSites = ref<string[]>([]);
 const newExcluded = ref('');
 const excludeError = ref('');
+// Daily per-site limits (domain -> minutes).
+const siteLimits = ref<Record<string, number>>({});
+const newLimitDomain = ref('');
+const newLimitMinutes = ref(30);
+const limitError = ref('');
 
 // New custom-category form. No productivity picker here — custom categories
 // default to neutral (doesn't move Focus %), and the "Focus categories" tile is
@@ -61,6 +68,7 @@ async function refresh() {
   const s = await getSettings();
   customCategories.value = s.customCategories;
   excludedSites.value = s.excludedDomains;
+  siteLimits.value = s.siteLimits;
 }
 
 // Backup restore/merge (in SettingsPanel) can change categories without
@@ -161,6 +169,48 @@ async function addExcludedDomain() {
   }
 }
 
+async function addSiteLimit() {
+  const input = newLimitDomain.value.trim().toLowerCase();
+  limitError.value = '';
+  if (!input) return;
+  // Same host cleanup as excluded sites: "www.youtube.com/watch" becomes "youtube.com".
+  const domain = displayDomain(domainOf(input.includes('://') ? input : `https://${input}`));
+  if (!isWebDomain(domain)) {
+    limitError.value = t('settings.siteLimitInvalid');
+    return;
+  }
+  if (domain in siteLimits.value) {
+    limitError.value = t('settings.siteLimitExists');
+    return;
+  }
+  try {
+    const saved = await updateSettings((current) => ({ siteLimits: { ...current.siteLimits, [domain]: newLimitMinutes.value } }));
+    siteLimits.value = saved.siteLimits;
+    newLimitDomain.value = '';
+    await broadcastSettingsChanged();
+    emit('changed');
+    showToast(t('settings.siteLimitAdded'));
+  } catch (e) {
+    console.error('[customization] add site limit failed', e);
+    showToast(t('settings.siteLimitAddFailed'));
+  }
+}
+
+async function removeSiteLimit(domain: string) {
+  try {
+    const saved = await updateSettings((current) => ({
+      siteLimits: Object.fromEntries(Object.entries(current.siteLimits).filter(([key]) => key !== domain)),
+    }));
+    siteLimits.value = saved.siteLimits;
+    limitError.value = '';
+    await broadcastSettingsChanged();
+    emit('changed');
+  } catch (e) {
+    console.error('[customization] remove site limit failed', e);
+    showToast(t('settings.siteLimitRemoveFailed'));
+  }
+}
+
 async function removeExcludedDomain(domain: string) {
   try {
     const saved = await updateSettings((current) => ({ excludedDomains: current.excludedDomains.filter((d) => d !== domain) }));
@@ -257,6 +307,44 @@ async function removeExcludedDomain(domain: string) {
         </div>
       </form>
       <div class="msg-slot"><p v-if="excludeError" class="rule-error" role="alert">{{ excludeError }}</p></div>
+    </div>
+
+    <div class="rules">
+      <div class="section-head">
+        <span class="section-icon" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2M9 2h6" /></svg>
+        </span>
+        <span class="field-label">{{ t('settings.siteLimits') }}</span>
+        <button type="button" class="info-btn" :aria-label="t('settings.siteLimitsHint')" :data-tip="t('settings.siteLimitsHint')">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" /></svg>
+        </button>
+      </div>
+
+      <ul v-if="Object.keys(siteLimits).length" class="rule-list chips">
+        <li v-for="(minutes, domain) in siteLimits" :key="domain" class="rule excluded-rule">
+          <code class="rule-pattern">{{ domain }}</code>
+          <span class="limit-minutes">{{ t('category.budgetMinutes', { budget: minutes }) }}</span>
+          <button class="row-del" :aria-label="t('settings.removeSiteLimitAria', { domain })" @click="removeSiteLimit(domain)">✕</button>
+        </li>
+      </ul>
+      <p v-else class="empty-hint">{{ t('settings.noSiteLimits') }}</p>
+
+      <form class="composer" @submit.prevent="addSiteLimit">
+        <div class="composer-row">
+          <input
+            v-model="newLimitDomain"
+            class="rule-input"
+            :class="{ bad: limitError }"
+            type="text"
+            :placeholder="t('settings.siteLimitPlaceholder')"
+            :aria-label="t('settings.siteLimits')"
+            maxlength="253"
+          />
+          <NumberStepper v-model="newLimitMinutes" :min="MIN_SITE_LIMIT_MINUTES" :max="MAX_SITE_LIMIT_MINUTES" :step="5" :label="t('settings.siteLimitMinutesAria')" />
+          <button type="submit" class="btn btn-primary btn-sm" :disabled="!newLimitDomain.trim()">{{ t('settings.add') }}</button>
+        </div>
+      </form>
+      <div class="msg-slot"><p v-if="limitError" class="rule-error" role="alert">{{ limitError }}</p></div>
     </div>
     </div>
 
@@ -438,6 +526,10 @@ button:focus-visible {
 .rule-list.chips {
   flex-direction: row;
   flex-wrap: wrap;
+}
+.limit-minutes {
+  color: var(--text-2);
+  font-size: var(--text-sm);
 }
 .excluded-rule .rule-pattern {
   max-width: 200px;

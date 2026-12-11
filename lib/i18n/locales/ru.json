@@ -272,6 +272,17 @@
     "excludeAddFailed": "Не удалось исключить этот сайт",
     "excludeRemoveFailed": "Не удалось убрать это исключение",
     "removeExcludedAria": "Прекратить исключать {domain}",
+    "siteLimits": "Лимиты сайтов",
+    "siteLimitsHint": "Задайте дневной лимит времени для сайта. Когда он исчерпан, TabStyr показывает короткую паузу перед открытием сайта. Продолжить можно всегда.",
+    "noSiteLimits": "Лимитов для сайтов пока нет.",
+    "siteLimitPlaceholder": "например, youtube.com",
+    "siteLimitExists": "Для этого сайта лимит уже задан.",
+    "siteLimitInvalid": "Введите сайт, например youtube.com.",
+    "siteLimitAdded": "Лимит добавлен",
+    "siteLimitAddFailed": "Не удалось добавить лимит",
+    "siteLimitRemoveFailed": "Не удалось удалить лимит",
+    "removeSiteLimitAria": "Удалить лимит для {domain}",
+    "siteLimitMinutesAria": "Дневной лимит в минутах",
     "customCategories": "Свои категории",
     "customCategoriesHint": "Добавьте свои категории и назначьте им сайты.",
     "noCustomCategories": "Пока нет пользовательских категорий.",
@@ -391,6 +402,14 @@
     "statsAria": "Статистика использования браузера",
     "trendsGroup": "Тренды и закономерности",
     "settingsGroup": "Вкладки, категории и настройки"
+  },
+  "pause": {
+    "message": "Сегодня вы провели {time} на {domain}.",
+    "breathe": "Сделайте вдох. Хотите потратить так следующие минуты?",
+    "countdown": "Продолжить через {seconds} с",
+    "extend": "Ещё 5 минут",
+    "close": "Закрыть вкладку",
+    "invalid": "Эта ссылка паузы больше не действует."
   },
   "notification": {
     "stale": "{count} вкладок не открывались {days}+ дней",

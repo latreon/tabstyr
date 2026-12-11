@@ -16,6 +16,7 @@ import { MAX_MONTHLY_RETENTION_MONTHS, monthKeyBefore } from '@/lib/monthly';
 import { toJsonBackup } from '@/lib/export';
 import { domainOf, isWebDomain, pageOf } from '@/lib/domain';
 import { isExcludedDomain } from '@/lib/excluded-domains';
+import { getAllowedUntilSeconds, isOverLimit, matchSiteLimit, pausePageUrl, siteSecondsToday } from '@/lib/site-limits';
 import { UNINSTALL_FEEDBACK_URL } from '@/lib/links';
 import { recordInstallDate } from '@/lib/review-prompt';
 import type { ClosedSession, EngineState, Session, Settings } from '@/lib/types';
@@ -383,6 +384,22 @@ export default defineBackground(() => {
     await browser.storage.local.set({ budgetNotifyState: { lastDate: today } });
   }
 
+  // Sends the tab to the pause page once today's time on a limited site is used up.
+  // The pause page is an extension page, so it is never tracked as time on the site.
+  async function enforceSiteLimit(tab: { id?: number; url?: string; incognito?: boolean }, now: number): Promise<void> {
+    if (!tab.id || !tab.url || tab.incognito) return;
+    const settings = await getSettings();
+    const domain = domainOf(tab.url);
+    // Paused or excluded time is never recorded, so there is nothing to measure.
+    if (settings.trackingPaused || !isWebDomain(domain) || isExcludedDomain(domain, settings.excludedDomains)) return;
+    const limitDomain = matchSiteLimit(domain, settings.siteLimits);
+    if (!limitDomain) return;
+    const today = dateKey(now);
+    const [stats, allowedUntil] = await Promise.all([repo.getStatsRange(today, today), getAllowedUntilSeconds(limitDomain, today)]);
+    if (!isOverLimit(siteSecondsToday(stats, limitDomain), settings.siteLimits[limitDomain]!, allowedUntil)) return;
+    await browser.tabs.update(tab.id, { url: pausePageUrl(tab.url) }).catch(() => {}); // the tab may have closed
+  }
+
   // Continuous-session nudge: fires (at most once per uninterrupted visit) once the
   // currently-focused domain — if classified 'distracting' — has been continuously
   // in view for `sessionAlertMinutes`. Runs every heartbeat (not the coarser badge
@@ -515,6 +532,7 @@ export default defineBackground(() => {
     closed.push(...(await syncAudioSessions(eng, now)));
     await touchTab(tabId, now, tab);
     await persist(eng, closed);
+    await enforceSiteLimit(tab, now);
   }));
 
   // Optional-chained to match isInFocusedWindow, which already treats a missing
@@ -618,6 +636,7 @@ export default defineBackground(() => {
     // A title-only change (e.g. an unread-count prefix) keeps the stored title fresh.
     if (changeInfo.title !== undefined && changeInfo.url === undefined && tab.active) await touchTab(tabId, now, tab);
     await persist(eng, closed);
+    if (changeInfo.url && tab.active) await enforceSiteLimit(tab, now);
   }));
 
   // In-page (SPA) navigation: pushState/replaceState route changes and #/ hash
@@ -726,6 +745,7 @@ export default defineBackground(() => {
       // Every heartbeat, not the coarser badge cadence — a continuous-session nudge
       // needs to fire promptly once the threshold is crossed, not up to ~10 min late.
       await checkSessionAlert(eng, now);
+      if (tab) await enforceSiteLimit(tab, now);
       // Cheap and no-op when no budgets are set, so it runs every heartbeat rather
       // than on a cadence that a restarted worker would never reach.
       await checkBudgets(now);
@@ -841,6 +861,7 @@ export default defineBackground(() => {
         'notifyState',
         'keyMigrationV2',
         'budgetNotifyState',
+        'siteLimitGrace',
         'sessionAlertState',
         'autoExportState',
         'storageWarning',

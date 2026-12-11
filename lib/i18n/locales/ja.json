@@ -272,6 +272,17 @@
     "excludeAddFailed": "サイトを除外できませんでした",
     "excludeRemoveFailed": "除外を解除できませんでした",
     "removeExcludedAria": "{domain} の除外を解除",
+    "siteLimits": "サイト制限",
+    "siteLimitsHint": "サイトごとに1日の利用時間の上限を設定します。上限に達すると、サイトを開く前に TabStyr が短い休憩画面を表示します。いつでも続けられます。",
+    "noSiteLimits": "サイト制限はまだありません。",
+    "siteLimitPlaceholder": "例: youtube.com",
+    "siteLimitExists": "このサイトにはすでに制限があります。",
+    "siteLimitInvalid": "youtube.com のようなサイトを入力してください。",
+    "siteLimitAdded": "制限を追加しました",
+    "siteLimitAddFailed": "制限を追加できませんでした",
+    "siteLimitRemoveFailed": "制限を削除できませんでした",
+    "removeSiteLimitAria": "{domain} の制限を削除",
+    "siteLimitMinutesAria": "1日の上限（分）",
     "customCategories": "カスタムカテゴリ",
     "customCategoriesHint": "独自のカテゴリを追加し、サイトを割り当てます。",
     "noCustomCategories": "カスタムカテゴリはまだありません。",
@@ -391,6 +402,14 @@
     "statsAria": "ブラウザ使用統計",
     "trendsGroup": "推移とパターン",
     "settingsGroup": "タブ、カテゴリ、設定"
+  },
+  "pause": {
+    "message": "今日は {domain} を {time} 使いました。",
+    "breathe": "ひと息つきましょう。これからの時間をこのように使いたいですか？",
+    "countdown": "{seconds} 秒後に続行",
+    "extend": "あと5分使う",
+    "close": "タブを閉じる",
+    "invalid": "この休憩リンクは無効になりました。"
   },
   "notification": {
     "stale": "{count} 個のタブが {days} 日以上未使用です",
