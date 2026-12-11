@@ -178,6 +178,19 @@
     "less": "Meno",
     "more": "Più"
   },
+  "timeline": {
+    "title": "Timeline di concentrazione",
+    "titleOn": "Timeline di concentrazione · {date}",
+    "score": "frammentazione",
+    "hint": "La frammentazione è la quota del tuo tempo attivo fuori dai blocchi di concentrazione. Un blocco dura almeno 20 minuti, senza pause oltre 2 minuti né siti che distraggono.",
+    "blocks": "Nessun blocco di concentrazione | {count} blocco di concentrazione | {count} blocchi di concentrazione",
+    "longest": "il più lungo {time}",
+    "switches": "Nessun cambio di sito | {count} cambio di sito | {count} cambi di sito",
+    "focus": "Blocco di concentrazione",
+    "mixed": "Qualche cambio",
+    "scattered": "Molti cambi o distrazione",
+    "aria": "Timeline di concentrazione: {stats}. Frammentazione {score} su 100."
+  },
   "comparison": {
     "weekTitle": "Questa settimana vs la scorsa",
     "monthTitle": "Questo mese vs lo scorso",

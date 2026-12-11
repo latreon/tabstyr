@@ -29,6 +29,13 @@ so they aren't mistaken for defects during review or QA.
   stable per-tab key can be assigned to the wrong one of them. This only scrambles
   per-tab display attribution after a restart, not totals.
 
+- **Focus timeline is a heuristic.** A focus block is 20+ minutes with no gap over
+  2 minutes and no distracting site, so a long video on a site you marked
+  distracting never counts as focus. Neutral and uncategorized sites count as
+  focus-compatible. The timeline reads the stored sessions, so the visit you are
+  in right now shows up after the next one-minute checkpoint. Colors use the theme
+  orange for "some switching", not yellow.
+
 ## Privacy controls
 
 - **Never-track entries cover subdomains.** An entry for `reddit.com` also skips

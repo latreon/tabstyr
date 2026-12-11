@@ -178,6 +178,19 @@
     "less": "적음",
     "more": "많음"
   },
+  "timeline": {
+    "title": "집중 타임라인",
+    "titleOn": "집중 타임라인 · {date}",
+    "score": "분산도",
+    "hint": "분산도는 집중 블록 밖에서 보낸 활성 시간의 비율입니다. 집중 블록은 2분을 넘는 공백이나 방해되는 사이트 없이 20분 이상 이어진 시간입니다.",
+    "blocks": "집중 블록 없음 | 집중 블록 {count}개 | 집중 블록 {count}개",
+    "longest": "최장 {time}",
+    "switches": "사이트 전환 없음 | 사이트 전환 {count}회 | 사이트 전환 {count}회",
+    "focus": "집중 블록",
+    "mixed": "전환 조금 있음",
+    "scattered": "전환이 잦거나 방해됨",
+    "aria": "집중 타임라인: {stats}. 분산도 100점 만점에 {score}점."
+  },
   "comparison": {
     "weekTitle": "이번 주 vs 지난주",
     "monthTitle": "이번 달 vs 지난달",

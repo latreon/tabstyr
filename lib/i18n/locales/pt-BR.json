@@ -178,6 +178,19 @@
     "less": "Menos",
     "more": "Mais"
   },
+  "timeline": {
+    "title": "Linha do tempo de foco",
+    "titleOn": "Linha do tempo de foco · {date}",
+    "score": "fragmentação",
+    "hint": "A fragmentação é a parte do seu tempo ativo fora dos blocos de foco. Um bloco de foco dura 20 minutos ou mais, sem pausa maior que 2 minutos nem sites que distraem.",
+    "blocks": "Nenhum bloco de foco | {count} bloco de foco | {count} blocos de foco",
+    "longest": "maior {time}",
+    "switches": "Nenhuma troca de site | {count} troca de site | {count} trocas de site",
+    "focus": "Bloco de foco",
+    "mixed": "Algumas trocas",
+    "scattered": "Muitas trocas ou distração",
+    "aria": "Linha do tempo de foco: {stats}. Fragmentação {score} de 100."
+  },
   "comparison": {
     "weekTitle": "Esta semana vs semana passada",
     "monthTitle": "Este mês vs mês passado",

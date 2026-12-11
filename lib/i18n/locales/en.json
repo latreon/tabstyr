@@ -178,6 +178,19 @@
     "less": "Less",
     "more": "More"
   },
+  "timeline": {
+    "title": "Focus timeline",
+    "titleOn": "Focus timeline · {date}",
+    "score": "fragmentation",
+    "hint": "Fragmentation is the share of your active time outside focus blocks. A focus block is 20+ minutes with no gap over 2 minutes and no distracting site.",
+    "blocks": "No focus blocks | {count} focus block | {count} focus blocks",
+    "longest": "longest {time}",
+    "switches": "No site switches | {count} site switch | {count} site switches",
+    "focus": "Focus block",
+    "mixed": "Some switching",
+    "scattered": "Heavy switching or distracting",
+    "aria": "Focus timeline: {stats}. Fragmentation {score} out of 100."
+  },
   "comparison": {
     "weekTitle": "This week vs last week",
     "monthTitle": "This month vs last month",
