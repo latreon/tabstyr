@@ -178,6 +178,19 @@
     "less": "Weniger",
     "more": "Mehr"
   },
+  "timeline": {
+    "title": "Fokus-Zeitleiste",
+    "titleOn": "Fokus-Zeitleiste · {date}",
+    "score": "Fragmentierung",
+    "hint": "Fragmentierung ist der Anteil deiner aktiven Zeit außerhalb von Fokusblöcken. Ein Fokusblock dauert mindestens 20 Minuten, ohne Pause über 2 Minuten und ohne ablenkende Seite.",
+    "blocks": "Keine Fokusblöcke | {count} Fokusblock | {count} Fokusblöcke",
+    "longest": "längster {time}",
+    "switches": "Keine Seitenwechsel | {count} Seitenwechsel | {count} Seitenwechsel",
+    "focus": "Fokusblock",
+    "mixed": "Etwas Wechsel",
+    "scattered": "Viel Wechsel oder ablenkend",
+    "aria": "Fokus-Zeitleiste: {stats}. Fragmentierung {score} von 100."
+  },
   "comparison": {
     "weekTitle": "Diese Woche vs. letzte Woche",
     "monthTitle": "Dieser Monat vs. letzter Monat",

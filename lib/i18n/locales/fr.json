@@ -178,6 +178,19 @@
     "less": "Moins",
     "more": "Plus"
   },
+  "timeline": {
+    "title": "Frise de concentration",
+    "titleOn": "Frise de concentration · {date}",
+    "score": "fragmentation",
+    "hint": "La fragmentation est la part de votre temps actif hors des blocs de concentration. Un bloc dure au moins 20 minutes, sans pause de plus de 2 minutes ni site distrayant.",
+    "blocks": "Aucun bloc de concentration | {count} bloc de concentration | {count} blocs de concentration",
+    "longest": "le plus long {time}",
+    "switches": "Aucun changement de site | {count} changement de site | {count} changements de site",
+    "focus": "Bloc de concentration",
+    "mixed": "Quelques changements",
+    "scattered": "Nombreux changements ou distrayant",
+    "aria": "Frise de concentration : {stats}. Fragmentation {score} sur 100."
+  },
   "comparison": {
     "weekTitle": "Cette semaine vs la semaine dernière",
     "monthTitle": "Ce mois-ci vs le mois dernier",

@@ -178,6 +178,19 @@
     "less": "较少",
     "more": "较多"
   },
+  "timeline": {
+    "title": "专注时间线",
+    "titleOn": "专注时间线 · {date}",
+    "score": "碎片度",
+    "hint": "碎片度是你的活跃时间中不在专注块内的占比。专注块指连续 20 分钟以上、间隔不超过 2 分钟且没有分心网站的时段。",
+    "blocks": "没有专注块 | {count} 个专注块 | {count} 个专注块",
+    "longest": "最长 {time}",
+    "switches": "没有切换网站 | 切换网站 {count} 次 | 切换网站 {count} 次",
+    "focus": "专注块",
+    "mixed": "少量切换",
+    "scattered": "频繁切换或分心",
+    "aria": "专注时间线：{stats}。碎片度 {score}（满分 100）。"
+  },
   "comparison": {
     "weekTitle": "本周对比上周",
     "monthTitle": "本月对比上月",

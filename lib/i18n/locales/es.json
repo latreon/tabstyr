@@ -178,6 +178,19 @@
     "less": "Menos",
     "more": "Más"
   },
+  "timeline": {
+    "title": "Línea de tiempo de enfoque",
+    "titleOn": "Línea de tiempo de enfoque · {date}",
+    "score": "fragmentación",
+    "hint": "La fragmentación es la parte de tu tiempo activo fuera de los bloques de enfoque. Un bloque de enfoque dura 20 minutos o más, sin pausas de más de 2 minutos ni sitios que distraen.",
+    "blocks": "Sin bloques de enfoque | {count} bloque de enfoque | {count} bloques de enfoque",
+    "longest": "el más largo {time}",
+    "switches": "Sin cambios de sitio | {count} cambio de sitio | {count} cambios de sitio",
+    "focus": "Bloque de enfoque",
+    "mixed": "Algunos cambios",
+    "scattered": "Muchos cambios o distracción",
+    "aria": "Línea de tiempo de enfoque: {stats}. Fragmentación {score} de 100."
+  },
   "comparison": {
     "weekTitle": "Esta semana frente a la anterior",
     "monthTitle": "Este mes frente al anterior",

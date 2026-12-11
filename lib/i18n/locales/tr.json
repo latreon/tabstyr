@@ -178,6 +178,19 @@
     "less": "Az",
     "more": "Çok"
   },
+  "timeline": {
+    "title": "Odak zaman çizelgesi",
+    "titleOn": "Odak zaman çizelgesi · {date}",
+    "score": "parçalanma",
+    "hint": "Parçalanma, aktif süreni odak bloklarının dışında geçirdiğin payın oranıdır. Odak bloğu en az 20 dakika sürer, 2 dakikadan uzun ara ve dikkat dağıtan site içermez.",
+    "blocks": "Odak bloğu yok | {count} odak bloğu | {count} odak bloğu",
+    "longest": "en uzun {time}",
+    "switches": "Site değişimi yok | {count} site değişimi | {count} site değişimi",
+    "focus": "Odak bloğu",
+    "mixed": "Biraz geçiş",
+    "scattered": "Çok geçiş veya dikkat dağıtıcı",
+    "aria": "Odak zaman çizelgesi: {stats}. Parçalanma {score} / 100."
+  },
   "comparison": {
     "weekTitle": "Bu hafta vs geçen hafta",
     "monthTitle": "Bu ay vs geçen ay",

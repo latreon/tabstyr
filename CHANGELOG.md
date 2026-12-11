@@ -2,6 +2,14 @@
 
 All notable changes to TabStyr. Generated from [GitHub Releases](https://github.com/latreon/tabstyr/releases) — the release page is the source of truth; run `npm run changelog:fetch && node scripts/generate-changelog.mjs` to refresh this file after a new release.
 
+## v2.11.0 — 2026-12-11
+
+#### TabStyr 2.11.0
+
+#### New
+
+- **Focus timeline** under the Focus tile: one bar for the day with green focus blocks (20+ minutes without a distracting site) and orange or red slivers where you kept switching. It shows a fragmentation score from 0 to 100, the number of focus blocks, the longest block and the site switches. It follows the day picker.
+
 ## v2.5.0 — 2026-12-11
 
 #### TabStyr 2.5.0

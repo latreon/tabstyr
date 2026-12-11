@@ -17,6 +17,7 @@ import TrendChart from '@/components/TrendChart.vue';
 import FocusTrend from '@/components/FocusTrend.vue';
 import ComparisonTile from '@/components/ComparisonTile.vue';
 import HeatmapTile from '@/components/HeatmapTile.vue';
+import FocusTimelineTile from '@/components/FocusTimelineTile.vue';
 import WorkLog from '@/components/WorkLog.vue';
 import DayNav from '@/components/DayNav.vue';
 import { dateKey, longDateLabel } from '@/lib/time';
@@ -305,6 +306,7 @@ onBeforeUnmount(() => {
       <!-- Top sites + Focus for the selected day -->
       <TopSitesChart :domains="s.dayByDomain.value" :date-label="dayLabel" @select="openDetail" />
       <ProductivityTile id="focus" :summary="s.dayProductivity.value" :date-label="dayLabel" />
+      <FocusTimelineTile :sessions="s.recentSessions.value" :day="s.selectedDay.value" :overrides="s.overrides.value" :productivity="s.categoryProductivity.value" :custom="s.customCategories.value" :date-label="dayLabel" />
       <!-- full-width rows -->
       <WorkLog :stats="s.activeStats.value" :day="s.selectedDay.value" :overrides="s.overrides.value" :custom="s.customCategories.value" :now="loadedNow" @select="openDetail" @set-category="s.setCategoryOverride" />
       </section>
