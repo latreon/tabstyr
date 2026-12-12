@@ -93,4 +93,33 @@ describe('dashboard', () => {
     expect(document.querySelector('[role="dialog"]')).not.toBeNull();
     expect(location.hash).toBe('');
   });
+
+  test('the recover button lists saved snapshots and restoring a window opens it', async () => {
+    const snapshot = { takenAt: Date.now() - 60_000, windows: [{ focused: true, tabs: [{ url: 'https://a.com/', title: 'A', pinned: false }] }] };
+    await fakeBrowser.storage.local.set({ windowSnapshots: [snapshot] });
+    const create = vi.spyOn(fakeBrowser.windows, 'create').mockResolvedValue({ id: 9, tabs: [] } as never);
+    const w = await mountDashboard();
+    await w.get('.recover-badge').trigger('click');
+    await vi.waitFor(() => expect(document.querySelector('.snapshot')).not.toBeNull());
+
+    (document.querySelector('.window .action') as HTMLElement).click();
+    await vi.waitFor(() => expect(create).toHaveBeenCalledWith({ url: ['https://a.com/'], focused: true }));
+    await vi.waitFor(() => expect(document.querySelector('.toast')?.textContent).toContain('Restored 1 window'));
+
+    (document.querySelector('.snapshot > .row .action') as HTMLElement).click();
+    await vi.waitFor(() => expect(create).toHaveBeenCalledTimes(2));
+  });
+
+  test('a restore the browser refuses shows an error toast', async () => {
+    const snapshot = { takenAt: Date.now() - 60_000, windows: [{ focused: true, tabs: [{ url: 'https://a.com/', title: 'A', pinned: false }] }] };
+    await fakeBrowser.storage.local.set({ windowSnapshots: [snapshot] });
+    vi.spyOn(fakeBrowser.windows, 'create').mockRejectedValue(new Error('blocked'));
+    const w = await mountDashboard();
+    await w.get('.recover-badge').trigger('click');
+    await vi.waitFor(() => expect(document.querySelector('.snapshot')).not.toBeNull());
+    (document.querySelector('.window .action') as HTMLElement).click();
+    await vi.waitFor(() => expect(document.querySelector('.toast')?.textContent).toContain(tr('snapshots.restoreFailed')));
+    (document.querySelector('.snapshot > .row .action') as HTMLElement).click();
+    await vi.waitFor(() => expect(document.querySelector('.toast')?.textContent).toContain(tr('snapshots.restoreFailed')));
+  });
 });

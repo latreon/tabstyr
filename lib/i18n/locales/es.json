@@ -124,6 +124,21 @@
     "snooze": "Posponer",
     "snoozeHint": "Ocultar esta pestaña de la lista de obsoletas durante {days} días"
   },
+  "snapshots": {
+    "title": "Recuperar ventanas",
+    "desc": "Cada 15 minutos se guarda una instantánea de tus ventanas abiertas, solo en este dispositivo.",
+    "empty": "Aún no hay instantáneas. TabStyr guarda una cada 15 minutos.",
+    "emptyOff": "Las instantáneas de ventanas están desactivadas. Actívalas en Ajustes.",
+    "windows": "{count} ventana | {count} ventanas",
+    "tabs": "{count} pestaña | {count} pestañas",
+    "windowLabel": "Ventana {number}",
+    "restoreWindow": "Restaurar ventana",
+    "restoreAll": "Restaurar todas las ventanas",
+    "pinned": "Fijada",
+    "toggle": "Mostrar ventanas y pestañas",
+    "restored": "{count} ventana restaurada | {count} ventanas restauradas",
+    "restoreFailed": "No se pudo restaurar la ventana. Puede que tu navegador no lo permita."
+  },
   "categories": {
     "Work": "Trabajo",
     "Dev": "Desarrollo",
@@ -364,7 +379,9 @@
     "pageToast": "Avisos de límite en la página",
     "pageToastHint": "Muestra el aviso del límite diario en la página que ves, con un enlace al panel. Necesita acceso a todos los sitios. TabStyr solo dibuja el aviso y no lee nada de las páginas.",
     "pageToastDenied": "No se concedió el acceso a las páginas.",
-    "pageToastError": "No se pudo pedir acceso a las páginas. Recarga la extensión e inténtalo de nuevo."
+    "pageToastError": "No se pudo pedir acceso a las páginas. Recarga la extensión e inténtalo de nuevo.",
+    "windowSnapshots": "Guardar instantáneas de ventanas",
+    "windowSnapshotsHint": "Cada 15 minutos TabStyr guarda tus ventanas y pestañas abiertas en este dispositivo, para que puedas recuperarlas tras un fallo o una ventana cerrada. Las ventanas privadas nunca se guardan. Si lo desactivas, se borran las instantáneas guardadas."
   },
   "onboarding": {
     "title": "Te damos la bienvenida a TabStyr",

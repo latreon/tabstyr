@@ -6,6 +6,8 @@ import { useStats, type TabListItem } from '@/composables/useStats';
 import { useLocale } from '@/composables/useLocale';
 import { focusTab } from '@/lib/navigate';
 import TabsModal from '@/components/TabsModal.vue';
+import SnapshotsModal from '@/components/SnapshotsModal.vue';
+import { loadSnapshots, restoreAllWindows, restoreWindow, type SnapshotWindow, type WindowSnapshot } from '@/lib/snapshots';
 import HeroTile from '@/components/HeroTile.vue';
 import StatTile from '@/components/StatTile.vue';
 import TopSitesChart from '@/components/TopSitesChart.vue';
@@ -115,6 +117,20 @@ const tabsItems = computed<TabListItem[]>(() =>
 function openTabsModal(mode: 'open' | 'stale') {
   tabsNow.value = Date.now();
   tabsMode.value = mode;
+}
+
+// --- Recover windows modal ------------------------------------------------
+const snapshots = ref<WindowSnapshot[] | null>(null);
+async function openSnapshotsModal() {
+  snapshots.value = await loadSnapshots().catch(() => []);
+}
+async function onRestoreWindow(snapshotWindow: SnapshotWindow) {
+  const isRestored = await restoreWindow(snapshotWindow).catch(() => false);
+  showToast(isRestored ? t('snapshots.restored', { count: 1 }, 1) : t('snapshots.restoreFailed'));
+}
+async function onRestoreAll(snapshot: WindowSnapshot) {
+  const count = await restoreAllWindows(snapshot).catch(() => 0);
+  showToast(count ? t('snapshots.restored', { count }, count) : t('snapshots.restoreFailed'));
 }
 
 // --- Toast with optional undo --------------------------------------------
@@ -236,6 +252,14 @@ onBeforeUnmount(() => {
             <path d="M9 12l2 2 4-4.5" />
           </svg>
           {{ t('privacy.badge') }}
+        </button>
+        <button type="button" class="recover-badge" @click="openSnapshotsModal">
+          <svg class="recover-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          {{ t('snapshots.title') }}
         </button>
         <a v-if="COFFEE_URL" class="coffee-badge tip-right" :href="COFFEE_URL" target="_blank" rel="noopener"
            :data-tip="t('support.coffee')" :aria-label="t('support.coffee')">
@@ -361,6 +385,16 @@ onBeforeUnmount(() => {
     @snooze="onSnooze"
   />
 
+  <SnapshotsModal
+    v-if="snapshots"
+    :snapshots="snapshots"
+    :is-enabled="s.settings.value?.windowSnapshots ?? true"
+    :now="Date.now()"
+    @close="snapshots = null"
+    @restore-window="onRestoreWindow"
+    @restore-all="onRestoreAll"
+  />
+
   <Teleport to="body">
     <Transition name="toast">
       <div v-if="toast" class="toast" role="status" aria-live="polite">
@@ -400,7 +434,8 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 6px;
 }
-.privacy-badge {
+.privacy-badge,
+.recover-badge {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -418,8 +453,10 @@ onBeforeUnmount(() => {
   white-space: nowrap;
   cursor: pointer;
 }
-.privacy-badge:hover { border-color: var(--accent); color: var(--text); }
-.privacy-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.privacy-badge:hover,
+.recover-badge:hover { border-color: var(--accent); color: var(--text); }
+.privacy-badge:focus-visible,
+.recover-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .load-error {
   display: flex;
   flex-direction: column;
@@ -495,6 +532,16 @@ onBeforeUnmount(() => {
   flex: none;
   fill: none;
   stroke: var(--positive);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.recover-icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;

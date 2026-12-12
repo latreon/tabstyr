@@ -124,6 +124,21 @@
     "snooze": "Posticipa",
     "snoozeHint": "Nascondi questa scheda dall'elenco di quelle inattive per {days} giorni"
   },
+  "snapshots": {
+    "title": "Recupera finestre",
+    "desc": "Ogni 15 minuti viene salvata un’istantanea delle finestre aperte, solo su questo dispositivo.",
+    "empty": "Ancora nessuna istantanea. TabStyr ne salva una ogni 15 minuti.",
+    "emptyOff": "Le istantanee delle finestre sono disattivate. Attivale nelle Impostazioni.",
+    "windows": "{count} finestra | {count} finestre",
+    "tabs": "{count} scheda | {count} schede",
+    "windowLabel": "Finestra {number}",
+    "restoreWindow": "Ripristina finestra",
+    "restoreAll": "Ripristina tutte le finestre",
+    "pinned": "Bloccata",
+    "toggle": "Mostra finestre e schede",
+    "restored": "{count} finestra ripristinata | {count} finestre ripristinate",
+    "restoreFailed": "Impossibile ripristinare la finestra. Il browser potrebbe non consentirlo."
+  },
   "categories": {
     "Work": "Lavoro",
     "Dev": "Sviluppo",
@@ -364,7 +379,9 @@
     "pageToast": "Avvisi di budget sulla pagina",
     "pageToastHint": "Mostra l'avviso del budget giornaliero sulla pagina che stai guardando, con un link alla dashboard. Richiede l'accesso a tutti i siti. TabStyr disegna solo l'avviso e non legge nulla dalle pagine.",
     "pageToastDenied": "L'accesso alle pagine non è stato concesso.",
-    "pageToastError": "Impossibile richiedere l'accesso alle pagine. Ricarica l'estensione e riprova."
+    "pageToastError": "Impossibile richiedere l'accesso alle pagine. Ricarica l'estensione e riprova.",
+    "windowSnapshots": "Salva istantanee delle finestre",
+    "windowSnapshotsHint": "Ogni 15 minuti TabStyr salva le finestre e le schede aperte su questo dispositivo, così puoi recuperarle dopo un arresto anomalo o una finestra chiusa. Le finestre private non vengono mai salvate. Se lo disattivi, le istantanee salvate vengono eliminate."
   },
   "onboarding": {
     "title": "Benvenuto in TabStyr",

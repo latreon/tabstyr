@@ -47,6 +47,7 @@ const audioEnabled = ref(true);
 const notificationsEnabled = ref(true);
 const pageToast = ref(false);
 const trackingPaused = ref(false);
+const windowSnapshots = ref(true);
 // SelectBox works over string values; converted to/from the numeric setting
 // (days, 0 = off) at the read/write boundary.
 const autoExportDays = ref('0');
@@ -90,6 +91,7 @@ onMounted(async () => {
   // A restored backup can say on while this browser never granted the access.
   pageToast.value = s.pageToast && (await browser.permissions.contains({ origins: ['<all_urls>'] }));
   trackingPaused.value = s.trackingPaused;
+  windowSnapshots.value = s.windowSnapshots;
   autoExportDays.value = String(s.autoExportDays);
   sessionAlertMinutes.value = s.sessionAlertMinutes;
   // If still on the implicit "system" default, show the resolved theme in the picker.
@@ -119,7 +121,7 @@ async function setTheme(next: 'light' | 'dark') {
 
 // Auto-save the numeric/toggle preferences. Debounced so rapid stepper clicks
 // collapse into one write + one toast, and one settings-changed broadcast.
-const settingRefs = { staleDays, idleSeconds, audioEnabled, notificationsEnabled, trackingPaused, autoExportDays, sessionAlertMinutes, focusTarget };
+const settingRefs = { staleDays, idleSeconds, audioEnabled, notificationsEnabled, trackingPaused, windowSnapshots, autoExportDays, sessionAlertMinutes, focusTarget };
 type SettingKey = keyof typeof settingRefs;
 // Only keys the user changed here are saved, so a stale value of an untouched key
 // (e.g. pause toggled in the popup) is never written back.
@@ -539,6 +541,11 @@ async function confirmWipe() {
       <ToggleSwitch :model-value="pageToast" :label="t('settings.pageToast')" @update:model-value="handlePageToastToggle" />
     </div>
     <p class="field-hint">{{ t('settings.pageToastHint') }}</p>
+    <div class="field check">
+      <span class="field-label">{{ t('settings.windowSnapshots') }}</span>
+      <ToggleSwitch v-model="windowSnapshots" :label="t('settings.windowSnapshots')" />
+    </div>
+    <p class="field-hint">{{ t('settings.windowSnapshotsHint') }}</p>
     <div class="field">
       <span class="field-label">{{ t('settings.sessionAlert') }}</span>
       <NumberStepper v-model="sessionAlertMinutes" :min="0" :max="180" :step="5" :label="t('settings.sessionAlert')" />

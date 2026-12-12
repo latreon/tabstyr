@@ -124,6 +124,21 @@
     "snooze": "Adiar",
     "snoozeHint": "Ocultar esta aba da lista de abas paradas por {days} dias"
   },
+  "snapshots": {
+    "title": "Recuperar janelas",
+    "desc": "Um instantâneo das suas janelas abertas é salvo a cada 15 minutos, somente neste dispositivo.",
+    "empty": "Ainda não há instantâneos. O TabStyr salva um a cada 15 minutos.",
+    "emptyOff": "Os instantâneos de janelas estão desativados. Ative-os nas Configurações.",
+    "windows": "{count} janela | {count} janelas",
+    "tabs": "{count} aba | {count} abas",
+    "windowLabel": "Janela {number}",
+    "restoreWindow": "Restaurar janela",
+    "restoreAll": "Restaurar todas as janelas",
+    "pinned": "Fixada",
+    "toggle": "Mostrar janelas e abas",
+    "restored": "{count} janela restaurada | {count} janelas restauradas",
+    "restoreFailed": "Não foi possível restaurar a janela. Seu navegador pode não permitir."
+  },
   "categories": {
     "Work": "Trabalho",
     "Dev": "Desenvolvimento",
@@ -364,7 +379,9 @@
     "pageToast": "Alertas de limite na página",
     "pageToastHint": "Mostra o alerta do limite diário na página que você está vendo, com um link para o painel. Precisa de acesso a todos os sites. O TabStyr só desenha o alerta e não lê nada das páginas.",
     "pageToastDenied": "O acesso às páginas não foi concedido.",
-    "pageToastError": "Não foi possível pedir acesso às páginas. Recarregue a extensão e tente de novo."
+    "pageToastError": "Não foi possível pedir acesso às páginas. Recarregue a extensão e tente de novo.",
+    "windowSnapshots": "Salvar instantâneos de janelas",
+    "windowSnapshotsHint": "A cada 15 minutos o TabStyr salva suas janelas e abas abertas neste dispositivo, para você recuperá-las após uma falha ou uma janela fechada. Janelas privadas nunca são salvas. Ao desativar, os instantâneos salvos são apagados."
   },
   "onboarding": {
     "title": "Bem-vindo ao TabStyr",
