@@ -34,10 +34,10 @@ const blogHref = computed(() => localizedPath(locale.value, 'blog'));
           <span class="head">{{ t('footer.install') }}</span>
           <a v-if="STORE_LIVE.chrome" :href="LINKS.chrome" target="_blank" rel="noopener">Chrome</a>
           <span v-else class="muted">{{ t('footer.chromeSoon') }}</span>
-          <a v-if="STORE_LIVE.edge" :href="LINKS.edge" target="_blank" rel="noopener">Edge</a>
-          <span v-else class="muted">{{ t('footer.edgeSoon') }}</span>
           <a v-if="STORE_LIVE.firefox" :href="LINKS.firefox" target="_blank" rel="noopener">Firefox</a>
           <span v-else class="muted">{{ t('footer.firefoxSoon') }}</span>
+          <a v-if="STORE_LIVE.edge" :href="LINKS.edge" target="_blank" rel="noopener">Edge</a>
+          <span v-else class="muted">{{ t('footer.edgeSoon') }}</span>
         </div>
         <div class="col">
           <span class="head">{{ t('footer.feedback') }}</span>

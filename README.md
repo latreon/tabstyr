@@ -12,7 +12,7 @@ breakdowns, and gentle stale-tab nudges. Every byte stays on your device.
 [Features](#features) · [Privacy](#privacy) · [Browser support](#browser-support) ·
 [Install](#install) · [How metrics work](#how-the-metrics-work) ·
 [Scope & limitations](#scope--limitations) · [Development](#development) ·
-[Changelog](CHANGELOG.md)
+[Contributing](#contributing) · [Changelog](CHANGELOG.md)
 
 <br/>
 
@@ -385,8 +385,20 @@ Entirely optional — stars and bug reports help just as much.
 
 ## Contributing
 
-Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md)
-for setup, quality gates, and PR guidelines.
+Issues and pull requests are welcome. You can report a bug, suggest a feature,
+improve one of the 11 translations, or fix something yourself.
+
+```bash
+git clone https://github.com/latreon/tabstyr.git
+cd tabstyr
+npm install
+npm run dev     # Chromium with hot reload
+npm run lint && npm run typecheck && npm test
+```
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the ground rules (privacy first,
+tests with every change, small PRs), the website workflow, and the full list
+of quality gates.
 
 ## License
 

@@ -1,5 +1,5 @@
 // Landing-only backup parser for the Browsing Wrapped tool. Mirrors the extension's
-// lib/restore.ts validation, but WITHOUT the IndexedDB/settings (wxt) coupling —
+// lib/restore.ts validation, but WITHOUT the IndexedDB/settings (wxt) coupling,
 // the public site only ever READS a dropped file to compute a Wrapped, never writes.
 // Every record is treated as untrusted: malformed rows are dropped, insane values
 // clamped, oversized files refused.
@@ -16,7 +16,7 @@ export interface ParsedBackup {
   exportedAt?: string;
 }
 
-// Hard caps — a legitimate 90-day backup is far below these; they bound memory and
+// Hard caps, a legitimate 90-day backup is far below these; they bound memory and
 // parse cost against a crafted file.
 const MAX_STATS = 200_000;
 const MAX_SESSIONS = 1_000_000;
@@ -115,7 +115,7 @@ export function parseBackup(text: string): ParsedBackup {
 }
 
 // User-added categories, mirroring the extension's lib/settings.ts sanitization:
-// keep only well-formed entries — a non-empty name that doesn't collide with a
+// keep only well-formed entries, a non-empty name that doesn't collide with a
 // built-in nor with an earlier custom (case-insensitive), a valid hex color, and a
 // valid productivity. Cap the count so a crafted file can't bloat memory.
 function sanitizeCustomCategories(raw: unknown): CustomCategory[] {
@@ -144,7 +144,7 @@ function sanitizeCustomCategories(raw: unknown): CustomCategory[] {
 /** Pull the user's category config out of an untrusted settings blob, sanitized to
  * the same caps the extension uses, so Wrapped categorizes exactly like the dashboard.
  * Overrides may point at a built-in OR at one of the (sanitized) custom
- * category names — anything else is dropped. */
+ * category names, anything else is dropped. */
 export function sanitizeCategoryConfig(raw: unknown): {
   overrides: Record<string, CategoryId>;
   customCategories: CustomCategory[];

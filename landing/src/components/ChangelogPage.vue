@@ -81,11 +81,23 @@ const entries = computed(() =>
 .tag { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
 .date { color: var(--text-3); font-size: 13px; }
 
-.entry-body :deep(h3) { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 20px 0 8px; }
-.entry-body :deep(h3:first-child) { margin-top: 0; }
-.entry-body :deep(h4) { font-size: 0.95rem; font-weight: 600; color: var(--text-2); margin: 16px 0 6px; }
+.entry-body { min-width: 0; overflow-wrap: anywhere; }
+.entry-body :deep(h2),
+.entry-body :deep(h3),
+.entry-body :deep(h5) { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 20px 0 8px; }
+.entry-body :deep(h2:first-child),
+.entry-body :deep(h3:first-child),
+.entry-body :deep(h5:first-child) { margin-top: 0; }
+.entry-body :deep(h4),
+.entry-body :deep(h6) { font-size: 0.95rem; font-weight: 600; color: var(--text-2); margin: 16px 0 6px; }
 .entry-body :deep(p) { color: var(--text-2); margin: 0 0 10px; line-height: 1.6; }
-.entry-body :deep(ul) { margin: 0 0 10px; padding-left: 20px; }
+.entry-body :deep(ul),
+.entry-body :deep(ol) { margin: 0 0 10px; padding-left: 20px; }
+.entry-body :deep(a) { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.entry-body :deep(hr) { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
+.entry-body :deep(blockquote) { margin: 0 0 10px; padding-left: 12px; border-left: 2px solid var(--border); }
+.entry-body :deep(pre) { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin: 0 0 10px; overflow-x: auto; font-size: 0.9em; }
+.entry-body :deep(pre code) { background: none; border: 0; padding: 0; }
 .entry-body :deep(li) { color: var(--text-2); line-height: 1.6; margin-bottom: 4px; }
 .entry-body :deep(strong) { color: var(--text); }
 .entry-body :deep(code) {
