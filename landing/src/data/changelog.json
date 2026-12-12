@@ -2,7 +2,7 @@
   {
     "body": "### TabStyr 2.6.0\n\n#### New\n\n- **Sleep idle tabs** (optional, off by default): tabs you have not looked at for 30 minutes to 4 hours go to sleep to free memory and battery. They stay in the tab bar and reload when you click them. Pinned tabs, tabs playing sound and the tab you are on are never touched. Not available in Safari.",
     "name": "v2.6.0",
-    "publishedAt": "2026-12-11T12:00:00Z",
+    "publishedAt": "2026-12-12T12:00:00Z",
     "tag": "v2.6.0"
   },
   {

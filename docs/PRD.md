@@ -1302,7 +1302,7 @@ Source: `assets/theme.css`, `components/ui/`.
 - NFR-14. The background worker does little work per event. Writes are batched.
 - NFR-15. The dashboard handles 90 days of heavy use without freezing.
 - NFR-16. Opening a domain detail recomputes once on open. For a very heavy domain this is a short blocking pass. It is accepted.
-- NFR-17. The built extension is small (about 940 kB total for Chromium in 2.5.0).
+- NFR-17. The built extension is small (about 964 kB total for Chromium in 2.6.0).
 - NFR-18. No runtime network wait, because there is no network.
 - NFR-19. Fonts are bundled. No font requests.
 
@@ -1472,7 +1472,7 @@ See section 18.1.
 | Gate | Command | Must |
 |---|---|---|
 | Types | `npm run typecheck` | Zero errors |
-| Unit | `npm test` | All pass (918 at 2.5.0) |
+| Unit | `npm test` | All pass (939 at 2.6.0) |
 | E2E | `npm run build && npm run e2e` | All pass |
 | Lint | ESLint config in repo | Clean |
 | Build | `npm run build`, `build:firefox`, `build:safari` | All succeed |
@@ -3695,7 +3695,7 @@ Budgets (target):
 | Popup to first data | Under 1 second |
 | Dashboard to first paint | Under 1 second on a typical machine |
 | Event handler | Under a few milliseconds of own work, plus the write |
-| Extension size | Under 1 MB (about 946 kB at 2.5.0) |
+| Extension size | Under 1 MB (about 964 kB at 2.6.0) |
 
 ---
 

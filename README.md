@@ -100,6 +100,10 @@ network requests. Your data lives in your browser's database and never leaves it
   **Close all stale**. Every close shows an **Undo** toast that reopens the tabs in
   their original window. When the same page is open more than once, **Close
   duplicates** keeps the visible tab (or the most recently used copy) and closes the rest.
+- **Sleep idle tabs** (optional, off by default) — tabs you haven't looked at for
+  30 minutes to 4 hours go to sleep to free memory and battery. They stay in the tab
+  bar and reload when you click them. Pinned tabs, tabs playing sound and the tab
+  you're on are never touched. Not available in Safari.
 - **What did I work on?** — follows the day you picked at the top; copy a clean site list for standups
   or invoices, or export the day as CSV or a PNG report card.
 - **Compact layout** — today's view comes first; **Trends and patterns** and
