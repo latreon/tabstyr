@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { findStale, rematchTabMeta, shouldNotify } from '@/lib/tracker/stale';
+import { findSleepable, findStale, rematchTabMeta, shouldNotify } from '@/lib/tracker/stale';
 import type { TabMeta } from '@/lib/types';
 
 const DAY = 86_400_000;
@@ -120,5 +120,38 @@ describe('shouldNotify', () => {
 
   test('suppresses even genuinely new stale ids on the same day (max one per day)', () => {
     expect(shouldNotify([99], [1, 2], '2026-06-11', '2026-06-11')).toBe(false);
+  });
+});
+
+describe('findSleepable', () => {
+  const now = 10 * 3_600_000;
+  const idle = now - 2 * 3_600_000;
+  const base = { id: 1, url: 'https://example.com/', active: false, pinned: false, lastAccessed: idle };
+  const ids = (tabs: Parameters<typeof findSleepable>[0]) => findSleepable(tabs, now, 60).map((tab) => tab.id);
+
+  test('picks a tab idle longer than the threshold', () => {
+    expect(ids([base])).toEqual([1]);
+  });
+
+  test('keeps a tab viewed within the threshold', () => {
+    expect(ids([{ ...base, lastAccessed: now - 59 * 60_000 }])).toEqual([]);
+  });
+
+  test.each([
+    ['active', { active: true }],
+    ['pinned', { pinned: true }],
+    ['audible', { audible: true }],
+    ['already discarded', { discarded: true }],
+    ['not auto-discardable', { autoDiscardable: false }],
+    ['internal page', { url: 'chrome://extensions' }],
+    ['no url', { url: undefined }],
+    ['no lastAccessed', { lastAccessed: undefined }],
+    ['no id', { id: undefined }],
+  ])('skips a %s tab', (_name, override) => {
+    expect(ids([{ ...base, ...override }])).toEqual([]);
+  });
+
+  test('picks only the eligible tabs from a mix', () => {
+    expect(ids([base, { ...base, id: 2, pinned: true }, { ...base, id: 3, url: 'http://a.test/' }])).toEqual([1, 3]);
   });
 });

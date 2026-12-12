@@ -2,6 +2,14 @@
 
 All notable changes to TabStyr. Generated from [GitHub Releases](https://github.com/latreon/tabstyr/releases) — the release page is the source of truth; run `npm run changelog:fetch && node scripts/generate-changelog.mjs` to refresh this file after a new release.
 
+## v2.6.0 — 2026-12-11
+
+#### TabStyr 2.6.0
+
+#### New
+
+- **Sleep idle tabs** (optional, off by default): tabs you have not looked at for 30 minutes to 4 hours go to sleep to free memory and battery. They stay in the tab bar and reload when you click them. Pinned tabs, tabs playing sound and the tab you are on are never touched. Not available in Safari.
+
 ## v2.5.0 — 2026-12-11
 
 #### TabStyr 2.5.0

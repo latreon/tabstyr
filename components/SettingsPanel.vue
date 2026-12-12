@@ -57,6 +57,16 @@ const AUTO_EXPORT_OPTIONS = computed(() => [
   { value: '30', label: t('settings.autoExportMonthly') },
 ]);
 const sessionAlertMinutes = ref(30);
+// Safari has no tabs.discard, so the setting is hidden there.
+const canSleepTabs = !!browser.tabs.discard;
+const autoSleepEnabled = ref(false);
+const autoSleepMinutes = ref('60');
+const AUTO_SLEEP_OPTIONS = computed(() => [
+  { value: '30', label: t('settings.autoSleep30Min') },
+  { value: '60', label: t('settings.autoSleep1Hour') },
+  { value: '120', label: t('settings.autoSleep2Hours') },
+  { value: '240', label: t('settings.autoSleep4Hours') },
+]);
 const focusTarget = ref(50);
 const themeChoice = ref<'light' | 'dark'>('light');
 // Gate auto-save until the initial values are loaded, so seeding the refs in
@@ -92,6 +102,8 @@ onMounted(async () => {
   trackingPaused.value = s.trackingPaused;
   autoExportDays.value = String(s.autoExportDays);
   sessionAlertMinutes.value = s.sessionAlertMinutes;
+  autoSleepEnabled.value = s.autoSleepEnabled;
+  autoSleepMinutes.value = String(s.autoSleepMinutes);
   // If still on the implicit "system" default, show the resolved theme in the picker.
   themeChoice.value = s.theme === 'system' ? (systemPrefersDark() ? 'dark' : 'light') : s.theme;
   focusTarget.value = s.focusTarget;
@@ -119,7 +131,7 @@ async function setTheme(next: 'light' | 'dark') {
 
 // Auto-save the numeric/toggle preferences. Debounced so rapid stepper clicks
 // collapse into one write + one toast, and one settings-changed broadcast.
-const settingRefs = { staleDays, idleSeconds, audioEnabled, notificationsEnabled, trackingPaused, autoExportDays, sessionAlertMinutes, focusTarget };
+const settingRefs = { staleDays, idleSeconds, audioEnabled, notificationsEnabled, trackingPaused, autoExportDays, sessionAlertMinutes, autoSleepEnabled, autoSleepMinutes, focusTarget };
 type SettingKey = keyof typeof settingRefs;
 // Only keys the user changed here are saved, so a stale value of an untouched key
 // (e.g. pause toggled in the popup) is never written back.
@@ -130,7 +142,7 @@ async function persistSettings() {
   changedKeys.clear();
   try {
     await saveSettings(
-      Object.fromEntries(keys.map((key) => [key, key === 'autoExportDays' ? Number(autoExportDays.value) : settingRefs[key].value])),
+      Object.fromEntries(keys.map((key) => [key, key === 'autoExportDays' ? Number(autoExportDays.value) : key === 'autoSleepMinutes' ? Number(autoSleepMinutes.value) : settingRefs[key].value])),
     );
     await broadcastSettingsChanged();
     emit('changed'); // refresh the dashboard so the focus goal reflects immediately
@@ -544,6 +556,22 @@ async function confirmWipe() {
       <NumberStepper v-model="sessionAlertMinutes" :min="0" :max="180" :step="5" :label="t('settings.sessionAlert')" />
     </div>
     <p class="field-hint">{{ t('settings.sessionAlertHint') }}</p>
+    <template v-if="canSleepTabs">
+      <div class="field check">
+        <span class="field-label">{{ t('settings.autoSleep') }}</span>
+        <ToggleSwitch v-model="autoSleepEnabled" :label="t('settings.autoSleep')" />
+      </div>
+      <p class="field-hint">{{ t('settings.autoSleepHint') }}</p>
+      <div v-if="autoSleepEnabled" class="field">
+        <span class="field-label">{{ t('settings.autoSleepAfter') }}</span>
+        <SelectBox
+          :model-value="autoSleepMinutes"
+          :options="AUTO_SLEEP_OPTIONS"
+          :label="t('settings.autoSleepAfter')"
+          @update:model-value="autoSleepMinutes = $event"
+        />
+      </div>
+    </template>
     <div class="field">
       <span class="field-label">{{ t('settings.focusTarget') }}</span>
       <NumberStepper v-model="focusTarget" :min="10" :max="90" :step="5" :label="t('settings.focusTarget')" />

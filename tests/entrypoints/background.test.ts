@@ -153,6 +153,23 @@ describe('background: heartbeat side-checks survive worker restarts', () => {
     expect(executeScript.mock.calls[0]![0].target.tabId).toBe(7);
   });
 
+  test('auto-sleep discards only tabs idle past the threshold', async () => {
+    await saveSettings({ autoSleepEnabled: true, autoSleepMinutes: 60 });
+    const now = Date.now();
+    vi.spyOn(fakeBrowser.tabs, 'query').mockResolvedValue([
+      { id: 1, url: 'https://old.example/', active: false, pinned: false, lastAccessed: now - 2 * 3_600_000 },
+      { id: 2, url: 'https://fresh.example/', active: false, pinned: false, lastAccessed: now - 60_000 },
+    ] as never);
+    const discard = vi.fn().mockResolvedValue(undefined);
+    (fakeBrowser.tabs as unknown as { discard: unknown }).discard = discard;
+
+    background.main();
+    await fakeBrowser.alarms.onAlarm.trigger({ name: 'heartbeat', scheduledTime: now });
+
+    await vi.waitFor(() => expect(discard).toHaveBeenCalledWith(1));
+    expect(discard).toHaveBeenCalledTimes(1);
+  });
+
   describe('page toast markup', () => {
     afterEach(() => {
       document.getElementById('tabstyr-page-toast')?.remove();
