@@ -54,7 +54,7 @@ const peakLabel = computed(() => {
 const persona = computed(() => PERSONA_META[props.data.persona.id]);
 
 // Warm every top-site favicon now, while the early slides play, so each icon is
-// already resolved and cached before its slide appears — no chip flash, no swap.
+// already resolved and cached before its slide appears, no chip flash, no swap.
 function preloadSiteIcons(): void {
   const d = props.data;
   const domains = d.topSites.map((s) => s.domain);

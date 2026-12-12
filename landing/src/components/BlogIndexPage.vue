@@ -9,7 +9,7 @@ const { t } = useI18n();
 const home = computed(() => localizedPath(locale.value, ''));
 
 const posts = computed(() =>
-  BLOG_POSTS.map((p) => ({
+  [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).map((p) => ({
     ...p,
     href: localizedPath(locale.value, `blog/${p.slug}`),
     date: new Date(p.date).toLocaleDateString(locale.value, { year: 'numeric', month: 'long', day: 'numeric' }),

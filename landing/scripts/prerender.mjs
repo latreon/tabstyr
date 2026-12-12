@@ -14,7 +14,7 @@
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { extname, join, dirname, resolve as resolvePath, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,11 +23,10 @@ const DIST = join(ROOT, 'dist');
 const PORT = 5099;
 
 const LOCALE_SLUGS = ['', 'es', 'de', 'fr', 'it', 'pt-br', 'ru', 'tr', 'ja', 'ko', 'zh-cn'];
+const blogSource = readFileSync(join(ROOT, 'src/data/blog-posts.ts'), 'utf8');
 const PAGES = [
   '', 'privacy', 'ideas', 'wrapped', 'changelog', 'blog', 'vs-rescuetime',
-  'blog/how-tabstyr-counts-active-time',
-  'blog/why-tabstyr-has-no-servers',
-  'blog/tabstyr-vs-rescuetime-vs-toggl',
+  ...[...blogSource.matchAll(/slug: '([^']+)'/g)].map(([, slug]) => `blog/${slug}`),
 ];
 
 const MIME = {
@@ -39,7 +38,7 @@ const MIME = {
 };
 
 // Minimal static server mirroring the eventual Netlify behavior: serve a real
-// file if one exists at the path, otherwise fall back to the SPA shell — so
+// file if one exists at the path, otherwise fall back to the SPA shell, so
 // crawling a not-yet-prerendered route still works during this same run.
 function startServer() {
   return new Promise((resolve) => {
@@ -79,7 +78,7 @@ function writeRoute(routePath, html) {
 
 async function main() {
   if (!existsSync(join(DIST, 'index.html'))) {
-    throw new Error('dist/index.html not found — run `vite build` first');
+    throw new Error('dist/index.html not found, run `vite build` first');
   }
   const server = await startServer();
   const browser = await chromium.launch();
@@ -96,7 +95,7 @@ async function main() {
   for (const route of routes) {
     await page.goto(`http://localhost:${PORT}/${route}`, { waitUntil: 'networkidle' });
     // Scroll-reveal content mounts via IntersectionObserver on first paint,
-    // not a fixed delay — nudge it by scrolling the full page height once so
+    // not a fixed delay, nudge it by scrolling the full page height once so
     // below-the-fold sections (features, changelog entries, blog list) are
     // actually rendered in the captured HTML rather than left in their
     // pre-reveal (opacity: 0) state forever.

@@ -12,7 +12,7 @@ defineProps<{
 const { t } = useI18n();
 const videoEl = ref<HTMLVideoElement | null>(null);
 const wrapEl = ref<HTMLElement | null>(null);
-const started = ref(false); // has playback ever begun — swaps the poster out for good
+const started = ref(false); // has playback ever begun, swaps the poster out for good
 const playing = ref(false);
 const ended = ref(false);
 const muted = ref(true); // starts muted so the initial play() is never blocked by autoplay policy
@@ -47,7 +47,7 @@ async function play() {
     await videoEl.value?.play();
   } catch {
     // Autoplay-with-sound can be blocked; muted is the fallback and is already
-    // the default state here, so a retry would succeed — surfacing an error
+    // the default state here, so a retry would succeed, surfacing an error
     // isn't useful to the visitor.
   }
 }
@@ -161,7 +161,7 @@ onBeforeUnmount(() => {
       </span>
     </button>
 
-    <!-- Custom control bar — replaces the browser's native (inconsistent,
+    <!-- Custom control bar, replaces the browser's native (inconsistent,
          dated-looking) controls entirely. -->
     <div v-if="started" class="controls" :class="{ visible: showControls || !playing }">
       <div

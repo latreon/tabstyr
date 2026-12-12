@@ -1,4 +1,4 @@
-# TabStyr — landing page
+# TabStyr, landing page
 
 Standalone marketing site for the TabStyr extension. Vue 3 + Vite + TypeScript,
 plain CSS design tokens, scroll-reveal via IntersectionObserver. No Tailwind, no
@@ -17,7 +17,7 @@ Edit `src/site.ts` → paste the real store listing URLs (`chrome`, `edge`,
 `firefox`), then flip the matching `STORE_LIVE` flag to `true` (until then the
 CTAs render a non-clickable "coming soon" state). `SITE_URL` is the public origin
 used for the absolute social/SEO URLs in `index.html`, `robots.txt`, and
-`sitemap.xml` — update all four if you deploy under a different origin. Privacy
+`sitemap.xml`, update all four if you deploy under a different origin. Privacy
 and Ideas are SPA routes (`/privacy`, `/ideas`), not separate HTML files.
 
 ## Deploy

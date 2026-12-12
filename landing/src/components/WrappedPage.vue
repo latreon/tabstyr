@@ -11,7 +11,7 @@ import type { CustomCategory } from '@ext/categories';
 const { t } = useI18n();
 const home = computed(() => localizedPath(locale.value, ''));
 const data = ref<WrappedData | null>(null);
-// The backup's (sanitized) custom categories — needed to resolve their colors/labels.
+// The backup's (sanitized) custom categories, needed to resolve their colors/labels.
 const custom = ref<CustomCategory[]>([]);
 
 function onLoaded(d: WrappedData, c: CustomCategory[]): void {

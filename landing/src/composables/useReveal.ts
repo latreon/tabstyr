@@ -2,7 +2,7 @@ import { onMounted, onBeforeUnmount } from 'vue';
 
 /**
  * Adds `.is-visible` to every `.reveal` element the first time it scrolls into
- * view. Pure IntersectionObserver — no animation library. Returns `run()` so the
+ * view. Pure IntersectionObserver, no animation library. Returns `run()` so the
  * scan can be repeated after route/content changes (newly mounted `.reveal` els).
  */
 export function useReveal() {
