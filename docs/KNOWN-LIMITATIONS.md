@@ -64,6 +64,12 @@ so they aren't mistaken for defects during review or QA.
   profile sync, which the extension can neither read nor target, so it can't know
   or restore which device/sync session a tab belonged to.
 
+- **Sleeping tabs needs `tabs.discard`.** The Sleep idle tabs setting is hidden
+  where the browser lacks it (Safari). It uses the browser's last-viewed time,
+  so a tab restored after a browser restart counts from when the browser
+  recorded it. The browser may also refuse to discard a tab (for example one
+  with an unsaved form), and TabStyr does not retry until the next minute.
+
 ## Data
 
 - **The focus streak stops at 90 days.** Daily rows are pruned after 90 days (the

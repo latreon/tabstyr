@@ -1,7 +1,7 @@
 import { browser } from 'wxt/browser';
 import { TrackerEngine } from '@/lib/tracker/engine';
 import { rollup } from '@/lib/tracker/aggregate';
-import { findStale, rematchTabMeta, shouldNotify } from '@/lib/tracker/stale';
+import { findSleepable, findStale, rematchTabMeta, shouldNotify } from '@/lib/tracker/stale';
 import { advanceSessionAlertState, shouldNotifySessionAlert, type SessionAlertState } from '@/lib/tracker/session-alert';
 import { staleNotification, storageFullNotification, budgetNotification, sessionAlertNotification, pageToastLabels } from '@/lib/i18n/notify';
 import { PAGE_TOAST_SECONDS, renderPageToast } from '@/lib/page-toast';
@@ -713,6 +713,15 @@ export default defineBackground(() => {
   }
   void migrateLegacySessionKeys();
 
+  async function sleepIdleTabs(now: number): Promise<void> {
+    const settings = await getSettings();
+    if (!settings.autoSleepEnabled || !browser.tabs.discard) return;
+    for (const tab of findSleepable(await browser.tabs.query({}), now, settings.autoSleepMinutes)) {
+      // The tab may close or wake between the query and here; one failure must not stop the rest.
+      await browser.tabs.discard(tab.id!).catch(() => undefined);
+    }
+  }
+
   browser.alarms?.onAlarm.addListener(guard(async (alarm) => {
     const now = Date.now();
     if (alarm.name === 'heartbeat') {
@@ -729,6 +738,7 @@ export default defineBackground(() => {
       // Cheap and no-op when no budgets are set, so it runs every heartbeat rather
       // than on a cadence that a restarted worker would never reach.
       await checkBudgets(now);
+      await sleepIdleTabs(now);
       // Badge is days-granularity — refresh at most every BADGE_REFRESH_MS.
       await updateBadgeThrottled(now);
     } else if (alarm.name === 'daily') {
