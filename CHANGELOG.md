@@ -224,16 +224,16 @@ This maintenance release hardens tracking reliability, backup privacy, imports, 
 
 ## v2.0.3 — 2026-07-26
 
-TabStyr 2.0.3 — a follow-up to the 2.0.2 audit. A second, deeper pass over the same codebase found one broken feature, eight real bugs, and a set of smaller issues. All of them are fixed, and the parts of the code that had no tests now have them.
+TabStyr 2.0.3, a follow-up to the 2.0.2 audit. A second, deeper pass over the same codebase found one broken feature, eight real bugs, and a set of smaller issues. All of them are fixed, and the parts of the code that had no tests now have them.
 
-#### Fixed — a feature that never worked
+#### Fixed, a feature that never worked
 
-- **Daily category budgets never notified you on Chrome.** The check ran only on every tenth heartbeat, counted in memory — but Chrome shuts the extension's worker down between heartbeats, so the count reset to one each time and the tenth tick was never reached. The nudge now runs on every heartbeat (it costs nothing when no budget is set), and the badge refresh keeps its ten-minute pace using a stored timestamp instead.
+- **Daily category budgets never notified you on Chrome.** The check ran only on every tenth heartbeat, counted in memory, but Chrome shuts the extension's worker down between heartbeats, so the count reset to one each time and the tenth tick was never reached. The nudge now runs on every heartbeat (it costs nothing when no budget is set), and the badge refresh keeps its ten-minute pace using a stored timestamp instead.
 
-#### Fixed — wrong numbers and dates
+#### Fixed, wrong numbers and dates
 
 - **"What did I work on?" got stuck on yesterday.** A dashboard left open past midnight rolled every other tile over to the new day but not this one, which also kept labelling yesterday as "today". It now follows the clock, and a day you picked deliberately stays picked.
-- **Notifications kept the old language.** Changing the interface language didn't reach the part of the extension that writes reminders — on Firefox they stayed in the previous language until the browser restarted.
+- **Notifications kept the old language.** Changing the interface language didn't reach the part of the extension that writes reminders, on Firefox they stayed in the previous language until the browser restarted.
 - **Two open TabStyr pages could undo each other's settings.** Each page held its own copy, so a change made in the dashboard could be reverted by an unrelated change made in the popup. Every page now notices the other's writes.
 - **The site list could show a day whose details had already expired.** Totals covered 91 days while the underlying visits covered 90, so the oldest day appeared with an empty breakdown.
 - A tab left playing a video could have its session cut short on returning to the browser through an internal page.
@@ -241,16 +241,16 @@ TabStyr 2.0.3 — a follow-up to the 2.0.2 audit. A second, deeper pass over the
 
 #### Privacy
 
-- **Private windows no longer appear anywhere in the interface.** Incognito tabs were never tracked or stored, but the open-tabs list and the tab counter still showed them — titles, URLs, and a close button — inside a normal window. They are now filtered out, matching the rest of the extension.
+- **Private windows no longer appear anywhere in the interface.** Incognito tabs were never tracked or stored, but the open-tabs list and the tab counter still showed them, titles, URLs, and a close button, inside a normal window. They are now filtered out, matching the rest of the extension.
 
 #### Localization
 
-- **Russian counts read correctly.** "3 вкладки", not "3 вкладок" — Russian needs three plural forms where English needs two, and only two were being used.
+- **Russian counts read correctly.** "3 вкладки", not "3 вкладок", Russian needs three plural forms where English needs two, and only two were being used.
 - The copied work-log summary is translated; it was English in every language.
 
 #### Import
 
-- **Clock-style durations now import.** A CSV whose time column reads "1:30:00" — the default export shape of several popular trackers — used to skip every row and report an empty file.
+- **Clock-style durations now import.** A CSV whose time column reads "1:30:00", the default export shape of several popular trackers, used to skip every row and report an empty file.
 - Number parsing is stricter, so an odd cell can't be silently reinterpreted as a different value.
 
 #### Accessibility
@@ -261,19 +261,19 @@ TabStyr 2.0.3 — a follow-up to the 2.0.2 audit. A second, deeper pass over the
 
 - Saving a setting no longer reports "save failed" when the save succeeded but the background notice didn't land.
 - Undo (reopen closed tabs) degrades gracefully where the browser has no window API instead of failing silently.
-- Every remaining untested module now has tests, including the one that turns stored data into a navigation — the guard against a crafted backup opening something it shouldn't.
+- Every remaining untested module now has tests, including the one that turns stored data into a navigation, the guard against a crafted backup opening something it shouldn't.
 
 **Verified**: 762 unit and component tests (up from 608), 83% line coverage, clean typecheck, and Chrome / Firefox / Safari builds.
 
 ## v2.0.2 — 2026-07-25
 
-TabStyr 2.0.2 — a hardening release. A full audit of the extension turned up one critical data-loss bug, three high-severity correctness bugs, and a long tail of smaller issues. All of them are fixed.
+TabStyr 2.0.2, a hardening release. A full audit of the extension turned up one critical data-loss bug, three high-severity correctness bugs, and a long tail of smaller issues. All of them are fixed.
 
 #### Critical
 
-- **An imported backup could permanently stop all tracking.** Restore writes sessions with `add()`, which honours an inline `id` and advances IndexedDB's key generator to it — and IndexedDB refuses to generate a key past 2^53. A single crafted or corrupted row therefore restored fine and then made every later write fail, silently, until the user wiped their data. The importer now strips that field.
+- **An imported backup could permanently stop all tracking.** Restore writes sessions with `add()`, which honours an inline `id` and advances IndexedDB's key generator to it, and IndexedDB refuses to generate a key past 2^53. A single crafted or corrupted row therefore restored fine and then made every later write fail, silently, until the user wiped their data. The importer now strips that field.
 
-#### Fixed — wrong numbers
+#### Fixed, wrong numbers
 
 - **Every AWS host counted as Shopping**, not Dev. Because Shopping is neutral by default, a cloud engineer's whole working day was excluded from the Focus % calculation.
 - **Sleeping your machine booked up to 30 minutes of activity you never had.** Time past the session cap means the heartbeat never fired, so it is no longer treated as usage.
@@ -283,10 +283,10 @@ TabStyr 2.0.2 — a hardening release. A full audit of the extension turned up o
 - **AI assistants, cloud consoles, vendor docs and online courses all counted as nothing.** They now land in Work or Dev. Search engines stay neutral, which is correct.
 - **Wrapped's "longest visit"** measured an unbroken browsing streak across every site instead of time on one site.
 
-#### Fixed — features
+#### Fixed, features
 
 - **Daily category budgets can finally be set.** The Focus categories tile now has a per-category minute limit; previously the reminder existed with no way to configure it.
-- **The dashboard refreshes itself** when you come back to the tab, instead of showing whatever was true when you opened it — and stops labelling yesterday as "today".
+- **The dashboard refreshes itself** when you come back to the tab, instead of showing whatever was true when you opened it, and stops labelling yesterday as "today".
 - **Stale tabs stay oldest-first**, so the tabs most worth closing are at the top.
 - Reclassifying a site now takes effect for reminders immediately (Firefox kept using the old classification for the rest of the session).
 - Opening the dashboard no longer flashes a spurious "Saved" toast and reload.
@@ -310,54 +310,54 @@ TabStyr 2.0.2 — a hardening release. A full audit of the extension turned up o
 #### Under the hood
 
 - Removed seven exported functions with no caller.
-- Test coverage went from unmeasurable to 71.8% (`lib/tracker` 98%, `lib` 83%). Added 9 unit/component test files — including the first cover for the popup, the report canvas, and the data pipeline — plus 7 end-to-end tests over the destructive flows (restore, merge, wipe, CSV import, encrypted export), which had none.
+- Test coverage went from unmeasurable to 71.8% (`lib/tracker` 98%, `lib` 83%). Added 9 unit/component test files, including the first cover for the popup, the report canvas, and the data pipeline, plus 7 end-to-end tests over the destructive flows (restore, merge, wipe, CSV import, encrypted export), which had none.
 - Fixed a dashboard end-to-end test that had been silently passing over a dead selector.
 
 **Verified**: 608 unit tests, 20 end-to-end tests, clean typecheck, and Chrome / Firefox / Safari builds.
 
 ## v2.0.1 — 2026-07-25
 
-TabStyr 2.0.1 — a patch release that reverts 5 features shipped in 2.0.0 (feedback-driven rollback) and closes out the remaining dev-dependency vulnerabilities.
+TabStyr 2.0.1, a patch release that reverts 5 features shipped in 2.0.0 (feedback-driven rollback) and closes out the remaining dev-dependency vulnerabilities.
 
 #### Reverted from 2.0.0
-- **Bulk CSV/JSON data export** — removed the "Export data" flat dump feature. Kept the CSV formula-injection guard in `lib/export.ts`/`lib/report.ts`, since that's shared infrastructure also used by the daily work-log export.
-- **Domain aliases** — removed the source→canonical domain merge that folded fragmented subdomains into one row.
-- **Per-site exclude list** — removed the "Excluded sites" toggle that turned tracking off entirely for chosen domains.
-- **Keyboard shortcuts + right-click context menu** — removed the three rebindable shortcuts and the context menu (exclude site, pause/resume, open dashboard), along with the `contextMenus` permission.
-- **Manual pause toggle** — removed the `trackingPaused` kill switch (popup button, Settings toggle).
+- **Bulk CSV/JSON data export**, removed the "Export data" flat dump feature. Kept the CSV formula-injection guard in `lib/export.ts`/`lib/report.ts`, since that's shared infrastructure also used by the daily work-log export.
+- **Domain aliases**, removed the source→canonical domain merge that folded fragmented subdomains into one row.
+- **Per-site exclude list**, removed the "Excluded sites" toggle that turned tracking off entirely for chosen domains.
+- **Keyboard shortcuts + right-click context menu**, removed the three rebindable shortcuts and the context menu (exclude site, pause/resume, open dashboard), along with the `contextMenus` permission.
+- **Manual pause toggle**, removed the `trackingPaused` kill switch (popup button, Settings toggle).
 
 Each revert was verified independently against the full test suite (485–491 tests, depending on stage) with a clean typecheck.
 
 #### Fixes
-- **AMO source zip bloat** — `wxt zip` doesn't consult `.gitignore`, so the gitignored `test-results/` directory (Playwright traces/screenshots) was leaking into the Firefox AMO submission zip, bloating it from ~1.4MB to ~15MB.
-- **Remaining dev-dependency vulnerabilities** — patched `adm-zip` (0.5.17 → 0.6.0, GHSA-xcpc-8h2w-3j85) and `shell-quote` (→ 1.9.0, GHSA-395f-4hp3-45gv); `brace-expansion` (GHSA-3jxr-9vmj-r5cp) pinned per major line since two different `minimatch` versions in the tree pull in two different majors. All four are dev/build-tooling-only — none ship in the extension bundle.
+- **AMO source zip bloat**, `wxt zip` doesn't consult `.gitignore`, so the gitignored `test-results/` directory (Playwright traces/screenshots) was leaking into the Firefox AMO submission zip, bloating it from ~1.4MB to ~15MB.
+- **Remaining dev-dependency vulnerabilities**, patched `adm-zip` (0.5.17 → 0.6.0, GHSA-xcpc-8h2w-3j85) and `shell-quote` (→ 1.9.0, GHSA-395f-4hp3-45gv); `brace-expansion` (GHSA-3jxr-9vmj-r5cp) pinned per major line since two different `minimatch` versions in the tree pull in two different majors. All four are dev/build-tooling-only, none ship in the extension bundle.
 
 _See the commit history for the full list of smaller fixes._
 
 ## v2.0.0 — 2026-07-20
 
-TabStyr 2.0.0 — a big release: data export, more tracking control, a real onboarding tour, a unified UI pass, and store/site groundwork on top of a data-export hardening pass.
+TabStyr 2.0.0, a big release: data export, more tracking control, a real onboarding tour, a unified UI pass, and store/site groundwork on top of a data-export hardening pass.
 
 ### Highlights
 
 #### Data export
-- **Export all tracked activity as CSV or JSON** — a flat, spreadsheet-ready dump (one row per day/month × site, stamped with category and productivity) for Excel, Google Sheets, or any analysis tool. Separate from the restorable JSON backup.
-- **CSV formula-injection guard** — a text cell starting with `=`, `+`, `-`, `@`, tab, or carriage return is prefixed with a single quote so a crafted category name can't execute as a formula when the file is opened in Excel or Sheets. Numeric columns stay untouched.
-- **UTF-8 BOM on CSV downloads** — exported CSVs carry a byte-order mark so Excel decodes non-ASCII domains and category names as UTF-8, not the OS legacy codepage.
-- **Empty-export feedback** — exporting with no tracked activity shows a "nothing to export yet" toast instead of silently downloading an empty file.
-- **Optional scheduled backup export** — have a backup written automatically on an interval.
+- **Export all tracked activity as CSV or JSON**, a flat, spreadsheet-ready dump (one row per day/month × site, stamped with category and productivity) for Excel, Google Sheets, or any analysis tool. Separate from the restorable JSON backup.
+- **CSV formula-injection guard**, a text cell starting with `=`, `+`, `-`, `@`, tab, or carriage return is prefixed with a single quote so a crafted category name can't execute as a formula when the file is opened in Excel or Sheets. Numeric columns stay untouched.
+- **UTF-8 BOM on CSV downloads**, exported CSVs carry a byte-order mark so Excel decodes non-ASCII domains and category names as UTF-8, not the OS legacy codepage.
+- **Empty-export feedback**, exporting with no tracked activity shows a "nothing to export yet" toast instead of silently downloading an empty file.
+- **Optional scheduled backup export**, have a backup written automatically on an interval.
 
 #### Tracking control
-- **Per-site exclude list** — turn tracking off entirely for chosen sites.
-- **Domain aliases** — merge fragmented subdomains so they count as one site in the dashboard.
-- **Manual pause toggle** — pause and resume tracking on demand, independent of idle detection.
-- **Keyboard shortcuts + right-click context menu** — quick access to open the dashboard and pause/resume.
+- **Per-site exclude list**, turn tracking off entirely for chosen sites.
+- **Domain aliases**, merge fragmented subdomains so they count as one site in the dashboard.
+- **Manual pause toggle**, pause and resume tracking on demand, independent of idle detection.
+- **Keyboard shortcuts + right-click context menu**, quick access to open the dashboard and pause/resume.
 
 #### Onboarding & UI
 - **Real 3-step onboarding tour** for first run.
-- **Continuous-session notification alert** — a nudge when a single browsing session runs long.
-- **Unified control styling** — buttons, toggles, and segmented controls share one consistent look.
-- **Uninstall warning** — makes clear that uninstalling deletes all local data.
+- **Continuous-session notification alert**, a nudge when a single browsing session runs long.
+- **Unified control styling**, buttons, toggles, and segmented controls share one consistent look.
+- **Uninstall warning**, makes clear that uninstalling deletes all local data.
 - Onboarding polish (removed the auto-focus ring, dropped Shopping from the intro legend) and a settings action row that wraps cleanly for long translated labels.
 
 #### Website & stores
@@ -376,28 +376,28 @@ _See the commit history for the full list of smaller fixes._
 
 ## v1.9.0 — 2026-07-13
 
-TabStyr 1.9.0 — an audit-driven correctness, privacy, and accessibility pass across the extension and website, plus a review-prompt/uninstall-feedback loop and a real `/blog`.
+TabStyr 1.9.0, an audit-driven correctness, privacy, and accessibility pass across the extension and website, plus a review-prompt/uninstall-feedback loop and a real `/blog`.
 
 ### Highlights
 
 #### Correctness (extension)
-- **Idle over-count** — a focused tab that had been playing audio kept booking active minutes every heartbeat after playback stopped while the user was idle. Now closes the session instead of re-basing it.
-- **Cross-device sync aborts** — merging a backup from another device could throw `ConstraintError` and abort the whole restore, because both devices numbered sessions from 1. Surrogate ids are now stripped so IndexedDB assigns fresh keys.
-- **Worker-death double-count** — a mid-write service-worker eviction could let a slice be re-emitted after already being saved. State is now written before slices, capping the loss at ≤1 minute.
-- **Alt-tab audio lost** — switching windows while a background tab kept playing audio silently stopped counting it. Audio focus now re-syncs on window-focus changes, including `WINDOW_ID_NONE`.
-- **mergeDaily data loss** — rolling up sessions into a daily total could overwrite a larger already-stored value (e.g. from a CSV import) instead of taking the max.
-- **Import domain spoofing** — a crafted backup could pair a trusted `domain` field with an unrelated `url`. Domain is now re-derived from the url on import.
-- **Chronotype bias** — unequal morning/afternoon/night band widths skewed the stat toward "night owl" on a raw-sum comparison; now compares per-hour intensity.
-- **Wrapped web-only consistency** — coverage window, daily average, and busiest day used to count all domains while totals were web-only; now consistent throughout.
-- **Double-subtracted background-audio time** — reports and budget calculations could subtract audio time twice; unified on a single subtraction point.
+- **Idle over-count**, a focused tab that had been playing audio kept booking active minutes every heartbeat after playback stopped while the user was idle. Now closes the session instead of re-basing it.
+- **Cross-device sync aborts**, merging a backup from another device could throw `ConstraintError` and abort the whole restore, because both devices numbered sessions from 1. Surrogate ids are now stripped so IndexedDB assigns fresh keys.
+- **Worker-death double-count**, a mid-write service-worker eviction could let a slice be re-emitted after already being saved. State is now written before slices, capping the loss at ≤1 minute.
+- **Alt-tab audio lost**, switching windows while a background tab kept playing audio silently stopped counting it. Audio focus now re-syncs on window-focus changes, including `WINDOW_ID_NONE`.
+- **mergeDaily data loss**, rolling up sessions into a daily total could overwrite a larger already-stored value (e.g. from a CSV import) instead of taking the max.
+- **Import domain spoofing**, a crafted backup could pair a trusted `domain` field with an unrelated `url`. Domain is now re-derived from the url on import.
+- **Chronotype bias**, unequal morning/afternoon/night band widths skewed the stat toward "night owl" on a raw-sum comparison; now compares per-hour intensity.
+- **Wrapped web-only consistency**, coverage window, daily average, and busiest day used to count all domains while totals were web-only; now consistent throughout.
+- **Double-subtracted background-audio time**, reports and budget calculations could subtract audio time twice; unified on a single subtraction point.
 
 #### Accessibility
-- **NumberStepper** — per-keystroke clamping corrupted multi-digit entry (e.g. typing "180" with a min of 15 could land on the wrong value). Now clamps on commit.
-- **Restore/merge dialog** — the destructive confirmation dialog never received keyboard focus on open; now focuses its Cancel button.
+- **NumberStepper**, per-keystroke clamping corrupted multi-digit entry (e.g. typing "180" with a min of 15 could land on the wrong value). Now clamps on commit.
+- **Restore/merge dialog**, the destructive confirmation dialog never received keyboard focus on open; now focuses its Cancel button.
 
 #### Privacy
-- **Wrapped no longer leaks visited domains** — favicons were being fetched from icon.horse and Google's S2 service, disclosing top-site hostnames despite the "0 bytes leave your device" promise. Replaced with a local letter-chip fallback.
-- **Removed a live analytics beacon** — a Cloudflare Web Analytics token had been committed and was loading on every page visit, contradicting the site's "no analytics" claim.
+- **Wrapped no longer leaks visited domains**, favicons were being fetched from icon.horse and Google's S2 service, disclosing top-site hostnames despite the "0 bytes leave your device" promise. Replaced with a local letter-chip fallback.
+- **Removed a live analytics beacon**, a Cloudflare Web Analytics token had been committed and was loading on every page visit, contradicting the site's "no analytics" claim.
 
 #### Review prompt & uninstall feedback
 - A small, dismissible corner card now offers a link to the Chrome Web Store review tab once the extension has been installed for 6+ days.
@@ -407,7 +407,7 @@ TabStyr 1.9.0 — an audit-driven correctness, privacy, and accessibility pass a
 - A real **`/blog`** (three articles) and a **TabStyr vs. RescueTime vs. Toggl Track** comparison table.
 - **`CHANGELOG.md`** is now generated from GitHub Releases instead of 404ing.
 - **Static prerendering** for all 99 routes (9 pages × 11 locales) so crawlers and no-JS visitors get fully-rendered HTML, not an empty SPA shell.
-- **i18n test coverage** extended from 5 to all 11 locales — confirmed translation keys are actually complete.
+- **i18n test coverage** extended from 5 to all 11 locales, confirmed translation keys are actually complete.
 - **CONTRIBUTING.md** added; GitHub topics and Discussions enabled.
 - Restored a GitHub link in the footer now that the repo is public (MIT).
 
@@ -419,25 +419,25 @@ _See the commit history for the full list of smaller fixes._
 
 ## v1.8.0 — 2026-07-04
 
-TabStyr 1.8.0 — a big one. Everything since 1.6.4, including the reworked features that were briefly on the 1.7.x line.
+TabStyr 1.8.0, a big one. Everything since 1.6.4, including the reworked features that were briefly on the 1.7.x line.
 
 ### Highlights
 
 #### Categories & Focus
-- **Custom categories** — add your own categories with a color, on top of the built-ins.
-- **Per-category productivity** — mark any category (built-in *or* custom) as productive / distracting / neutral, and reclassify it right from **Focus categories**. Changes apply live.
+- **Custom categories**, add your own categories with a color, on top of the built-ins.
+- **Per-category productivity**, mark any category (built-in *or* custom) as productive / distracting / neutral, and reclassify it right from **Focus categories**. Changes apply live.
 - **Category time budgets** + a **daily focus goal**, with gentle nudges when you pass a budget (nothing is blocked).
 
 #### Dashboard
-- **Auto-generated Insights** — short, plain-language takeaways derived from your own data.
+- **Auto-generated Insights**, short, plain-language takeaways derived from your own data.
 - **Activity heatmap** now reads as a rolling **last-7-days** window ending today, instead of a fixed Mon–Sun week.
-- **Design-system overhaul** — new color system, spacing/scale tokens, and signature data-viz styling.
+- **Design-system overhaul**, new color system, spacing/scale tokens, and signature data-viz styling.
 - Polish: trend charts get breathing room at the edges, the site-detail modal aligns its page rows cleanly, and the headline compares against your **daily average**.
 
 #### Data
-- **Work log export** — save your activity report as a PNG image or CSV.
-- **Encrypted manual sync** — merge your data across devices via an encrypted sync file.
-- **CSV import** — seed day-one data from another time tracker.
+- **Work log export**, save your activity report as a PNG image or CSV.
+- **Encrypted manual sync**, merge your data across devices via an encrypted sync file.
+- **CSV import**, seed day-one data from another time tracker.
 - **Monthly rollup archive** kept before pruning old rows.
 
 #### Housekeeping
@@ -448,17 +448,17 @@ _See the commit history for the full list of fixes and smaller improvements._
 
 ## v1.6.4 — 2026-06-28
 
-Latest stable release. (Versions 1.7.0–1.7.2 were rolled back — landing-page Browsing Wrapped work, not extension releases.)
+Latest stable release. (Versions 1.7.0–1.7.2 were rolled back, landing-page Browsing Wrapped work, not extension releases.)
 
 ## v1.6.3 — 2026-06-23
 
 Private, local-only browsing-time tracker.
 
 ### What's new in 1.6.3
-Launch-readiness pass — no behavior change to time tracking.
+Launch-readiness pass, no behavior change to time tracking.
 
 **Security**
-- Patched all 4 Dependabot advisories (shell-quote, tmp, uuid, esbuild) via npm overrides. All are transitive, build/dev-only deps — none ship in the extension. `npm audit` now reports 0 vulnerabilities.
+- Patched all 4 Dependabot advisories (shell-quote, tmp, uuid, esbuild) via npm overrides. All are transitive, build/dev-only deps, none ship in the extension. `npm audit` now reports 0 vulnerabilities.
 
 **Reliability & correctness**
 - DST fall-back edge no longer drops the remainder of a session in daily totals or the heatmap.
@@ -476,49 +476,49 @@ Launch-readiness pass — no behavior change to time tracking.
 vue-tsc clean · 278 unit tests · Chrome MV3 + Firefox MV2 builds green at 1.6.3 · npm audit: 0 vulnerabilities.
 
 ### Assets
-- tabstyr-1.6.3-chrome.zip — Chrome Web Store / Edge / Chromium
-- tabstyr-1.6.3-firefox.zip — Firefox AMO
-- tabstyr-1.6.3-sources.zip — AMO source review
+- tabstyr-1.6.3-chrome.zip, Chrome Web Store / Edge / Chromium
+- tabstyr-1.6.3-firefox.zip, Firefox AMO
+- tabstyr-1.6.3-sources.zip, AMO source review
 
 ## v1.6.2 — 2026-06-22
 
 Private, local-only browsing-time tracker.
 
 ### What's new in 1.6.2
-- **Exact seconds under an hour** — durations now show real minutes + seconds ("5m 23s", "45s") instead of rounding to the nearest minute. Hours and above unchanged.
-- **Top sites layout** — active time and the "♪ audio" time now stack on separate rows instead of crowding side by side.
-- **Readability** — focus legend/note, comparison subtitle, and tab-table subtitle bumped to 12px.
-- **Repo cleanup** — removed internal scaffolding/references ahead of open-sourcing.
+- **Exact seconds under an hour**, durations now show real minutes + seconds ("5m 23s", "45s") instead of rounding to the nearest minute. Hours and above unchanged.
+- **Top sites layout**, active time and the "♪ audio" time now stack on separate rows instead of crowding side by side.
+- **Readability**, focus legend/note, comparison subtitle, and tab-table subtitle bumped to 12px.
+- **Repo cleanup**, removed internal scaffolding/references ahead of open-sourcing.
 
 ### Verification
 vue-tsc clean · 278 unit tests · 13/13 e2e against the loaded extension · Chrome MV3 + Firefox MV2 builds green at 1.6.2.
 
 ### Assets
-- tabstyr-1.6.2-chrome.zip — Chrome Web Store / Edge / Chromium
-- tabstyr-1.6.2-firefox.zip — Firefox AMO
-- tabstyr-1.6.2-sources.zip — AMO source review
+- tabstyr-1.6.2-chrome.zip, Chrome Web Store / Edge / Chromium
+- tabstyr-1.6.2-firefox.zip, Firefox AMO
+- tabstyr-1.6.2-sources.zip, AMO source review
 
 ## v1.6.1 — 2026-06-22
 
 Private, local-only browsing-time tracker. Rolls up the 1.6.0 launch-readiness audit and the 1.6.1 launch-quality fixes.
 
 ### Highlights
-- First-run fixed — installing now opens the dashboard so onboarding is actually seen.
-- Notifications opt-out — stale-tab reminder has a real on/off toggle.
-- Settings auto-save — steppers/toggles persist on change (no silent loss); "Show intro again" link.
-- Sleep accuracy — long unobserved gaps (sleep/throttle) no longer book phantom media time; genuine playback still counts.
-- Performance — lighter dashboard memory (shallow session ref), fewer Date allocations, memoized categorization, precomputed heatmap styles.
-- A11y — chart roles, listbox labels, non-modal date popover.
-- Security — Firefox CSP parity (style-src), restore errors no longer leak raw text.
+- First-run fixed, installing now opens the dashboard so onboarding is actually seen.
+- Notifications opt-out, stale-tab reminder has a real on/off toggle.
+- Settings auto-save, steppers/toggles persist on change (no silent loss); "Show intro again" link.
+- Sleep accuracy, long unobserved gaps (sleep/throttle) no longer book phantom media time; genuine playback still counts.
+- Performance, lighter dashboard memory (shallow session ref), fewer Date allocations, memoized categorization, precomputed heatmap styles.
+- A11y, chart roles, listbox labels, non-modal date popover.
+- Security, Firefox CSP parity (style-src), restore errors no longer leak raw text.
 - Accepted trade-offs documented in docs/KNOWN-LIMITATIONS.md.
 
 ### Verification
 vue-tsc clean · 275 unit tests · locale parity 237 keys x 11 · Chrome MV3 + Firefox MV2 builds green · 13/13 e2e against the loaded extension.
 
 ### Assets
-- tabstyr-1.6.1-chrome.zip — Chrome Web Store / Edge / Chromium
-- tabstyr-1.6.1-firefox.zip — Firefox AMO
-- tabstyr-1.6.1-sources.zip — AMO source review
+- tabstyr-1.6.1-chrome.zip, Chrome Web Store / Edge / Chromium
+- tabstyr-1.6.1-firefox.zip, Firefox AMO
+- tabstyr-1.6.1-sources.zip, AMO source review
 
 ## v1.6.0 — 2026-06-22
 
@@ -549,7 +549,7 @@ Security
 - Explicit CSP for Firefox/Safari MV2 (connect-src/base-uri/form-action 'none')
 
 Performance
-- Cache settings in-process (invalidated on settings-changed) — removes redundant
+- Cache settings in-process (invalidated on settings-changed), removes redundant
   storage reads on every heartbeat
 - Batch the v1->v2 key backfill in 1000-row chunks to avoid a long IndexedDB lock
 
@@ -559,23 +559,23 @@ Docs: README scope notes for MV3 long-read undercount and the 24h ceiling.
 
 fix(privacy,tracking,settings,a11y): 5 audit findings (1.5.8)
 
-1. Privacy — tabMeta stored raw tab.url (query/token leaked into JSON exports).
+1. Privacy, tabMeta stored raw tab.url (query/token leaked into JSON exports).
    Store pageOf(url); normalize the live url on restart rematch; re-normalize
    imported Session.url/TabMeta.url in restore.
 
-2. Tracking — tab.active is per-window, so a background window's active tab could
+2. Tracking, tab.active is per-window, so a background window's active tab could
    steal focus/audio on URL/audio updates. Gate handleFocus/setFocusedAudible (and
    onActivated focus) on isInFocusedWindow(windowId); degrade-open where the
    windows API is absent.
 
-3. Settings — saveSettings wrote the raw patch; only reads sanitized. Sanitize the
+3. Settings, saveSettings wrote the raw patch; only reads sanitized. Sanitize the
    merged result before persisting and cap categoryOverrides (5000) so a hostile
    backup can't bloat/corrupt stored settings or fail a restore mid-write.
 
-4. a11y/i18n — setLocale now syncs document.documentElement.lang; DatePicker aria
+4. a11y/i18n, setLocale now syncs document.documentElement.lang; DatePicker aria
    strings localized via t() (new datePicker.* keys in all 11 locales).
 
-5. e2e — dismiss onboarding in the 'tracking accumulates' test (was flaky: the
+5. e2e, dismiss onboarding in the 'tracking accumulates' test (was flaky: the
    onboarding overlay inerts the background). e2e now 13/13, no flake.
 
 Tests: +3 (url-normalized import, sanitize-on-write, override cap). 271 unit + 13 e2e green.
@@ -584,7 +584,7 @@ Tests: +3 (url-normalized import, sanitize-on-write, override cap). 271 unit + 1
 
 fix(heatmap,ui): no heatmap scrollbar, show all 24 hour labels, audio text margin (1.5.7)
 
-- HeatmapTile: columns use minmax(0,1fr) so the grid always fits — removes the
+- HeatmapTile: columns use minmax(0,1fr) so the grid always fits, removes the
   persistent horizontal scrollbar and the one the hover pop spawned at the edges
   (dropped the overflow-x:auto scroll container; the scale is transform-only)
 - HeatmapTile: show every hour label 0–23 (was every 3rd); smaller font + clip
@@ -595,16 +595,16 @@ fix(heatmap,ui): no heatmap scrollbar, show all 24 hour labels, audio text margi
 
 feat(a11y,categorize): explicit local-dev policy + chart a11y + forced-colors (1.5.6)
 
-Phase 1 — local-dev host policy (#9):
+Phase 1, local-dev host policy (#9):
 - domain.ts: document that bare IPv4 hosts are tracked (intended) and IPv6
   literals are an accepted gap; add isLocalDevHost(localhost|IPv4)
 - categories.ts: map local-dev hosts to Dev so dev servers don't scatter to Other
 - tests for IPv4 tracking + local-dev categorization
 
-Phase 2 — accessibility (#27 + forced-colors):
+Phase 2, accessibility (#27 + forced-colors):
 - TrendChart: role=group on bars container, role=img on each bar (named graphics)
 - CategoryChart: role=img label now spells out per-category share (not generic)
-- theme.css: add forced-colors block — legible gradient text, visible focus,
+- theme.css: add forced-colors block, legible gradient text, visible focus,
   bordered color-only swatches (reduced-motion blanket already present)
 
 ## v1.5.5 — 2026-06-22
@@ -613,7 +613,7 @@ fix(restore,a11y): atomic restore, import validation, size guard, heatmap keyboa
 
 - restore.ts/repo.ts: clear+write all stores in ONE transaction (repo.restoreAll)
   so a failed import rolls back and never wipes/half-restores existing data
-- restore.ts: validate imported values — reject negative/impossible seconds,
+- restore.ts: validate imported values, reject negative/impossible seconds,
   audioSeconds>seconds, end<=start, bad dates, non-web domains, oversize strings,
   far-future timestamps; bound payload size before parse
 - SettingsPanel.vue: reject backup by file.size before read (MAX_BACKUP_BYTES 64MB)
@@ -647,8 +647,8 @@ Tracking
   onReferenceFragmentUpdated to catch in-page (pushState / #/ hash-route)
   navigations that tabs.onUpdated misses.
 - Store normalized page URLs (scheme+host+path, plus #/ hash routes only),
-  stripping query strings and non-route fragments so secrets — OAuth tokens,
-  search terms — are never persisted.
+  stripping query strings and non-route fragments so secrets, OAuth tokens,
+  search terms, are never persisted.
 - New "Top pages" breakdown in the site detail view.
 
 Backups
@@ -674,7 +674,7 @@ perf: subset font, lazy-load locales, slim the worker (v1.5.2)
 Cuts the shipped package ~23% (924 KB → 708 KB) with no behavior change.
 
 - Font: re-subset InterVariable to Latin + Cyrillic + used symbols/weights
-  (CJK already falls back to system fonts), variable axis kept — 352 → 151 KB.
+  (CJK already falls back to system fonts), variable axis kept, 352 → 151 KB.
 - i18n: English bundled eagerly as default/fallback; the other 10 locales load
   on demand via dynamic import (own chunks). setLocale is async; main.ts awaits
   bootstrapLocale() before mount so non-English users get no English flash. The
@@ -731,7 +731,7 @@ feat: cross-browser support for Firefox & Safari (v1.4.2)
 
 Firefox (AMO-ready)
 - Real gecko add-on id + strict_min_version 115 (storage.session floor)
-- data_collection_permissions: { required: ['none'] } — required for new AMO
+- data_collection_permissions: { required: ['none'] }, required for new AMO
   listings since Nov 2025; honest, the extension transmits nothing
 - favicon permission omitted (FF lacks _favicon → letter-chip fallback)
 - add zip:firefox script; suppress the now-satisfied WXT data-collection warning
@@ -743,13 +743,13 @@ Safari
   → Xcode → App Store path, and per-browser install/publish steps
 
 Cross-engine resilience
-- storage.session accessed via a guarded sessionStore wrapper — degrades to
+- storage.session accessed via a guarded sessionStore wrapper, degrades to
   rebuilding engine state from tabs.query() where it's absent (older Safari)
 - tabs.onReplaced listener optional-chained (Chromium-centric API)
 - manifest now branches cleanly: Chromium gets MV3 CSP + favicon; Firefox gets
   gecko + data-collection; Safari keeps platform defaults
 
-Chromium (Chrome/Edge/Opera/Arc/Brave) unchanged — installs as-is.
+Chromium (Chrome/Edge/Opera/Arc/Brave) unchanged, installs as-is.
 
 ## v1.4.1 — 2026-06-22
 
@@ -847,15 +847,15 @@ Add reactive, in-app internationalization via vue-i18n.
 - lib/i18n: vue-i18n instance, SUPPORTED_LOCALES, resolveLocale() (preference →
   browser UI language → English), setLocale() with a localStorage pre-mount
   cache; wired into both popup and dashboard entrypoints.
-- Languages: English, Español, Deutsch, Français, 日本語, 中文（简体） —
+- Languages: English, Español, Deutsch, Français, 日本語, 中文（简体）,
   full catalogs with matching keys, placeholders, and 3-form plurals.
 - composables/useLocale: load/persist the language from settings; both apps
   apply it on mount. New `language` setting ('auto' or a locale code).
 - Every component converted to t(): popup, dashboard, all tiles, charts,
-  WorkLog, TabTable, DomainDetail, onboarding, settings — including translated
+  WorkLog, TabTable, DomainDetail, onboarding, settings, including translated
   category names, pluralized summary, and aria labels.
 - Localized dates (lib/locale + lib/time): trend axes, worklog, heatmap
-  weekdays, and DatePicker month/initials/trigger — reactive to a live switch.
+  weekdays, and DatePicker month/initials/trigger, reactive to a live switch.
 - Background stale notification localized via a vue-i18n-free catalog reader.
 - Language picker added to Settings; switching updates the UI instantly.
 - Tests: locale key/placeholder/plural parity across all 6 locales, locale
@@ -870,7 +870,7 @@ feat: accessibility hardening + privacy-first backups (v1.2.0)
 Accessibility & polish
 - Reusable focus trap (composables/useFocusTrap) wired into the onboarding,
   domain-detail, and wipe-confirm dialogs; focus returns to the opener on close.
-- DatePicker: full keyboard nav — roving tabindex, arrow keys (±1/±7), Home/End,
+- DatePicker: full keyboard nav, roving tabindex, arrow keys (±1/±7), Home/End,
   month auto-switch at boundaries, min/max clamping, focus returns to trigger.
 - Settings tile sizes to its own content (align-self) instead of stretching to
   the Open-tabs table beside it.
@@ -899,7 +899,7 @@ feat: broaden categorization, add Finance + custom rules and onboarding (v1.1.0)
 Categorization
 - Greatly expand built-in rules with international/global sites so non-US users
   don't land everything in "Other" (Dev, Work, Social, Media, News, Shopping).
-- Add a Finance category (banks, payments, crypto, investing) — global + regional.
+- Add a Finance category (banks, payments, crypto, investing), global + regional.
 - User-defined substring rules: precedence is exact override → user rules →
   built-in → Other. Threaded through categorize/groupByCategory/productivity/
   worklog/comparison and every component.
