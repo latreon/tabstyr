@@ -14,7 +14,7 @@ export default defineConfig(() => ({
       '@': path.resolve(__dirname, './src'),
       // The Browsing Wrapped tool reuses the extension's PURE, unit-tested logic
       // (lib/wrapped*, categories, domain, heatmap, …) as the single source of
-      // truth — no fork. Only pure modules are imported via @ext (nothing that
+      // truth, no fork. Only pure modules are imported via @ext (nothing that
       // pulls in wxt/browser or IndexedDB), so the landing build stays standalone.
       '@ext': path.resolve(__dirname, '../lib'),
     },

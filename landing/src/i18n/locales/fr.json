@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "TabStyr — Suivi du temps de navigation privé",
+    "title": "TabStyr: Suivi du temps de navigation privé",
     "description": "Découvrez où passe vraiment votre temps de navigation : temps actif par site, tendances, cartes de chaleur, concentration et rappels d'onglets oubliés. 100 % local. Vos données de navigation ne quittent jamais votre appareil.",
     "ogDescription": "Temps actif par site, tendances, cartes de chaleur, concentration. 100 % local : vos données de navigation ne quittent jamais votre appareil.",
-    "privacyTitle": "Politique de confidentialité — TabStyr",
+    "privacyTitle": "Politique de confidentialité | TabStyr",
     "privacyDescription": "L’extension TabStyr n’envoie jamais vos données de navigation. Pas de compte, pas de publicité et aucune requête réseau, sauf si vous activez les statistiques d’usage anonymes.",
-    "ideasTitle": "Partager une idée — TabStyr",
+    "ideasTitle": "Partager une idée | TabStyr",
     "ideasDescription": "Proposez une fonctionnalité ou signalez un bug dans TabStyr. Aucun compte requis. Votre message parvient au créateur via Formspree.",
-    "wrappedTitle": "Rétro de navigation — TabStyr",
-    "wrappedDescription": "Déposez votre export TabStyr et obtenez une Rétro de navigation magnifique et partageable — votre temps sur le web, calculé à 100% dans votre navigateur.",
-    "changelogTitle": "Journal des modifications — TabStyr",
-    "changelogDescription": "Chaque version de TabStyr, directement depuis GitHub — découvrez les nouveautés et les changements.",
-    "blogTitle": "Blog — TabStyr",
+    "wrappedTitle": "Rétro de navigation | TabStyr",
+    "wrappedDescription": "Déposez votre export TabStyr et obtenez une Rétro de navigation magnifique et partageable, votre temps sur le web, calculé à 100% dans votre navigateur.",
+    "changelogTitle": "Journal des modifications | TabStyr",
+    "changelogDescription": "Chaque version de TabStyr, directement depuis GitHub, découvrez les nouveautés et les changements.",
+    "blogTitle": "Blog | TabStyr",
     "blogDescription": "Comment TabStyr suit le temps, pourquoi il n'a pas de serveurs, et comment il se compare à RescueTime et Toggl Track."
   },
   "nav": {
@@ -29,8 +29,8 @@
     "eyebrow": "100% local · ouvert par conception",
     "titleLead": "Découvrez où passe vraiment",
     "titleAccent": "votre temps de navigation.",
-    "lede": "TabStyr mesure discrètement le temps actif par onglet et par site, puis le transforme en un tableau de bord apaisant — tendances, carte de chaleur d'activité, score de concentration et rappels en douceur pour les onglets oubliés. Chaque byte reste sur votre appareil.",
-    "ctaPrimary": "Ajouter à Chrome — gratuit",
+    "lede": "TabStyr mesure discrètement le temps actif par onglet et par site, puis le transforme en un tableau de bord apaisant, tendances, carte de chaleur d'activité, score de concentration et rappels en douceur pour les onglets oubliés. Chaque byte reste sur votre appareil.",
+    "ctaPrimary": "Ajouter à Chrome (gratuit)",
     "ctaComingSoon": "Bientôt disponible sur Chrome",
     "micro": "Sans compte · sans publicité · reste sur votre appareil · licence MIT",
     "previewAlt": "Tableau de bord TabStyr affichant le temps actif du jour, la répartition par catégorie, les tendances et une carte de chaleur d'activité",
@@ -52,12 +52,12 @@
         "label": "local et ouvert par conception"
       }
     ],
-    "ctaFirefox": "Ajouter à Firefox — gratuit",
+    "ctaFirefox": "Ajouter à Firefox (gratuit)",
     "alsoOn": "Aussi sur {browser}"
   },
   "features": {
     "eyebrow": "Ce qu'il fait",
-    "titleLead": "Tout ce qu'il vous faut pour comprendre votre temps —",
+    "titleLead": "Tout ce qu'il vous faut pour comprendre votre temps,",
     "titleAccent": "rien que vous n'ayez demandé.",
     "items": [
       {
@@ -74,11 +74,11 @@
       },
       {
         "title": "Carte de chaleur d'activité",
-        "body": "Quelles heures de quels jours vous naviguez réellement — en un coup d'œil."
+        "body": "Quelles heures de quels jours vous naviguez réellement, en un coup d'œil."
       },
       {
         "title": "Catégorisation automatique",
-        "body": "Travail, Dev, Réseaux sociaux, Médias et plus encore — reconnus automatiquement. Reclassez n'importe quel site en un clic."
+        "body": "Travail, Dev, Réseaux sociaux, Médias et plus encore, reconnus automatiquement. Reclassez n'importe quel site en un clic."
       },
       {
         "title": "Sauvegardes chiffrées",
@@ -97,11 +97,11 @@
       },
       {
         "title": "Naviguez comme d'habitude",
-        "body": "TabStyr suit le temps actif en arrière-plan — sensible à l'inactivité et à l'audio, tout reste sur votre appareil."
+        "body": "TabStyr suit le temps actif en arrière-plan, sensible à l'inactivité et à l'audio, tout reste sur votre appareil."
       },
       {
         "title": "Ouvrez le tableau de bord à tout moment",
-        "body": "Tendances, heatmap, score de concentration et un détail complet — rien à synchroniser ni à attendre."
+        "body": "Tendances, heatmap, score de concentration et un détail complet, rien à synchroniser ni à attendre."
       }
     ],
     "watchDemo": "Voir la démo de 40 secondes",
@@ -114,7 +114,7 @@
     "exampleAria": "Exemple de journal de travail quotidien",
     "exampleLabel": "Exemple",
     "exampleDay": "Aujourd'hui",
-    "exampleSummary": "— vous avez passé 6 h 10 min sur 4 sites.",
+    "exampleSummary": "vous avez passé 6 h 10 min sur 4 sites.",
     "copy": "Copier",
     "copyTitle": "Un rapport quotidien, prêt à partager",
     "copyBody": "Ouvrez le tableau de bord en fin de journée : la liste est déjà là. Aucun minuteur à lancer ou arrêter.",
@@ -128,13 +128,13 @@
   "showcase": {
     "eyebrow": "Un aperçu depuis n'importe où",
     "title": "Une vue posée et premium de votre journée",
-    "sub": "Ouvrez la fenêtre de la barre d'outils pour une lecture instantanée ; accédez au tableau de bord complet pour le détail. Les deux thèmes, conçus pour être consultés d'un coup d'œil — pas étudiés.",
+    "sub": "Ouvrez la fenêtre de la barre d'outils pour une lecture instantanée ; accédez au tableau de bord complet pour le détail. Les deux thèmes, conçus pour être consultés d'un coup d'œil, pas étudiés.",
     "themeAria": "Aperçu du thème",
     "dark": "Sombre",
     "light": "Clair",
     "popupAlt": "Fenêtre {theme} de TabStyr avec le total du jour et les sites principaux",
     "copyTitle": "Aujourd'hui, en deux clics",
-    "copyBody": "La fenêtre vous donne une lecture instantanée de la journée — puis s'efface.",
+    "copyBody": "La fenêtre vous donne une lecture instantanée de la journée, puis s'efface.",
     "bullets": [
       "Total « actif aujourd'hui » en direct comparé à votre moyenne hebdomadaire",
       "Sites principaux avec leurs vrais favicons",
@@ -143,7 +143,7 @@
     ]
   },
   "privacyBand": {
-    "eyebrow": "La confidentialité, non comme une fonctionnalité — mais comme le fondement",
+    "eyebrow": "La confidentialité, non comme une fonctionnalité, mais comme le fondement",
     "h2Num": "0 octets",
     "h2Rest": "de données de navigation quittent votre appareil.",
     "lede": "Vos données vivent dans la base de données de votre navigateur (IndexedDB). Les sessions et les totaux quotidiens sont supprimés après 90 jours, les totaux mensuels par site après 60 mois. Exportez, restaurez ou effacez-les à tout moment, hors ligne.",
@@ -177,7 +177,7 @@
       },
       {
         "q": "Que suit-il exactement ?",
-        "a": "Le temps actif au premier plan par site — l'onglet que vous regardez réellement — plus l'audio en arrière-plan compté séparément. Il ne lit jamais le contenu des pages, uniquement l'URL/titre que le navigateur expose déjà aux extensions."
+        "a": "Le temps actif au premier plan par site, l'onglet que vous regardez réellement, plus l'audio en arrière-plan compté séparément. Il ne lit jamais le contenu des pages, uniquement l'URL/titre que le navigateur expose déjà aux extensions."
       },
       {
         "q": "Ralentit-il mon navigateur ?",
@@ -193,16 +193,16 @@
       },
       {
         "q": "Puis-je transférer mes données vers un autre appareil ?",
-        "a": "Oui — exportez une sauvegarde complète (JSON, chiffrée par phrase secrète en option avec AES-256-GCM) et restaurez-la n'importe où."
+        "a": "Oui, exportez une sauvegarde complète (JSON, chiffrée par phrase secrète en option avec AES-256-GCM) et restaurez-la n'importe où."
       }
     ]
   },
   "feedback": {
     "eyebrow": "Retours et idées",
-    "title": "Construit au grand jour — avec vous.",
+    "title": "Construit au grand jour, avec vous.",
     "sub": "Aucun widget de retour qui appelle la maison. Juste un formulaire simple, sans compte ni connexion. Votre message, et votre e-mail si vous l'ajoutez, parviennent au créateur via Formspree.",
     "ideaTitle": "Partager une idée ou signaler un bug",
-    "ideaBody": "Vous voulez une fonctionnalité, une nouvelle métrique, ou vous avez rencontré un problème ? Dites-le-moi ici même — aucun compte requis.",
+    "ideaBody": "Vous voulez une fonctionnalité, une nouvelle métrique, ou vous avez rencontré un problème ? Dites-le-moi ici même, aucun compte requis.",
     "ideaCta": "Ouvrir le formulaire",
     "supportTitle": "Soutenir le projet",
     "supportBody": "TabStyr est gratuit et open source. Un petit pourboire le maintient en vie.",
@@ -214,15 +214,15 @@
   "cta": {
     "title": "Sachez où passe votre temps de navigation.",
     "sub": "Installation en deux clics. Vos données de navigation ne quittent jamais l'appareil. La désinstallation supprime tout.",
-    "primary": "Ajouter à Chrome — gratuit",
+    "primary": "Ajouter à Chrome (gratuit)",
     "comingSoon": "Bientôt disponible sur Chrome",
     "edge": "Modules Edge",
     "edgeSoon": "Edge Add-ons bientôt",
     "firefox": "Firefox",
     "firefoxSoon": "Firefox bientôt",
     "safariSoon": "Safari bientôt",
-    "soonNote": "Les fiches sur les stores arrivent — mettez le dépôt en favori pour savoir quand elles sortent.",
-    "primaryFirefox": "Ajouter à Firefox — gratuit"
+    "soonNote": "Les fiches sur les stores arrivent, mettez le dépôt en favori pour savoir quand elles sortent.",
+    "primaryFirefox": "Ajouter à Firefox (gratuit)"
   },
   "footer": {
     "tag": "Des analyses du temps de navigation privées et locales.",
@@ -274,7 +274,7 @@
     "notItems": [
       "N’envoie pas de données de navigation hors de votre appareil et n’utilise ni synchronisation cloud ni analyse tierce. Les statistiques d’usage anonymes facultatives vont sur le serveur propre de TabStyr, uniquement si vous les activez.",
       "Ne contient ni publicités ni traceurs.",
-      "Ne lit pas le contenu des pages — uniquement les métadonnées des onglets (URL/titre) issues des API standard d'extension."
+      "Ne lit pas le contenu des pages, uniquement les métadonnées des onglets (URL/titre) issues des API standard d'extension."
     ],
     "permsTitle": "Autorisations",
     "permCol": "Autorisation",
@@ -358,18 +358,18 @@
     "titleTail": "ensuite ?",
     "lead": "Demandes de fonctionnalités, idées en vrac, petits agacements : tout est bienvenu. Aucun compte requis. Votre message parvient au créateur via Formspree.",
     "thankYou": "Merci !",
-    "successBody": "Votre idée est bien reçue — elle arrive directement au créateur. Si vous avez laissé un e-mail, vous aurez peut-être une réponse.",
+    "successBody": "Votre idée est bien reçue, elle arrive directement au créateur. Si vous avez laissé un e-mail, vous aurez peut-être une réponse.",
     "sendAnother": "En envoyer une autre",
     "notConfigured": "Le formulaire d'idées n'est pas disponible pour le moment. Réessayez plus tard.",
     "typeLabel": "Type",
     "ideaTypeAria": "Type d'idée",
     "ideaLabel": "Votre idée",
     "emailLabel": "E-mail",
-    "emailOpt": "(facultatif — uniquement si vous souhaitez une réponse)",
+    "emailOpt": "(facultatif, uniquement si vous souhaitez une réponse)",
     "placeholder": "J'adorerais que TabStyr puisse…",
     "send": "Envoyer l'idée",
     "sending": "Envoi…",
-    "error": "Échec de l'envoi — veuillez réessayer dans un instant.",
+    "error": "Échec de l'envoi, veuillez réessayer dans un instant.",
     "categories": [
       "Idée de fonctionnalité",
       "Amélioration",
@@ -411,7 +411,7 @@
     "error": {
       "tooLarge": "Ce fichier est trop volumineux pour être une sauvegarde TabStyr.",
       "parse": "Ce fichier n'est pas une sauvegarde TabStyr valide.",
-      "empty": "Pas encore assez d'activité suivie pour créer une Rétro — revenez après avoir navigué un moment.",
+      "empty": "Pas encore assez d'activité suivie pour créer une Rétro, revenez après avoir navigué un moment.",
       "wrongPass": "Phrase secrète incorrecte ou fichier corrompu.",
       "readFailed": "Impossible de lire ces données.",
       "newerVersion": "Cette sauvegarde provient d'une version plus récente de TabStyr. Mettez d'abord l'extension à jour."
@@ -478,7 +478,7 @@
       },
       "operator": {
         "title": "L'Opérateur",
-        "subtitle": "Boîtes mail, docs et réunions — vous meniez la danse."
+        "subtitle": "Boîtes mail, docs et réunions, vous meniez la danse."
       },
       "socialite": {
         "title": "Le Mondain",
@@ -506,7 +506,7 @@
       },
       "explorer": {
         "title": "L'Explorateur",
-        "subtitle": "Aucune voie unique — vous avez parcouru tout le web."
+        "subtitle": "Aucune voie unique, vous avez parcouru tout le web."
       }
     },
     "card": {
@@ -547,14 +547,14 @@
     "eyebrow": "Journal des modifications",
     "title": "Nouveautés de TabStyr",
     "sub": "Chaque version, directement depuis GitHub.",
-    "back": "Retour",
+    "back": "← Retour au site",
     "backCta": "Retour à l'accueil"
   },
   "blogPage": {
     "eyebrow": "Blog",
     "title": "Notes sur TabStyr",
     "sub": "Comment ça marche, pourquoi c'est conçu ainsi, et comment ça se compare.",
-    "back": "Retour",
+    "back": "← Retour au site",
     "backCta": "Retour à l'accueil",
     "readMore": "Lire la suite",
     "backToBlog": "Retour à tous les articles",

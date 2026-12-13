@@ -27,7 +27,7 @@ const EXAMPLE_ROWS: { domain: string; category: CategoryId; time: string }[] = [
       <div class="layout reveal">
         <figure class="log glass" :aria-label="t('workLog.exampleAria')">
           <span class="example">{{ t('workLog.exampleLabel') }}</span>
-          <p class="summary"><strong>{{ t('workLog.exampleDay') }}</strong> {{ t('workLog.exampleSummary') }}</p>
+          <p class="summary"><strong>{{ t('workLog.exampleDay') }}</strong>: {{ t('workLog.exampleSummary') }}</p>
           <ol class="rows">
             <li v-for="row in EXAMPLE_ROWS" :key="row.domain">
               <span class="dot" :style="{ background: categoryColor(row.category) }" aria-hidden="true" />

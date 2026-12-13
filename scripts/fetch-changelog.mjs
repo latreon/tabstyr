@@ -66,7 +66,13 @@ async function fetchReleases() {
     // the previous `gh api -q` pipeline emitted), otherwise a run that changes
     // nothing still rewrites all ~120 lines and the workflow's
     // "commit only if changed" guard fires on pure noise.
-    .map((r) => ({ body: r.body ?? '', name: r.name, publishedAt: r.published_at, tag: r.tag_name }))
+    // The site avoids em dashes, so release notes are cleaned on the way in.
+    .map((r) => ({
+      body: (r.body ?? '').replace(/ — /g, ', ').replace(/ —(?=\n)/g, ','),
+      name: r.name,
+      publishedAt: r.published_at,
+      tag: r.tag_name,
+    }))
     .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
 }
 

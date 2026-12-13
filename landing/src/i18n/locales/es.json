@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "TabStyr — Seguimiento privado del tiempo en el navegador",
+    "title": "TabStyr: Seguimiento privado del tiempo en el navegador",
     "description": "Descubre adónde va realmente tu tiempo en el navegador: tiempo activo por sitio, tendencias, mapas de calor, foco y avisos de pestañas olvidadas. 100 % local. Tus datos de navegación nunca salen de tu dispositivo.",
     "ogDescription": "Tiempo activo por sitio, tendencias, mapas de calor, foco. 100 % local: tus datos de navegación nunca salen de tu dispositivo.",
-    "privacyTitle": "Política de privacidad — TabStyr",
+    "privacyTitle": "Política de privacidad | TabStyr",
     "privacyDescription": "La extensión TabStyr nunca envía tus datos de navegación a ningún sitio. Sin cuentas, sin anuncios y sin peticiones de red salvo que actives las estadísticas de uso anónimas.",
-    "ideasTitle": "Comparte una idea — TabStyr",
+    "ideasTitle": "Comparte una idea | TabStyr",
     "ideasDescription": "Sugiere una función o informa de un error en TabStyr. No necesitas cuenta. Tu mensaje llega al creador a través de Formspree.",
-    "wrappedTitle": "Resumen de Navegación — TabStyr",
+    "wrappedTitle": "Resumen de Navegación | TabStyr",
     "wrappedDescription": "Suelta tu exportación de TabStyr y obtén un Resumen de Navegación precioso y fácil de compartir: tu tiempo en la web, calculado 100% en tu navegador.",
-    "changelogTitle": "Registro de cambios — TabStyr",
+    "changelogTitle": "Registro de cambios | TabStyr",
     "changelogDescription": "Cada versión de TabStyr, directamente desde GitHub: descubre qué hay de nuevo y qué ha cambiado.",
-    "blogTitle": "Blog — TabStyr",
+    "blogTitle": "Blog | TabStyr",
     "blogDescription": "Cómo TabStyr registra el tiempo, por qué no tiene servidores y cómo se compara con RescueTime y Toggl Track."
   },
   "nav": {
@@ -30,7 +30,7 @@
     "titleLead": "Descubre adónde se va tu tiempo en el navegador",
     "titleAccent": "de verdad.",
     "lede": "TabStyr mide en silencio el tiempo activo por pestaña y por sitio, y luego lo transforma en un panel sereno: tendencias, un mapa de calor de actividad, puntuación de enfoque y avisos sutiles sobre pestañas olvidadas. Cada byte permanece en tu dispositivo.",
-    "ctaPrimary": "Añadir a Chrome — gratis",
+    "ctaPrimary": "Añadir a Chrome (gratis)",
     "ctaComingSoon": "Próximamente en Chrome",
     "micro": "Sin cuenta · sin anuncios · se queda en tu dispositivo · licencia MIT",
     "previewAlt": "Panel de TabStyr que muestra el tiempo activo de hoy, el desglose por categorías, las tendencias y un mapa de calor de actividad",
@@ -52,7 +52,7 @@
         "label": "local y abierto por diseño"
       }
     ],
-    "ctaFirefox": "Añadir a Firefox — gratis",
+    "ctaFirefox": "Añadir a Firefox (gratis)",
     "alsoOn": "También en {browser}"
   },
   "features": {
@@ -114,7 +114,7 @@
     "exampleAria": "Ejemplo de registro diario de trabajo",
     "exampleLabel": "Ejemplo",
     "exampleDay": "Hoy",
-    "exampleSummary": "— pasaste 6 h 10 min en 4 sitios.",
+    "exampleSummary": "pasaste 6 h 10 min en 4 sitios.",
     "copy": "Copiar",
     "copyTitle": "Un informe diario, listo para compartir",
     "copyBody": "Abre el panel al final del día y la lista ya está ahí. Sin temporizadores que iniciar o detener.",
@@ -214,7 +214,7 @@
   "cta": {
     "title": "Sabe adónde va tu tiempo en el navegador.",
     "sub": "Se instala en dos clics. Tus datos de navegación nunca salen del dispositivo. Al desinstalar se borra todo.",
-    "primary": "Añadir a Chrome — gratis",
+    "primary": "Añadir a Chrome (gratis)",
     "comingSoon": "Próximamente en Chrome",
     "edge": "Complementos de Edge",
     "edgeSoon": "Edge Add-ons próximamente",
@@ -222,7 +222,7 @@
     "firefoxSoon": "Firefox próximamente",
     "safariSoon": "Safari próximamente",
     "soonNote": "Las fichas de las tiendas están en camino: marca el repositorio con una estrella para saber cuándo llegan.",
-    "primaryFirefox": "Añadir a Firefox — gratis"
+    "primaryFirefox": "Añadir a Firefox (gratis)"
   },
   "footer": {
     "tag": "Información privada y local sobre tu tiempo en el navegador.",
@@ -547,14 +547,14 @@
     "eyebrow": "Registro de cambios",
     "title": "Novedades de TabStyr",
     "sub": "Cada versión, directamente desde GitHub.",
-    "back": "Atrás",
+    "back": "← Volver al sitio",
     "backCta": "Volver al inicio"
   },
   "blogPage": {
     "eyebrow": "Blog",
     "title": "Notas sobre TabStyr",
     "sub": "Cómo funciona, por qué está hecho así y cómo se compara.",
-    "back": "Atrás",
+    "back": "← Volver al sitio",
     "backCta": "Volver al inicio",
     "readMore": "Leer más",
     "backToBlog": "Volver a todas las entradas",

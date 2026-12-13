@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue';
+import { computed, onMounted, onUnmounted } from 'vue';
 import RingLogo from './RingLogo.vue';
 import LangSwitch from './LangSwitch.vue';
 import CtaSection from './CtaSection.vue';
 import { useReveal } from '@/composables/useReveal';
-import { localizedPath, locale, useI18n } from '@/i18n';
+import { localizedPath, locale, setJsonLd, useI18n } from '@/i18n';
+import { SITE_URL } from '@/site';
 import { renderMarkdown } from '@/lib/markdown';
 import { BLOG_POSTS } from '@/data/blog-posts';
 
@@ -22,17 +23,43 @@ const date = computed(() =>
 const html = computed(() => (post.value ? renderMarkdown(post.value.body) : ''));
 
 // A single post's title/description is more specific than the generic blog-index
-// meta applyHead() sets — override once mounted so social shares and the tab
-// title reflect the actual post, not "Blog — TabStyr" for every entry.
+// meta applyHead() sets, override once mounted so social shares and the tab
+// title reflect the actual post, not "Blog, TabStyr" for every entry.
 onMounted(() => {
   if (!post.value) return;
-  document.title = `${post.value.title} — TabStyr`;
+  document.title = `${post.value.title} | TabStyr`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', post.value.excerpt);
   document.querySelector('meta[property="og:title"]')?.setAttribute('content', post.value.title);
   document.querySelector('meta[property="og:description"]')?.setAttribute('content', post.value.excerpt);
   document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', post.value.title);
   document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', post.value.excerpt);
+  document.querySelector('meta[property="og:type"]')?.setAttribute('content', 'article');
+
+  const postUrl = `${SITE_URL}${localizedPath('en', `blog/${post.value.slug}`)}`;
+  setJsonLd('article', {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.value.title,
+    description: post.value.excerpt,
+    datePublished: post.value.date,
+    dateModified: post.value.date,
+    mainEntityOfPage: postUrl,
+    image: `${SITE_URL}/shots/og.png`,
+    author: { '@type': 'Person', name: 'latreon', url: 'https://github.com/latreon' },
+    publisher: { '@type': 'Organization', name: 'TabStyr', url: `${SITE_URL}/` },
+  });
+  setJsonLd('breadcrumb', {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'TabStyr', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}${localizedPath('en', 'blog')}` },
+      { '@type': 'ListItem', position: 3, name: post.value.title, item: postUrl },
+    ],
+  });
 });
+
+onUnmounted(() => setJsonLd('article', null));
 </script>
 
 <template>
@@ -44,7 +71,7 @@ onMounted(() => {
         <a :href="home" class="brand"><RingLogo :size="24" /> <span>TabStyr</span></a>
         <div class="bar-right">
           <LangSwitch />
-          <a :href="blogHome" class="back">{{ t('blogPage.back') }}</a>
+          <a :href="home" class="back">{{ t('blogPage.back') }}</a>
         </div>
       </div>
     </header>
@@ -96,7 +123,8 @@ onMounted(() => {
 .article-body :deep(h3:first-child) { margin-top: 0; }
 .article-body :deep(h4) { font-size: 1.05rem; font-weight: 600; margin: 24px 0 10px; }
 .article-body :deep(p) { color: var(--text-2); margin: 0 0 16px; line-height: 1.7; }
-.article-body :deep(ul) { margin: 0 0 16px; padding-left: 22px; }
+.article-body :deep(ul),
+.article-body :deep(ol) { margin: 0 0 16px; padding-left: 22px; }
 .article-body :deep(li) { color: var(--text-2); line-height: 1.7; margin-bottom: 8px; }
 .article-body :deep(strong) { color: var(--text); }
 .article-body :deep(a) { color: var(--accent); text-decoration: underline; text-decoration-color: transparent; transition: text-decoration-color 160ms ease; }

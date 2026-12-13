@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "TabStyr — Gizli tarayıcı zaman takibi",
+    "title": "TabStyr: Gizli tarayıcı zaman takibi",
     "description": "Tarayıcı zamanınızın gerçekte nereye gittiğini görün: site başına aktif süre, eğilimler, ısı haritaları, odak ve unutulmuş sekme hatırlatmaları. %100 yerel. Tarama verileriniz cihazınızdan asla çıkmaz.",
     "ogDescription": "Site başına aktif süre, eğilimler, ısı haritaları, odak. %100 yerel: tarama verileriniz cihazınızdan asla çıkmaz.",
-    "privacyTitle": "Gizlilik politikası — TabStyr",
+    "privacyTitle": "Gizlilik politikası | TabStyr",
     "privacyDescription": "TabStyr uzantısı gezinme verilerinizi hiçbir yere göndermez. Hesap yok, reklam yok; anonim kullanım istatistiklerini açmadıkça ağ isteği de yok.",
-    "ideasTitle": "Bir fikir paylaşın — TabStyr",
+    "ideasTitle": "Bir fikir paylaşın | TabStyr",
     "ideasDescription": "TabStyr için bir özellik önerin veya hata bildirin. Hesap gerekmez. Mesajınız Formspree üzerinden geliştiriciye ulaşır.",
-    "wrappedTitle": "Tarama Özeti — TabStyr",
-    "wrappedDescription": "TabStyr dışa aktarımınızı bırakın ve şık, paylaşılabilir bir Tarama Özeti elde edin — web'de geçirdiğiniz zaman, %100 tarayıcınızda hesaplanır.",
-    "changelogTitle": "Değişiklik günlüğü — TabStyr",
-    "changelogDescription": "TabStyr'ın her sürümü, doğrudan GitHub'dan — yenilikleri ve değişiklikleri görün.",
-    "blogTitle": "Blog — TabStyr",
+    "wrappedTitle": "Tarama Özeti | TabStyr",
+    "wrappedDescription": "TabStyr dışa aktarımınızı bırakın ve şık, paylaşılabilir bir Tarama Özeti elde edin, web'de geçirdiğiniz zaman, %100 tarayıcınızda hesaplanır.",
+    "changelogTitle": "Değişiklik günlüğü | TabStyr",
+    "changelogDescription": "TabStyr'ın her sürümü, doğrudan GitHub'dan, yenilikleri ve değişiklikleri görün.",
+    "blogTitle": "Blog | TabStyr",
     "blogDescription": "TabStyr zamanı nasıl izler, neden sunucusu yoktur ve RescueTime ile Toggl Track ile nasıl karşılaştırılır."
   },
   "nav": {
@@ -29,8 +29,8 @@
     "eyebrow": "%100 yerel · tasarımı gereği açık",
     "titleLead": "Tarayıcı zamanınızın gerçekte nereye",
     "titleAccent": "gittiğini görün.",
-    "lede": "TabStyr, sekme ve site başına aktif süreyi sessizce ölçer ve bunu sakin bir panele dönüştürür — eğilimler, bir aktivite ısı haritası, odak puanlaması ve nazik eskimiş sekme uyarıları. Her byte cihazınızda kalır.",
-    "ctaPrimary": "Chrome'a ekle — ücretsiz",
+    "lede": "TabStyr, sekme ve site başına aktif süreyi sessizce ölçer ve bunu sakin bir panele dönüştürür, eğilimler, bir aktivite ısı haritası, odak puanlaması ve nazik eskimiş sekme uyarıları. Her byte cihazınızda kalır.",
+    "ctaPrimary": "Chrome'a ekle (ücretsiz)",
     "ctaComingSoon": "Yakında Chrome'da",
     "micro": "Hesap yok · reklam yok · cihazınızda kalır · MIT lisansı",
     "previewAlt": "TabStyr panelinin bugünkü aktif süreyi, kategori dağılımını, eğilimleri ve bir aktivite ısı haritasını gösterdiği ekran",
@@ -52,12 +52,12 @@
         "label": "yerel ve tasarımı gereği açık"
       }
     ],
-    "ctaFirefox": "Firefox'a ekle — ücretsiz",
+    "ctaFirefox": "Firefox'a ekle (ücretsiz)",
     "alsoOn": "{browser} için de var"
   },
   "features": {
     "eyebrow": "Ne yapar",
-    "titleLead": "Zamanınızı anlamak için ihtiyacınız olan her şey —",
+    "titleLead": "Zamanınızı anlamak için ihtiyacınız olan her şey,",
     "titleAccent": "istemediğiniz hiçbir şey değil.",
     "items": [
       {
@@ -74,11 +74,11 @@
       },
       {
         "title": "Aktivite ısı haritası",
-        "body": "Hangi günlerin hangi saatlerinde gerçekten gezindiğinizi — bir bakışta."
+        "body": "Hangi günlerin hangi saatlerinde gerçekten gezindiğinizi, bir bakışta."
       },
       {
         "title": "Otomatik kategorize",
-        "body": "İş, Geliştirme, Sosyal, Medya ve daha fazlası — otomatik olarak tanınır. Herhangi bir siteyi tek tıkla yeniden sınıflandırın."
+        "body": "İş, Geliştirme, Sosyal, Medya ve daha fazlası, otomatik olarak tanınır. Herhangi bir siteyi tek tıkla yeniden sınıflandırın."
       },
       {
         "title": "Şifreli yedekler",
@@ -97,11 +97,11 @@
       },
       {
         "title": "Her zamanki gibi gezin",
-        "body": "TabStyr arka planda aktif süreyi izler — boşta kalmayı ve sesi algılar, hepsi cihazında kalır."
+        "body": "TabStyr arka planda aktif süreyi izler, boşta kalmayı ve sesi algılar, hepsi cihazında kalır."
       },
       {
         "title": "İstediğin an panoyu aç",
-        "body": "Trendler, ısı haritası, odak skoru ve tam döküm — senkronizasyon veya bekleme yok."
+        "body": "Trendler, ısı haritası, odak skoru ve tam döküm, senkronizasyon veya bekleme yok."
       }
     ],
     "watchDemo": "40 saniyelik demoyu izle",
@@ -114,7 +114,7 @@
     "exampleAria": "Örnek günlük çalışma kaydı",
     "exampleLabel": "Örnek",
     "exampleDay": "Bugün",
-    "exampleSummary": "— 4 sitede 6 sa 10 dk geçirdiniz.",
+    "exampleSummary": "4 sitede 6 sa 10 dk geçirdiniz.",
     "copy": "Kopyala",
     "copyTitle": "Paylaşmaya hazır günlük rapor",
     "copyBody": "Günün sonunda paneli açın, liste zaten hazır. Başlatıp durduracak zamanlayıcı yok.",
@@ -128,13 +128,13 @@
   "showcase": {
     "eyebrow": "Her yerden bir bakış",
     "title": "Gününüzün sakin, premium bir görünümü",
-    "sub": "Anında bir okuma için araç çubuğu açılır penceresini açın; ayrıntı için tam panele geçin. Her iki tema da, üzerinde çalışılmak için değil — bir bakışta görülmek için tasarlandı.",
+    "sub": "Anında bir okuma için araç çubuğu açılır penceresini açın; ayrıntı için tam panele geçin. Her iki tema da, üzerinde çalışılmak için değil, bir bakışta görülmek için tasarlandı.",
     "themeAria": "Tema önizlemesi",
     "dark": "Koyu",
     "light": "Açık",
     "popupAlt": "Bugünkü toplam ve en çok kullanılan siteleri gösteren TabStyr {theme} açılır penceresi",
     "copyTitle": "Bugün, iki tıkla",
-    "copyBody": "Açılır pencere size bugün hakkında anında bir okuma sunar — sonra yoldan çekilir.",
+    "copyBody": "Açılır pencere size bugün hakkında anında bir okuma sunar, sonra yoldan çekilir.",
     "bullets": [
       "Haftalık ortalamanıza karşı canlı \"bugün aktif\" toplamı",
       "Gerçek favicon'larla en çok kullanılan siteler",
@@ -143,7 +143,7 @@
     ]
   },
   "privacyBand": {
-    "eyebrow": "Gizlilik, bir özellik olarak değil — temel olarak",
+    "eyebrow": "Gizlilik, bir özellik olarak değil, temel olarak",
     "h2Num": "0 bayt",
     "h2Rest": "tarama verisi cihazınızdan çıkar.",
     "lede": "Verileriniz tarayıcınızın kendi veritabanında (IndexedDB) durur. Oturumlar ve günlük toplamlar 90 gün sonra, site başına aylık toplamlar 60 ay sonra silinir. İstediğiniz zaman dışa aktarın, geri yükleyin veya silin, hepsi çevrimdışı.",
@@ -177,7 +177,7 @@
       },
       {
         "q": "Tam olarak neyi takip eder?",
-        "a": "Site başına aktif ön plan süresini — gerçekten baktığınız sekmeyi — artı ayrı olarak sayılan arka plan sesini. Sayfa içeriklerini asla okumaz, yalnızca tarayıcının zaten uzantılara açtığı URL/başlığı kullanır."
+        "a": "Site başına aktif ön plan süresini, gerçekten baktığınız sekmeyi, artı ayrı olarak sayılan arka plan sesini. Sayfa içeriklerini asla okumaz, yalnızca tarayıcının zaten uzantılara açtığı URL/başlığı kullanır."
       },
       {
         "q": "Tarayıcımı yavaşlatır mı?",
@@ -193,16 +193,16 @@
       },
       {
         "q": "Verilerimi başka bir cihaza taşıyabilir miyim?",
-        "a": "Evet — tam bir yedek dışa aktarın (JSON, isteğe bağlı olarak AES-256-GCM ile parolayla şifrelenmiş) ve istediğiniz yerde geri yükleyin."
+        "a": "Evet, tam bir yedek dışa aktarın (JSON, isteğe bağlı olarak AES-256-GCM ile parolayla şifrelenmiş) ve istediğiniz yerde geri yükleyin."
       }
     ]
   },
   "feedback": {
     "eyebrow": "Geri bildirim ve fikirler",
-    "title": "Açıkça inşa edildi — sizinle birlikte.",
+    "title": "Açıkça inşa edildi, sizinle birlikte.",
     "sub": "Gizlice veri gönderen geri bildirim araçları yok. Hesap ve giriş gerektirmeyen basit bir form var. Mesajınız ve eklerseniz e-postanız Formspree üzerinden geliştiriciye ulaşır.",
     "ideaTitle": "Bir fikir paylaşın veya bir hata bildirin",
-    "ideaBody": "Bir özellik, yeni bir metrik mi istiyorsunuz ya da bozuk bir şeye mi rastladınız? Tam burada söyleyin — hesap gerekmez.",
+    "ideaBody": "Bir özellik, yeni bir metrik mi istiyorsunuz ya da bozuk bir şeye mi rastladınız? Tam burada söyleyin, hesap gerekmez.",
     "ideaCta": "Formu aç",
     "supportTitle": "Projeyi destekleyin",
     "supportBody": "TabStyr ücretsiz ve açık kaynaktır. Küçük bir bahşiş devam etmesini sağlar.",
@@ -214,15 +214,15 @@
   "cta": {
     "title": "Tarayıcı zamanınızın nereye gittiğini bilin.",
     "sub": "İki tıkla yükleyin. Tarama verileriniz cihazdan asla çıkmaz. Kaldırınca her şey silinir.",
-    "primary": "Chrome'a ekle — ücretsiz",
+    "primary": "Chrome'a ekle (ücretsiz)",
     "comingSoon": "Yakında Chrome'da",
     "edge": "Edge Eklentileri",
     "edgeSoon": "Edge Add-ons yakında",
     "firefox": "Firefox",
     "firefoxSoon": "Firefox yakında",
     "safariSoon": "Safari yakında",
-    "soonNote": "Mağaza girişleri yolda — indikleri zaman haberdar olmak için depoyu yıldızlayın.",
-    "primaryFirefox": "Firefox'a ekle — ücretsiz"
+    "soonNote": "Mağaza girişleri yolda, indikleri zaman haberdar olmak için depoyu yıldızlayın.",
+    "primaryFirefox": "Firefox'a ekle (ücretsiz)"
   },
   "footer": {
     "tag": "Gizli, yerel tarayıcı zamanı içgörüleri.",
@@ -274,7 +274,7 @@
     "notItems": [
       "Gezinme verilerini cihazınızdan göndermez; bulut eşitleme veya üçüncü taraf analiz kullanmaz. İsteğe bağlı anonim kullanım istatistikleri yalnızca siz açarsanız TabStyr’ın kendi sunucusuna gider.",
       "Reklam veya izleyici içermez.",
-      "Sayfa içeriklerini okumaz — yalnızca standart uzantı API'lerinden gelen sekme meta verileri (URL/başlık)."
+      "Sayfa içeriklerini okumaz, yalnızca standart uzantı API'lerinden gelen sekme meta verileri (URL/başlık)."
     ],
     "permsTitle": "İzinler",
     "permCol": "İzin",
@@ -358,18 +358,18 @@
     "titleTail": "ne yapmalı?",
     "lead": "Özellik istekleri, ham fikirler, küçük rahatsızlıklar: hepsi memnuniyetle karşılanır. Hesap gerekmez. Mesajınız Formspree üzerinden geliştiriciye ulaşır.",
     "thankYou": "Teşekkürler!",
-    "successBody": "Fikriniz alındı — doğrudan geliştiriciye ulaşır. Bir e-posta bıraktıysanız, yanıt alabilirsiniz.",
+    "successBody": "Fikriniz alındı, doğrudan geliştiriciye ulaşır. Bir e-posta bıraktıysanız, yanıt alabilirsiniz.",
     "sendAnother": "Bir tane daha gönder",
     "notConfigured": "Fikir formu şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
     "typeLabel": "Tür",
     "ideaTypeAria": "Fikir türü",
     "ideaLabel": "Fikriniz",
     "emailLabel": "E-posta",
-    "emailOpt": "(isteğe bağlı — yalnızca yanıt isterseniz)",
+    "emailOpt": "(isteğe bağlı, yalnızca yanıt isterseniz)",
     "placeholder": "TabStyr şunu yapabilseydi çok isterdim…",
     "send": "Fikri gönder",
     "sending": "Gönderiliyor…",
-    "error": "Gönderilemedi — lütfen birazdan tekrar deneyin.",
+    "error": "Gönderilemedi, lütfen birazdan tekrar deneyin.",
     "categories": [
       "Özellik fikri",
       "İyileştirme",
@@ -411,7 +411,7 @@
     "error": {
       "tooLarge": "Bu dosya bir TabStyr yedeği olamayacak kadar büyük.",
       "parse": "Bu dosya geçerli bir TabStyr yedeği değil.",
-      "empty": "Bir Özet oluşturmak için henüz yeterli izlenmiş etkinlik yok — bir süre gezindikten sonra tekrar gelin.",
+      "empty": "Bir Özet oluşturmak için henüz yeterli izlenmiş etkinlik yok, bir süre gezindikten sonra tekrar gelin.",
       "wrongPass": "Yanlış parola veya bozuk dosya.",
       "readFailed": "Bu veri okunamadı.",
       "newerVersion": "Bu yedek TabStyr'ın daha yeni bir sürümüyle oluşturuldu. Önce uzantıyı güncelleyin."
@@ -478,7 +478,7 @@
       },
       "operator": {
         "title": "Yürütücü",
-        "subtitle": "Gelen kutuları, dokümanlar ve toplantılar — işleri siz çevirdiniz."
+        "subtitle": "Gelen kutuları, dokümanlar ve toplantılar, işleri siz çevirdiniz."
       },
       "socialite": {
         "title": "Sosyetik",
@@ -506,7 +506,7 @@
       },
       "explorer": {
         "title": "Kâşif",
-        "subtitle": "Tek bir şeride sığmadınız — tüm web'i dolaştınız."
+        "subtitle": "Tek bir şeride sığmadınız, tüm web'i dolaştınız."
       }
     },
     "card": {
@@ -547,14 +547,14 @@
     "eyebrow": "Değişiklik günlüğü",
     "title": "TabStyr'da yenilikler",
     "sub": "Her sürüm, doğrudan GitHub'dan.",
-    "back": "Geri",
+    "back": "← Siteye dön",
     "backCta": "Ana sayfaya dön"
   },
   "blogPage": {
     "eyebrow": "Blog",
     "title": "TabStyr üzerine notlar",
     "sub": "Nasıl çalışır, neden böyle tasarlandı ve nasıl karşılaştırılır.",
-    "back": "Geri",
+    "back": "← Siteye dön",
     "backCta": "Ana sayfaya dön",
     "readMore": "Devamını oku",
     "backToBlog": "Tüm yazılara dön",

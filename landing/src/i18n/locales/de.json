@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "TabStyr — Private Zeiterfassung im Browser",
-    "description": "Sieh, wohin deine Browserzeit wirklich geht — aktive Zeit pro Website, Trends, Heatmaps, Fokus und Hinweise auf alte Tabs. 100 % lokal. Deine Browserdaten verlassen nie dein Gerät.",
-    "ogDescription": "Aktive Zeit pro Website, Trends, Heatmaps, Fokus. 100 % lokal — deine Browserdaten verlassen nie dein Gerät.",
-    "privacyTitle": "Datenschutzerklärung — TabStyr",
+    "title": "TabStyr: Private Zeiterfassung im Browser",
+    "description": "Sieh, wohin deine Browserzeit wirklich geht, aktive Zeit pro Website, Trends, Heatmaps, Fokus und Hinweise auf alte Tabs. 100 % lokal. Deine Browserdaten verlassen nie dein Gerät.",
+    "ogDescription": "Aktive Zeit pro Website, Trends, Heatmaps, Fokus. 100 % lokal, deine Browserdaten verlassen nie dein Gerät.",
+    "privacyTitle": "Datenschutzerklärung | TabStyr",
     "privacyDescription": "Die TabStyr-Erweiterung sendet Ihren Browserverlauf nirgendwohin. Keine Konten, keine Werbung und keine Netzwerkanfragen, außer Sie aktivieren anonyme Nutzungsstatistik.",
-    "ideasTitle": "Idee teilen — TabStyr",
+    "ideasTitle": "Idee teilen | TabStyr",
     "ideasDescription": "Schlag eine Funktion vor oder melde einen Fehler in TabStyr. Kein Konto nötig. Deine Nachricht geht über Formspree an den Entwickler.",
-    "wrappedTitle": "Browsing Wrapped — TabStyr",
-    "wrappedDescription": "Lege deinen TabStyr-Export ab und erhalte ein wunderschönes, teilbares Browsing Wrapped — deine Zeit im Netz, zu 100 % in deinem Browser berechnet.",
-    "changelogTitle": "Änderungsprotokoll — TabStyr",
-    "changelogDescription": "Jede TabStyr-Version, direkt von GitHub — sehen Sie, was neu ist und was sich geändert hat.",
-    "blogTitle": "Blog — TabStyr",
+    "wrappedTitle": "Browsing Wrapped | TabStyr",
+    "wrappedDescription": "Lege deinen TabStyr-Export ab und erhalte ein wunderschönes, teilbares Browsing Wrapped, deine Zeit im Netz, zu 100 % in deinem Browser berechnet.",
+    "changelogTitle": "Änderungsprotokoll | TabStyr",
+    "changelogDescription": "Jede TabStyr-Version, direkt von GitHub, sehen Sie, was neu ist und was sich geändert hat.",
+    "blogTitle": "Blog | TabStyr",
     "blogDescription": "Wie TabStyr die Zeit erfasst, warum es keine Server hat, und wie es sich mit RescueTime und Toggl Track vergleicht."
   },
   "nav": {
@@ -29,8 +29,8 @@
     "eyebrow": "100 % lokal · offen von Grund auf",
     "titleLead": "Sieh, wohin deine Browser-Zeit",
     "titleAccent": "wirklich fließt.",
-    "lede": "TabStyr misst unauffällig die aktive Zeit pro Tab und Seite und macht daraus ein ruhiges Dashboard — Trends, eine Aktivitäts-Heatmap, ein Fokus-Score und sanfte Hinweise auf liegengebliebene Tabs. Jedes Byte bleibt auf deinem Gerät.",
-    "ctaPrimary": "Zu Chrome hinzufügen — kostenlos",
+    "lede": "TabStyr misst unauffällig die aktive Zeit pro Tab und Seite und macht daraus ein ruhiges Dashboard, Trends, eine Aktivitäts-Heatmap, ein Fokus-Score und sanfte Hinweise auf liegengebliebene Tabs. Jedes Byte bleibt auf deinem Gerät.",
+    "ctaPrimary": "Zu Chrome hinzufügen (kostenlos)",
     "ctaComingSoon": "Demnächst für Chrome",
     "micro": "Kein Konto · keine Werbung · bleibt auf Ihrem Gerät · MIT-Lizenz",
     "previewAlt": "TabStyr-Dashboard mit der heutigen aktiven Zeit, Kategorienaufteilung, Trends und einer Aktivitäts-Heatmap",
@@ -52,12 +52,12 @@
         "label": "lokal & offen von Grund auf"
       }
     ],
-    "ctaFirefox": "Zu Firefox hinzufügen — kostenlos",
+    "ctaFirefox": "Zu Firefox hinzufügen (kostenlos)",
     "alsoOn": "Auch für {browser}"
   },
   "features": {
     "eyebrow": "Was es kann",
-    "titleLead": "Alles, was du brauchst, um deine Zeit zu verstehen —",
+    "titleLead": "Alles, was du brauchst, um deine Zeit zu verstehen,",
     "titleAccent": "nichts, wonach du nicht gefragt hast.",
     "items": [
       {
@@ -74,11 +74,11 @@
       },
       {
         "title": "Aktivitäts-Heatmap",
-        "body": "Zu welchen Stunden an welchen Tagen du tatsächlich surfst — auf einen Blick."
+        "body": "Zu welchen Stunden an welchen Tagen du tatsächlich surfst, auf einen Blick."
       },
       {
         "title": "Automatisch kategorisiert",
-        "body": "Arbeit, Dev, Social, Medien und mehr — automatisch erkannt. Klassifiziere jede Seite mit einem Klick neu."
+        "body": "Arbeit, Dev, Social, Medien und mehr, automatisch erkannt. Klassifiziere jede Seite mit einem Klick neu."
       },
       {
         "title": "Verschlüsselte Backups",
@@ -97,11 +97,11 @@
       },
       {
         "title": "Wie gewohnt browsen",
-        "body": "TabStyr erfasst aktive Zeit im Hintergrund — leerlauf- und audiobewusst, komplett lokal."
+        "body": "TabStyr erfasst aktive Zeit im Hintergrund, leerlauf- und audiobewusst, komplett lokal."
       },
       {
         "title": "Dashboard jederzeit öffnen",
-        "body": "Trends, Heatmap, Fokus-Score und eine vollständige Aufschlüsselung — ohne Sync, ohne Warten."
+        "body": "Trends, Heatmap, Fokus-Score und eine vollständige Aufschlüsselung, ohne Sync, ohne Warten."
       }
     ],
     "watchDemo": "40-Sekunden-Demo ansehen",
@@ -114,7 +114,7 @@
     "exampleAria": "Beispiel für ein tägliches Arbeitsprotokoll",
     "exampleLabel": "Beispiel",
     "exampleDay": "Heute",
-    "exampleSummary": "— du hast 6 Std. 10 Min. auf 4 Websites verbracht.",
+    "exampleSummary": "du hast 6 Std. 10 Min. auf 4 Websites verbracht.",
     "copy": "Kopieren",
     "copyTitle": "Ein Tagesbericht, bereit zum Teilen",
     "copyBody": "Öffne am Ende des Tages das Dashboard und die Liste ist schon da. Keine Timer zum Starten oder Stoppen.",
@@ -128,13 +128,13 @@
   "showcase": {
     "eyebrow": "Von überall ein Blick",
     "title": "Eine ruhige, hochwertige Sicht auf deinen Tag",
-    "sub": "Öffne das Symbolleisten-Popup für einen sofortigen Überblick; springe für die Details ins vollständige Dashboard. Beide Themes, gestaltet zum Hinschauen — nicht zum Studieren.",
+    "sub": "Öffne das Symbolleisten-Popup für einen sofortigen Überblick; springe für die Details ins vollständige Dashboard. Beide Themes, gestaltet zum Hinschauen, nicht zum Studieren.",
     "themeAria": "Theme-Vorschau",
     "dark": "Dunkel",
     "light": "Hell",
     "popupAlt": "TabStyr-{theme}-Popup mit der heutigen Gesamtzeit und den Top-Seiten",
     "copyTitle": "Heute, in zwei Klicks",
-    "copyBody": "Das Popup gibt dir einen sofortigen Überblick über heute — und tritt dann in den Hintergrund.",
+    "copyBody": "Das Popup gibt dir einen sofortigen Überblick über heute, und tritt dann in den Hintergrund.",
     "bullets": [
       "Live-Gesamtwert „heute aktiv“ gegenüber deinem Wochendurchschnitt",
       "Top-Seiten mit echten Favicons",
@@ -143,7 +143,7 @@
     ]
   },
   "privacyBand": {
-    "eyebrow": "Datenschutz, nicht als Funktion — als Fundament",
+    "eyebrow": "Datenschutz, nicht als Funktion, als Fundament",
     "h2Num": "0 Bytes",
     "h2Rest": "Browserdaten verlassen dein Gerät.",
     "lede": "Deine Daten liegen in der eigenen Datenbank deines Browsers (IndexedDB). Sitzungen und Tagessummen werden nach 90 Tagen gelöscht, monatliche Summen pro Website nach 60 Monaten. Exportieren, wiederherstellen oder löschen kannst du jederzeit, alles offline.",
@@ -177,7 +177,7 @@
       },
       {
         "q": "Was genau wird erfasst?",
-        "a": "Die aktive Vordergrundzeit pro Seite — der Tab, den du tatsächlich ansiehst — plus separat gezähltes Hintergrund-Audio. Es liest niemals Seiteninhalte, nur die URL/den Titel, die der Browser ohnehin schon an Erweiterungen weitergibt."
+        "a": "Die aktive Vordergrundzeit pro Seite, der Tab, den du tatsächlich ansiehst, plus separat gezähltes Hintergrund-Audio. Es liest niemals Seiteninhalte, nur die URL/den Titel, die der Browser ohnehin schon an Erweiterungen weitergibt."
       },
       {
         "q": "Verlangsamt es meinen Browser?",
@@ -193,16 +193,16 @@
       },
       {
         "q": "Kann ich meine Daten auf ein anderes Gerät übertragen?",
-        "a": "Ja — exportiere ein vollständiges Backup (JSON, optional passwortverschlüsselt mit AES-256-GCM) und stelle es überall wieder her."
+        "a": "Ja, exportiere ein vollständiges Backup (JSON, optional passwortverschlüsselt mit AES-256-GCM) und stelle es überall wieder her."
       }
     ]
   },
   "feedback": {
     "eyebrow": "Feedback & Ideen",
-    "title": "Offen entwickelt — mit dir.",
+    "title": "Offen entwickelt, mit dir.",
     "sub": "Keine Feedback-Widgets, die nach Hause funken. Nur ein einfaches Formular ohne Konto und ohne Anmeldung. Deine Nachricht und, falls angegeben, deine E-Mail gehen über Formspree an den Entwickler.",
     "ideaTitle": "Idee teilen oder Fehler melden",
-    "ideaBody": "Wünschst du dir eine Funktion, eine neue Kennzahl, oder ist etwas kaputt? Sag es mir direkt hier — kein Konto nötig.",
+    "ideaBody": "Wünschst du dir eine Funktion, eine neue Kennzahl, oder ist etwas kaputt? Sag es mir direkt hier, kein Konto nötig.",
     "ideaCta": "Formular öffnen",
     "supportTitle": "Unterstütze das Projekt",
     "supportBody": "TabStyr ist kostenlos und Open Source. Ein kleines Trinkgeld hält es am Laufen.",
@@ -214,15 +214,15 @@
   "cta": {
     "title": "Wisse, wohin deine Browserzeit geht.",
     "sub": "In zwei Klicks installiert. Deine Browserdaten verlassen nie das Gerät. Deinstallieren entfernt alles.",
-    "primary": "Zu Chrome hinzufügen — kostenlos",
+    "primary": "Zu Chrome hinzufügen (kostenlos)",
     "comingSoon": "Demnächst für Chrome",
     "edge": "Edge-Add-ons",
     "edgeSoon": "Edge Add-ons demnächst",
     "firefox": "Firefox",
     "firefoxSoon": "Firefox demnächst",
     "safariSoon": "Safari demnächst",
-    "soonNote": "Die Store-Einträge sind in Arbeit — markiere das Repo mit einem Stern, um zu erfahren, wann sie erscheinen.",
-    "primaryFirefox": "Zu Firefox hinzufügen — kostenlos"
+    "soonNote": "Die Store-Einträge sind in Arbeit, markiere das Repo mit einem Stern, um zu erfahren, wann sie erscheinen.",
+    "primaryFirefox": "Zu Firefox hinzufügen (kostenlos)"
   },
   "footer": {
     "tag": "Private, lokale Einblicke in deine Browser-Zeit.",
@@ -274,7 +274,7 @@
     "notItems": [
       "Sendet keine Browserdaten von Ihrem Gerät und nutzt weder Cloud-Sync noch Analysedienste Dritter. Optionale anonyme Nutzungsstatistik geht an TabStyrs eigenen Server, nur wenn Sie sie einschalten.",
       "Enthält keine Werbung und keine Tracker.",
-      "Liest keine Seiteninhalte — nur Tab-Metadaten (URL/Titel) aus den Standard-Erweiterungs-APIs."
+      "Liest keine Seiteninhalte, nur Tab-Metadaten (URL/Titel) aus den Standard-Erweiterungs-APIs."
     ],
     "permsTitle": "Berechtigungen",
     "permCol": "Berechtigung",
@@ -356,20 +356,20 @@
     "titleLead": "Was soll",
     "titleAccent": "TabStyr",
     "titleTail": "als Nächstes können?",
-    "lead": "Funktionswünsche, grobe Ideen, kleine Ärgernisse — alles willkommen. Kein Konto nötig. Deine Nachricht geht über Formspree an den Entwickler.",
+    "lead": "Funktionswünsche, grobe Ideen, kleine Ärgernisse, alles willkommen. Kein Konto nötig. Deine Nachricht geht über Formspree an den Entwickler.",
     "thankYou": "Danke!",
-    "successBody": "Deine Idee ist angekommen — sie geht direkt an den Entwickler. Wenn du eine E-Mail hinterlassen hast, hörst du vielleicht zurück.",
+    "successBody": "Deine Idee ist angekommen, sie geht direkt an den Entwickler. Wenn du eine E-Mail hinterlassen hast, hörst du vielleicht zurück.",
     "sendAnother": "Noch eine senden",
     "notConfigured": "Das Ideen-Formular ist gerade nicht verfügbar. Bitte versuche es später noch einmal.",
     "typeLabel": "Typ",
     "ideaTypeAria": "Art der Idee",
     "ideaLabel": "Deine Idee",
     "emailLabel": "E-Mail",
-    "emailOpt": "(optional — nur falls du eine Antwort möchtest)",
+    "emailOpt": "(optional, nur falls du eine Antwort möchtest)",
     "placeholder": "Ich würde es lieben, wenn TabStyr …",
     "send": "Idee senden",
     "sending": "Wird gesendet …",
-    "error": "Senden fehlgeschlagen — bitte versuche es gleich noch einmal.",
+    "error": "Senden fehlgeschlagen, bitte versuche es gleich noch einmal.",
     "categories": [
       "Funktionsidee",
       "Verbesserung",
@@ -414,7 +414,7 @@
     "error": {
       "tooLarge": "Diese Datei ist zu groß für ein TabStyr-Backup.",
       "parse": "Diese Datei ist kein gültiges TabStyr-Backup.",
-      "empty": "Noch nicht genug erfasste Aktivität für ein Wrapped — komm wieder, wenn du eine Weile gebrowst hast.",
+      "empty": "Noch nicht genug erfasste Aktivität für ein Wrapped, komm wieder, wenn du eine Weile gebrowst hast.",
       "wrongPass": "Falsche Passphrase oder beschädigte Datei.",
       "readFailed": "Diese Daten konnten nicht gelesen werden.",
       "newerVersion": "Dieses Backup stammt von einer neueren TabStyr-Version. Aktualisiere zuerst die Erweiterung."
@@ -481,7 +481,7 @@
       },
       "operator": {
         "title": "Der Organisator",
-        "subtitle": "Postfächer, Docs und Meetings — du hattest alles im Griff."
+        "subtitle": "Postfächer, Docs und Meetings, du hattest alles im Griff."
       },
       "socialite": {
         "title": "Der Gesellige",
@@ -509,7 +509,7 @@
       },
       "explorer": {
         "title": "Der Entdecker",
-        "subtitle": "Keine feste Spur — du durchstreiftest das ganze Netz."
+        "subtitle": "Keine feste Spur, du durchstreiftest das ganze Netz."
       }
     },
     "card": {
@@ -547,14 +547,14 @@
     "eyebrow": "Änderungsprotokoll",
     "title": "Neuigkeiten in TabStyr",
     "sub": "Jede Version, direkt von GitHub.",
-    "back": "Zurück",
+    "back": "← Zurück zur Seite",
     "backCta": "Zurück zur Startseite"
   },
   "blogPage": {
     "eyebrow": "Blog",
     "title": "Notizen zu TabStyr",
     "sub": "Wie es funktioniert, warum es so gebaut ist, und wie es sich vergleicht.",
-    "back": "Zurück",
+    "back": "← Zurück zur Seite",
     "backCta": "Zurück zur Startseite",
     "readMore": "Weiterlesen",
     "backToBlog": "Zurück zu allen Beiträgen",

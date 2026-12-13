@@ -122,4 +122,11 @@ export interface Settings {
    * tracked separately in storage.local (internal state, not a preference).
    */
   autoExportDays: number;
+  /**
+   * Discard (put to sleep) tabs that have not been viewed for `autoSleepMinutes`.
+   * Off by default because it changes browser behavior. Never touches the active,
+   * pinned or audible tabs.
+   */
+  autoSleepEnabled: boolean;
+  autoSleepMinutes: number;
 }

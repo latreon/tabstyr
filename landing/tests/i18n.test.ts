@@ -15,7 +15,7 @@ import { LOCALES } from '@/i18n';
 type Tree = { [k: string]: string | Tree };
 // Unlike the extension, landing locales are deliberately PARTIAL overlays on
 // English (t() falls back to English per-key for anything not yet
-// translated) — so this does NOT assert every locale has every en key.
+// translated), so this does NOT assert every locale has every en key.
 const LOCALES_JSON: Record<string, Tree> = { es, de, fr, it, ja, ko, 'pt-BR': ptBR, ru, tr, 'zh-CN': zhCN };
 
 function flatten(obj: Tree, prefix = ''): Record<string, string> {
@@ -56,7 +56,7 @@ describe('i18n catalogs', () => {
 
   test('every non-English LOCALES entry has a matching locale file', () => {
     // Guards against adding a language to the picker (LOCALES) without adding
-    // its ./locales/<code>.json + loaders entry — this test's static imports
+    // its ./locales/<code>.json + loaders entry, this test's static imports
     // above would fail to resolve first, but this makes the actual contract
     // (LOCALES ⇄ shipped locale files) explicit rather than an incidental
     // build failure.

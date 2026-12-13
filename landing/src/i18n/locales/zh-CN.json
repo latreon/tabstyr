@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "TabStyr — 私密的浏览器时间追踪",
+    "title": "TabStyr: 私密的浏览器时间追踪",
     "description": "看看你的浏览器时间到底花在了哪里：按网站统计活跃时间、趋势、热力图、专注度，以及久未使用标签页的提醒。100% 本地运行。你的浏览数据永远不会离开你的设备。",
     "ogDescription": "按网站统计活跃时间、趋势、热力图、专注度。100% 本地运行，你的浏览数据永远不会离开你的设备。",
-    "privacyTitle": "隐私政策 — TabStyr",
+    "privacyTitle": "隐私政策 | TabStyr",
     "privacyDescription": "TabStyr 扩展不会把您的浏览数据发送到任何地方。无需账号，没有广告；除非您开启匿名使用统计，否则不发起网络请求。",
-    "ideasTitle": "分享想法 — TabStyr",
+    "ideasTitle": "分享想法 | TabStyr",
     "ideasDescription": "为 TabStyr 提出功能建议或报告问题。无需账号。你的留言会通过 Formspree 发送给开发者。",
-    "wrappedTitle": "浏览年度回顾 — TabStyr",
-    "wrappedDescription": "拖入你的 TabStyr 导出文件，即可获得一份精美、可分享的浏览年度回顾 — 你在网络上的时光，100% 在你的浏览器中计算。",
-    "changelogTitle": "更新日志 — TabStyr",
-    "changelogDescription": "TabStyr 的每个版本，直接来自 GitHub —— 查看新功能和变更内容。",
-    "blogTitle": "博客 — TabStyr",
+    "wrappedTitle": "浏览年度回顾 | TabStyr",
+    "wrappedDescription": "拖入你的 TabStyr 导出文件，即可获得一份精美、可分享的浏览年度回顾, 你在网络上的时光，100% 在你的浏览器中计算。",
+    "changelogTitle": "更新日志 | TabStyr",
+    "changelogDescription": "TabStyr 的每个版本，直接来自 GitHub ， 查看新功能和变更内容。",
+    "blogTitle": "博客 | TabStyr",
     "blogDescription": "TabStyr 如何统计时间、为何没有服务器，以及它与 RescueTime 和 Toggl Track 的比较。"
   },
   "nav": {
@@ -29,8 +29,8 @@
     "eyebrow": "100% 本地运行 · 生来开放",
     "titleLead": "看清你的浏览器时间",
     "titleAccent": "究竟花在了哪里。",
-    "lede": "TabStyr 静静地记录每个标签页和网站的活跃时长，再将其化作一个从容的仪表盘 — 趋势、活动热力图、专注度评分，以及对沉睡标签页的温和提醒。每一个字节都留在你的设备上。",
-    "ctaPrimary": "添加到 Chrome — 免费",
+    "lede": "TabStyr 静静地记录每个标签页和网站的活跃时长，再将其化作一个从容的仪表盘, 趋势、活动热力图、专注度评分，以及对沉睡标签页的温和提醒。每一个字节都留在你的设备上。",
+    "ctaPrimary": "添加到 Chrome (免费)",
     "ctaComingSoon": "即将登陆 Chrome",
     "micro": "无需账号 · 无广告 · 数据留在设备上 · MIT 许可",
     "previewAlt": "TabStyr 仪表盘，展示今日活跃时长、分类明细、趋势和活动热力图",
@@ -52,12 +52,12 @@
         "label": "本地运行，生来开放"
       }
     ],
-    "ctaFirefox": "添加到 Firefox — 免费",
+    "ctaFirefox": "添加到 Firefox (免费)",
     "alsoOn": "也支持 {browser}"
   },
   "features": {
     "eyebrow": "它能做什么",
-    "titleLead": "理解时间所需的一切 —",
+    "titleLead": "理解时间所需的一切，",
     "titleAccent": "没有任何你没要求的东西。",
     "items": [
       {
@@ -78,7 +78,7 @@
       },
       {
         "title": "自动分类",
-        "body": "工作、开发、社交、媒体等等 — 自动识别。一键即可重新归类任意网站。"
+        "body": "工作、开发、社交、媒体等等, 自动识别。一键即可重新归类任意网站。"
       },
       {
         "title": "加密备份",
@@ -97,11 +97,11 @@
       },
       {
         "title": "照常浏览",
-        "body": "TabStyr 在后台记录活跃时间——可感知空闲和音频，一切都在本机完成。"
+        "body": "TabStyr 在后台记录活跃时间，可感知空闲和音频，一切都在本机完成。"
       },
       {
         "title": "随时打开仪表盘",
-        "body": "趋势、热力图、专注分数和完整明细——无需同步，无需等待。"
+        "body": "趋势、热力图、专注分数和完整明细，无需同步，无需等待。"
       }
     ],
     "watchDemo": "观看40秒演示",
@@ -114,7 +114,7 @@
     "exampleAria": "每日工作日志示例",
     "exampleLabel": "示例",
     "exampleDay": "今天",
-    "exampleSummary": "— 你在 4 个网站上用了 6 小时 10 分钟。",
+    "exampleSummary": "你在 4 个网站上用了 6 小时 10 分钟。",
     "copy": "复制",
     "copyTitle": "随时可分享的日报",
     "copyBody": "一天结束时打开仪表盘，清单已经准备好了。无需开始或停止计时。",
@@ -128,13 +128,13 @@
   "showcase": {
     "eyebrow": "随处一瞥",
     "title": "从容、精致地纵览你的一天",
-    "sub": "打开工具栏弹窗即可即时查看；跳转到完整仪表盘了解细节。两种主题，专为一瞥而设计 — 无需细读。",
+    "sub": "打开工具栏弹窗即可即时查看；跳转到完整仪表盘了解细节。两种主题，专为一瞥而设计, 无需细读。",
     "themeAria": "主题预览",
     "dark": "深色",
     "light": "浅色",
     "popupAlt": "TabStyr {theme} 弹窗，展示今日总时长和常用网站",
     "copyTitle": "今天，两次点击即可掌握",
-    "copyBody": "弹窗让你即时了解今天 — 然后悄然退场。",
+    "copyBody": "弹窗让你即时了解今天, 然后悄然退场。",
     "bullets": [
       "实时显示“今日活跃”总时长，对比你的周平均值",
       "常用网站配以真实站点图标",
@@ -143,7 +143,7 @@
     ]
   },
   "privacyBand": {
-    "eyebrow": "隐私不是一项功能 — 而是根基",
+    "eyebrow": "隐私不是一项功能, 而是根基",
     "h2Num": "0 字节",
     "h2Rest": "浏览数据离开你的设备。",
     "lede": "你的数据保存在浏览器自带的数据库（IndexedDB）中。会话记录和每日汇总在 90 天后删除，按网站的每月汇总在 60 个月后删除。你可以随时离线导出、恢复或清除数据。",
@@ -177,7 +177,7 @@
       },
       {
         "q": "它到底追踪什么？",
-        "a": "每个网站的前台活跃时长 — 也就是你真正正在查看的标签页 — 外加单独计算的后台音频。它从不读取页面内容，只读取浏览器本就向扩展暴露的网址/标题。"
+        "a": "每个网站的前台活跃时长, 也就是你真正正在查看的标签页, 外加单独计算的后台音频。它从不读取页面内容，只读取浏览器本就向扩展暴露的网址/标题。"
       },
       {
         "q": "它会拖慢我的浏览器吗？",
@@ -193,16 +193,16 @@
       },
       {
         "q": "我能把数据迁移到另一台设备吗？",
-        "a": "可以 — 导出完整备份（JSON，可选用密码短语以 AES-256-GCM 加密），然后在任意设备上恢复。"
+        "a": "可以, 导出完整备份（JSON，可选用密码短语以 AES-256-GCM 加密），然后在任意设备上恢复。"
       }
     ]
   },
   "feedback": {
     "eyebrow": "反馈与想法",
-    "title": "开放共建 — 与你一起。",
+    "title": "开放共建, 与你一起。",
     "sub": "没有偷偷上传数据的反馈组件，只有一个简单的表单，无需账号也无需登录。你的留言以及你填写的邮箱会通过 Formspree 发送给开发者。",
     "ideaTitle": "分享想法或反馈 bug",
-    "ideaBody": "想要某个功能、某项新指标，或是遇到了什么问题？就在这里告诉我 — 无需账户。",
+    "ideaBody": "想要某个功能、某项新指标，或是遇到了什么问题？就在这里告诉我, 无需账户。",
     "ideaCta": "打开表单",
     "supportTitle": "支持这个项目",
     "supportBody": "TabStyr 免费且开源。一份小小的赞赏让它得以延续。",
@@ -214,15 +214,15 @@
   "cta": {
     "title": "了解你的浏览器时间去了哪里。",
     "sub": "两次点击即可安装。你的浏览数据永远不会离开设备。卸载即删除全部数据。",
-    "primary": "添加到 Chrome — 免费",
+    "primary": "添加到 Chrome (免费)",
     "comingSoon": "即将登陆 Chrome",
     "edge": "Edge 加载项",
     "edgeSoon": "Edge 附加组件即将上架",
     "firefox": "Firefox",
     "firefoxSoon": "Firefox 即将推出",
     "safariSoon": "Safari 即将推出",
-    "soonNote": "商店上架正在路上 — 给仓库点个 star，上架时第一时间获知。",
-    "primaryFirefox": "添加到 Firefox — 免费"
+    "soonNote": "商店上架正在路上, 给仓库点个 star，上架时第一时间获知。",
+    "primaryFirefox": "添加到 Firefox (免费)"
   },
   "footer": {
     "tag": "私密、本地的浏览器时间洞察。",
@@ -274,7 +274,7 @@
     "notItems": [
       "不会将浏览数据发送出设备，也不使用云同步或第三方分析。可选的匿名使用统计仅在您开启后才会发送到 TabStyr 自己的服务器。",
       "不含广告或追踪器。",
-      "不读取页面内容 — 仅读取来自标准扩展 API 的标签页元数据（网址/标题）。"
+      "不读取页面内容, 仅读取来自标准扩展 API 的标签页元数据（网址/标题）。"
     ],
     "permsTitle": "权限",
     "permCol": "权限",
@@ -358,18 +358,18 @@
     "titleTail": "该做什么？",
     "lead": "功能需求、粗略的想法、小烦恼，都欢迎。无需账号。你的留言会通过 Formspree 发送给开发者。",
     "thankYou": "谢谢你！",
-    "successBody": "你的想法已收到 — 直接送达开发者。如果你留了邮箱，或许会收到回复。",
+    "successBody": "你的想法已收到, 直接送达开发者。如果你留了邮箱，或许会收到回复。",
     "sendAnother": "再发一条",
     "notConfigured": "想法表单暂时无法使用，请稍后再试。",
     "typeLabel": "类型",
     "ideaTypeAria": "想法类型",
     "ideaLabel": "你的想法",
     "emailLabel": "邮箱",
-    "emailOpt": "（可选 — 仅当你希望得到回复时填写）",
+    "emailOpt": "（可选, 仅当你希望得到回复时填写）",
     "placeholder": "如果 TabStyr 能……就好了",
     "send": "发送想法",
     "sending": "发送中…",
-    "error": "发送失败 — 请稍后再试一次。",
+    "error": "发送失败, 请稍后再试一次。",
     "categories": [
       "功能想法",
       "改进建议",
@@ -411,7 +411,7 @@
     "error": {
       "tooLarge": "该文件过大，不像是 TabStyr 备份。",
       "parse": "该文件不是有效的 TabStyr 备份。",
-      "empty": "记录的活动还不够，无法生成年度回顾——多浏览一段时间后再回来看看。",
+      "empty": "记录的活动还不够，无法生成年度回顾，多浏览一段时间后再回来看看。",
       "wrongPass": "密码错误或文件已损坏。",
       "readFailed": "无法读取该数据。",
       "newerVersion": "此备份由更新版本的 TabStyr 创建。请先更新扩展。"
@@ -478,7 +478,7 @@
       },
       "operator": {
         "title": "运筹者",
-        "subtitle": "收件箱、文档和会议——一切尽在你的掌控。"
+        "subtitle": "收件箱、文档和会议，一切尽在你的掌控。"
       },
       "socialite": {
         "title": "社交达人",
@@ -506,7 +506,7 @@
       },
       "explorer": {
         "title": "探索者",
-        "subtitle": "不拘一格——你走遍了整个网络。"
+        "subtitle": "不拘一格，你走遍了整个网络。"
       }
     },
     "card": {
@@ -547,14 +547,14 @@
     "eyebrow": "更新日志",
     "title": "TabStyr 更新内容",
     "sub": "每个版本，直接来自 GitHub。",
-    "back": "返回",
+    "back": "← 返回站点",
     "backCta": "返回首页"
   },
   "blogPage": {
     "eyebrow": "博客",
     "title": "关于 TabStyr 的笔记",
     "sub": "它如何运作、为何如此设计，以及它与其他工具的比较。",
-    "back": "返回",
+    "back": "← 返回站点",
     "backCta": "返回首页",
     "readMore": "阅读更多",
     "backToBlog": "返回文章列表",

@@ -138,7 +138,7 @@ const stats = computed(() =>
   background: radial-gradient(ellipse at top, rgba(99, 102, 241, 0.28), transparent 65%);
   filter: blur(50px);
   z-index: -1;
-  pointer-events: none; /* decorative — must never intercept the buttons above it */
+  pointer-events: none; /* decorative, must never intercept the buttons above it */
 }
 .preview img {
   width: 100%;

@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "TabStyr — Private browser time tracking",
-    "description": "See where your browser time really goes — active time per site, trends, heatmaps, focus, and stale-tab nudges. 100% local. Your browsing data never leaves your device.",
-    "ogDescription": "Active time per site, trends, heatmaps, focus. 100% local — your browsing data never leaves your device.",
-    "privacyTitle": "Privacy policy — TabStyr",
+    "title": "TabStyr: Private browser time tracking",
+    "description": "See where your browser time really goes, active time per site, trends, heatmaps, focus, and stale-tab nudges. 100% local. Your browsing data never leaves your device.",
+    "ogDescription": "Active time per site, trends, heatmaps, focus. 100% local, your browsing data never leaves your device.",
+    "privacyTitle": "Privacy policy | TabStyr",
     "privacyDescription": "The TabStyr extension never sends your browsing data anywhere. No accounts, no ads, and no network requests unless you opt in to anonymous usage stats.",
-    "ideasTitle": "Share an idea — TabStyr",
+    "ideasTitle": "Share an idea | TabStyr",
     "ideasDescription": "Suggest a feature or report a bug for TabStyr. No account needed. Your message goes to the maker through Formspree.",
-    "wrappedTitle": "Browsing Wrapped — TabStyr",
-    "wrappedDescription": "Drop your TabStyr export and get a gorgeous, shareable Browsing Wrapped — your time on the web, computed 100% in your browser.",
-    "changelogTitle": "Changelog — TabStyr",
-    "changelogDescription": "Every TabStyr release, straight from GitHub — see what's new and what changed.",
-    "blogTitle": "Blog — TabStyr",
+    "wrappedTitle": "Browsing Wrapped | TabStyr",
+    "wrappedDescription": "Drop your TabStyr export and get a gorgeous, shareable Browsing Wrapped, your time on the web, computed 100% in your browser.",
+    "changelogTitle": "Changelog | TabStyr",
+    "changelogDescription": "Every TabStyr release, straight from GitHub, see what's new and what changed.",
+    "blogTitle": "Blog | TabStyr",
     "blogDescription": "How TabStyr tracks time, why it has no servers, and how it compares to RescueTime and Toggl Track."
   },
   "nav": {
@@ -29,8 +29,8 @@
     "eyebrow": "100% local · open by design",
     "titleLead": "See where your browser time",
     "titleAccent": "really goes.",
-    "lede": "TabStyr quietly measures active time per tab and site, then turns it into a calm dashboard — trends, an activity heatmap, focus scoring, and gentle stale-tab nudges. Every byte stays on your device.",
-    "ctaPrimary": "Add to Chrome — free",
+    "lede": "TabStyr quietly measures active time per tab and site, then turns it into a calm dashboard, trends, an activity heatmap, focus scoring, and gentle stale-tab nudges. Every byte stays on your device.",
+    "ctaPrimary": "Add to Chrome (free)",
     "ctaComingSoon": "Coming soon to Chrome",
     "micro": "No account · no ads · stays on your device · MIT licensed",
     "previewAlt": "TabStyr dashboard showing today's active time, category breakdown, trends and an activity heatmap",
@@ -52,12 +52,12 @@
         "label": "local & open by design"
       }
     ],
-    "ctaFirefox": "Add to Firefox — free",
+    "ctaFirefox": "Add to Firefox (free)",
     "alsoOn": "Also on {browser}"
   },
   "features": {
     "eyebrow": "What it does",
-    "titleLead": "Everything you need to understand your time —",
+    "titleLead": "Everything you need to understand your time,",
     "titleAccent": "nothing you didn't ask for.",
     "items": [
       {
@@ -74,11 +74,11 @@
       },
       {
         "title": "Activity heatmap",
-        "body": "Which hours of which days you actually browse — at a glance."
+        "body": "Which hours of which days you actually browse, at a glance."
       },
       {
         "title": "Auto-categorized",
-        "body": "Work, Dev, Social, Media and more — recognized automatically. Re-classify any site with one click."
+        "body": "Work, Dev, Social, Media and more, recognized automatically. Re-classify any site with one click."
       },
       {
         "title": "Encrypted backups",
@@ -97,11 +97,11 @@
       },
       {
         "title": "Browse like you normally do",
-        "body": "TabStyr tracks active time in the background — idle-aware, audio-aware, entirely on-device."
+        "body": "TabStyr tracks active time in the background, idle-aware, audio-aware, entirely on-device."
       },
       {
         "title": "Open the dashboard whenever",
-        "body": "Trends, heatmap, focus score, and a full breakdown — right there, nothing to sync or wait for."
+        "body": "Trends, heatmap, focus score, and a full breakdown, right there, nothing to sync or wait for."
       }
     ],
     "watchDemo": "Watch a 40-second demo",
@@ -114,7 +114,7 @@
     "exampleAria": "Example daily work log",
     "exampleLabel": "Example",
     "exampleDay": "Today",
-    "exampleSummary": "— you spent 6h 10m across 4 sites.",
+    "exampleSummary": "you spent 6h 10m across 4 sites.",
     "copy": "Copy",
     "copyTitle": "A daily report, ready to share",
     "copyBody": "Open the dashboard at the end of the day and the list is already there. No timers to start or stop.",
@@ -128,13 +128,13 @@
   "showcase": {
     "eyebrow": "Glance from anywhere",
     "title": "A quiet, premium view of your day",
-    "sub": "Open the toolbar popup for an instant read; jump to the full dashboard for the detail. Both themes, designed to be glanced at — not studied.",
+    "sub": "Open the toolbar popup for an instant read; jump to the full dashboard for the detail. Both themes, designed to be glanced at, not studied.",
     "themeAria": "Theme preview",
     "dark": "Dark",
     "light": "Light",
     "popupAlt": "TabStyr {theme} popup with today's total and top sites",
     "copyTitle": "Today, in two clicks",
-    "copyBody": "The popup gives you an instant read on today — then gets out of the way.",
+    "copyBody": "The popup gives you an instant read on today, then gets out of the way.",
     "bullets": [
       "Live \"active today\" total vs your weekly average",
       "Top sites with real favicons",
@@ -143,7 +143,7 @@
     ]
   },
   "privacyBand": {
-    "eyebrow": "Privacy, not as a feature — as the foundation",
+    "eyebrow": "Privacy, not as a feature, as the foundation",
     "h2Num": "0 bytes",
     "h2Rest": "of browsing data leave your device.",
     "lede": "Your data lives in your browser's own database (IndexedDB). Sessions and daily totals are deleted after 90 days, monthly per-site totals after 60 months. Export, restore, or wipe it any time, all offline.",
@@ -177,7 +177,7 @@
       },
       {
         "q": "What exactly does it track?",
-        "a": "Active foreground time per site — the tab you are actually looking at — plus background audio counted separately. It never reads page contents, only the URL/title the browser already exposes to extensions."
+        "a": "Active foreground time per site, the tab you are actually looking at, plus background audio counted separately. It never reads page contents, only the URL/title the browser already exposes to extensions."
       },
       {
         "q": "Does it slow down my browser?",
@@ -193,16 +193,16 @@
       },
       {
         "q": "Can I move my data to another device?",
-        "a": "Yes — export a full backup (JSON, optionally passphrase-encrypted with AES-256-GCM) and restore it anywhere."
+        "a": "Yes, export a full backup (JSON, optionally passphrase-encrypted with AES-256-GCM) and restore it anywhere."
       }
     ]
   },
   "feedback": {
     "eyebrow": "Feedback & ideas",
-    "title": "Built in the open — with you.",
+    "title": "Built in the open, with you.",
     "sub": "No feedback widgets phoning home. Just a simple form with no account and no sign-in. Your message, and your email if you add one, go to the maker through Formspree.",
     "ideaTitle": "Share an idea or report a bug",
-    "ideaBody": "Want a feature, a new metric, or hit something broken? Tell me right here — no account needed.",
+    "ideaBody": "Want a feature, a new metric, or hit something broken? Tell me right here, no account needed.",
     "ideaCta": "Open the form",
     "supportTitle": "Support the project",
     "supportBody": "TabStyr is free and open source. A small tip keeps it going.",
@@ -214,15 +214,15 @@
   "cta": {
     "title": "Know where your browser time goes.",
     "sub": "Install in two clicks. Your browsing data never leaves the device. Uninstall removes everything.",
-    "primary": "Add to Chrome — free",
+    "primary": "Add to Chrome (free)",
     "comingSoon": "Coming soon to Chrome",
     "edge": "Edge Add-ons",
     "edgeSoon": "Edge Add-ons soon",
     "firefox": "Firefox",
     "firefoxSoon": "Firefox soon",
     "safariSoon": "Safari soon",
-    "soonNote": "Store listings are on the way — star the repo to hear when they land.",
-    "primaryFirefox": "Add to Firefox — free"
+    "soonNote": "Store listings are on the way, star the repo to hear when they land.",
+    "primaryFirefox": "Add to Firefox (free)"
   },
   "footer": {
     "tag": "Private, local browser-time insights.",
@@ -274,7 +274,7 @@
     "notItems": [
       "Does not send browsing data off your device, or use cloud sync or third-party analytics. Optional anonymous usage stats go to TabStyr’s own server, only if you turn them on.",
       "Does not contain ads or trackers.",
-      "Does not read page contents — only tab metadata (URL/title) from standard extension APIs."
+      "Does not read page contents, only tab metadata (URL/title) from standard extension APIs."
     ],
     "permsTitle": "Permissions",
     "permCol": "Permission",
@@ -356,20 +356,20 @@
     "titleLead": "What should",
     "titleAccent": "TabStyr",
     "titleTail": "do next?",
-    "lead": "Feature requests, rough ideas, papercuts — all welcome. No account needed. Your message goes to the maker through Formspree.",
+    "lead": "Feature requests, rough ideas, papercuts, all welcome. No account needed. Your message goes to the maker through Formspree.",
     "thankYou": "Thank you!",
-    "successBody": "Your idea is in — it goes straight to the maker. If you left an email, you might hear back.",
+    "successBody": "Your idea is in, it goes straight to the maker. If you left an email, you might hear back.",
     "sendAnother": "Send another",
     "notConfigured": "The idea form isn't available right now. Please try again later.",
     "typeLabel": "Type",
     "ideaTypeAria": "Idea type",
     "ideaLabel": "Your idea",
     "emailLabel": "Email",
-    "emailOpt": "(optional — only if you want a reply)",
+    "emailOpt": "(optional, only if you want a reply)",
     "placeholder": "I'd love it if TabStyr could…",
     "send": "Send idea",
     "sending": "Sending…",
-    "error": "Couldn't send — please try again in a moment.",
+    "error": "Couldn't send, please try again in a moment.",
     "categories": [
       "Feature idea",
       "Improvement",
@@ -481,7 +481,7 @@
       },
       "operator": {
         "title": "The Operator",
-        "subtitle": "Inboxes, docs, and meetings — you ran the show."
+        "subtitle": "Inboxes, docs, and meetings, you ran the show."
       },
       "socialite": {
         "title": "The Socialite",
@@ -509,7 +509,7 @@
       },
       "explorer": {
         "title": "The Explorer",
-        "subtitle": "No single lane — you roamed the whole web."
+        "subtitle": "No single lane, you roamed the whole web."
       }
     },
     "card": {
@@ -547,14 +547,14 @@
     "eyebrow": "Changelog",
     "title": "What's new in TabStyr",
     "sub": "Every release, straight from GitHub.",
-    "back": "Back",
+    "back": "← Back to site",
     "backCta": "Back to home"
   },
   "blogPage": {
     "eyebrow": "Blog",
     "title": "Notes on TabStyr",
     "sub": "How it works, why it's built this way, and how it compares.",
-    "back": "Back",
+    "back": "← Back to site",
     "backCta": "Back to home",
     "readMore": "Read more",
     "backToBlog": "Back to all posts",

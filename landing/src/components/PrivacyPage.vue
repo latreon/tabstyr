@@ -44,7 +44,7 @@ const feedbackItems = computed(() => [
 
         <h2>{{ t('privacyPage.storesTitle') }}</h2>
         <ul>
-          <li v-for="(s, i) in stores" :key="i"><strong>{{ s.label }}</strong> — {{ s.body }}</li>
+          <li v-for="(s, i) in stores" :key="i"><strong>{{ s.label }}</strong>, {{ s.body }}</li>
         </ul>
         <p>{{ t('privacyPage.retention') }}</p>
 
