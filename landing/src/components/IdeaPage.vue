@@ -17,17 +17,17 @@ const source = new URLSearchParams(window.location.search).get('src') || undefin
 const CATEGORIES = computed(() => tm<string[]>('ideaPage.categories'));
 
 const category = ref(CATEGORIES.value[0]);
-// When the language switches, the category labels change — keep the selection on a
+// When the language switches, the category labels change, keep the selection on a
 // valid option (default to the first) so the dropdown and submitted value stay in sync.
 watch(CATEGORIES, (next) => {
   if (!next.includes(category.value)) category.value = next[0];
 });
 const message = ref('');
 const email = ref('');
-const honeypot = ref(''); // spam trap — real users never fill this
+const honeypot = ref(''); // spam trap, real users never fill this
 const state = ref<'idle' | 'sending' | 'done' | 'error'>('idle');
 
-// hCaptcha (optional) — renders only when a sitekey is configured. The script is
+// hCaptcha (optional), renders only when a sitekey is configured. The script is
 // loaded on this page only, so the third-party request stays off the rest of the site.
 const captchaEl = ref<HTMLElement | null>(null);
 const captchaSolved = ref(false);
@@ -104,7 +104,7 @@ function resetCaptcha() {
 
 async function submit() {
   if (!canSend.value) return;
-  if (honeypot.value) return; // bot filled the trap — silently drop
+  if (honeypot.value) return; // bot filled the trap, silently drop
   const captchaToken: string = HCAPTCHA_SITEKEY && hc() ? hc().getResponse(widgetId) || '' : '';
   if (HCAPTCHA_SITEKEY && !captchaToken) return; // captcha required but unsolved
   state.value = 'sending';
@@ -118,12 +118,12 @@ async function submit() {
         email: email.value.trim() || undefined,
         source,
         _subject: source === 'uninstall'
-          ? `TabStyr uninstall feedback — ${category.value}`
-          : `TabStyr idea — ${category.value}`,
+          ? `TabStyr uninstall feedback: ${category.value}`
+          : `TabStyr idea: ${category.value}`,
         // Formspree's server-side spam trap: a non-empty value here is dropped by
         // Formspree itself, so bots that bypass our client check are still filtered.
         _gotcha: honeypot.value,
-        // hCaptcha token — Formspree validates this server-side when hCaptcha is
+        // hCaptcha token, Formspree validates this server-side when hCaptcha is
         // enabled on the form. Omitted entirely when no sitekey is configured.
         ...(captchaToken ? { 'h-captcha-response': captchaToken } : {}),
       }),
@@ -199,7 +199,7 @@ async function submit() {
                name="_gotcha" engages Formspree's own server-side spam filter too. -->
           <input v-model="honeypot" name="_gotcha" class="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-          <!-- hCaptcha widget — rendered only when VITE_HCAPTCHA_SITEKEY is set -->
+          <!-- hCaptcha widget, rendered only when VITE_HCAPTCHA_SITEKEY is set -->
           <div v-if="HCAPTCHA_SITEKEY" ref="captchaEl" class="captcha" />
           <p v-if="captchaFailed" class="err" role="alert">{{ t('ideaPage.captchaFailed') }}</p>
 

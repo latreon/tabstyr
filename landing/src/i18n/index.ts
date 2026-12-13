@@ -11,7 +11,7 @@ export interface Locale {
   code: string;
   label: string;
   flag: string;
-  slug: string; // '' for the default (English) — served at the site root
+  slug: string; // '' for the default (English), served at the site root
   hreflang: string;
 }
 
@@ -41,7 +41,7 @@ const BASE = import.meta.env.BASE_URL; // '/' on the custom domain
 type DeepPartial<T> = { [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K] };
 type PartialMessages = DeepPartial<Messages>;
 
-// Lazy message loaders — Vite splits each into its own chunk, so a visitor only
+// Lazy message loaders, Vite splits each into its own chunk, so a visitor only
 // downloads the locale they actually view. English is bundled eagerly (fallback).
 const loaders: Record<string, () => Promise<{ default: PartialMessages }>> = {
   es: () => import('./locales/es.json'),
@@ -93,7 +93,7 @@ export function preferredLocale(): string {
     const stored = localStorage.getItem(CACHE_KEY);
     if (stored && LOCALES.some((l) => l.code === stored)) return stored;
   } catch {
-    /* storage blocked — fall through */
+    /* storage blocked, fall through */
   }
   const ui = (typeof navigator !== 'undefined' && navigator.language) || 'en';
   if (LOCALES.some((l) => l.code === ui)) return ui;
@@ -148,10 +148,34 @@ function upsertLink(rel: string, href: string, hreflang?: string): HTMLLinkEleme
   return el;
 }
 
+/** Create, update or (with null) remove one JSON-LD block, keyed so routes never stack duplicates. */
+export function setJsonLd(id: string, data: object | null): void {
+  let el = document.head.querySelector<HTMLScriptElement>(`script[data-jsonld="${id}"]`);
+  if (!data) {
+    el?.remove();
+    return;
+  }
+  if (!el) {
+    el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.dataset.jsonld = id;
+    document.head.appendChild(el);
+  }
+  el.textContent = JSON.stringify(data);
+}
+
+const BREADCRUMB_NAMES: Record<string, string> = {
+  privacy: 'Privacy policy',
+  ideas: 'Share an idea',
+  wrapped: 'Browsing Wrapped',
+  changelog: 'Changelog',
+  blog: 'Blog',
+};
+
 /** Sync <html lang>, title, description, canonical and hreflang alternates to the
  * active locale + current route. `rest` is the un-prefixed route ('', 'privacy', 'ideas'). */
 export function applyHead(rest: string): void {
-  // '/vs-rescuetime' is a clean alias for the comparison blog post — it renders
+  // '/vs-rescuetime' is a clean alias for the comparison blog post, it renders
   // that article, so treat it like a blog page for title/description and point
   // its canonical at the real post URL (below) to avoid duplicate content.
   const isVs = rest === 'vs-rescuetime';
@@ -179,6 +203,8 @@ export function applyHead(rest: string): void {
   upsertMeta('meta[property="og:description"]', { property: 'og:description', content: t('meta.ogDescription') });
   upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: t(titleKey) });
   upsertMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: t('meta.ogDescription') });
+  upsertMeta('meta[property="og:locale"]', { property: 'og:locale', content: loc.hreflang.replace('-', '_') });
+  upsertMeta('meta[property="og:type"]', { property: 'og:type', content: 'website' });
 
   // localizedPath already starts with BASE ('/'), so SITE_URL (no trailing slash) + it = absolute.
   // The /vs-rescuetime alias canonicalizes to the underlying blog post so the two
@@ -198,6 +224,21 @@ export function applyHead(rest: string): void {
     for (const l of LOCALES) upsertLink('alternate', abs(l.code), l.hreflang);
   }
   upsertLink('alternate', abs(DEFAULT_LOCALE), 'x-default');
+
+  const pageName = BREADCRUMB_NAMES[canonicalRest];
+  setJsonLd(
+    'breadcrumb',
+    pageName
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'TabStyr', item: SITE_URL + localizedPath(canonicalCode) },
+            { '@type': 'ListItem', position: 2, name: pageName, item: abs(canonicalCode) },
+          ],
+        }
+      : null,
+  );
 }
 
 // ── Locale activation ────────────────────────────────────────────────────────
@@ -210,7 +251,7 @@ export async function loadMessages(code: string): Promise<PartialMessages> {
     cache[code] = mod.default;
     return mod.default;
   } catch {
-    return en; // chunk failed to load — degrade to English rather than break
+    return en; // chunk failed to load, degrade to English rather than break
   }
 }
 
@@ -226,7 +267,7 @@ export async function setLocale(code: string, persist = true): Promise<void> {
     try {
       localStorage.setItem(CACHE_KEY, next);
     } catch {
-      /* storage blocked — choice just won't persist */
+      /* storage blocked, choice just won't persist */
     }
   }
 }

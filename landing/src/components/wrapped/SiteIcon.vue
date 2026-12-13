@@ -8,7 +8,7 @@ const props = withDefaults(
 );
 
 // The story preloads every top-site favicon up front, so by the time this slide
-// renders the working URL is already resolved and cached — the <img> binds it
+// renders the working URL is already resolved and cached, the <img> binds it
 // directly and paints with no chip-to-icon flash. Preload here too as a safety net
 // (idempotent) in case this domain wasn't part of the batch.
 onMounted(() => preloadFavicon(props.domain));

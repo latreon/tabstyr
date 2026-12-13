@@ -71,6 +71,11 @@ so they aren't mistaken for defects during review or QA.
   and an `http(s)` URL; pinned tabs, private windows, and internal pages (`chrome://`,
   `about:`) are skipped and stay open. "Open all" uses `browser.windows.create`,
   which is untested in Safari.
+- **Sleeping tabs needs `tabs.discard`.** The Sleep idle tabs setting is hidden
+  where the browser lacks it (Safari). It uses the browser's last-viewed time,
+  so a tab restored after a browser restart counts from when the browser
+  recorded it. The browser may also refuse to discard a tab (for example one
+  with an unsaved form), and TabStyr does not retry until the next minute.
 
 ## Data
 

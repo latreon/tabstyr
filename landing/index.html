@@ -3,13 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TabStyr — Private browser time tracking</title>
+    <title>TabStyr: Private browser time tracking</title>
     <meta
       name="description"
-      content="See where your browser time really goes — active time per site, trends, heatmaps, focus, and stale-tab nudges. 100% local. 0 bytes leave your device."
+      content="See where your browser time really goes, active time per site, trends, heatmaps, focus, and stale-tab nudges. 100% local. 0 bytes leave your device."
     />
     <meta name="theme-color" content="#0a0a0f" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="author" content="latreon" />
+    <meta name="application-name" content="TabStyr" />
     <link rel="canonical" href="https://tabstyr.com/" />
 
     <!-- hreflang alternates for the home page (11 locales). The SPA refreshes these
@@ -28,11 +30,12 @@
     <link rel="alternate" hreflang="ko" href="https://tabstyr.com/ko" />
     <link rel="alternate" hreflang="zh-CN" href="https://tabstyr.com/zh-cn" />
 
-    <!-- Open Graph / social (absolute URLs — crawlers don't resolve relative paths) -->
-    <meta property="og:title" content="TabStyr — Private browser time tracking" />
-    <meta property="og:description" content="Active time per site, trends, heatmaps, focus. 100% local — nothing leaves your device." />
+    <!-- Open Graph / social (absolute URLs, crawlers don't resolve relative paths) -->
+    <meta property="og:title" content="TabStyr: Private browser time tracking" />
+    <meta property="og:description" content="Active time per site, trends, heatmaps, focus. 100% local, nothing leaves your device." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TabStyr" />
+    <meta property="og:locale" content="en" />
     <meta property="og:url" content="https://tabstyr.com/" />
     <meta property="og:image" content="https://tabstyr.com/shots/og.png" />
     <meta property="og:image:width" content="1200" />
@@ -41,9 +44,10 @@
 
     <!-- Twitter / X card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="TabStyr — Private browser time tracking" />
-    <meta name="twitter:description" content="Active time per site, trends, heatmaps, focus. 100% local — nothing leaves your device." />
+    <meta name="twitter:title" content="TabStyr: Private browser time tracking" />
+    <meta name="twitter:description" content="Active time per site, trends, heatmaps, focus. 100% local, nothing leaves your device." />
     <meta name="twitter:image" content="https://tabstyr.com/shots/og.png" />
+    <meta name="twitter:image:alt" content="The TabStyr dashboard: active time per site, trends and an activity heatmap." />
 
     <!-- Structured data for rich results. No aggregateRating/review: there's no
          real rating data yet, and fabricating one would violate Google's
@@ -54,7 +58,7 @@
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "TabStyr",
-        "description": "See where your browser time really goes — active time per site, trends, heatmaps, focus, and stale-tab nudges. 100% local. 0 bytes leave your device.",
+        "description": "See where your browser time really goes, active time per site, trends, heatmaps, focus, and stale-tab nudges. 100% local. 0 bytes leave your device.",
         "url": "https://tabstyr.com/",
         "applicationCategory": "BrowserApplication",
         "operatingSystem": "Chrome",
@@ -74,9 +78,20 @@
         ]
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "TabStyr",
+        "url": "https://tabstyr.com/",
+        "inLanguage": "en"
+      }
+    </script>
 
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="icon" type="image/png" href="./icon-128.png" />
+    <link rel="apple-touch-icon" href="./icon-128.png" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <!-- Fonts are self-hosted (bundled via @fontsource and imported in main.ts),
          so there is no render-blocking request to Google Fonts on first paint. -->
     <noscript>

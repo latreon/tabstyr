@@ -471,6 +471,7 @@ Source: `lib/tracker/engine.ts`, `aggregate.ts`, `session-alert.ts`, `stale.ts`,
 - FR-32. The badge refresh interval is 10 minutes.
 - FR-33. The badge must reflect the pause state without delay.
 - FR-33a. Badge text shows the stale count (empty when zero) on a rust color `#b0552f`. While paused it shows ❚❚ on gray `#6b7280`.
+- FR-33b. When Sleep idle tabs is on, each heartbeat discards tabs not viewed for the chosen time. It skips the active, pinned, audible and already discarded tabs, tabs marked not auto-discardable, and non-http(s) pages. Tabs stay in the tab bar and reload when clicked.
 
 ### 10.9 Daily maintenance
 
@@ -956,6 +957,8 @@ Source: `components/SettingsPanel.vue`, `lib/settings.ts`.
 | Excluded domains | `excludedDomains` | empty | Up to 200 |
 | Tracking paused | `trackingPaused` | false | On or off |
 | Auto backup (days) | `autoExportDays` | 0 | 0 off, or 1 to 365 (the UI offers 7, 14, 30) |
+| Sleep idle tabs | `autoSleepEnabled` | false | On or off. Hidden where `tabs.discard` is missing |
+| Sleep after (minutes) | `autoSleepMinutes` | 60 | 5 to 1440 (the UI offers 30, 60, 120, 240) |
 
 ### 18.2 Rules for every setting
 
@@ -1316,7 +1319,7 @@ Source: `assets/theme.css`, `components/ui/`.
 - NFR-14. The background worker does little work per event. Writes are batched.
 - NFR-15. The dashboard handles 90 days of heavy use without freezing.
 - NFR-16. Opening a domain detail recomputes once on open. For a very heavy domain this is a short blocking pass. It is accepted.
-- NFR-17. The built extension is small (about 940 kB total for Chromium in 2.5.0).
+- NFR-17. The built extension is small (about 991 kB total for Chromium in 2.7.0).
 - NFR-18. No runtime network wait, because there is no network.
 - NFR-19. Fonts are bundled. No font requests.
 
@@ -1486,7 +1489,7 @@ See section 18.1.
 | Gate | Command | Must |
 |---|---|---|
 | Types | `npm run typecheck` | Zero errors |
-| Unit | `npm test` | All pass (950 at 2.7.0) |
+| Unit | `npm test` | All pass (964 at 2.7.0) |
 | E2E | `npm run build && npm run e2e` | All pass |
 | Lint | ESLint config in repo | Clean |
 | Build | `npm run build`, `build:firefox`, `build:safari` | All succeed |
@@ -3709,7 +3712,7 @@ Budgets (target):
 | Popup to first data | Under 1 second |
 | Dashboard to first paint | Under 1 second on a typical machine |
 | Event handler | Under a few milliseconds of own work, plus the write |
-| Extension size | Under 1 MB (about 946 kB at 2.5.0) |
+| Extension size | Under 1 MB (about 991 kB at 2.7.0) |
 
 ---
 

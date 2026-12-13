@@ -114,7 +114,7 @@ function draw(): void {
   if (!canvas.value) return;
   renderWrappedCard(canvas.value, content.value);
   drawGeneration++;
-  pngBlob = null; // invalidate cache — content changed
+  pngBlob = null; // invalidate cache, content changed
   schedulePreencode(); // warm the cache while the user reads, so the first click is instant
 }
 
@@ -128,7 +128,7 @@ async function ensureBlob(): Promise<Blob | null> {
     let blob: Blob | null;
     do {
       encodedGeneration = drawGeneration;
-      blob = await canvasToImageBlob(canvas.value); // JPEG q0.9 — small + shareable
+      blob = await canvasToImageBlob(canvas.value); // JPEG q0.9, small + shareable
     } while (encodedGeneration !== drawGeneration && canvas.value);
     pngBlob = blob;
   } finally {
@@ -170,7 +170,7 @@ function triggerDownload(blob: Blob): void {
   document.body.appendChild(a);
   a.click();
   a.remove();
-  // Revoke after a tick — some browsers need the URL alive until the download starts.
+  // Revoke after a tick, some browsers need the URL alive until the download starts.
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
@@ -203,7 +203,7 @@ async function share(): Promise<void> {
     triggerDownload(blob);
     flashSaved();
   } catch (e) {
-    // User dismissing the share sheet throws AbortError — silent, not an error.
+    // User dismissing the share sheet throws AbortError, silent, not an error.
     if (e instanceof Error && e.name !== 'AbortError') status.value = t('wrapped.card.saveFailed');
   }
 }
@@ -224,7 +224,7 @@ const downloadLabel = computed(() =>
   preparing.value ? t('wrapped.card.preparing') : saved.value ? t('wrapped.card.saved') : t('wrapped.card.download'),
 );
 
-// The canvas is a single image to AT — describe its actual contents, not just the
+// The canvas is a single image to AT, describe its actual contents, not just the
 // title, so screen-reader users get the data the card conveys.
 const cardAria = computed(() => {
   const d = props.data;

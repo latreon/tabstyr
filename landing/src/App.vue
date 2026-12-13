@@ -23,7 +23,7 @@ import CtaSection from '@/components/CtaSection.vue';
 import SiteFooter from '@/components/SiteFooter.vue';
 import WrappedSection from '@/components/WrappedSection.vue';
 
-// Route-gated pages — code-split so the main landing bundle stays lean (the Wrapped
+// Route-gated pages, code-split so the main landing bundle stays lean (the Wrapped
 // page pulls in the canvas renderer + parser + @ext libs; the Ideas page pulls
 // hCaptcha wiring). Each loads only when its route is visited.
 const PrivacyPage = defineAsyncComponent(() => import('@/components/PrivacyPage.vue'));
@@ -131,7 +131,7 @@ onMounted(() => {
   window.addEventListener('popstate', onPop);
 
   // First paint: if the URL carries an explicit locale, honor it. A bare root visit
-  // adopts the visitor's stored/browser preference (replaceState — no extra history
+  // adopts the visitor's stored/browser preference (replaceState, no extra history
   // entry, and crawlers still see '/' as canonical English via the hreflang tags).
   const { code, rest: r } = splitLocale(pathFromBase());
   if (code !== DEFAULT_LOCALE) {
