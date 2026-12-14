@@ -17,12 +17,11 @@ const MIN_HOVER_MS = 300;
 const MIN_VIEW_MS = 1_000;
 const INTERACTIVE = 'a,button,input,select,textarea,summary,label,[role="button"],[role="switch"],[role="tab"],[role="menuitem"],[data-track]';
 
-let activeStop: (() => void) | null = null;
 let activeSurface: UsageSurface | null = null;
 let pendingEvents: UsageEvent[] = [];
 
 export function trackEvent(name: UsageEventName, props: UsageProps): void {
-  if (!activeStop || !activeSurface) return;
+  if (!activeSurface) return;
   pendingEvents.push({ e: name, s: activeSurface, p: props });
 }
 
@@ -56,8 +55,8 @@ function whenIdle(task: () => void): void {
   else setTimeout(task, 1_000);
 }
 
-/** Starts listening on this page. Returns a function that stops and flushes. */
-function startTracking(surface: UsageSurface): () => void {
+/** Starts listening on this page until it closes. */
+function startTracking(surface: UsageSurface): void {
   activeSurface = surface;
   const openedAt = performance.now();
   const hoverStart = new Map<string, number>();
@@ -188,21 +187,6 @@ function startTracking(surface: UsageSurface): () => void {
     });
     void sendQueuedUsage();
   });
-
-  return () => {
-    document.removeEventListener('click', handleClick, true);
-    document.removeEventListener('pointerover', handlePointerOver);
-    document.removeEventListener('pointerout', handlePointerOut);
-    window.removeEventListener('scroll', handleScroll);
-    window.removeEventListener('error', handleError);
-    window.removeEventListener('unhandledrejection', handleRejection);
-    document.removeEventListener('visibilitychange', handleHide);
-    window.removeEventListener('pagehide', handleHide);
-    observer?.disconnect();
-    mutations?.disconnect();
-    pendingEvents = [];
-    activeSurface = null;
-  };
 }
 
 // Firefox lists this data as optional, so it is collected only when the person allows it there.
@@ -218,6 +202,6 @@ async function isAllowedByBrowser(): Promise<boolean> {
 
 /** Call once from a page entry point. Does nothing in builds without a stats address. */
 export async function initUsage(surface: UsageSurface): Promise<void> {
-  if (!USAGE_ENDPOINT || activeStop || !(await isAllowedByBrowser())) return;
-  activeStop = startTracking(surface);
+  if (!USAGE_ENDPOINT || activeSurface || !(await isAllowedByBrowser())) return;
+  startTracking(surface);
 }

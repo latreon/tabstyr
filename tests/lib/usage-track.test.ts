@@ -36,6 +36,10 @@ describe('usage tracker', () => {
     // Sending fails, so the queue stays readable after the page hides.
     vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
     vi.spyOn(fakeBrowser.runtime, 'getManifest').mockReturnValue({ manifest_version: 3, name: 'TabStyr', version: '0.0.0' });
+    vi.stubGlobal('requestIdleCallback', (task: () => void) => {
+      task();
+      return 0;
+    });
     for (const target of [document, window] as EventTarget[]) {
       const original = target.addEventListener.bind(target);
       vi.spyOn(target, 'addEventListener').mockImplementation((type, listener, options) => {
@@ -47,6 +51,7 @@ describe('usage tracker', () => {
   afterEach(async () => {
     for (const [target, type, listener, options] of added.splice(0)) target.removeEventListener(type, listener, options);
     vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
@@ -63,6 +68,8 @@ describe('usage tracker', () => {
   test('records clicks, the first action, plain controls and dead clicks as ids only', async () => {
     const { initUsage } = await loadTracker();
     await initUsage('dashboard');
+    // The open event waits for the history count.
+    await new Promise((resolve) => setTimeout(resolve));
     click(document.getElementById('marked')!);
     click(document.getElementById('plain')!);
     click(document.getElementById('text')!);
@@ -74,6 +81,7 @@ describe('usage tracker', () => {
     expect(names).toContain('dead_click:{"id":"tile"}');
     expect(names).toContain('dead_click:{"id":"page"}');
     expect(queue.find((event) => event.e === 'first_action')?.p.id).toBe('pause_button');
+    expect(queue.find((event) => event.e === 'app_open')?.p.history).toBe('1-7');
     expect(JSON.stringify(queue)).not.toContain('github');
     expect(queue.every((event) => event.s === 'dashboard')).toBe(true);
   });
