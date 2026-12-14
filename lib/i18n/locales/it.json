@@ -25,9 +25,9 @@
   "privacy": {
     "title": "Privacy",
     "badge": "I dati di navigazione restano sul tuo dispositivo",
-    "badgeTitle": "La tua navigazione non lascia mai il dispositivo. Le statistiche d’uso anonime sono facoltative e disattivate di default. Clicca per l’informativa sulla privacy.",
+    "badgeTitle": "La tua navigazione non lascia mai il dispositivo. TabStyr invia statistiche d’uso anonime, mai siti o URL. Clicca per l’informativa sulla privacy.",
     "intro1": "I tuoi dati di navigazione non lasciano mai il dispositivo.",
-    "intro2": "Nessun account, nessuna pubblicità, niente viene venduto. Di default non ci sono richieste di rete. Le statistiche d’uso anonime facoltative restano disattivate finché non le attivi.",
+    "intro2": "Nessun account, nessuna pubblicità, niente viene venduto. L’estensione invia statistiche d’uso anonime al server di TabStyr, mai siti, URL o titoli.",
     "storesTitle": "Cosa memorizza (localmente, nell'IndexedDB del tuo browser)",
     "store1Label": "Registri di sessione",
     "store1Body": "orari di inizio/fine, il dominio della pagina e se la scheda ha riprodotto audio.",
@@ -71,8 +71,8 @@
     "permSidePanel": "Mostrare la vista del popup nel pannello laterale del browser",
     "permScripting": "Mostrare l'avviso di budget opzionale sulla pagina che stai guardando",
     "permAllSites": "Accesso opzionale a tutti i siti, solo per mostrare l'avviso di budget",
-    "usageTitle": "Statistiche d’uso anonime facoltative",
-    "usageBody": "Disattivate di default. Se le attivi, TabStyr invia conteggi su quali pulsanti vengono usati, tempi di caricamento ed errori di base. Mai siti, URL, titoli, tempo per sito o il tuo indirizzo IP. Disattivale nelle impostazioni per eliminare il tuo id anonimo e i suoi dati."
+    "usageTitle": "Statistiche d’uso anonime",
+    "usageBody": "TabStyr invia conteggi dei pulsanti usati, tempi di caricamento ed errori di base, con un ID anonimo casuale. Mai siti, URL, titoli, tempo per sito o il tuo indirizzo IP. Il server elimina le statistiche dopo 13 mesi."
   },
   "support": {
     "coffee": "Offrimi un caffè"
@@ -379,7 +379,7 @@
     "title": "Benvenuto in TabStyr",
     "stepLabel": "Passaggio {n} di {total}",
     "step1Title": "Tutto pronto",
-    "step1Body": "TabStyr sta già monitorando il tempo attivo in primo piano su ogni sito — nessuna configurazione necessaria. Tutto resta su questo dispositivo: nessun account, nessun server, nessuna chiamata di rete.",
+    "step1Body": "TabStyr sta già monitorando il tempo attivo in primo piano su ogni sito, nessuna configurazione necessaria. I tuoi dati di navigazione restano su questo dispositivo e non serve un account.",
     "step2Title": "Naviga normalmente",
     "step2Body": "Per ora non c'è nulla da fare. Clicca sull'icona nella barra degli strumenti in qualsiasi momento per un'occhiata rapida all'attività di oggi.",
     "step3Title": "Torna domani",
@@ -389,8 +389,8 @@
     "next": "Avanti",
     "gotIt": "Capito",
     "close": "Chiudi",
-    "step4Title": "Aiuta a migliorare TabStyr",
-    "step4Body": "Facoltativo e anonimo. La tua navigazione non lascia mai il dispositivo. Puoi cambiare scelta in qualsiasi momento nelle impostazioni."
+    "step4Title": "Statistiche d’uso anonime",
+    "step4Body": "TabStyr invia conteggi anonimi sull’uso dei pulsanti, tempi di caricamento ed errori per migliorare l’app. La tua navigazione non lascia mai il dispositivo."
   },
   "reviewPrompt": {
     "title": "Ti piace TabStyr?",
@@ -425,19 +425,5 @@
     "busiestDay": "{weekday} è il tuo giorno più attivo",
     "focusHit": "Focus {pct}% oggi — sopra il tuo obiettivo del {target}%",
     "focusUnder": "Focus {pct}% oggi — obiettivo {target}%"
-  },
-  "usage": {
-    "label": "Condividi statistiche d’uso anonime",
-    "hint": "Facoltativo e disattivato di default. Invia quali pulsanti vengono usati, quanto impiegano a caricarsi le schermate e gli errori di base, per migliorare TabStyr. Mai venduto, mai usato per pubblicità.",
-    "never": "Mai inviato: siti web, URL, titoli delle pagine, tempo per sito o il tuo indirizzo IP.",
-    "showPreview": "Mostra cosa viene inviato",
-    "hidePreview": "Nascondi",
-    "previewEmpty": "Non c’è ancora nulla in attesa di invio.",
-    "previewAria": "Dati in attesa di invio",
-    "reset": "Reimposta il mio id anonimo",
-    "resetDone": "Nuovo id anonimo creato. Le vecchie statistiche sono state eliminate.",
-    "turnedOn": "Le statistiche anonime sono attive. Grazie.",
-    "turnedOff": "Le statistiche anonime sono disattivate. Il tuo id anonimo e i suoi dati sono stati eliminati.",
-    "failed": "Impossibile salvare questa scelta. Riprova."
   }
 }

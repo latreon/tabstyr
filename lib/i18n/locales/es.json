@@ -25,9 +25,9 @@
   "privacy": {
     "title": "Privacidad",
     "badge": "Tus datos de navegación se quedan en tu dispositivo",
-    "badgeTitle": "Tu navegación nunca sale de tu dispositivo. Las estadísticas de uso anónimas son opcionales y están desactivadas por defecto. Haz clic para ver la política de privacidad.",
+    "badgeTitle": "Tu navegación nunca sale de tu dispositivo. TabStyr envía estadísticas de uso anónimas, nunca sitios ni URL. Haz clic para ver la política de privacidad.",
     "intro1": "Tus datos de navegación nunca salen de tu dispositivo.",
-    "intro2": "Sin cuentas, sin anuncios, nada se vende. Por defecto no hay peticiones de red. Las estadísticas de uso anónimas opcionales están desactivadas hasta que las actives.",
+    "intro2": "Sin cuentas, sin anuncios, nada se vende. La extensión envía estadísticas de uso anónimas al servidor propio de TabStyr, nunca sitios, URL ni títulos.",
     "storesTitle": "Qué almacena (localmente, en la IndexedDB de tu navegador)",
     "store1Label": "Registros de sesión",
     "store1Body": "horas de inicio/fin, el dominio de la página y si la pestaña reprodujo audio.",
@@ -71,8 +71,8 @@
     "permSidePanel": "Mostrar la vista del popup en el panel lateral del navegador",
     "permScripting": "Mostrar el aviso opcional de límite en la página que ves",
     "permAllSites": "Acceso opcional a todos los sitios, solo para mostrar el aviso de límite",
-    "usageTitle": "Estadísticas de uso anónimas opcionales",
-    "usageBody": "Desactivadas por defecto. Si las activas, TabStyr envía recuentos de qué botones se usan, tiempos de carga y errores básicos. Nunca sitios, URL, títulos, tiempo por sitio ni tu dirección IP. Desactívalas en Ajustes para borrar tu id anónimo y sus datos."
+    "usageTitle": "Estadísticas de uso anónimas",
+    "usageBody": "TabStyr envía recuentos de los botones usados, tiempos de carga y errores básicos, con un ID anónimo aleatorio. Nunca sitios, URL, títulos, tiempo por sitio ni tu dirección IP. El servidor borra las estadísticas a los 13 meses."
   },
   "support": {
     "coffee": "Invítame a un café"
@@ -379,7 +379,7 @@
     "title": "Te damos la bienvenida a TabStyr",
     "stepLabel": "Paso {n} de {total}",
     "step1Title": "Ya está todo listo",
-    "step1Body": "TabStyr ya está registrando el tiempo activo en primer plano de cada sitio — sin configuración. Todo permanece en este dispositivo: sin cuenta, sin servidores, sin llamadas de red.",
+    "step1Body": "TabStyr ya está registrando el tiempo activo en primer plano de cada sitio, sin configuración. Tus datos de navegación se quedan en este dispositivo y no necesitas cuenta.",
     "step2Title": "Navega con normalidad",
     "step2Body": "Ahora mismo no hay nada que hacer. Haz clic en el icono de la barra de herramientas cuando quieras para ver un resumen rápido de la actividad de hoy.",
     "step3Title": "Vuelve mañana",
@@ -389,8 +389,8 @@
     "next": "Siguiente",
     "gotIt": "Entendido",
     "close": "Cerrar",
-    "step4Title": "Ayuda a mejorar TabStyr",
-    "step4Body": "Opcional y anónimo. Tu navegación nunca sale de tu dispositivo. Puedes cambiarlo cuando quieras en Ajustes."
+    "step4Title": "Estadísticas de uso anónimas",
+    "step4Body": "TabStyr envía recuentos anónimos del uso de botones, tiempos de carga y errores para mejorar la app. Tu navegación nunca sale de tu dispositivo."
   },
   "reviewPrompt": {
     "title": "¿Te gusta TabStyr?",
@@ -425,19 +425,5 @@
     "busiestDay": "{weekday} es tu día más activo",
     "focusHit": "Enfoque {pct}% hoy — por encima de tu meta del {target}%",
     "focusUnder": "Enfoque {pct}% hoy — meta {target}%"
-  },
-  "usage": {
-    "label": "Compartir estadísticas de uso anónimas",
-    "hint": "Opcional y desactivado por defecto. Envía qué botones se usan, cuánto tardan en cargar las pantallas y errores básicos, para mejorar TabStyr. Nunca se vende ni se usa para anuncios.",
-    "never": "Nunca se envía: sitios web, URL, títulos de página, tiempo por sitio ni tu dirección IP.",
-    "showPreview": "Ver qué se envía",
-    "hidePreview": "Ocultar",
-    "previewEmpty": "Aún no hay nada pendiente de envío.",
-    "previewAria": "Datos pendientes de envío",
-    "reset": "Restablecer mi id anónimo",
-    "resetDone": "Nuevo id anónimo creado. Se borraron las estadísticas anteriores.",
-    "turnedOn": "Las estadísticas anónimas están activadas. Gracias.",
-    "turnedOff": "Las estadísticas anónimas están desactivadas. Tu id anónimo y sus datos se borraron.",
-    "failed": "No se pudo guardar esta opción. Inténtalo de nuevo."
   }
 }

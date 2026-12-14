@@ -48,10 +48,9 @@ WHAT YOU GET
 PRIVACY FIRST — YOUR BROWSING DATA NEVER LEAVES YOUR DEVICE
 • 100% local. Stored in your browser (IndexedDB). Detailed history is kept for
   90 days; monthly per-site totals for up to 60 months.
-• No accounts, no ads, nothing sold. By default the extension makes no network
-  requests. Optional anonymous usage stats are off until you turn them on in the
-  welcome tour or Settings. They send only counts of button use, load times and basic
-  errors, never sites, URLs or titles, and you can see exactly what is sent. Links (the optional "Buy me a coffee" button, the website, the
+• No accounts, no ads, nothing sold. The extension sends anonymous usage stats:
+  counts of button use, load times and basic errors, never sites, URLs or titles.
+  Links (the optional "Buy me a coffee" button, the website,
   review page, sites from your history) open in a new tab only when you click them.
 • Doesn't read page content — only the tab info the browser already provides.
 • Your data is portable without a cloud: passphrase-encrypted backup (AES-256-GCM),

@@ -38,7 +38,7 @@ few engine APIs** — summarized here.
 - `strict_min_version` = `115.0` (floor for `storage.session`),
 - `data_collection_permissions: { required: ["none"] }` — required for new AMO
   listings since Nov 2025. Builds made with `WXT_USAGE_ENDPOINT` also declare
-  `optional: ["technicalAndInteraction"]` for the opt-in anonymous usage stats.
+  `optional: ["technicalAndInteraction"]` for the anonymous usage stats.
 
 Dev: `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → pick
 `dist/firefox-mv2/manifest.json`. Publish: `npm run zip:firefox` and upload to AMO.

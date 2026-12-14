@@ -65,7 +65,7 @@ export default defineConfig({
       // Shared verbatim by the MV3 object form and the MV2 (Firefox/Safari) string
       // form so the three builds can't drift apart.
       ...(() => {
-        // Optional anonymous stats go to this one address and nowhere else. Without it
+        // Anonymous stats go to this one address and nowhere else. Without it
         // (the default) connect-src stays 'none'.
         const usageEndpoint = process.env.WXT_USAGE_ENDPOINT ? new URL(process.env.WXT_USAGE_ENDPOINT).origin : "'none'";
         const csp =
@@ -82,8 +82,8 @@ export default defineConfig({
       // - a stable add-on id,
       // - strict_min_version 115 — the floor for `storage.session`,
       // - data_collection_permissions: required since Nov 2025 for new listings.
-      //   Nothing is collected by default, so 'none'. Builds with a stats address also
-      //   declare the optional anonymous usage stats, which are off until the user opts in.
+      //   Nothing is collected without a stats address, so 'none'. Builds with one
+      //   declare the anonymous usage stats as optional, and Firefox asks the user.
       ...(browser === 'firefox'
         ? {
             browser_specific_settings: {

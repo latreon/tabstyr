@@ -96,6 +96,12 @@ function isAdmin(request: Request, env: Env): boolean {
   return difference === 0;
 }
 
+async function handleWipeAll(request: Request, env: Env): Promise<Response> {
+  if (!isAdmin(request, env)) return json({ error: 'unauthorized' }, 401);
+  await env.DB.prepare('DELETE FROM events').run();
+  return json({ deleted: true });
+}
+
 async function handleReport(request: Request, env: Env, now: Date): Promise<Response> {
   if (!isAdmin(request, env)) return json({ error: 'unauthorized' }, 401);
   const url = new URL(request.url);
@@ -113,6 +119,7 @@ export async function handleRequest(request: Request, env: Env, now = new Date()
   if (request.method === 'GET' && pathname === '/v1/health') return json({ ok: true });
   if (request.method === 'POST' && pathname === '/v1/events') return handleEvents(request, env, now);
   if (request.method === 'DELETE' && pathname === '/v1/me') return handleDelete(request, env);
+  if (request.method === 'DELETE' && pathname === '/v1/admin/events') return handleWipeAll(request, env);
   if (request.method === 'GET' && pathname === '/v1/report') return handleReport(request, env, now);
   if (request.method === 'GET' && pathname === '/admin') {
     return new Response(ADMIN_PAGE, {

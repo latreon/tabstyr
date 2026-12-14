@@ -25,9 +25,9 @@
   "privacy": {
     "title": "Datenschutz",
     "badge": "Browserdaten bleiben auf Ihrem Gerät",
-    "badgeTitle": "Ihr Browserverlauf verlässt nie Ihr Gerät. Anonyme Nutzungsstatistik ist optional und standardmäßig aus. Klicken für die Datenschutzerklärung.",
+    "badgeTitle": "Ihr Browserverlauf verlässt nie Ihr Gerät. TabStyr sendet anonyme Nutzungsstatistik, nie Websites oder URLs. Klicken für die Datenschutzerklärung.",
     "intro1": "Ihr Browserverlauf verlässt nie Ihr Gerät.",
-    "intro2": "Keine Konten, keine Werbung, nichts wird verkauft. Standardmäßig gibt es keine Netzwerkanfragen. Optionale anonyme Nutzungsstatistik bleibt aus, bis Sie sie einschalten.",
+    "intro2": "Keine Konten, keine Werbung, nichts wird verkauft. Die Erweiterung sendet anonyme Nutzungsstatistik an TabStyrs eigenen Server, nie Websites, URLs oder Titel.",
     "storesTitle": "Was lokal gespeichert wird (in der IndexedDB deines Browsers)",
     "store1Label": "Sitzungsdaten",
     "store1Body": "Start-/Endzeiten, die Domain der Seite und ob der Tab Audio abgespielt hat.",
@@ -71,8 +71,8 @@
     "permSidePanel": "Die Popup-Ansicht in der Seitenleiste des Browsers zeigen",
     "permScripting": "Den optionalen Budget-Hinweis auf der aktuellen Seite anzeigen",
     "permAllSites": "Optionaler Zugriff auf alle Seiten, nur um den Budget-Hinweis zu zeigen",
-    "usageTitle": "Optionale anonyme Nutzungsstatistik",
-    "usageBody": "Standardmäßig aus. Wenn Sie sie einschalten, sendet TabStyr Zählwerte dazu, welche Schaltflächen genutzt werden, Ladezeiten und einfache Fehler. Nie Websites, URLs, Titel, Zeit pro Seite oder Ihre IP-Adresse. In den Einstellungen ausschalten, um Ihre anonyme ID und ihre Daten zu löschen."
+    "usageTitle": "Anonyme Nutzungsstatistik",
+    "usageBody": "TabStyr sendet Zählwerte dazu, welche Schaltflächen genutzt werden, Ladezeiten und einfache Fehler, mit einer zufälligen anonymen ID. Nie Websites, URLs, Titel, Zeit pro Seite oder Ihre IP-Adresse. Der Server löscht die Statistik nach 13 Monaten."
   },
   "support": {
     "coffee": "Spendier mir einen Kaffee"
@@ -379,7 +379,7 @@
     "title": "Willkommen bei TabStyr",
     "stepLabel": "Schritt {n} von {total}",
     "step1Title": "Alles startklar",
-    "step1Body": "TabStyr erfasst bereits die aktive Vordergrundzeit auf jeder Seite — ohne Einrichtung. Alles bleibt auf diesem Gerät: kein Konto, keine Server, keine Netzwerkaufrufe.",
+    "step1Body": "TabStyr erfasst bereits die aktive Vordergrundzeit auf jeder Seite, ohne Einrichtung. Deine Browserdaten bleiben auf diesem Gerät, ein Konto brauchst du nicht.",
     "step2Title": "Einfach normal weiter browsen",
     "step2Body": "Gerade gibt es nichts zu tun. Klicke jederzeit auf das Symbol in der Symbolleiste für einen kurzen Blick auf die heutige Aktivität.",
     "step3Title": "Morgen wieder vorbeischauen",
@@ -389,8 +389,8 @@
     "next": "Weiter",
     "gotIt": "Verstanden",
     "close": "Schließen",
-    "step4Title": "Helfen Sie, TabStyr zu verbessern",
-    "step4Body": "Optional und anonym. Ihr Browserverlauf verlässt nie Ihr Gerät. Sie können das jederzeit in den Einstellungen ändern."
+    "step4Title": "Anonyme Nutzungsstatistik",
+    "step4Body": "TabStyr sendet anonyme Zählwerte zur Nutzung von Schaltflächen, Ladezeiten und Fehler, um die App zu verbessern. Ihr Browserverlauf verlässt nie Ihr Gerät."
   },
   "reviewPrompt": {
     "title": "Gefällt dir TabStyr?",
@@ -425,19 +425,5 @@
     "busiestDay": "{weekday} ist dein aktivster Tag",
     "focusHit": "Fokus heute {pct}% — über deinem Ziel von {target}%",
     "focusUnder": "Fokus heute {pct}% — Ziel {target}%"
-  },
-  "usage": {
-    "label": "Anonyme Nutzungsstatistik teilen",
-    "hint": "Optional und standardmäßig aus. Sendet, welche Schaltflächen genutzt werden, wie lange Ansichten laden und einfache Fehler, um TabStyr zu verbessern. Nie verkauft, nie für Werbung genutzt.",
-    "never": "Nie gesendet: Websites, URLs, Seitentitel, Zeit pro Seite oder Ihre IP-Adresse.",
-    "showPreview": "Anzeigen, was gesendet wird",
-    "hidePreview": "Ausblenden",
-    "previewEmpty": "Es wartet noch nichts auf das Senden.",
-    "previewAria": "Daten, die auf das Senden warten",
-    "reset": "Meine anonyme ID zurücksetzen",
-    "resetDone": "Neue anonyme ID erstellt. Alte Statistiken wurden gelöscht.",
-    "turnedOn": "Anonyme Statistik ist an. Danke.",
-    "turnedOff": "Anonyme Statistik ist aus. Ihre anonyme ID und ihre Daten wurden gelöscht.",
-    "failed": "Diese Auswahl konnte nicht gespeichert werden. Versuchen Sie es erneut."
   }
 }

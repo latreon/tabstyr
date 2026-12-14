@@ -11,10 +11,10 @@ import {
   type UsageEvent,
   type UsageProps,
 } from './events';
-import { getUsageState, setUsageConsent, updateUsageState } from './store';
+import { getUsageState, updateUsageState } from './store';
 
-// Where optional stats go. Empty means this build has no stats: nothing is sent and the
-// manifest keeps connect-src 'none'. Set WXT_USAGE_ENDPOINT when you build.
+// Where stats go. Empty means this build has no stats: nothing is collected or sent and
+// the manifest keeps connect-src 'none'. Set WXT_USAGE_ENDPOINT when you build.
 export const USAGE_ENDPOINT = ((import.meta.env.WXT_USAGE_ENDPOINT as string | undefined) ?? '').replace(/\/+$/, '');
 export const MIN_SEND_GAP_MS = 5 * 60_000;
 
@@ -71,7 +71,7 @@ export async function claimSettingsSnapshot(now = Date.now()): Promise<boolean> 
   const day = dateKey(now);
   let isFirst = false;
   await updateUsageState((state) => {
-    isFirst = state.enabled && state.lastSnapshotDay !== day;
+    isFirst = state.lastSnapshotDay !== day;
     return isFirst ? { lastSnapshotDay: day } : {};
   });
   return isFirst;
@@ -81,7 +81,7 @@ export async function claimSettingsSnapshot(now = Date.now()): Promise<boolean> 
 export async function sendQueuedUsage(now = Date.now()): Promise<boolean> {
   if (!USAGE_ENDPOINT) return false;
   const state = await getUsageState();
-  if (!state.enabled || !state.anon || !state.queue.length || now - state.lastSentAt < MIN_SEND_GAP_MS) return false;
+  if (!state.anon || !state.queue.length || now - state.lastSentAt < MIN_SEND_GAP_MS) return false;
   const events: UsageEvent[] = state.queue.slice(0, MAX_BATCH_EVENTS);
   const batch: UsageBatch = { anon: state.anon, ctx: buildUsageContext(), events };
   try {
@@ -93,27 +93,4 @@ export async function sendQueuedUsage(now = Date.now()): Promise<boolean> {
   }
   await updateUsageState((latest) => (latest.anon === state.anon ? { queue: latest.queue.slice(events.length), lastSentAt: now } : {}));
   return true;
-}
-
-async function deleteRemoteUsage(anon: string): Promise<void> {
-  if (!USAGE_ENDPOINT || !anon) return;
-  try {
-    await fetch(`${USAGE_ENDPOINT}/v1/me`, { method: 'DELETE', body: JSON.stringify({ anon }), headers: { 'content-type': 'text/plain' }, keepalive: true });
-  } catch {
-    // Offline: the 13 month limit still removes the rows.
-  }
-}
-
-/** Turns stats off, deletes the local id and queue, and asks the server to delete what it has. */
-export async function disableUsage(): Promise<void> {
-  const { anon } = await getUsageState();
-  await setUsageConsent(false);
-  await deleteRemoteUsage(anon);
-}
-
-/** New anonymous id. The old one and its server rows are deleted. */
-export async function resetUsageIdAndData(): Promise<void> {
-  if (!(await getUsageState()).enabled) return;
-  await disableUsage();
-  await setUsageConsent(true);
 }

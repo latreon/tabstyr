@@ -4,7 +4,7 @@
     "description": "Tarayıcı zamanınızın gerçekte nereye gittiğini görün: site başına aktif süre, eğilimler, ısı haritaları, odak ve unutulmuş sekme hatırlatmaları. %100 yerel. Tarama verileriniz cihazınızdan asla çıkmaz.",
     "ogDescription": "Site başına aktif süre, eğilimler, ısı haritaları, odak. %100 yerel: tarama verileriniz cihazınızdan asla çıkmaz.",
     "privacyTitle": "Gizlilik politikası | TabStyr",
-    "privacyDescription": "TabStyr uzantısı gezinme verilerinizi hiçbir yere göndermez. Hesap yok, reklam yok; anonim kullanım istatistiklerini açmadıkça ağ isteği de yok.",
+    "privacyDescription": "TabStyr uzantısı gezinme verilerinizi hiçbir yere göndermez. Hesap yok, reklam yok. Yalnızca anonim kullanım istatistikleri gönderir, siteleri veya URL’leri asla göndermez.",
     "ideasTitle": "Bir fikir paylaşın | TabStyr",
     "ideasDescription": "TabStyr için bir özellik önerin veya hata bildirin. Hesap gerekmez. Mesajınız Formspree üzerinden geliştiriciye ulaşır.",
     "wrappedTitle": "Tarama Özeti | TabStyr",
@@ -12,7 +12,7 @@
     "changelogTitle": "Değişiklik günlüğü | TabStyr",
     "changelogDescription": "TabStyr'ın her sürümü, doğrudan GitHub'dan, yenilikleri ve değişiklikleri görün.",
     "blogTitle": "Blog | TabStyr",
-    "blogDescription": "TabStyr zamanı nasıl izler, neden sunucusu yoktur ve RescueTime ile Toggl Track ile nasıl karşılaştırılır."
+    "blogDescription": "TabStyr zamanı nasıl izler, verileriniz nerede durur ve RescueTime ile Toggl Track ile nasıl karşılaştırılır."
   },
   "nav": {
     "features": "Özellikler",
@@ -150,15 +150,15 @@
     "points": [
       {
         "k": "Gezinme yerelde kalır",
-        "v": "Siteleriniz ve sürelleriniz cihazınızdan asla çıkmaz. İsteğe bağlı anonim istatistikler, açarsanız bile site verisi içermez."
+        "v": "Siteleriniz ve süreleriniz cihazınızdan asla çıkmaz. Anonim kullanım istatistikleri site verisi içermez."
       },
       {
         "k": "Hesap yok",
         "v": "Kurun ve kullanın. Kayıt yok, e-posta yok, profil yok."
       },
       {
-        "k": "İzleyici yok",
-        "v": "Uzantıda reklam ve üçüncü taraf betik yok. Anonim kullanım istatistikleri siz açana kadar kapalıdır."
+        "k": "Anonim istatistikler",
+        "v": "Yalnızca düğme kullanımı, yükleme süreleri ve hataların sayıları. Uzantıda reklam ve üçüncü taraf betik yok."
       },
       {
         "k": "Sayfa okuma yok",
@@ -173,7 +173,7 @@
     "items": [
       {
         "q": "Gezinme verilerim gerçekten gizli mi?",
-        "a": "Gezinme verileriniz cihazınızdan asla çıkmaz ve varsayılan olarak uzantı ağ isteği yapmaz. İsteğe bağlı anonim kullanım istatistikleri siz açana kadar kapalıdır ve yalnızca düğme kullanımı, yükleme süreleri ve hata sayılarını gönderir; asla site, URL veya başlık göndermez. Geri kalan her şey tarayıcınızda yerel olarak saklanır. Oturumlar ve günlük toplamlar 90 gün sonra, site başına aylık toplamlar 60 ay sonra silinir. İstediğiniz zaman dışa aktarabilir veya hepsini silebilirsiniz."
+        "a": "Gezinme verileriniz cihazınızdan asla çıkmaz. Uzantı anonim kullanım istatistikleri gönderir: düğme kullanımı, yükleme süreleri ve hataların sayıları; siteleri, URL’leri veya başlıkları asla göndermez. Geri kalan her şey tarayıcınızda yerel olarak saklanır. Oturumlar ve günlük toplamlar 90 gün sonra, site başına aylık toplamlar 60 ay sonra silinir. Her şeyi istediğiniz zaman dışa aktarabilir veya silebilirsiniz."
       },
       {
         "q": "Tam olarak neyi takip eder?",
@@ -245,7 +245,7 @@
     "titleRest": "tarama verisi cihazınızdan çıkar.",
     "updated": "Son güncelleme: 2026-10-07",
     "leadStrong": "TabStyr uzantısı tarama verilerinizi toplamaz, iletmez veya paylaşmaz.",
-    "leadRest": "Kaydettiği her şey cihazınızda kalır. Hesap ve reklam yoktur. Varsayılan olarak uzantı ağ isteği yapmaz. İsteğe bağlı anonim kullanım istatistikleri siz açana kadar kapalıdır.",
+    "leadRest": "Kaydettiği her şey cihazınızda kalır. Hesap ve reklam yoktur. Uzantı anonim kullanım istatistiklerini TabStyr’ın kendi sunucusuna gönderir, gezinme verilerinizi asla göndermez.",
     "storesTitle": "Neyi saklar (yerel olarak, tarayıcınızın IndexedDB'sinde)",
     "stores": [
       {
@@ -272,7 +272,7 @@
     "retention": "Oturum kayıtları ve günlük toplamlar 90 gün saklanır, sonra otomatik silinir. Alan adı başına aylık toplamlar, uzun vadeli eğilimler için 60 aya kadar saklanır.",
     "notTitle": "Neyi YAPMAZ",
     "notItems": [
-      "Gezinme verilerini cihazınızdan göndermez; bulut eşitleme veya üçüncü taraf analiz kullanmaz. İsteğe bağlı anonim kullanım istatistikleri yalnızca siz açarsanız TabStyr’ın kendi sunucusuna gider.",
+      "Gezinme verilerini cihazınızdan göndermez; bulut eşitleme veya üçüncü taraf analiz kullanmaz. Anonim kullanım istatistikleri TabStyr’ın kendi sunucusuna gider.",
       "Reklam veya izleyici içermez.",
       "Sayfa içeriklerini okumaz, yalnızca standart uzantı API'lerinden gelen sekme meta verileri (URL/başlık)."
     ],
@@ -336,18 +336,17 @@
     "feedbackTitle": "Kendi seçiminizle gönderdiğiniz geri bildirim",
     "feedbackItems": [
       "Bu sitedeki fikir formu mesajınızı, türünü ve eklerseniz e-postanızı bir form hizmeti olan Formspree'ye gönderir; Formspree de bunu geliştiriciye iletir.",
-      "Uzantıyı kaldırdığınızda tarayıcınız bu formu tabstyr.com'da açar. Göndermek isteğe bağlıdır.",
-      "Bu web sitesi analiz veya izleme betiği kullanmaz."
+      "Uzantıyı kaldırdığınızda tarayıcınız bu formu tabstyr.com'da açar. Göndermek isteğe bağlıdır."
     ],
     "captchaNote": "Spam koruması açıkken form ayrıca bir hCaptcha doğrulaması yükler ve bunu hCaptcha işler.",
     "supportNote": "“Buy me a coffee” bağlantısı bir Polar ödeme sayfası açar. Ödemeyi seçerseniz ödemeyi Polar yürütür.",
-    "usageTitle": "İsteğe bağlı anonim kullanım istatistikleri",
+    "usageTitle": "Anonim kullanım istatistikleri",
     "usageItems": [
-      "Varsayılan olarak kapalıdır. Karşılama turunda veya Ayarlar’da açabilir, istediğiniz zaman kapatabilirsiniz.",
+      "İstatistik içeren uzantının her kopyası tarafından gönderilir. Firefox’ta istatistikler yalnızca eklentinin izinlerinde bu verilere izin verirseniz gönderilir.",
       "Gönderilenler: hangi düğmelerin ve kutucukların kullanıldığı, aralıklarla yükleme süreleri, ne kadar kaydırdığınız, tekrarlanan tıklamalar, içe aktarma, dışa aktarma ve geri yükleme adımlarının tamamlanıp tamamlanmadığı, hata türleri (yalnızca bir kod), ayarlarınızın kaba bir özeti, uzantı sürümü, tarayıcı adı, sistem adı, dil, pencere boyutu aralığı ve rastgele bir anonim kimlik.",
       "Asla gönderilmeyenler: web siteleri, alan adları, URL’ler, sayfa başlıkları, site başına süre, kesin saatler veya IP adresiniz. Sunucu IP adreslerini saklamaz.",
       "Yalnızca TabStyr’ı geliştirmek için kullanılır. Asla satılmaz, paylaşılmaz, reklam için kullanılmaz.",
-      "Ayarlar, gönderilmeyi bekleyen verileri tam olarak gösterir. Kapattığınızda anonim kimliğiniz, gönderilmemiş veriler ve bu kimlik için sunucuda saklanan veriler silinir. Kalanlar 13 ay sonra silinir."
+      "Sunucu istatistikleri 13 ay sonra siler. Uzantıyı kaldırmak anonim kimliği tarayıcınızdan siler."
     ]
   },
   "ideaPage": {
@@ -519,7 +518,7 @@
       "focus": "Odak puanı",
       "peak": "Altın saat",
       "days": "İzlenen günler",
-      "footer": "TabStyr · cihazınızdan 0 bayt çıkar",
+      "footer": "TabStyr · Tarama verileriniz cihazınızda kalır",
       "shareText": "TabStyr ile hazırlanan Tarama Özetim 🔒",
       "download": "Görseli kaydet",
       "share": "Paylaş",

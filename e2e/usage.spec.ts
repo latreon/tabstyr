@@ -1,6 +1,6 @@
 import { dismissOnboarding, expect, extensionIdOf, openExtensionPage, test } from './fixtures';
 
-test('the extension pages make no network requests while stats are off', async ({ context }) => {
+test('the extension pages make no network requests in builds without a stats address', async ({ context }) => {
   const extensionId = await extensionIdOf(context);
   const outside: string[] = [];
   context.on('request', (request) => {

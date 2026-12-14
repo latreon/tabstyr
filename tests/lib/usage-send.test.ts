@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import { DEFAULT_SETTINGS } from '@/lib/settings';
-import { enqueueUsageEvents, getUsageState, setUsageConsent } from '@/lib/usage/store';
+import { enqueueUsageEvents, getUsageState } from '@/lib/usage/store';
 
 const click = { e: 'click', s: 'popup', p: { id: 'ok' } } as const;
 
@@ -24,15 +24,7 @@ describe('usage sender', () => {
   test('sends nothing when the build has no endpoint', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
     const { sendQueuedUsage } = await loadSender('');
-    await setUsageConsent(true);
     await enqueueUsageEvents([click]);
-    expect(await sendQueuedUsage()).toBe(false);
-    expect(fetchSpy).not.toHaveBeenCalled();
-  });
-
-  test('sends nothing while stats are off', async () => {
-    const fetchSpy = vi.spyOn(globalThis, 'fetch');
-    const { sendQueuedUsage } = await loadSender('https://stats.test');
     expect(await sendQueuedUsage()).toBe(false);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
@@ -40,8 +32,7 @@ describe('usage sender', () => {
   test('sends the queue once, with fixed words only, and clears it', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 202 }));
     const { sendQueuedUsage, MIN_SEND_GAP_MS } = await loadSender('https://stats.test/');
-    const { anon } = await setUsageConsent(true);
-    await enqueueUsageEvents([click, click]);
+    const { anon } = await enqueueUsageEvents([click, click]);
     expect(await sendQueuedUsage(1_000_000)).toBe(true);
     const [url, init] = fetchSpy.mock.calls[0]!;
     expect(url).toBe('https://stats.test/v1/events');
@@ -59,37 +50,12 @@ describe('usage sender', () => {
 
   test('keeps the queue when the send fails', async () => {
     const { sendQueuedUsage } = await loadSender('https://stats.test');
-    await setUsageConsent(true);
     await enqueueUsageEvents([click]);
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response(null, { status: 500 }));
     expect(await sendQueuedUsage()).toBe(false);
     vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new Error('offline'));
     expect(await sendQueuedUsage()).toBe(false);
     expect((await getUsageState()).queue).toHaveLength(1);
-  });
-
-  test('turning off deletes the local id and asks the server to delete its rows', async () => {
-    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}'));
-    const { disableUsage } = await loadSender('https://stats.test');
-    const { anon } = await setUsageConsent(true);
-    await disableUsage();
-    expect(await getUsageState()).toMatchObject({ enabled: false, anon: '' });
-    expect(fetchSpy).toHaveBeenCalledWith('https://stats.test/v1/me', expect.objectContaining({ method: 'DELETE', body: JSON.stringify({ anon }) }));
-    fetchSpy.mockRejectedValueOnce(new Error('offline'));
-    await setUsageConsent(true);
-    await expect(disableUsage()).resolves.toBeUndefined();
-  });
-
-  test('reset gives a new id', async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}'));
-    const { resetUsageIdAndData } = await loadSender('https://stats.test');
-    await resetUsageIdAndData();
-    expect((await getUsageState()).enabled).toBe(false);
-    const first = await setUsageConsent(true);
-    await resetUsageIdAndData();
-    const after = await getUsageState();
-    expect(after.enabled).toBe(true);
-    expect(after.anon).not.toBe(first.anon);
   });
 
   test('the settings snapshot holds only buckets and on/off values', async () => {
@@ -103,8 +69,6 @@ describe('usage sender', () => {
 
   test('the snapshot is claimed once a day', async () => {
     const { claimSettingsSnapshot } = await loadSender('');
-    expect(await claimSettingsSnapshot()).toBe(false);
-    await setUsageConsent(true);
     expect(await claimSettingsSnapshot(Date.parse('2026-06-17T10:00:00'))).toBe(true);
     expect(await claimSettingsSnapshot(Date.parse('2026-06-17T20:00:00'))).toBe(false);
     expect(await claimSettingsSnapshot(Date.parse('2026-06-18T10:00:00'))).toBe(true);

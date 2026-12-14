@@ -3,7 +3,6 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CATEGORIES, CATEGORY_META } from '@/lib/categories';
 import { useFocusTrap } from '@/composables/useFocusTrap';
-import UsageConsent from '@/components/UsageConsent.vue';
 import { USAGE_ENDPOINT } from '@/lib/usage/send';
 import { trackFlow } from '@/lib/usage/track';
 
@@ -26,7 +25,7 @@ const STEPS = [
   { icon: 'clock', title: 'step1Title', body: 'step1Body' },
   { icon: 'shield', title: 'step2Title', body: 'step2Body' },
   { icon: 'tag', title: 'step3Title', body: 'step3Body' },
-  // Optional anonymous stats: only in builds that have a stats address, off until chosen.
+  // Tells people about the anonymous stats, only in builds that have a stats address.
   ...(USAGE_ENDPOINT ? [{ icon: 'chart', title: 'step4Title', body: 'step4Body' }] : []),
 ] as const;
 const TOTAL_STEPS = STEPS.length;
@@ -88,8 +87,6 @@ onUnmounted(() => {
           <p>{{ t(`onboarding.${step.body}`) }}</p>
         </div>
       </div>
-
-      <UsageConsent v-if="step.icon === 'chart'" class="consent" />
 
       <ul v-if="step.icon === 'tag'" class="legend" :aria-label="t('onboarding.legendAria')">
         <li v-for="l in legend" :key="l.category">
@@ -218,9 +215,6 @@ onUnmounted(() => {
   font-size: 13px;
   line-height: 1.55;
   color: var(--text-3);
-}
-.consent {
-  margin: var(--sp-3) 0 var(--sp-4);
 }
 .legend {
   list-style: none;

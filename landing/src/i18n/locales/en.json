@@ -4,7 +4,7 @@
     "description": "See where your browser time really goes, active time per site, trends, heatmaps, focus, and stale-tab nudges. 100% local. Your browsing data never leaves your device.",
     "ogDescription": "Active time per site, trends, heatmaps, focus. 100% local, your browsing data never leaves your device.",
     "privacyTitle": "Privacy policy | TabStyr",
-    "privacyDescription": "The TabStyr extension never sends your browsing data anywhere. No accounts, no ads, and no network requests unless you opt in to anonymous usage stats.",
+    "privacyDescription": "The TabStyr extension never sends your browsing data anywhere. No accounts and no ads. It sends only anonymous usage stats, never sites or URLs.",
     "ideasTitle": "Share an idea | TabStyr",
     "ideasDescription": "Suggest a feature or report a bug for TabStyr. No account needed. Your message goes to the maker through Formspree.",
     "wrappedTitle": "Browsing Wrapped | TabStyr",
@@ -12,7 +12,7 @@
     "changelogTitle": "Changelog | TabStyr",
     "changelogDescription": "Every TabStyr release, straight from GitHub, see what's new and what changed.",
     "blogTitle": "Blog | TabStyr",
-    "blogDescription": "How TabStyr tracks time, why it has no servers, and how it compares to RescueTime and Toggl Track."
+    "blogDescription": "How TabStyr tracks time, where your data lives, and how it compares to RescueTime and Toggl Track."
   },
   "nav": {
     "features": "Features",
@@ -150,15 +150,15 @@
     "points": [
       {
         "k": "Browsing stays local",
-        "v": "Your sites and time never leave your device. Optional anonymous stats, if you opt in, carry no site data."
+        "v": "Your sites and time never leave your device. Anonymous usage stats carry no site data."
       },
       {
         "k": "No accounts",
         "v": "Install and go. No sign-up, no email, no profile."
       },
       {
-        "k": "No trackers",
-        "v": "No ads and no third-party scripts in the extension. Anonymous usage stats are off until you turn them on."
+        "k": "Anonymous stats",
+        "v": "Counts of button use, load times and errors only. No ads and no third-party scripts in the extension."
       },
       {
         "k": "No page reading",
@@ -173,7 +173,7 @@
     "items": [
       {
         "q": "Is my browsing data really private?",
-        "a": "Your browsing data never leaves your device, and by default the extension makes no network requests. Optional anonymous usage stats are off until you opt in and send only counts of button use, load times and errors, never sites, URLs or titles. Everything else is stored locally in your browser. Sessions and daily totals are deleted after 90 days, monthly per-site totals after 60 months. You can export or wipe it all at any time."
+        "a": "Your browsing data never leaves your device. The extension sends anonymous usage stats: counts of button use, load times and errors, never sites, URLs or titles. Everything else is stored locally in your browser. Sessions and daily totals are deleted after 90 days, monthly per-site totals after 60 months. You can export or wipe it all at any time."
       },
       {
         "q": "What exactly does it track?",
@@ -245,7 +245,7 @@
     "titleRest": "of browsing data leave your device.",
     "updated": "Last updated: 2026-10-07",
     "leadStrong": "The TabStyr extension does not collect, transmit, or share your browsing data.",
-    "leadRest": "Everything it records stays on your device. There are no accounts and no ads. By default the extension makes no network requests. Optional anonymous usage stats are off until you turn them on.",
+    "leadRest": "Everything it records stays on your device. There are no accounts and no ads. The extension sends anonymous usage stats to TabStyr’s own server, never your browsing data.",
     "storesTitle": "What it stores (locally, in your browser's IndexedDB)",
     "stores": [
       {
@@ -272,7 +272,7 @@
     "retention": "Session records and daily totals are kept for 90 days, then pruned automatically. Monthly per-domain totals are kept for up to 60 months to power long-range trends.",
     "notTitle": "What it does NOT do",
     "notItems": [
-      "Does not send browsing data off your device, or use cloud sync or third-party analytics. Optional anonymous usage stats go to TabStyr’s own server, only if you turn them on.",
+      "Does not send browsing data off your device, or use cloud sync or third-party analytics. Anonymous usage stats go to TabStyr’s own server.",
       "Does not contain ads or trackers.",
       "Does not read page contents, only tab metadata (URL/title) from standard extension APIs."
     ],
@@ -336,18 +336,17 @@
     "feedbackTitle": "Feedback you choose to send",
     "feedbackItems": [
       "The idea form on this website sends your message, its type, and your email if you add one to Formspree, a form service, which passes it on to the maker.",
-      "When you remove the extension, your browser opens this form on tabstyr.com. Sending it is optional.",
-      "This website uses no analytics or tracking scripts."
+      "When you remove the extension, your browser opens this form on tabstyr.com. Sending it is optional."
     ],
     "captchaNote": "When spam protection is on, the form also loads an hCaptcha check, which hCaptcha processes.",
     "supportNote": "The “Buy me a coffee” link opens a Polar checkout page. If you choose to pay, Polar handles the payment.",
-    "usageTitle": "Optional anonymous usage stats",
+    "usageTitle": "Anonymous usage stats",
     "usageItems": [
-      "Off by default. You can turn it on in the welcome tour or in Settings, and off at any time.",
+      "Sent by every copy of the extension that includes stats. In Firefox, stats are sent only if you allow this data in the add-on’s permissions.",
       "Sent: which buttons and tiles are used, load times in ranges, how far you scroll, repeated clicks, whether import, export and restore steps finish, error types (a code only), a coarse picture of your settings, the extension version, browser name, system name, language, window size range and a random anonymous id.",
       "Never sent: websites, domains, URLs, page titles, time per site, exact times of day or your IP address. The server does not store IP addresses.",
       "Used only to improve TabStyr. Never sold, never shared, never used for ads.",
-      "Settings shows exactly what is waiting to be sent. Turning it off deletes your anonymous id, anything unsent, and the data stored for that id on the server. Anything left is deleted after 13 months."
+      "The server deletes stats after 13 months. Removing the extension deletes your anonymous id from your browser."
     ]
   },
   "ideaPage": {
@@ -522,7 +521,7 @@
       "focus": "Focus score",
       "peak": "Power hour",
       "days": "Days tracked",
-      "footer": "TabStyr · 0 bytes leave your device",
+      "footer": "TabStyr · Browsing data stays on your device",
       "shareText": "My Browsing Wrapped, made with TabStyr",
       "download": "Save image",
       "share": "Share",

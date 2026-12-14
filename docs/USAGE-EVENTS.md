@@ -1,6 +1,6 @@
 # Anonymous usage stats: events
 
-Optional and off by default. The single source of truth is `lib/usage/events.ts`. The extension builds events from it and the worker (`usage-worker/`) checks every incoming event against the same list. Anything else is dropped.
+Always on in builds with a stats address (`WXT_USAGE_ENDPOINT`). In Firefox, only when the `technicalAndInteraction` data permission is granted. The single source of truth is `lib/usage/events.ts`. The extension builds events from it and the worker (`usage-worker/`) checks every incoming event against the same list. Anything else is dropped.
 
 ## What can be sent
 
@@ -35,11 +35,11 @@ Websites, domains, URLs, page titles, time per site, exact times of day, IP addr
 
 To add an event or a prop, change `lib/usage/events.ts` first, then the docs here, the privacy texts and the tests.
 
-## Consent and deletion
+## Storage and deletion
 
-- The choice is stored in `storage.local` under `usage`, outside Settings, so a backup restore cannot turn it on.
-- Off deletes the anonymous id and the unsent queue and asks `DELETE /v1/me` to remove that id's rows. Reset does the same and starts a new id.
-- At most one send every 5 minutes, up to 100 events per send. The worker keeps rows 13 months.
+- The anonymous id and unsent queue are stored in `storage.local` under `usage`, outside Settings, so a backup restore never copies them.
+- The id is created with the first queued events. Removing the extension deletes it.
+- At most one send every 5 minutes, up to 100 events per send. The worker keeps rows 13 months. The admin page can wipe all rows.
 
 ## Reading the numbers
 

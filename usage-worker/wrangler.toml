@@ -1,5 +1,5 @@
 name = "tabstyr-usage"
-main = "src/index.ts"
+main = "src/worker.ts"
 compatibility_date = "2026-01-01"
 workers_dev = true
 
@@ -11,4 +11,4 @@ crons = ["0 3 * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "tabstyr-usage"
-database_id = "REPLACE_WITH_DATABASE_ID"
+database_id = "6e11854e-cdeb-495b-a999-2b09599c7382"

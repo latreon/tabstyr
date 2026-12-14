@@ -1,15 +1,20 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
-import { getUsageState, setUsageConsent } from '@/lib/usage/store';
-import { initUsage, trackEvent, trackFlow } from '@/lib/usage/track';
+import { getUsageState } from '@/lib/usage/store';
 
-vi.mock('@/lib/db/repo', () => ({ getAllDailyStats: vi.fn(async () => [{ date: '2026-01-01' }, { date: '2026-01-02' }]) }));
+vi.mock('@/lib/db/repo', () => ({ countStatDays: vi.fn(async () => 2) }));
 
 async function flush() {
   Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
   document.dispatchEvent(new Event('visibilitychange'));
   await vi.waitFor(async () => expect((await getUsageState()).queue.length).toBeGreaterThan(0));
   return (await getUsageState()).queue;
+}
+
+async function loadTracker(endpoint = 'https://stats.test') {
+  vi.resetModules();
+  vi.stubEnv('WXT_USAGE_ENDPOINT', endpoint);
+  return import('@/lib/usage/track');
 }
 
 const click = (element: Element) => element.dispatchEvent(new MouseEvent('click', { bubbles: true }));
@@ -25,13 +30,28 @@ describe('usage tracker', () => {
       </section>
       <p id="outside">z</p>`;
   });
+  // The tracker never stops on its own, so each test removes the listeners it added.
+  const added: [EventTarget, string, EventListenerOrEventListenerObject, boolean | AddEventListenerOptions | undefined][] = [];
+  beforeEach(() => {
+    // Sending fails, so the queue stays readable after the page hides.
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+    for (const target of [document, window] as EventTarget[]) {
+      const original = target.addEventListener.bind(target);
+      vi.spyOn(target, 'addEventListener').mockImplementation((type, listener, options) => {
+        added.push([target, type, listener!, options]);
+        original(type, listener, options);
+      });
+    }
+  });
   afterEach(async () => {
-    await setUsageConsent(false);
+    for (const [target, type, listener, options] of added.splice(0)) target.removeEventListener(type, listener, options);
+    vi.unstubAllEnvs();
     vi.restoreAllMocks();
   });
 
-  test('records nothing while stats are off', async () => {
-    const add = vi.spyOn(document, 'addEventListener');
+  test('records nothing in builds without a stats address', async () => {
+    const { initUsage, trackFlow } = await loadTracker('');
+    const add = vi.mocked(document.addEventListener);
     await initUsage('popup');
     expect(add).not.toHaveBeenCalledWith('click', expect.anything(), true);
     trackFlow('wipe', 'start');
@@ -40,7 +60,7 @@ describe('usage tracker', () => {
   });
 
   test('records clicks, the first action, plain controls and dead clicks as ids only', async () => {
-    await setUsageConsent(true);
+    const { initUsage } = await loadTracker();
     await initUsage('dashboard');
     click(document.getElementById('marked')!);
     click(document.getElementById('plain')!);
@@ -58,7 +78,7 @@ describe('usage tracker', () => {
   });
 
   test('records a rage click on three fast clicks', async () => {
-    await setUsageConsent(true);
+    const { initUsage } = await loadTracker();
     await initUsage('popup');
     const button = document.getElementById('marked')!;
     click(button);
@@ -68,7 +88,7 @@ describe('usage tracker', () => {
   });
 
   test('records time hovered, flows and session on hide', async () => {
-    await setUsageConsent(true);
+    const { initUsage, trackEvent, trackFlow } = await loadTracker();
     await initUsage('popup');
     const tile = document.querySelector('[data-track-hover]')!;
     const now = vi.spyOn(performance, 'now');
@@ -85,7 +105,7 @@ describe('usage tracker', () => {
   });
 
   test('error handlers send only a code', async () => {
-    await setUsageConsent(true);
+    const { initUsage } = await loadTracker();
     await initUsage('popup');
     window.dispatchEvent(new ErrorEvent('error', { message: 'secret https://bank.example' }));
     const queue = await flush();
@@ -93,13 +113,4 @@ describe('usage tracker', () => {
     expect(JSON.stringify(queue)).not.toContain('bank');
   });
 
-  test('stops when stats are turned off', async () => {
-    await setUsageConsent(true);
-    await initUsage('popup');
-    await setUsageConsent(false);
-    await vi.waitFor(() => undefined);
-    click(document.getElementById('marked')!);
-    document.dispatchEvent(new Event('visibilitychange'));
-    expect((await getUsageState()).queue).toHaveLength(0);
-  });
 });

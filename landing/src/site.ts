@@ -44,9 +44,8 @@ export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mvzjggkv';
 
 // Cloudflare Web Analytics beacon token (cookieless, no PII). Create a free site
 // at https://www.cloudflare.com/web-analytics/ for the deployed URL and paste the
-// token. Left '' so the site ships with zero analytics, this honors the site's
-// "no analytics, no third-party scripts" promise: the beacon (main.ts) only loads
-// when this is set. If you re-enable it, prefer reading it from a gitignored env
+// token. Left '' so the site ships with no analytics: the beacon (main.ts) only
+// loads when this is set. If you re-enable it, prefer reading it from a gitignored env
 // var (like the Polar/hCaptcha values) rather than committing the token to source.
 export const CF_ANALYTICS_TOKEN = '';
 

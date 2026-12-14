@@ -25,9 +25,9 @@
   "privacy": {
     "title": "Privacy",
     "badge": "Browsing data stays on your device",
-    "badgeTitle": "Your browsing never leaves your device. Anonymous usage stats are optional and off by default. Click for the privacy policy.",
+    "badgeTitle": "Your browsing never leaves your device. TabStyr sends anonymous usage stats, never sites or URLs. Click for the privacy policy.",
     "intro1": "Your browsing data never leaves your device.",
-    "intro2": "No accounts, no ads, nothing sold. By default there are no network requests. Optional anonymous usage stats are off until you turn them on.",
+    "intro2": "No accounts, no ads, nothing sold. The extension sends anonymous usage stats to TabStyr's own server, never sites, URLs or titles.",
     "storesTitle": "What it stores (locally, in your browser's IndexedDB)",
     "store1Label": "Session records",
     "store1Body": "start/end times, the page's domain, and whether the tab played audio.",
@@ -71,8 +71,8 @@
     "permSidePanel": "Show the popup view in the browser's side panel",
     "permScripting": "Show the optional budget alert on the page you are viewing",
     "permAllSites": "Optional access to all sites, only to show the budget alert",
-    "usageTitle": "Optional anonymous usage stats",
-    "usageBody": "Off by default. If you turn it on, TabStyr sends counts of which buttons are used, load times and basic errors. Never sites, URLs, titles, time per site or your IP address. Turn it off in Settings to delete your anonymous id and its data."
+    "usageTitle": "Anonymous usage stats",
+    "usageBody": "TabStyr sends counts of which buttons are used, load times and basic errors, with a random anonymous id. Never sites, URLs, titles, time per site or your IP address. The server deletes stats after 13 months."
   },
   "support": {
     "coffee": "Buy me a coffee"
@@ -379,7 +379,7 @@
     "title": "Welcome to TabStyr",
     "stepLabel": "Step {n} of {total}",
     "step1Title": "You're all set",
-    "step1Body": "TabStyr is already tracking active foreground time on each site, no setup needed. Everything stays on this device: no account, no servers, no network calls.",
+    "step1Body": "TabStyr is already tracking active foreground time on each site, no setup needed. Your browsing data stays on this device, and there's no account.",
     "step2Title": "Just browse normally",
     "step2Body": "There's nothing to do right now. Click the toolbar icon any time for a quick look at today's activity.",
     "step3Title": "Check back tomorrow",
@@ -389,8 +389,8 @@
     "next": "Next",
     "gotIt": "Got it",
     "close": "Close",
-    "step4Title": "Help improve TabStyr",
-    "step4Body": "Optional and anonymous. Your browsing never leaves your device. You can change this any time in Settings."
+    "step4Title": "Anonymous usage stats",
+    "step4Body": "TabStyr sends anonymous counts of button use, load times and errors to improve the app. Your browsing never leaves your device."
   },
   "reviewPrompt": {
     "title": "Enjoying TabStyr?",
@@ -425,19 +425,5 @@
     "busiestDay": "{weekday} is your busiest day",
     "focusHit": "Focus {pct}% today, above your {target}% goal",
     "focusUnder": "Focus {pct}% today, goal is {target}%"
-  },
-  "usage": {
-    "label": "Share anonymous usage stats",
-    "hint": "Optional and off by default. Sends which buttons are used, how long screens take to load and basic errors, to improve TabStyr. Never sold, never used for ads.",
-    "never": "Never sent: websites, URLs, page titles, time per site, or your IP address.",
-    "showPreview": "Show what is sent",
-    "hidePreview": "Hide",
-    "previewEmpty": "Nothing is waiting to be sent yet.",
-    "previewAria": "Data waiting to be sent",
-    "reset": "Reset my anonymous id",
-    "resetDone": "New anonymous id created. Old stats were deleted.",
-    "turnedOn": "Anonymous stats are on. Thank you.",
-    "turnedOff": "Anonymous stats are off. Your anonymous id and its data were deleted.",
-    "failed": "Could not save this choice. Try again."
   }
 }

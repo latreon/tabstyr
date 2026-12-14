@@ -1,13 +1,13 @@
 import { browser } from 'wxt/browser';
-import { getAllDailyStats } from '@/lib/db/repo';
+import { countStatDays } from '@/lib/db/repo';
 import { getSettings } from '@/lib/settings';
 import { bucketDays, bucketMs, bucketScroll } from './buckets';
 import type { UsageEvent, UsageEventName, UsageProps, UsageSurface } from './events';
 import { USAGE_ID_PATTERN } from './events';
-import { buildSettingsSnapshot, claimSettingsSnapshot, sendQueuedUsage } from './send';
-import { enqueueUsageEvents, getUsageState, USAGE_STORAGE_KEY } from './store';
+import { USAGE_ENDPOINT, buildSettingsSnapshot, claimSettingsSnapshot, sendQueuedUsage } from './send';
+import { enqueueUsageEvents } from './store';
 
-// Optional usage stats. Nothing here runs until the person turns stats on. Pages mark
+// Anonymous usage stats. Runs only in builds with a stats address. Pages mark
 // elements with data-track="id" (click), data-track-hover, data-track-view and
 // data-track-area. Only those ids and coarse buckets are recorded, never page content.
 
@@ -44,10 +44,16 @@ function readId(element: Element | null, attribute: string): string {
 
 async function countHistoryDays(): Promise<number> {
   try {
-    return new Set((await getAllDailyStats()).map((row) => row.date)).size;
+    return await countStatDays();
   } catch {
     return 0;
   }
+}
+
+// Stats work waits until the browser is idle, so it never competes with the page itself.
+function whenIdle(task: () => void): void {
+  if (typeof requestIdleCallback === 'function') requestIdleCallback(task, { timeout: 5_000 });
+  else setTimeout(task, 1_000);
 }
 
 /** Starts listening on this page. Returns a function that stops and flushes. */
@@ -60,7 +66,8 @@ function startTracking(surface: UsageSurface): () => void {
   const viewTotal = new Map<string, number>();
   const recentClicks: { id: string; at: number }[] = [];
   let hasActed = false;
-  let deepestScroll = 0;
+  let deepestBottom = 0;
+  let isScanQueued = false;
 
   const addTotal = (totals: Map<string, number>, id: string, ms: number) => totals.set(id, (totals.get(id) ?? 0) + ms);
 
@@ -120,14 +127,22 @@ function startTracking(surface: UsageSurface): () => void {
       observer?.observe(element);
     });
   };
-  const mutations = typeof MutationObserver === 'undefined' ? null : new MutationObserver(observeTiles);
+  // Many DOM changes in a row lead to one scan, run when the browser is idle.
+  const queueScan = () => {
+    if (isScanQueued) return;
+    isScanQueued = true;
+    whenIdle(() => {
+      isScanQueued = false;
+      observeTiles();
+    });
+  };
+  const mutations = typeof MutationObserver === 'undefined' ? null : new MutationObserver(queueScan);
   mutations?.observe(document.body, { childList: true, subtree: true });
   observeTiles();
 
+  // Only cheap reads while scrolling. Page height is read once, when the session closes.
   const handleScroll = () => {
-    const root = document.documentElement;
-    const scrollable = root.scrollHeight - window.innerHeight;
-    if (scrollable > 0) deepestScroll = Math.max(deepestScroll, (window.scrollY + window.innerHeight) / root.scrollHeight);
+    deepestBottom = Math.max(deepestBottom, window.scrollY + window.innerHeight);
   };
 
   const handleError = () => trackEvent('error', { code: 'js_error' });
@@ -145,9 +160,10 @@ function startTracking(surface: UsageSurface): () => void {
     for (const [id, ms] of viewTotal) if (ms >= MIN_VIEW_MS) trackEvent('view', { id, time: bucketMs(ms) });
     hoverTotal.clear();
     viewTotal.clear();
-    if (deepestScroll > 0) trackEvent('session', { length: bucketMs(now - openedAt), scroll: bucketScroll(deepestScroll) });
-    else trackEvent('session', { length: bucketMs(now - openedAt), scroll: '25' });
-    deepestScroll = 0;
+    const pageHeight = document.documentElement.scrollHeight;
+    const isScrollable = deepestBottom > 0 && pageHeight > window.innerHeight;
+    trackEvent('session', { length: bucketMs(now - openedAt), scroll: isScrollable ? bucketScroll(deepestBottom / pageHeight) : '25' });
+    deepestBottom = 0;
   };
 
   const handleHide = () => {
@@ -165,11 +181,13 @@ function startTracking(surface: UsageSurface): () => void {
   document.addEventListener('visibilitychange', handleHide);
   window.addEventListener('pagehide', handleHide);
 
-  void countHistoryDays().then((days) => trackEvent('app_open', { load: bucketMs(openedAt), history: bucketDays(days) }));
-  void claimSettingsSnapshot().then(async (isFirstToday) => {
-    if (isFirstToday) trackEvent('settings', buildSettingsSnapshot(await getSettings()));
+  whenIdle(() => {
+    void countHistoryDays().then((days) => trackEvent('app_open', { load: bucketMs(openedAt), history: bucketDays(days) }));
+    void claimSettingsSnapshot().then(async (isFirstToday) => {
+      if (isFirstToday) trackEvent('settings', buildSettingsSnapshot(await getSettings()));
+    });
+    void sendQueuedUsage();
   });
-  void sendQueuedUsage();
 
   return () => {
     document.removeEventListener('click', handleClick, true);
@@ -187,20 +205,19 @@ function startTracking(surface: UsageSurface): () => void {
   };
 }
 
-function stopTracking(): void {
-  activeStop?.();
-  activeStop = null;
+// Firefox lists this data as optional, so it is collected only when the person allows it there.
+async function isAllowedByBrowser(): Promise<boolean> {
+  if (import.meta.env.BROWSER !== 'firefox') return true;
+  try {
+    // data_collection is newer than the bundled browser types.
+    return await browser.permissions.contains({ data_collection: ['technicalAndInteraction'] } as Parameters<typeof browser.permissions.contains>[0]);
+  } catch {
+    return false;
+  }
 }
 
-/** Call once from a page entry point. Does nothing until stats are on, and follows the switch live. */
+/** Call once from a page entry point. Does nothing in builds without a stats address. */
 export async function initUsage(surface: UsageSurface): Promise<void> {
-  const apply = (isEnabled: boolean) => {
-    if (isEnabled && !activeStop) activeStop = startTracking(surface);
-    if (!isEnabled && activeStop) stopTracking();
-  };
-  apply((await getUsageState()).enabled);
-  browser.storage.onChanged.addListener((changes, area) => {
-    const change = area === 'local' ? changes[USAGE_STORAGE_KEY] : undefined;
-    if (change) apply((change.newValue as { enabled?: boolean } | undefined)?.enabled === true);
-  });
+  if (!USAGE_ENDPOINT || activeStop || !(await isAllowedByBrowser())) return;
+  activeStop = startTracking(surface);
 }

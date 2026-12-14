@@ -209,9 +209,8 @@
     <div class="card">
       <p><strong>Your browsing data never leaves your device.</strong> Everything TabStyr records
       about the sites you visit stays in your browser. There are no accounts and no ads, and
-      nothing is sold or shared. By default the extension makes no network requests. If you
-      choose to turn on optional anonymous usage stats (off by default), it sends a small set of
-      counts about how the extension itself is used, described below. When you remove the
+      nothing is sold or shared. The extension sends a small set of anonymous counts about how
+      the extension itself is used to TabStyr's own server, described below. When you remove the
       extension, your browser opens a feedback page on tabstyr.com. Sending feedback there is optional.</p>
 
       <h2>What the extension stores (locally, in your browser's IndexedDB)</h2>
@@ -228,23 +227,22 @@
       <h2>What it does NOT do</h2>
       <ul>
         <li>Does <strong>not</strong> send your browsing data off your device.</li>
-        <li>Does <strong>not</strong> use cloud sync or third-party analytics. The optional anonymous usage stats go to TabStyr's own server, only if you turn them on.</li>
+        <li>Does <strong>not</strong> use cloud sync or third-party analytics. Anonymous usage stats go to TabStyr's own server.</li>
         <li>Does <strong>not</strong> sell or share any data, and never uses it for ads.</li>
         <li>Does <strong>not</strong> contain ads or trackers.</li>
         <li>Does <strong>not</strong> read page contents — only tab metadata (URL/title) from the browser's standard extension APIs.</li>
       </ul>
 
-      <h2>Optional anonymous usage stats (off by default)</h2>
-      <p>You can turn this on in the welcome tour or in Settings. It helps improve TabStyr. You can turn it off at any time.</p>
+      <h2>Anonymous usage stats</h2>
+      <p>Every copy of the extension that includes stats sends them, to help improve TabStyr. In Firefox, they are sent only if you allow this data in the add-on's permissions.</p>
       <ul>
         <li><strong>What is sent:</strong> which TabStyr buttons and tiles are clicked or hovered, how long screens take to load, how far you scroll, repeated clicks, whether import, export and restore steps finish, basic error types (a code only, never the message), a coarse picture of your settings (on or off values and ranges), the extension version, browser name, system name (like Mac or Windows), language, window size range, and a random anonymous id.</li>
         <li><strong>What is never sent:</strong> websites, domains, URLs, page titles, time per site, exact times of day, or your IP address. The server does not store IP addresses.</li>
         <li><strong>Counts are coarse.</strong> Times and counts are sent as ranges, like &ldquo;3-10 seconds&rdquo;.</li>
         <li><strong>Where it goes:</strong> one TabStyr server (a Cloudflare Worker and database). The extension is allowed to contact that one address only.</li>
         <li><strong>How it is used:</strong> only to learn what to fix or improve. It is never sold, never shared, and never used for ads.</li>
-        <li><strong>See it first:</strong> Settings &rarr; &ldquo;Show what is sent&rdquo; lists the exact data waiting to be sent.</li>
-        <li><strong>Delete it:</strong> turning the switch off deletes your anonymous id and anything unsent, and asks the server to delete the data stored for that id. &ldquo;Reset my anonymous id&rdquo; does the same and starts a new id. Anything left is deleted automatically after 13 months.</li>
-        <li><strong>Limits:</strong> at most one send every 5 minutes. Stats stay off unless you turn them on. Restoring a backup never turns them on.</li>
+        <li><strong>How long it is kept:</strong> the server deletes stats after 13 months. Removing the extension deletes your anonymous id from your browser.</li>
+        <li><strong>Limits:</strong> at most one send every 5 minutes.</li>
       </ul>
 
       <h2>Permissions and why they're needed</h2>

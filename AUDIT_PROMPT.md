@@ -711,7 +711,7 @@ For EVERY interactive component, verify:
 
 **Verify ALL of the following:**
 
-- [ ] CSP: `connect-src 'none'` (zero network requests possible)
+- [ ] CSP: `connect-src 'none'` (only the stats address when the build sets `WXT_USAGE_ENDPOINT`)
 - [ ] CSP: `img-src 'self' data:` only
 - [ ] CSP: `form-action 'none'`, `base-uri 'none'`
 - [ ] No host permissions in manifest

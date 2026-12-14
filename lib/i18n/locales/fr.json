@@ -25,9 +25,9 @@
   "privacy": {
     "title": "Confidentialité",
     "badge": "Vos données de navigation restent sur votre appareil",
-    "badgeTitle": "Votre navigation ne quitte jamais votre appareil. Les statistiques d’usage anonymes sont facultatives et désactivées par défaut. Cliquez pour voir la politique de confidentialité.",
+    "badgeTitle": "Votre navigation ne quitte jamais votre appareil. TabStyr envoie des statistiques d’usage anonymes, jamais de sites ni d’URL. Cliquez pour voir la politique de confidentialité.",
     "intro1": "Vos données de navigation ne quittent jamais votre appareil.",
-    "intro2": "Pas de compte, pas de publicité, rien n’est vendu. Par défaut, aucune requête réseau. Les statistiques d’usage anonymes facultatives restent désactivées tant que vous ne les activez pas.",
+    "intro2": "Pas de compte, pas de publicité, rien n’est vendu. L’extension envoie des statistiques d’usage anonymes au serveur propre de TabStyr, jamais de sites, d’URL ni de titres.",
     "storesTitle": "Ce qu'il stocke (localement, dans l'IndexedDB de votre navigateur)",
     "store1Label": "Enregistrements de session",
     "store1Body": "heures de début/fin, le domaine de la page et si l'onglet a joué de l'audio.",
@@ -71,8 +71,8 @@
     "permSidePanel": "Afficher la vue du popup dans le panneau latéral du navigateur",
     "permScripting": "Afficher l'alerte de budget optionnelle sur la page consultée",
     "permAllSites": "Accès optionnel à tous les sites, uniquement pour afficher l'alerte de budget",
-    "usageTitle": "Statistiques d’usage anonymes facultatives",
-    "usageBody": "Désactivées par défaut. Si vous les activez, TabStyr envoie des compteurs sur les boutons utilisés, les temps de chargement et les erreurs de base. Jamais de sites, d’URL, de titres, de temps par site ni votre adresse IP. Désactivez-les dans les réglages pour supprimer votre identifiant anonyme et ses données."
+    "usageTitle": "Statistiques d’usage anonymes",
+    "usageBody": "TabStyr envoie des compteurs sur les boutons utilisés, les temps de chargement et les erreurs de base, avec un identifiant anonyme aléatoire. Jamais de sites, d’URL, de titres, de temps par site ni votre adresse IP. Le serveur supprime les statistiques après 13 mois."
   },
   "support": {
     "coffee": "Offre-moi un café"
@@ -379,7 +379,7 @@
     "title": "Bienvenue dans TabStyr",
     "stepLabel": "Étape {n} sur {total}",
     "step1Title": "Tout est prêt",
-    "step1Body": "TabStyr enregistre déjà le temps actif au premier plan sur chaque site — sans configuration. Tout reste sur cet appareil : aucun compte, aucun serveur, aucun appel réseau.",
+    "step1Body": "TabStyr enregistre déjà le temps actif au premier plan sur chaque site, sans configuration. Vos données de navigation restent sur cet appareil, et aucun compte n’est nécessaire.",
     "step2Title": "Naviguez normalement",
     "step2Body": "Il n'y a rien à faire pour l'instant. Cliquez sur l'icône de la barre d'outils à tout moment pour un aperçu rapide de l'activité du jour.",
     "step3Title": "Revenez demain",
@@ -389,8 +389,8 @@
     "next": "Suivant",
     "gotIt": "Compris",
     "close": "Fermer",
-    "step4Title": "Aidez à améliorer TabStyr",
-    "step4Body": "Facultatif et anonyme. Votre navigation ne quitte jamais votre appareil. Vous pouvez changer cela à tout moment dans les réglages."
+    "step4Title": "Statistiques d’usage anonymes",
+    "step4Body": "TabStyr envoie des compteurs anonymes sur l’usage des boutons, les temps de chargement et les erreurs pour améliorer l’app. Votre navigation ne quitte jamais votre appareil."
   },
   "reviewPrompt": {
     "title": "TabStyr vous plaît ?",
@@ -425,19 +425,5 @@
     "busiestDay": "{weekday} est votre jour le plus actif",
     "focusHit": "Concentration {pct}% aujourd'hui — au-dessus de votre objectif de {target}%",
     "focusUnder": "Concentration {pct}% aujourd'hui — objectif {target}%"
-  },
-  "usage": {
-    "label": "Partager des statistiques d’usage anonymes",
-    "hint": "Facultatif et désactivé par défaut. Envoie les boutons utilisés, le temps de chargement des écrans et les erreurs de base, pour améliorer TabStyr. Jamais vendu, jamais utilisé pour de la publicité.",
-    "never": "Jamais envoyé : sites web, URL, titres de page, temps par site ni votre adresse IP.",
-    "showPreview": "Voir ce qui est envoyé",
-    "hidePreview": "Masquer",
-    "previewEmpty": "Rien n’attend encore d’être envoyé.",
-    "previewAria": "Données en attente d’envoi",
-    "reset": "Réinitialiser mon identifiant anonyme",
-    "resetDone": "Nouvel identifiant anonyme créé. Les anciennes statistiques ont été supprimées.",
-    "turnedOn": "Les statistiques anonymes sont activées. Merci.",
-    "turnedOff": "Les statistiques anonymes sont désactivées. Votre identifiant anonyme et ses données ont été supprimés.",
-    "failed": "Impossible d’enregistrer ce choix. Réessayez."
   }
 }
