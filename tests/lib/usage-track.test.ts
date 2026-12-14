@@ -35,6 +35,7 @@ describe('usage tracker', () => {
   beforeEach(() => {
     // Sending fails, so the queue stays readable after the page hides.
     vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
+    vi.spyOn(fakeBrowser.runtime, 'getManifest').mockReturnValue({ manifest_version: 3, name: 'TabStyr', version: '0.0.0' });
     for (const target of [document, window] as EventTarget[]) {
       const original = target.addEventListener.bind(target);
       vi.spyOn(target, 'addEventListener').mockImplementation((type, listener, options) => {
