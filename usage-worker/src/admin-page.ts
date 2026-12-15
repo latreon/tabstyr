@@ -31,7 +31,7 @@ header h1{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0;margin-r
 .segmented button{border:0;background:none;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--text-2);cursor:pointer}
 .segmented button[aria-pressed=true]{background:var(--accent);color:#fff}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--tile-shadow)}
-.login{max-width:380px;margin:12vh auto 0;padding:28px}
+.login{max-width:480px;margin:12vh auto 0;padding:28px}
 .login h2{font-size:20px;margin:0 0 6px;letter-spacing:-.02em}
 .login p{margin:0 0 18px;color:var(--text-3);font-size:13px}
 .login form{display:flex;gap:8px}
