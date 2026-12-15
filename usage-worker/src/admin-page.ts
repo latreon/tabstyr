@@ -18,7 +18,7 @@ header h1{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0;margin-r
 .btn:hover{background:var(--row-hover)}
 .btn:disabled{cursor:progress;opacity:.75}
 .btn svg{width:14px;height:14px;flex-shrink:0}
-.btn.primary{background:linear-gradient(90deg,var(--accent-from),var(--accent-to));border-color:transparent;color:#fff}
+.btn.primary{background:linear-gradient(90deg,var(--accent-from),var(--accent-to)) border-box;border-color:transparent;color:#fff}
 .btn.primary:hover{filter:brightness(1.08)}
 .btn.danger{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-border)}
 .spinner{display:none;width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
@@ -31,11 +31,12 @@ header h1{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0;margin-r
 .segmented button{border:0;background:none;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--text-2);cursor:pointer}
 .segmented button[aria-pressed=true]{background:var(--accent);color:#fff}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--tile-shadow)}
-.login{max-width:480px;margin:12vh auto 0;padding:28px}
-.login h2{font-size:20px;margin:0 0 6px;letter-spacing:-.02em}
-.login p{margin:0 0 18px;color:var(--text-3);font-size:13px}
-.login form{display:flex;gap:8px}
-.login input{flex:1;min-width:0;border:1px solid var(--border);background:transparent;border-radius:8px;padding:8px 12px}
+.login{max-width:640px;margin:12vh auto 0;padding:40px}
+.login h2{font-size:24px;margin:0 0 6px;letter-spacing:-.02em}
+.login p{margin:0 0 22px;color:var(--text-3);font-size:14px}
+.login form{display:flex;gap:10px}
+.login .btn{padding:12px 24px;font-size:15px}
+.login input{flex:1;min-width:0;border:1px solid var(--border);background:transparent;border-radius:8px;padding:12px 14px;font-size:15px}
 .error{color:var(--warn);font-size:13px;margin-top:10px}
 .error:empty{display:none}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
