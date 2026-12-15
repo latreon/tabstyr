@@ -233,18 +233,6 @@
         <li>Does <strong>not</strong> read page contents — only tab metadata (URL/title) from the browser's standard extension APIs.</li>
       </ul>
 
-      <h2>Anonymous usage stats</h2>
-      <p>Every copy of the extension that includes stats sends them, to help improve TabStyr. In Firefox, they are sent only if you allow this data in the add-on's permissions.</p>
-      <ul>
-        <li><strong>What is sent:</strong> which TabStyr buttons and tiles are clicked or hovered, how long screens take to load, how far you scroll, repeated clicks, whether import, export and restore steps finish, basic error types (a code only, never the message), a coarse picture of your settings (on or off values and ranges), the extension version, browser name, system name (like Mac or Windows), language, window size range, and a random anonymous id.</li>
-        <li><strong>What is never sent:</strong> websites, domains, URLs, page titles, time per site, exact times of day, or your IP address. The server does not store IP addresses.</li>
-        <li><strong>Counts are coarse.</strong> Times and counts are sent as ranges, like &ldquo;3-10 seconds&rdquo;.</li>
-        <li><strong>Where it goes:</strong> one TabStyr server (a Cloudflare Worker and database). The extension is allowed to contact that one address only.</li>
-        <li><strong>How it is used:</strong> only to learn what to fix or improve. It is never sold, never shared, and never used for ads.</li>
-        <li><strong>How long it is kept:</strong> the server deletes stats after 13 months. Removing the extension deletes your anonymous id from your browser.</li>
-        <li><strong>Limits:</strong> at most one send every 5 minutes.</li>
-      </ul>
-
       <h2>Permissions and why they're needed</h2>
       <table>
         <thead><tr><th>Permission</th><th>Purpose</th></tr></thead>
