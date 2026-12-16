@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { expect, openExtensionPage, seedHistory, test, todayKey, writeSettings } from './fixtures';
 
-const LOCALES = ['en', 'es', 'de', 'fr', 'it', 'pt-BR', 'ru', 'tr', 'ja', 'ko', 'zh-CN'] as const;
+const LOCALES = ['en', 'es', 'de', 'fr', 'it', 'ro', 'pt-BR', 'ru', 'tr', 'ja', 'ko', 'zh-CN'] as const;
 
 // Every message key, e.g. "settings.staleDays". A key shown as text means a missing translation.
 type Tree = { [key: string]: string | Tree };
