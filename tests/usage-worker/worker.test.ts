@@ -110,10 +110,7 @@ describe('usage worker', () => {
     expect(await report('attention')).toEqual([{ event: 'hover', element: 'tile', time: '1-3s', total: 1 }]);
   });
 
-  test('serves the admin page, answers CORS and unknown paths', async () => {
-    const page = await handleRequest(new Request('https://x.test/admin'), env, now);
-    expect(page.headers.get('content-security-policy')).toContain("default-src 'none'");
-    expect(await page.text()).toContain('TabStyr usage');
+  test('answers CORS and unknown paths', async () => {
     expect((await handleRequest(new Request('https://x.test/v1/events', { method: 'OPTIONS' }), env, now)).status).toBe(204);
     expect((await handleRequest(new Request('https://x.test/nope'), env, now)).status).toBe(404);
   });

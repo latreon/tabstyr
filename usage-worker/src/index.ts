@@ -1,5 +1,4 @@
 import { sanitizeBatch } from '../../lib/usage/events';
-import { ADMIN_PAGE } from './admin-page';
 import { REPORT_VIEWS, type ReportView } from './reports';
 
 // The stats worker. It checks every event against the shared list in lib/usage/events.ts
@@ -121,15 +120,6 @@ export async function handleRequest(request: Request, env: Env, now = new Date()
   if (request.method === 'DELETE' && pathname === '/v1/me') return handleDelete(request, env);
   if (request.method === 'DELETE' && pathname === '/v1/admin/events') return handleWipeAll(request, env);
   if (request.method === 'GET' && pathname === '/v1/report') return handleReport(request, env, now);
-  if (request.method === 'GET' && pathname === '/admin') {
-    return new Response(ADMIN_PAGE, {
-      headers: {
-        'content-type': 'text/html; charset=utf-8',
-        'content-security-policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'",
-        'x-content-type-options': 'nosniff',
-      },
-    });
-  }
   return json({ error: 'not_found' }, 404);
 }
 

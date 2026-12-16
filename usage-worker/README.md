@@ -23,4 +23,4 @@ Set `WXT_USAGE_ENDPOINT` to the worker address (for example `https://tabstyr-usa
 - `GET /v1/health` returns `{ "ok": true }`.
 - `GET /v1/report?view=<name>&days=30` needs `Authorization: Bearer <ADMIN_TOKEN>`. Views: overview, daily, retention, features, attention, funnels, repeated, errors, load.
 - `DELETE /v1/admin/events` needs the same token and deletes every stored event.
-- `GET /admin` is the stats dashboard: key numbers, a daily chart, report tabs and a "Wipe all stats" button. Open `https://tabstyr-usage.<account>.workers.dev/admin` and paste the admin token.
+- The stats dashboard lives in the private `tabstyr-admin` repo. It calls `/v1/report` and `/v1/admin/events` with the admin token.
