@@ -81,8 +81,7 @@ websites. It turns that time into a dashboard, trends, an hourly heatmap,
 category and focus breakdowns, daily budgets, and stale tab reminders.
 
 Browsing data stays local. There is no account and no ad. Data lives in the browser's
-IndexedDB and extension storage. The extension sends anonymous usage stats to TabStyr's
-own worker (section 20.1).
+IndexedDB and extension storage.
 
 Key facts:
 
@@ -121,8 +120,7 @@ TabStyr fills this gap for browser time only.
 ### 3.1 Vision
 
 A person installs TabStyr, does nothing else, and a day later knows where their
-browser time went. They can trust it because the code is open and the extension only
-sends anonymous usage stats, never browsing data.
+browser time went. They can trust it because the code is open.
 
 ### 3.2 Positioning statement
 
@@ -166,7 +164,7 @@ in the README and does not claim to replace system-level tools.
 | NG3 | Team reports or admin views | Single person product |
 | NG4 | Read page content | No host permissions by design |
 | NG5 | Block sites or enforce limits | TabStyr informs, it does not control |
-| NG6 | Ads, selling data, or analytics that include browsing data | Breaks trust. Only anonymous usage stats to our own worker are allowed |
+| NG6 | Ads, selling data, or analytics that include browsing data | Breaks trust |
 | NG7 | Per-site deletion of history | Known limit. Use wipe or wait for the 90 day window |
 | NG8 | Track time across devices | Each browser keeps its own data. Merge import is the manual path |
 | NG9 | Track private or incognito windows by default | Browser setting decides if the extension runs there |
@@ -1093,20 +1091,16 @@ Source: `docs/store/privacy-policy.md`, `wxt.config.ts`, `public/privacy.html`.
 
 ### 20.1 Privacy
 
-- PR-1. The extension never sends browsing data (sites, URLs, titles, time per site). It sends only anonymous usage stats.
-- PR-2. No accounts, no cloud sync. The only server is the stats worker.
+- PR-1. The extension never sends browsing data (sites, URLs, titles, time per site).
+- PR-2. No accounts, no cloud sync.
 - PR-3. No third-party analytics, no ads, no third-party code. Data is never sold or shared.
 - PR-4. It reads only the tab metadata the browser gives to extensions (URL and title).
 - PR-5. It does not read page content.
 - PR-6. It requests no host permissions and ships no content scripts.
 - PR-7. On uninstall, the browser opens a feedback page on tabstyr.com. Sending feedback there is optional. The extension sends no data to that page.
-- PR-8. The Firefox manifest declares `data_collection_permissions` with `required: ['none']`, nested under `gecko`. Builds with a stats address add `optional: ['technicalAndInteraction']`, and Firefox builds send stats only when that permission is granted.
+- PR-8. The Firefox manifest declares `data_collection_permissions` with `required: ['none']`, nested under `gecko`.
 - PR-9. The in-app badge "Browsing data stays on your device" must stay true.
 - PR-10. The policy is viewable inside the app as an overlay.
-- PR-11. Anonymous usage stats are always on in builds with a stats address. There is no switch. They are kept outside the settings object so a backup restore never copies another person's anonymous id.
-- PR-12. Stats hold only ids from our own markup, fixed words and coarse buckets. The shared list in `lib/usage/events.ts` is checked on the device and again by the worker. No site, URL, title, per-site time, exact time of day or IP address is collected or stored.
-- PR-13. The worker deletes rows after 13 months. Removing the extension deletes the local anonymous id.
-- PR-14. The manifest `connect-src` allows only the stats address, and only in builds that set `WXT_USAGE_ENDPOINT`. At most one send every 5 minutes.
 
 ### 20.2 Security
 
@@ -1135,7 +1129,6 @@ Source: `docs/store/privacy-policy.md`, `wxt.config.ts`, `public/privacy.html`.
 | ID | Given | When | Then |
 |---|---|---|---|
 | AC-48 | A built extension | A reviewer reads the manifest | No host permissions, CSP has `connect-src 'none'` |
-| AC-49 | The network panel is open in a build without a stats address | The user uses every feature | Zero requests from the extension |
 | AC-50 | A crafted backup with huge values | The user restores it | Values are rejected or clamped, no crash |
 
 ---
@@ -1511,7 +1504,7 @@ See section 18.1.
 
 ## 28. Metrics for product success
 
-TabStyr runs no third-party analytics. Success is read from public signals and from the anonymous usage stats (retention, feature use, errors), which are never sold.
+TabStyr runs no third-party analytics. Success is read from public signals.
 
 | Signal | Source | Direction |
 |---|---|---|
@@ -1527,7 +1520,6 @@ TabStyr runs no third-party analytics. Success is read from public signals and f
 Quality targets (measured by tests, not by telemetry):
 
 - Zero known data loss bugs open.
-- Zero network requests from builds without a stats address.
 - 100 percent of locale keys present in all languages.
 - All e2e tests green on each release.
 
@@ -1586,7 +1578,6 @@ Not committed. Listed to keep the idea trail, ranked by fit with the product pro
 | Rejected | Cloud sync | No |
 | Rejected | Accounts | No |
 | Rejected | Third-party analytics and ads | No |
-| Accepted | Anonymous usage stats to our own worker | Yes, always on, no switch |
 
 ---
 
@@ -1711,8 +1702,7 @@ Not committed. Listed to keep the idea trail, ranked by fit with the product pro
 14. Close duplicate tabs and use Undo.
 15. Switch to each of the 11 languages. Scan for raw keys and clipped text.
 16. Run the keyboard path through popup and dashboard.
-17. Check the network panel: only the stats address, at most once every 5 minutes.
-18. Run typecheck, unit tests, and e2e.
+17. Run typecheck, unit tests, and e2e.
 
 ### Appendix H. Approval
 
@@ -2926,7 +2916,7 @@ Maps goals to the requirement ranges that deliver them.
 | Goal | Delivered by |
 |---|---|
 | G1 No setup | FR-7 to FR-12, FR-34, US-1, AC-1 |
-| G2 Local only | PR-1 to PR-14, AC-48, AC-49 |
+| G2 Local only | PR-1 to PR-10, AC-48 |
 | G3 Honest metric | Section 9.1, 9.2, FR-21 to FR-23, AC-5 |
 | G4 Insight | Section 13, 16, 38 |
 | G5 Action | Section 14, 17, 39 |
@@ -3967,7 +3957,7 @@ speaks in short statements.
 |---|---|---|
 | FAQ-1 | Why is my total lower than I expect? | Idle timeout, 30 minute cap, excluded sites, internal pages not counted |
 | FAQ-2 | Why is it higher than I expect? | Check the audio setting. Background audio shows apart and never adds to active time |
-| FAQ-3 | Does it send my data anywhere? | Browsing data never leaves the device. No network requests unless the user turns on anonymous usage stats. Uninstall feedback page is optional |
+| FAQ-3 | Does it send my data anywhere? | Browsing data never leaves the device. Uninstall feedback page is optional |
 | FAQ-4 | Can it see my passwords or page content? | No. No host permissions, no content scripts |
 | FAQ-5 | Why did a site land in the wrong category? | Change it from its dot, or add a rule |
 | FAQ-6 | How do I stop tracking one site? | Add it to Excluded sites. Recorded time stays until wipe |

@@ -8,7 +8,7 @@ So TabStyr is fully local. It measures the time you're *actively* on each tab an
 
 The privacy part isn't a feature line, it's the whole architecture:
 - 100% local (IndexedDB), auto-pruned to a rolling 90 days
-- No accounts, no ads, nothing sold. Your browsing data never leaves your device. The extension sends only anonymous usage stats, never sites or URLs
+- No accounts, no ads, nothing sold. Your browsing data never leaves your device
 - It never reads page content — only the focused tab's URL + title
 - Export, encrypt, or wipe everything in one click
 

@@ -4,7 +4,7 @@
     "description": "See where your browser time really goes, active time per site, trends, heatmaps, focus, and stale-tab nudges. 100% local. Your browsing data never leaves your device.",
     "ogDescription": "Active time per site, trends, heatmaps, focus. 100% local, your browsing data never leaves your device.",
     "privacyTitle": "Privacy policy | TabStyr",
-    "privacyDescription": "The TabStyr extension never sends your browsing data anywhere. No accounts and no ads. It sends only anonymous usage stats, never sites or URLs.",
+    "privacyDescription": "The TabStyr extension never sends your browsing data anywhere. No accounts and no ads.",
     "ideasTitle": "Share an idea | TabStyr",
     "ideasDescription": "Suggest a feature or report a bug for TabStyr. No account needed. Your message goes to the maker through Formspree.",
     "wrappedTitle": "Browsing Wrapped | TabStyr",
@@ -150,15 +150,11 @@
     "points": [
       {
         "k": "Browsing stays local",
-        "v": "Your sites and time never leave your device. Anonymous usage stats carry no site data."
+        "v": "Your sites and time never leave your device."
       },
       {
         "k": "No accounts",
         "v": "Install and go. No sign-up, no email, no profile."
-      },
-      {
-        "k": "Anonymous stats",
-        "v": "Counts of button use, load times and errors only. No ads and no third-party scripts in the extension."
       },
       {
         "k": "No page reading",
@@ -173,7 +169,7 @@
     "items": [
       {
         "q": "Is my browsing data really private?",
-        "a": "Your browsing data never leaves your device. The extension sends anonymous usage stats: counts of button use, load times and errors, never sites, URLs or titles. Everything else is stored locally in your browser. Sessions and daily totals are deleted after 90 days, monthly per-site totals after 60 months. You can export or wipe it all at any time."
+        "a": "Your browsing data never leaves your device. Everything else is stored locally in your browser. Sessions and daily totals are deleted after 90 days, monthly per-site totals after 60 months. You can export or wipe it all at any time."
       },
       {
         "q": "What exactly does it track?",
@@ -245,7 +241,7 @@
     "titleRest": "of browsing data leave your device.",
     "updated": "Last updated: 2026-10-07",
     "leadStrong": "The TabStyr extension does not collect, transmit, or share your browsing data.",
-    "leadRest": "Everything it records stays on your device. There are no accounts and no ads. The extension sends anonymous usage stats to TabStyr’s own server, never your browsing data.",
+    "leadRest": "Everything it records stays on your device. There are no accounts and no ads.",
     "storesTitle": "What it stores (locally, in your browser's IndexedDB)",
     "stores": [
       {
@@ -272,7 +268,7 @@
     "retention": "Session records and daily totals are kept for 90 days, then pruned automatically. Monthly per-domain totals are kept for up to 60 months to power long-range trends.",
     "notTitle": "What it does NOT do",
     "notItems": [
-      "Does not send browsing data off your device, or use cloud sync or third-party analytics. Anonymous usage stats go to TabStyr’s own server.",
+      "Does not send browsing data off your device, or use cloud sync or third-party analytics.",
       "Does not contain ads or trackers.",
       "Does not read page contents, only tab metadata (URL/title) from standard extension APIs."
     ],
@@ -339,15 +335,7 @@
       "When you remove the extension, your browser opens this form on tabstyr.com. Sending it is optional."
     ],
     "captchaNote": "When spam protection is on, the form also loads an hCaptcha check, which hCaptcha processes.",
-    "supportNote": "The “Buy me a coffee” link opens a Polar checkout page. If you choose to pay, Polar handles the payment.",
-    "usageTitle": "Anonymous usage stats",
-    "usageItems": [
-      "Sent by every copy of the extension that includes stats. In Firefox, stats are sent only if you allow this data in the add-on’s permissions.",
-      "Sent: which buttons and tiles are used, load times in ranges, how far you scroll, repeated clicks, whether import, export and restore steps finish, error types (a code only), a coarse picture of your settings, the extension version, browser name, system name, language, window size range and a random anonymous id.",
-      "Never sent: websites, domains, URLs, page titles, time per site, exact times of day or your IP address. The server does not store IP addresses.",
-      "Used only to improve TabStyr. Never sold, never shared, never used for ads.",
-      "The server deletes stats after 13 months. Removing the extension deletes your anonymous id from your browser."
-    ]
+    "supportNote": "The “Buy me a coffee” link opens a Polar checkout page. If you choose to pay, Polar handles the payment."
   },
   "ideaPage": {
     "back": "← Back to site",

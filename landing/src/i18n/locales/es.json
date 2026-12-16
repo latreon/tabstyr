@@ -4,7 +4,7 @@
     "description": "Descubre adónde va realmente tu tiempo en el navegador: tiempo activo por sitio, tendencias, mapas de calor, foco y avisos de pestañas olvidadas. 100 % local. Tus datos de navegación nunca salen de tu dispositivo.",
     "ogDescription": "Tiempo activo por sitio, tendencias, mapas de calor, foco. 100 % local: tus datos de navegación nunca salen de tu dispositivo.",
     "privacyTitle": "Política de privacidad | TabStyr",
-    "privacyDescription": "La extensión TabStyr nunca envía tus datos de navegación a ningún sitio. Sin cuentas y sin anuncios. Solo envía estadísticas de uso anónimas, nunca sitios ni URL.",
+    "privacyDescription": "La extensión TabStyr nunca envía tus datos de navegación a ningún sitio. Sin cuentas y sin anuncios.",
     "ideasTitle": "Comparte una idea | TabStyr",
     "ideasDescription": "Sugiere una función o informa de un error en TabStyr. No necesitas cuenta. Tu mensaje llega al creador a través de Formspree.",
     "wrappedTitle": "Resumen de Navegación | TabStyr",
@@ -150,15 +150,11 @@
     "points": [
       {
         "k": "La navegación se queda local",
-        "v": "Tus sitios y tiempos nunca salen de tu dispositivo. Las estadísticas de uso anónimas no incluyen datos de sitios."
+        "v": "Tus sitios y tiempos nunca salen de tu dispositivo."
       },
       {
         "k": "Sin cuentas",
         "v": "Instala y listo. Sin registro, sin correo, sin perfil."
-      },
-      {
-        "k": "Estadísticas anónimas",
-        "v": "Solo recuentos del uso de botones, tiempos de carga y errores. Sin anuncios ni scripts de terceros en la extensión."
       },
       {
         "k": "Sin leer páginas",
@@ -173,7 +169,7 @@
     "items": [
       {
         "q": "¿Mis datos de navegación son realmente privados?",
-        "a": "Tus datos de navegación nunca salen de tu dispositivo. La extensión envía estadísticas de uso anónimas: recuentos del uso de botones, tiempos de carga y errores, nunca sitios, URL ni títulos. Todo lo demás se guarda localmente en tu navegador. Las sesiones y los totales diarios se borran a los 90 días, y los totales mensuales por sitio a los 60 meses. Puedes exportarlo o borrarlo todo en cualquier momento."
+        "a": "Tus datos de navegación nunca salen de tu dispositivo. Todo lo demás se guarda localmente en tu navegador. Las sesiones y los totales diarios se borran a los 90 días, y los totales mensuales por sitio a los 60 meses. Puedes exportarlo o borrarlo todo en cualquier momento."
       },
       {
         "q": "¿Qué registra exactamente?",
@@ -245,7 +241,7 @@
     "titleRest": "de datos de navegación salen de tu dispositivo.",
     "updated": "Última actualización: 2026-10-07",
     "leadStrong": "La extensión TabStyr no recopila, transmite ni comparte tus datos de navegación.",
-    "leadRest": "Todo lo que registra se queda en tu dispositivo. No hay cuentas ni anuncios. La extensión envía estadísticas de uso anónimas al servidor propio de TabStyr, nunca tus datos de navegación.",
+    "leadRest": "Todo lo que registra se queda en tu dispositivo. No hay cuentas ni anuncios.",
     "storesTitle": "Qué almacena (localmente, en el IndexedDB de tu navegador)",
     "stores": [
       {
@@ -272,7 +268,7 @@
     "retention": "Los registros de sesión y los totales diarios se guardan 90 días y luego se eliminan automáticamente. Los totales mensuales por dominio se guardan hasta 60 meses para las tendencias a largo plazo.",
     "notTitle": "Qué NO hace",
     "notItems": [
-      "No envía datos de navegación fuera de tu dispositivo ni usa sincronización en la nube ni analítica de terceros. Las estadísticas de uso anónimas van al servidor propio de TabStyr.",
+      "No envía datos de navegación fuera de tu dispositivo ni usa sincronización en la nube ni analítica de terceros.",
       "No contiene anuncios ni rastreadores.",
       "No lee el contenido de las páginas: solo metadatos de las pestañas (URL/título) desde las API estándar de extensiones."
     ],
@@ -339,15 +335,7 @@
       "Al quitar la extensión, tu navegador abre este formulario en tabstyr.com. Enviarlo es opcional."
     ],
     "captchaNote": "Si la protección contra spam está activa, el formulario también carga una verificación de hCaptcha, que procesa hCaptcha.",
-    "supportNote": "El enlace «Buy me a coffee» abre una página de pago de Polar. Si decides pagar, Polar gestiona el pago.",
-    "usageTitle": "Estadísticas de uso anónimas",
-    "usageItems": [
-      "Las envía cada copia de la extensión que incluye estadísticas. En Firefox, las estadísticas solo se envían si permites estos datos en los permisos del complemento.",
-      "Se envía: qué botones y paneles se usan, tiempos de carga en rangos, hasta dónde haces scroll, clics repetidos, si los pasos de importar, exportar y restaurar terminan, tipos de error (solo un código), una imagen aproximada de tus ajustes, la versión de la extensión, el navegador, el sistema, el idioma, el rango del tamaño de ventana y un id anónimo aleatorio.",
-      "Nunca se envía: sitios web, dominios, URL, títulos de página, tiempo por sitio, horas exactas ni tu dirección IP. El servidor no guarda direcciones IP.",
-      "Solo se usa para mejorar TabStyr. Nunca se vende, nunca se comparte, nunca se usa para anuncios.",
-      "El servidor borra las estadísticas a los 13 meses. Al quitar la extensión se borra el ID anónimo de tu navegador."
-    ]
+    "supportNote": "El enlace «Buy me a coffee» abre una página de pago de Polar. Si decides pagar, Polar gestiona el pago."
   },
   "ideaPage": {
     "back": "← Volver al sitio",

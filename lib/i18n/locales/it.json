@@ -25,9 +25,9 @@
   "privacy": {
     "title": "Privacy",
     "badge": "I dati di navigazione restano sul tuo dispositivo",
-    "badgeTitle": "La tua navigazione non lascia mai il dispositivo. TabStyr invia statistiche d’uso anonime, mai siti o URL. Clicca per l’informativa sulla privacy.",
+    "badgeTitle": "La tua navigazione non lascia mai il dispositivo. Clicca per l’informativa sulla privacy.",
     "intro1": "I tuoi dati di navigazione non lasciano mai il dispositivo.",
-    "intro2": "Nessun account, nessuna pubblicità, niente viene venduto. L’estensione invia statistiche d’uso anonime al server di TabStyr, mai siti, URL o titoli.",
+    "intro2": "Nessun account, nessuna pubblicità, niente viene venduto.",
     "storesTitle": "Cosa memorizza (localmente, nell'IndexedDB del tuo browser)",
     "store1Label": "Registri di sessione",
     "store1Body": "orari di inizio/fine, il dominio della pagina e se la scheda ha riprodotto audio.",
@@ -70,9 +70,7 @@
     "control3Body": "con un clic; rimuovendo l'estensione si elimina tutto.",
     "permSidePanel": "Mostrare la vista del popup nel pannello laterale del browser",
     "permScripting": "Mostrare l'avviso di budget opzionale sulla pagina che stai guardando",
-    "permAllSites": "Accesso opzionale a tutti i siti, solo per mostrare l'avviso di budget",
-    "usageTitle": "Statistiche d’uso anonime",
-    "usageBody": "TabStyr invia conteggi dei pulsanti usati, tempi di caricamento ed errori di base, con un ID anonimo casuale. Mai siti, URL, titoli, tempo per sito o il tuo indirizzo IP. Il server elimina le statistiche dopo 13 mesi."
+    "permAllSites": "Accesso opzionale a tutti i siti, solo per mostrare l'avviso di budget"
   },
   "support": {
     "coffee": "Offrimi un caffè"
@@ -388,9 +386,7 @@
     "back": "Indietro",
     "next": "Avanti",
     "gotIt": "Capito",
-    "close": "Chiudi",
-    "step4Title": "Statistiche d’uso anonime",
-    "step4Body": "TabStyr invia conteggi anonimi sull’uso dei pulsanti, tempi di caricamento ed errori per migliorare l’app. La tua navigazione non lascia mai il dispositivo."
+    "close": "Chiudi"
   },
   "reviewPrompt": {
     "title": "Ti piace TabStyr?",

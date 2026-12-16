@@ -25,9 +25,9 @@
   "privacy": {
     "title": "Privacidad",
     "badge": "Tus datos de navegación se quedan en tu dispositivo",
-    "badgeTitle": "Tu navegación nunca sale de tu dispositivo. TabStyr envía estadísticas de uso anónimas, nunca sitios ni URL. Haz clic para ver la política de privacidad.",
+    "badgeTitle": "Tu navegación nunca sale de tu dispositivo. Haz clic para ver la política de privacidad.",
     "intro1": "Tus datos de navegación nunca salen de tu dispositivo.",
-    "intro2": "Sin cuentas, sin anuncios, nada se vende. La extensión envía estadísticas de uso anónimas al servidor propio de TabStyr, nunca sitios, URL ni títulos.",
+    "intro2": "Sin cuentas, sin anuncios, nada se vende.",
     "storesTitle": "Qué almacena (localmente, en la IndexedDB de tu navegador)",
     "store1Label": "Registros de sesión",
     "store1Body": "horas de inicio/fin, el dominio de la página y si la pestaña reprodujo audio.",
@@ -70,9 +70,7 @@
     "control3Body": "con un clic; al eliminar la extensión se borra todo.",
     "permSidePanel": "Mostrar la vista del popup en el panel lateral del navegador",
     "permScripting": "Mostrar el aviso opcional de límite en la página que ves",
-    "permAllSites": "Acceso opcional a todos los sitios, solo para mostrar el aviso de límite",
-    "usageTitle": "Estadísticas de uso anónimas",
-    "usageBody": "TabStyr envía recuentos de los botones usados, tiempos de carga y errores básicos, con un ID anónimo aleatorio. Nunca sitios, URL, títulos, tiempo por sitio ni tu dirección IP. El servidor borra las estadísticas a los 13 meses."
+    "permAllSites": "Acceso opcional a todos los sitios, solo para mostrar el aviso de límite"
   },
   "support": {
     "coffee": "Invítame a un café"
@@ -388,9 +386,7 @@
     "back": "Atrás",
     "next": "Siguiente",
     "gotIt": "Entendido",
-    "close": "Cerrar",
-    "step4Title": "Estadísticas de uso anónimas",
-    "step4Body": "TabStyr envía recuentos anónimos del uso de botones, tiempos de carga y errores para mejorar la app. Tu navegación nunca sale de tu dispositivo."
+    "close": "Cerrar"
   },
   "reviewPrompt": {
     "title": "¿Te gusta TabStyr?",

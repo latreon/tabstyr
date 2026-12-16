@@ -25,9 +25,9 @@
   "privacy": {
     "title": "Privacy",
     "badge": "Browsing data stays on your device",
-    "badgeTitle": "Your browsing never leaves your device. TabStyr sends anonymous usage stats, never sites or URLs. Click for the privacy policy.",
+    "badgeTitle": "Your browsing never leaves your device. Click for the privacy policy.",
     "intro1": "Your browsing data never leaves your device.",
-    "intro2": "No accounts, no ads, nothing sold. The extension sends anonymous usage stats to TabStyr's own server, never sites, URLs or titles.",
+    "intro2": "No accounts, no ads, nothing sold.",
     "storesTitle": "What it stores (locally, in your browser's IndexedDB)",
     "store1Label": "Session records",
     "store1Body": "start/end times, the page's domain, and whether the tab played audio.",
@@ -70,9 +70,7 @@
     "control3Body": "in one click; removing the extension deletes everything.",
     "permSidePanel": "Show the popup view in the browser's side panel",
     "permScripting": "Show the optional budget alert on the page you are viewing",
-    "permAllSites": "Optional access to all sites, only to show the budget alert",
-    "usageTitle": "Anonymous usage stats",
-    "usageBody": "TabStyr sends counts of which buttons are used, load times and basic errors, with a random anonymous id. Never sites, URLs, titles, time per site or your IP address. The server deletes stats after 13 months."
+    "permAllSites": "Optional access to all sites, only to show the budget alert"
   },
   "support": {
     "coffee": "Buy me a coffee"
@@ -388,9 +386,7 @@
     "back": "Back",
     "next": "Next",
     "gotIt": "Got it",
-    "close": "Close",
-    "step4Title": "Anonymous usage stats",
-    "step4Body": "TabStyr sends anonymous counts of button use, load times and errors to improve the app. Your browsing never leaves your device."
+    "close": "Close"
   },
   "reviewPrompt": {
     "title": "Enjoying TabStyr?",

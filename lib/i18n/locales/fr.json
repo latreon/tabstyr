@@ -25,9 +25,9 @@
   "privacy": {
     "title": "Confidentialité",
     "badge": "Vos données de navigation restent sur votre appareil",
-    "badgeTitle": "Votre navigation ne quitte jamais votre appareil. TabStyr envoie des statistiques d’usage anonymes, jamais de sites ni d’URL. Cliquez pour voir la politique de confidentialité.",
+    "badgeTitle": "Votre navigation ne quitte jamais votre appareil. Cliquez pour voir la politique de confidentialité.",
     "intro1": "Vos données de navigation ne quittent jamais votre appareil.",
-    "intro2": "Pas de compte, pas de publicité, rien n’est vendu. L’extension envoie des statistiques d’usage anonymes au serveur propre de TabStyr, jamais de sites, d’URL ni de titres.",
+    "intro2": "Pas de compte, pas de publicité, rien n’est vendu.",
     "storesTitle": "Ce qu'il stocke (localement, dans l'IndexedDB de votre navigateur)",
     "store1Label": "Enregistrements de session",
     "store1Body": "heures de début/fin, le domaine de la page et si l'onglet a joué de l'audio.",
@@ -70,9 +70,7 @@
     "control3Body": "en un clic ; supprimer l'extension efface tout.",
     "permSidePanel": "Afficher la vue du popup dans le panneau latéral du navigateur",
     "permScripting": "Afficher l'alerte de budget optionnelle sur la page consultée",
-    "permAllSites": "Accès optionnel à tous les sites, uniquement pour afficher l'alerte de budget",
-    "usageTitle": "Statistiques d’usage anonymes",
-    "usageBody": "TabStyr envoie des compteurs sur les boutons utilisés, les temps de chargement et les erreurs de base, avec un identifiant anonyme aléatoire. Jamais de sites, d’URL, de titres, de temps par site ni votre adresse IP. Le serveur supprime les statistiques après 13 mois."
+    "permAllSites": "Accès optionnel à tous les sites, uniquement pour afficher l'alerte de budget"
   },
   "support": {
     "coffee": "Offre-moi un café"
@@ -388,9 +386,7 @@
     "back": "Retour",
     "next": "Suivant",
     "gotIt": "Compris",
-    "close": "Fermer",
-    "step4Title": "Statistiques d’usage anonymes",
-    "step4Body": "TabStyr envoie des compteurs anonymes sur l’usage des boutons, les temps de chargement et les erreurs pour améliorer l’app. Votre navigation ne quitte jamais votre appareil."
+    "close": "Fermer"
   },
   "reviewPrompt": {
     "title": "TabStyr vous plaît ?",

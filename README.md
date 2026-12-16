@@ -44,8 +44,7 @@ when-you-browse heatmap, work/distraction breakdowns, and reminders about tabs
 you've forgotten.
 
 Your browsing data is **100% local**. There are no accounts and no ads. Your data lives
-in your browser's database and never leaves it. The extension sends anonymous usage
-stats (button use, load times, errors) to TabStyr's own server, never browsing data.
+in your browser's database and never leaves it.
 
 > **The honest metric.** The headline number is your *active foreground time*.
 > Background audio is counted and shown **separately**, so your totals never
@@ -190,10 +189,6 @@ either. When you remove the extension, the browser opens a feedback page on tabs
 sending feedback there is optional.
 
 - No cloud sync, no accounts, no ads, no third-party code.
-- **Anonymous usage stats.** The extension sends counts of button use, load times and
-  basic errors to TabStyr's own Cloudflare Worker. Never sites, URLs, titles, time per
-  site or IP addresses. In Firefox they're sent only if you allow this data in the
-  add-on's permissions. See [usage-worker/README.md](usage-worker/README.md).
 - It does **not** read page content, only the tab metadata (URL/title) the
   browser already provides to extensions.
 
@@ -203,12 +198,9 @@ as an overlay (no new tab, no page navigation).
 
 ### Security
 
-- **Small network surface**: a build with `WXT_USAGE_ENDPOINT` sends the anonymous
-  stats to that one address and nothing else. A build without it makes no requests.
-  No remote scripts, no content scripts, no cross-origin messaging.
+- No remote scripts, no content scripts, no cross-origin messaging.
 - **Strict CSP** on extension pages in every build: `default-src 'self'`,
-  `script-src 'self'`, `connect-src 'none'` (or only the stats address when the build
-  has one), `frame-src 'none'`.
+  `script-src 'self'`, `connect-src 'none'`, `frame-src 'none'`.
 - **Hardened backup import**: every record is type-checked and capped; the
   passphrase KDF iteration count is clamped to a safe range to block downgrade and
   CPU-exhaustion from a crafted file.

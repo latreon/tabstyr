@@ -25,9 +25,9 @@
   "privacy": {
     "title": "Gizlilik",
     "badge": "Gezinme verileri cihazınızda kalır",
-    "badgeTitle": "Gezinme verileriniz cihazınızdan asla çıkmaz. TabStyr anonim kullanım istatistikleri gönderir, siteleri veya URL’leri asla göndermez. Gizlilik politikası için tıklayın.",
+    "badgeTitle": "Gezinme verileriniz cihazınızdan asla çıkmaz. Gizlilik politikası için tıklayın.",
     "intro1": "Gezinme verileriniz cihazınızdan asla çıkmaz.",
-    "intro2": "Hesap yok, reklam yok, hiçbir şey satılmaz. Uzantı, anonim kullanım istatistiklerini TabStyr’ın kendi sunucusuna gönderir, siteleri, URL’leri veya başlıkları asla göndermez.",
+    "intro2": "Hesap yok, reklam yok, hiçbir şey satılmaz.",
     "storesTitle": "Neleri saklar (yerel olarak, tarayıcınızın IndexedDB'sinde)",
     "store1Label": "Oturum kayıtları",
     "store1Body": "başlangıç/bitiş zamanları, sayfanın alan adı ve sekmenin ses çalıp çalmadığı.",
@@ -70,9 +70,7 @@
     "control3Body": "tek tıklamayla; uzantıyı kaldırmak her şeyi siler.",
     "permSidePanel": "Açılır pencere görünümünü tarayıcının yan panelinde gösterir",
     "permScripting": "Baktığın sayfada isteğe bağlı bütçe uyarısını göstermek",
-    "permAllSites": "Tüm sitelere isteğe bağlı erişim, yalnızca bütçe uyarısını göstermek için",
-    "usageTitle": "Anonim kullanım istatistikleri",
-    "usageBody": "TabStyr, kullanılan düğmelerin, yükleme sürelerinin ve temel hataların sayılarını rastgele bir anonim kimlikle gönderir. Siteleri, URL’leri, başlıkları, site başına süreyi veya IP adresinizi asla göndermez. Sunucu istatistikleri 13 ay sonra siler."
+    "permAllSites": "Tüm sitelere isteğe bağlı erişim, yalnızca bütçe uyarısını göstermek için"
   },
   "support": {
     "coffee": "Bana bir kahve ısmarla"
@@ -388,9 +386,7 @@
     "back": "Geri",
     "next": "İleri",
     "gotIt": "Anladım",
-    "close": "Kapat",
-    "step4Title": "Anonim kullanım istatistikleri",
-    "step4Body": "TabStyr, uygulamayı geliştirmek için düğme kullanımının, yükleme sürelerinin ve hataların anonim sayılarını gönderir. Gezinme verileriniz cihazınızdan asla çıkmaz."
+    "close": "Kapat"
   },
   "reviewPrompt": {
     "title": "TabStyr'ı beğendiniz mi?",

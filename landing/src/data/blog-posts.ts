@@ -46,16 +46,12 @@ If you want the exhaustive list of edge cases and deliberate limitations (there 
     title: 'Why your browsing data stays on your device (and what that means)',
     date: '2026-07-13',
     excerpt:
-      'No account, no cloud sync, and browsing data that never leaves your browser, as an actual architectural constraint. Here is what that rules out, what it costs, and the one optional exception.',
+      'No account, no cloud sync, and browsing data that never leaves your browser, as an actual architectural constraint. Here is what that rules out, and what it costs.',
     body: `"Privacy-focused" gets printed on a lot of software that still sends your activity somewhere. TabStyr's claim is narrower and more literal: what you browse, and for how long, never leaves your browser.
 
 ## Where your data lives
 
 Every session TabStyr records, which tab, how long, when, is written to [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) inside your browser profile. There's no account to create and no cloud sync, because that data has nowhere to go. By default the extension's [Content Security Policy](https://developer.chrome.com/docs/extensions/mv3/manifest/content_security_policy/) is set to \`connect-src 'none'\` on its own pages, so a network request isn't just avoided, it's blocked at the platform level.
-
-## The one exception
-
-The extension sends anonymous usage stats. It sends counts of which buttons are used, load times and short error codes to TabStyr's own small server, at most once every 5 minutes. It never sends sites, URLs, page titles, time per site or your IP address, and every value is a coarse bucket, not an exact number. In Firefox, they're sent only if you allow this data in the add-on's permissions. Builds that include this allow requests to that one address and nowhere else.
 
 ## What local-first rules out
 
@@ -63,7 +59,7 @@ Keeping your data local isn't free. It rules out:
 
 - **Cross-device sync**, automatically. If you want your data on a second machine, you export a backup file and import it there yourself, optionally encrypted with a passphrase before it ever leaves the device.
 - **Any second opinion on your data.** There's no dashboard you can check from your phone. It's a browser extension; your data lives where the browser lives.
-- **Remote crash reports.** If something breaks, we usually find out from a GitHub issue. Even with stats on, an error arrives as a short code, never a stack trace or page content.
+- **Remote crash reports.** If something breaks, we usually find out from a GitHub issue.
 
 For a tool whose entire premise is "tell me the truth about my own screen time," keeping that data local felt like the right trade to make deliberately.
 
@@ -77,7 +73,7 @@ Local-first also shapes decisions that aren't obviously "privacy" features:
 
 ## Verifying it yourself
 
-The repo is [open source (MIT)](https://github.com/latreon/tabstyr). Open a network tab, use the extension, and count the requests. You'll see one small request to the stats address now and then, and nothing else, and you can read every byte of it.`,
+The repo is [open source (MIT)](https://github.com/latreon/tabstyr). Open a network tab, use the extension, and count the requests.`,
   },
   {
     slug: 'tabstyr-vs-rescuetime-vs-toggl',
@@ -383,7 +379,6 @@ Pause and the never-track list only stop future tracking. Time already recorded 
 ## Best-effort features
 
 - The on-page budget alert shows once a day, only on the tab you are viewing, and not on pages the browser protects. The system notification still fires there.
-- Anonymous usage stats are sent when a page is hidden, at most once every 5 minutes, so a closed browser can leave a few events unsent.
 
 ## Edge cases around restarts
 

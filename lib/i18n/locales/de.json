@@ -25,9 +25,9 @@
   "privacy": {
     "title": "Datenschutz",
     "badge": "Browserdaten bleiben auf Ihrem Gerät",
-    "badgeTitle": "Ihr Browserverlauf verlässt nie Ihr Gerät. TabStyr sendet anonyme Nutzungsstatistik, nie Websites oder URLs. Klicken für die Datenschutzerklärung.",
+    "badgeTitle": "Ihr Browserverlauf verlässt nie Ihr Gerät. Klicken für die Datenschutzerklärung.",
     "intro1": "Ihr Browserverlauf verlässt nie Ihr Gerät.",
-    "intro2": "Keine Konten, keine Werbung, nichts wird verkauft. Die Erweiterung sendet anonyme Nutzungsstatistik an TabStyrs eigenen Server, nie Websites, URLs oder Titel.",
+    "intro2": "Keine Konten, keine Werbung, nichts wird verkauft.",
     "storesTitle": "Was lokal gespeichert wird (in der IndexedDB deines Browsers)",
     "store1Label": "Sitzungsdaten",
     "store1Body": "Start-/Endzeiten, die Domain der Seite und ob der Tab Audio abgespielt hat.",
@@ -70,9 +70,7 @@
     "control3Body": "mit einem Klick; beim Entfernen der Erweiterung wird alles gelöscht.",
     "permSidePanel": "Die Popup-Ansicht in der Seitenleiste des Browsers zeigen",
     "permScripting": "Den optionalen Budget-Hinweis auf der aktuellen Seite anzeigen",
-    "permAllSites": "Optionaler Zugriff auf alle Seiten, nur um den Budget-Hinweis zu zeigen",
-    "usageTitle": "Anonyme Nutzungsstatistik",
-    "usageBody": "TabStyr sendet Zählwerte dazu, welche Schaltflächen genutzt werden, Ladezeiten und einfache Fehler, mit einer zufälligen anonymen ID. Nie Websites, URLs, Titel, Zeit pro Seite oder Ihre IP-Adresse. Der Server löscht die Statistik nach 13 Monaten."
+    "permAllSites": "Optionaler Zugriff auf alle Seiten, nur um den Budget-Hinweis zu zeigen"
   },
   "support": {
     "coffee": "Spendier mir einen Kaffee"
@@ -388,9 +386,7 @@
     "back": "Zurück",
     "next": "Weiter",
     "gotIt": "Verstanden",
-    "close": "Schließen",
-    "step4Title": "Anonyme Nutzungsstatistik",
-    "step4Body": "TabStyr sendet anonyme Zählwerte zur Nutzung von Schaltflächen, Ladezeiten und Fehler, um die App zu verbessern. Ihr Browserverlauf verlässt nie Ihr Gerät."
+    "close": "Schließen"
   },
   "reviewPrompt": {
     "title": "Gefällt dir TabStyr?",

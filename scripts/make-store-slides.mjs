@@ -413,7 +413,7 @@ async function slide5Privacy() {
     ${eyebrow(cx, 150, 'PRIVATE BY DESIGN', 'middle')}
     ${shield}
     <text x="${cx}" y="520" text-anchor="middle" font-family="${FONT}" font-size="62" font-weight="800" letter-spacing="-1.5" fill="url(#title)">Browsing data stays local.</text>
-    <text x="${cx}" y="566" text-anchor="middle" font-family="${FONT}" font-size="24" font-weight="500" fill="#a7a5bd">Stored in your browser. No accounts, no ads. Anonymous stats are opt-in.</text>
+    <text x="${cx}" y="566" text-anchor="middle" font-family="${FONT}" font-size="24" font-weight="500" fill="#a7a5bd">Stored in your browser. No accounts, no ads.</text>
     ${chipRowCentered(cx, 626, [
       { label: 'Stays on-device', color: '#34d399' },
       { label: 'Encrypted backups', color: '#7c3aed' },

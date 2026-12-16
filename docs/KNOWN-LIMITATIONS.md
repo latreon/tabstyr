@@ -43,10 +43,6 @@ so they aren't mistaken for defects during review or QA.
   pages). The system notification still fires there. Revoking the all-sites access in the
   browser turns it off without changing the setting.
 
-- **Anonymous usage stats are best effort.** The send runs when a page is hidden,
-  at most once every 5 minutes, so a closed browser can leave a few events unsent
-  until the next visit.
-
 ## Tab manager
 
 - **Undo reopens a fresh tab, not the original.** Closing a tab from the manager
