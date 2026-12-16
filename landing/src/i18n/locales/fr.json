@@ -272,6 +272,8 @@
       "Ne contient ni publicités ni traceurs.",
       "Ne lit pas le contenu des pages, uniquement les métadonnées des onglets (URL/titre) issues des API standard d'extension."
     ],
+    "usageTitle": "Compteurs d'usage anonymes",
+    "usageBody": "TabStyr envoie des compteurs anonymes à son propre serveur, comme les boutons utilisés, la vitesse de chargement des écrans et les types d'erreurs de base, avec un identifiant anonyme aléatoire. Il n'envoie jamais de sites web, d'URL, de titres de page, de temps par site ni votre adresse IP. Le serveur supprime ces données après 13 mois. Dans Firefox, elles ne sont envoyées que si vous autorisez ces données dans les autorisations du module.",
     "permsTitle": "Autorisations",
     "permCol": "Autorisation",
     "purposeCol": "Objectif",

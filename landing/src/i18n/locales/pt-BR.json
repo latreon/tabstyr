@@ -272,6 +272,8 @@
       "Não contém anúncios nem rastreadores.",
       "Não lê o conteúdo das páginas, apenas metadados de abas (URL/título) das APIs padrão de extensões."
     ],
+    "usageTitle": "Contagens de uso anônimas",
+    "usageBody": "O TabStyr envia contagens anônimas para o próprio servidor, como quais botões são usados, a rapidez com que as telas carregam e tipos básicos de erro, com um id anônimo aleatório. Ele nunca envia sites, URLs, títulos de página, tempo por site nem o seu endereço IP. O servidor apaga esses dados após 13 meses. No Firefox, eles só são enviados se você permitir esses dados nas permissões do complemento.",
     "permsTitle": "Permissões",
     "permCol": "Permissão",
     "purposeCol": "Finalidade",

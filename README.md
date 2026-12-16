@@ -43,8 +43,9 @@ and websites, then turns it into clear, useful insights: a dashboard, trends, a
 when-you-browse heatmap, work/distraction breakdowns, and reminders about tabs
 you've forgotten.
 
-Your browsing data is **100% local**. There are no accounts and no ads. Your data lives
-in your browser's database and never leaves it.
+Your browsing data is **100% local**. There are no accounts and no ads. Your browsing data lives
+in your browser's database and never leaves it. TabStyr sends only anonymous usage
+counts, never sites, URLs or titles (see the privacy policy).
 
 > **The honest metric.** The headline number is your *active foreground time*.
 > Background audio is counted and shown **separately**, so your totals never
@@ -189,11 +190,13 @@ either. When you remove the extension, the browser opens a feedback page on tabs
 sending feedback there is optional.
 
 - No cloud sync, no accounts, no ads, no third-party code.
+- Anonymous usage counts (which buttons are used, load times, basic error types) go to
+  TabStyr's own server. They never include sites, URLs, titles or your IP address.
 - It does **not** read page content, only the tab metadata (URL/title) the
   browser already provides to extensions.
 
 Full policy: [docs/store/privacy-policy.md](docs/store/privacy-policy.md). The
-policy is also viewable in-app, the **Browsing data stays on your device** badge opens it
+policy is also viewable in-app
 as an overlay (no new tab, no page navigation).
 
 ### Security

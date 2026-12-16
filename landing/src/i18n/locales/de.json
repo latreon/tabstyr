@@ -272,6 +272,8 @@
       "Enthält keine Werbung und keine Tracker.",
       "Liest keine Seiteninhalte, nur Tab-Metadaten (URL/Titel) aus den Standard-Erweiterungs-APIs."
     ],
+    "usageTitle": "Anonyme Nutzungszahlen",
+    "usageBody": "TabStyr sendet anonyme Zählwerte an einen eigenen Server, zum Beispiel welche Schaltflächen genutzt werden, wie schnell Bildschirme laden und grundlegende Fehlerarten, mit einer zufälligen anonymen ID. Es sendet nie Websites, URLs, Seitentitel, Zeit pro Seite oder deine IP-Adresse. Der Server löscht diese Daten nach 13 Monaten. In Firefox werden sie nur gesendet, wenn du diese Daten in den Berechtigungen des Add-ons erlaubst.",
     "permsTitle": "Berechtigungen",
     "permCol": "Berechtigung",
     "purposeCol": "Zweck",

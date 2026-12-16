@@ -1,6 +1,6 @@
 # TabStyr — Privacy Policy
 
-_Last updated: 2026-12-11_
+_Last updated: 2026-12-16_
 
 ## Summary
 
@@ -35,11 +35,19 @@ trends. All of it stays on your device.
 - It does **not** send your browsing data off your device.
 - It does **not** use cloud sync or third-party analytics.
 - It does **not** sell or share any data, and never uses it for ads.
-- It does **not** contain ads or trackers.
+- It does **not** contain ads or third-party trackers.
 - It does **not** read page contents — only tab metadata (URL/title) provided by
   the browser's standard extension APIs.
 - The optional "Buy me a coffee" link only opens a Polar checkout page
   in a new tab when you click it; nothing is sent.
+
+## Anonymous usage counts
+
+TabStyr sends anonymous counts to its own server, such as which buttons are used,
+how fast screens load and basic error types, with a random anonymous id. It never
+sends websites, URLs, page titles, time per site or your IP address. The server
+deletes this data after 13 months. In Firefox it is sent only if you allow this
+data in the add-on's permissions.
 
 ## Permissions and why they're needed
 

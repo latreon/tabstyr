@@ -272,6 +272,8 @@
       "Nu conține reclame sau trackere.",
       "Nu citește conținutul paginilor, doar metadatele filei (URL/titlu) din API-urile standard ale extensiilor."
     ],
+    "usageTitle": "Contorizări anonime de utilizare",
+    "usageBody": "TabStyr trimite contorizări anonime către propriul server, de exemplu ce butoane sunt folosite, cât de repede se încarcă ecranele și tipuri de bază de erori, cu un id anonim aleatoriu. Nu trimite niciodată site-uri, URL-uri, titluri de pagini, timpul pe site sau adresa ta IP. Serverul șterge aceste date după 13 luni. În Firefox sunt trimise doar dacă permiți aceste date în permisiunile add-on-ului.",
     "permsTitle": "Permisiuni",
     "permCol": "Permisiune",
     "purposeCol": "Scop",
