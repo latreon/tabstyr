@@ -12,7 +12,7 @@ The privacy part isn't a feature line, it's the whole architecture:
 - It never reads page content — only the focused tab's URL + title
 - Export, encrypt, or wipe everything in one click
 
-It's free, works on Chrome and Chromium browsers, and speaks 11 languages.
+It's free, works on Chrome and Chromium browsers, and speaks 12 languages.
 
 I'd genuinely love your feedback — especially on the categories and what stats you'd want next. What would make this a daily-driver for you?
 

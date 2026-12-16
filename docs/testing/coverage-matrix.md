@@ -41,7 +41,7 @@ Files still under 80% branch coverage: `components/ui/ColorPicker.vue` (45), `co
 - No options page, no context menus, no keyboard shortcuts (`commands`), no host permissions by default (all-sites access is optional).
 - Chromium build: MV3 service worker. Firefox build: MV2 with `background.scripts` and no `persistent: false`, which makes it a persistent background page, not an event page.
 - Firefox add-on ID is already fixed: `tabstyr@latreon.github.io`.
-- 11 locales, none right-to-left: en, de, es, fr, it, ja, ko, pt-BR, ru, tr, zh-CN.
+- 12 locales, none right-to-left: en, de, es, fr, it, ja, ko, pt-PT, ro, ru, tr, zh-CN.
 
 ## Tracking on local fixture sites (E2E Chromium)
 

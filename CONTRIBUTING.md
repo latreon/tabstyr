@@ -8,8 +8,8 @@ and features.
 
 - **Report a bug** or a rough edge in the dashboard, popup, or website.
 - **Suggest a feature.** Use the [ideas page](https://tabstyr.com/ideas) or open an issue.
-- **Improve a translation.** The extension has 11 languages in `lib/i18n/locales/`
-  and the website has the same 11 in `landing/src/i18n/locales/`. English
+- **Improve a translation.** The extension has 12 languages in `lib/i18n/locales/`
+  and the website has the same 12 in `landing/src/i18n/locales/`. English
   (`en.json`) is the source. Keep keys identical and only change the values.
 - **Fix a bug or build a feature.** Small, focused pull requests are easiest to review.
 - **Improve the docs**, including the blog posts in `landing/src/data/blog-posts.ts`.

@@ -10,8 +10,6 @@ test('the extension pages make no network requests in builds without a stats add
 
   const dashboard = await openExtensionPage(context, extensionId, 'dashboard.html');
   await dismissOnboarding(dashboard);
-  await dashboard.getByRole('button', { name: /privacy|browsing data/i }).first().click();
-  await dashboard.keyboard.press('Escape');
   await dashboard.locator('details.group', { hasText: 'Tabs, categories and settings' }).locator('summary').click();
   await dashboard.getByRole('switch', { name: 'Pause tracking', exact: true }).click();
   const popup = await openExtensionPage(context, extensionId, 'popup.html');

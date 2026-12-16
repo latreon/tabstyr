@@ -730,7 +730,7 @@ For EVERY interactive component, verify:
 
 ## SECTION 10: INTERNATIONALIZATION
 
-**11 locales:** en, es, de, fr, it, pt-BR, ru, tr, ja, ko, zh-CN
+**12 locales:** en, es, de, fr, it, pt-PT, ro, ru, tr, ja, ko, zh-CN
 
 **Verify:**
 - [ ] English bundled eagerly, others lazy-loaded via dynamic import()
