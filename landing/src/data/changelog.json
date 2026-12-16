@@ -1,5 +1,11 @@
 [
   {
+    "body": "### TabStyr 2.7.0\n\n#### New\n\n- **Romanian** is now available in the extension and on tabstyr.com.\n- **Rate TabStyr**: a star button in the dashboard header opens the Chrome Web Store review page.\n\n#### Changed\n\n- **Portuguese is now European Portuguese.** If you had picked Brazilian Portuguese, the extension switches you over without a message.\n- TabStyr now sends anonymous usage counts to its own server, such as which buttons are used and how fast screens load. It never sends sites, URLs, page titles, time per site or your IP address. The server deletes the data after 13 months. See the privacy policy at tabstyr.com/privacy.\n- The privacy button is removed from the dashboard header. The policy is on tabstyr.com/privacy.\n",
+    "name": "v2.7.0",
+    "publishedAt": "2026-12-16T22:32:15Z",
+    "tag": "v2.7.0"
+  },
+  {
     "body": "### TabStyr 2.6.0\n\n#### New\n\n- **Sleep idle tabs** (optional, off by default): tabs you have not looked at for 30 minutes to 4 hours go to sleep to free memory and battery. They stay in the tab bar and reload when you click them. Pinned tabs, tabs playing sound and the tab you are on are never touched. Not available in Safari.",
     "name": "v2.6.0",
     "publishedAt": "2026-12-12T13:48:36Z",
