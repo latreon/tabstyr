@@ -10,15 +10,16 @@ import fr from '@/lib/i18n/locales/fr.json';
 import it from '@/lib/i18n/locales/it.json';
 import ja from '@/lib/i18n/locales/ja.json';
 import ko from '@/lib/i18n/locales/ko.json';
-import ptBR from '@/lib/i18n/locales/pt-BR.json';
+import ptPT from '@/lib/i18n/locales/pt-PT.json';
 import ru from '@/lib/i18n/locales/ru.json';
+import ro from '@/lib/i18n/locales/ro.json';
 import tr from '@/lib/i18n/locales/tr.json';
 import zhCN from '@/lib/i18n/locales/zh-CN.json';
 
 type Tree = { [k: string]: string | Tree };
-// All 11 shipped locales — was previously only checking 5 of them (es/de/fr/ja/zh-CN),
-// so a broken/missing key in it, ko, pt-BR, ru, or tr could ship undetected.
-const LOCALES: Record<string, Tree> = { es, de, fr, it, ja, ko, 'pt-BR': ptBR, ru, tr, 'zh-CN': zhCN };
+// All 12 shipped locales — was previously only checking 5 of them (es/de/fr/ja/zh-CN),
+// so a broken/missing key in it, ko, pt-PT, ru, or tr could ship undetected.
+const LOCALES: Record<string, Tree> = { es, de, fr, it, ro, ja, ko, 'pt-PT': ptPT, ru, tr, 'zh-CN': zhCN };
 
 function flatten(obj: Tree, prefix = ''): Record<string, string> {
   const out: Record<string, string> = {};

@@ -22,7 +22,7 @@ const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const DIST = join(ROOT, 'dist');
 const PORT = 5099;
 
-const LOCALE_SLUGS = ['', 'es', 'de', 'fr', 'it', 'pt-br', 'ru', 'tr', 'ja', 'ko', 'zh-cn'];
+const LOCALE_SLUGS = ['', 'es', 'de', 'fr', 'it', 'pt-pt', 'ru', 'tr', 'ja', 'ko', 'zh-cn', 'ro'];
 const blogSource = readFileSync(join(ROOT, 'src/data/blog-posts.ts'), 'utf8');
 const PAGES = [
   '', 'privacy', 'ideas', 'wrapped', 'changelog', 'blog', 'vs-rescuetime',

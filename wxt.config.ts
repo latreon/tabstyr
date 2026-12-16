@@ -65,8 +65,11 @@ export default defineConfig({
       // Shared verbatim by the MV3 object form and the MV2 (Firefox/Safari) string
       // form so the three builds can't drift apart.
       ...(() => {
+        // Anonymous stats go to this one address and nowhere else. Without it
+        // (the default) connect-src stays 'none'.
+        const usageEndpoint = process.env.WXT_USAGE_ENDPOINT ? new URL(process.env.WXT_USAGE_ENDPOINT).origin : "'none'";
         const csp =
-          "default-src 'self'; script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'";
+          `default-src 'self'; script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ${usageEndpoint}; frame-src 'none'; base-uri 'none'; form-action 'none'`;
         if (chromium && manifestVersion === 3) {
           return { content_security_policy: { extension_pages: csp } };
         }
@@ -79,7 +82,8 @@ export default defineConfig({
       // - a stable add-on id,
       // - strict_min_version 115 — the floor for `storage.session`,
       // - data_collection_permissions: required since Nov 2025 for new listings.
-      //   This extension collects/transmits nothing, so the honest value is 'none'.
+      //   Nothing is collected without a stats address, so 'none'. Builds with one
+      //   declare the anonymous usage stats as optional, and Firefox asks the user.
       ...(browser === 'firefox'
         ? {
             browser_specific_settings: {
@@ -88,8 +92,8 @@ export default defineConfig({
                 strict_min_version: '115.0',
                 // AMO only reads data_collection_permissions when it is NESTED
                 // here under gecko — a top-level key is ignored and fails
-                // validation as "missing". Nothing is collected, so 'none'.
-                data_collection_permissions: { required: ['none'] },
+                // validation as "missing".
+                data_collection_permissions: { required: ['none'], ...(process.env.WXT_USAGE_ENDPOINT ? { optional: ['technicalAndInteraction'] } : {}) },
               },
             },
           }

@@ -1,2 +1,6 @@
+/pt-br/*  /pt-pt/:splat  301
+/pt-br  /pt-pt  301
+/pt-BR/*  /pt-pt/:splat  301
+/pt-BR  /pt-pt  301
 # Every real route is prerendered to a file (scripts/prerender.mjs); anything else is a real 404.
 /*    /404.html   404

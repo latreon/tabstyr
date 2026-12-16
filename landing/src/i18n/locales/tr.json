@@ -4,7 +4,7 @@
     "description": "Tarayıcı zamanınızın gerçekte nereye gittiğini görün: site başına aktif süre, eğilimler, ısı haritaları, odak ve unutulmuş sekme hatırlatmaları. %100 yerel. Tarama verileriniz cihazınızdan asla çıkmaz.",
     "ogDescription": "Site başına aktif süre, eğilimler, ısı haritaları, odak. %100 yerel: tarama verileriniz cihazınızdan asla çıkmaz.",
     "privacyTitle": "Gizlilik politikası | TabStyr",
-    "privacyDescription": "TabStyr uzantısı tarama verisi toplamaz. Sunucu, analiz ve hesap yoktur; uzantı ağ isteği göndermez.",
+    "privacyDescription": "TabStyr uzantısı gezinme verilerinizi hiçbir yere göndermez. Hesap yok, reklam yok.",
     "ideasTitle": "Bir fikir paylaşın | TabStyr",
     "ideasDescription": "TabStyr için bir özellik önerin veya hata bildirin. Hesap gerekmez. Mesajınız Formspree üzerinden geliştiriciye ulaşır.",
     "wrappedTitle": "Tarama Özeti | TabStyr",
@@ -12,7 +12,7 @@
     "changelogTitle": "Değişiklik günlüğü | TabStyr",
     "changelogDescription": "TabStyr'ın her sürümü, doğrudan GitHub'dan, yenilikleri ve değişiklikleri görün.",
     "blogTitle": "Blog | TabStyr",
-    "blogDescription": "TabStyr zamanı nasıl izler, neden sunucusu yoktur ve RescueTime ile Toggl Track ile nasıl karşılaştırılır."
+    "blogDescription": "TabStyr zamanı nasıl izler, verileriniz nerede durur ve RescueTime ile Toggl Track ile nasıl karşılaştırılır."
   },
   "nav": {
     "features": "Özellikler",
@@ -32,7 +32,7 @@
     "lede": "TabStyr, sekme ve site başına aktif süreyi sessizce ölçer ve bunu sakin bir panele dönüştürür, eğilimler, bir aktivite ısı haritası, odak puanlaması ve nazik eskimiş sekme uyarıları. Her byte cihazınızda kalır.",
     "ctaPrimary": "Chrome'a ekle (ücretsiz)",
     "ctaComingSoon": "Yakında Chrome'da",
-    "micro": "Hesap yok · sunucu yok · takip yok · MIT lisanslı",
+    "micro": "Hesap yok · reklam yok · cihazınızda kalır · MIT lisansı",
     "previewAlt": "TabStyr panelinin bugünkü aktif süreyi, kategori dağılımını, eğilimleri ve bir aktivite ısı haritasını gösterdiği ekran",
     "stats": [
       {
@@ -149,16 +149,12 @@
     "lede": "Verileriniz tarayıcınızın kendi veritabanında (IndexedDB) durur. Oturumlar ve günlük toplamlar 90 gün sonra, site başına aylık toplamlar 60 ay sonra silinir. İstediğiniz zaman dışa aktarın, geri yükleyin veya silin, hepsi çevrimdışı.",
     "points": [
       {
-        "k": "Sunucu yok",
-        "v": "Hiçbir şey yüklenmez. Veri gönderilecek bir arka uç yoktur."
+        "k": "Gezinme yerelde kalır",
+        "v": "Siteleriniz ve süreleriniz cihazınızdan asla çıkmaz."
       },
       {
         "k": "Hesap yok",
         "v": "Kurun ve kullanın. Kayıt yok, e-posta yok, profil yok."
-      },
-      {
-        "k": "İzleyici yok",
-        "v": "Uzantıda analiz yok, reklam yok, üçüncü taraf betiği yok."
       },
       {
         "k": "Sayfa okuma yok",
@@ -173,7 +169,7 @@
     "items": [
       {
         "q": "Gezinme verilerim gerçekten gizli mi?",
-        "a": "Evet. Uzantı hiçbir ağ isteği yapmaz; içerik güvenlik politikası bunları engeller bile. Her şey tarayıcınızda yerel olarak saklanır. Oturumlar ve günlük toplamlar 90 gün sonra, site başına aylık toplamlar 60 ay sonra silinir. İstediğiniz zaman hepsini dışa aktarabilir veya silebilirsiniz."
+        "a": "Gezinme verileriniz cihazınızdan asla çıkmaz. Geri kalan her şey tarayıcınızda yerel olarak saklanır. Oturumlar ve günlük toplamlar 90 gün sonra, site başına aylık toplamlar 60 ay sonra silinir. Her şeyi istediğiniz zaman dışa aktarabilir veya silebilirsiniz."
       },
       {
         "q": "Tam olarak neyi takip eder?",
@@ -245,7 +241,7 @@
     "titleRest": "tarama verisi cihazınızdan çıkar.",
     "updated": "Son güncelleme: 2026-10-07",
     "leadStrong": "TabStyr uzantısı tarama verilerinizi toplamaz, iletmez veya paylaşmaz.",
-    "leadRest": "Kaydettiği her şey cihazınızda kalır. Sunucu, analiz ve hesap yoktur; uzantı ağ isteği göndermez.",
+    "leadRest": "Kaydettiği her şey cihazınızda kalır. Hesap ve reklam yoktur.",
     "storesTitle": "Neyi saklar (yerel olarak, tarayıcınızın IndexedDB'sinde)",
     "stores": [
       {
@@ -272,10 +268,12 @@
     "retention": "Oturum kayıtları ve günlük toplamlar 90 gün saklanır, sonra otomatik silinir. Alan adı başına aylık toplamlar, uzun vadeli eğilimler için 60 aya kadar saklanır.",
     "notTitle": "Neyi YAPMAZ",
     "notItems": [
-      "Tarama verilerini cihazınızın dışına göndermez; sunucu, bulut eşitleme veya analiz kullanmaz.",
+      "Gezinme verilerini cihazınızdan göndermez; bulut eşitleme veya üçüncü taraf analiz kullanmaz.",
       "Reklam veya izleyici içermez.",
       "Sayfa içeriklerini okumaz, yalnızca standart uzantı API'lerinden gelen sekme meta verileri (URL/başlık)."
     ],
+    "usageTitle": "Anonim kullanım sayıları",
+    "usageBody": "TabStyr, hangi düğmelerin kullanıldığı, ekranların ne kadar hızlı yüklendiği ve temel hata türleri gibi anonim sayıları, rastgele bir anonim kimlikle kendi sunucusuna gönderir. Web sitelerini, URL'leri, sayfa başlıklarını, site başına süreyi veya IP adresini asla göndermez. Sunucu bu verileri 13 ay sonra siler. Firefox'ta bu veriler yalnızca eklentinin izinlerinde buna izin verirsen gönderilir.",
     "permsTitle": "İzinler",
     "permCol": "İzin",
     "purposeCol": "Amaç",
@@ -336,8 +334,7 @@
     "feedbackTitle": "Kendi seçiminizle gönderdiğiniz geri bildirim",
     "feedbackItems": [
       "Bu sitedeki fikir formu mesajınızı, türünü ve eklerseniz e-postanızı bir form hizmeti olan Formspree'ye gönderir; Formspree de bunu geliştiriciye iletir.",
-      "Uzantıyı kaldırdığınızda tarayıcınız bu formu tabstyr.com'da açar. Göndermek isteğe bağlıdır.",
-      "Bu web sitesi analiz veya izleme betiği kullanmaz."
+      "Uzantıyı kaldırdığınızda tarayıcınız bu formu tabstyr.com'da açar. Göndermek isteğe bağlıdır."
     ],
     "captchaNote": "Spam koruması açıkken form ayrıca bir hCaptcha doğrulaması yükler ve bunu hCaptcha işler.",
     "supportNote": "“Buy me a coffee” bağlantısı bir Polar ödeme sayfası açar. Ödemeyi seçerseniz ödemeyi Polar yürütür."
@@ -511,7 +508,7 @@
       "focus": "Odak puanı",
       "peak": "Altın saat",
       "days": "İzlenen günler",
-      "footer": "TabStyr · cihazınızdan 0 bayt çıkar",
+      "footer": "TabStyr · Tarama verileriniz cihazınızda kalır",
       "shareText": "TabStyr ile hazırlanan Tarama Özetim 🔒",
       "download": "Görseli kaydet",
       "share": "Paylaş",

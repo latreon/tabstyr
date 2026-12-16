@@ -24,10 +24,8 @@
   },
   "privacy": {
     "title": "Privacy",
-    "badge": "0 byte lasciano il tuo dispositivo",
-    "badgeTitle": "Nessun server, nessun account, nessuna richiesta di rete. Clicca per l'informativa sulla privacy.",
-    "intro1": "TabStyr non raccoglie, trasmette né condivide alcun dato.",
-    "intro2": "Tutto resta sul tuo dispositivo: nessun server, nessuna analisi, nessun account e nessuna richiesta di rete.",
+    "intro1": "I tuoi dati di navigazione non lasciano mai il dispositivo.",
+    "intro2": "Nessun account, nessuna pubblicità, niente viene venduto.",
     "storesTitle": "Cosa memorizza (localmente, nell'IndexedDB del tuo browser)",
     "store1Label": "Registri di sessione",
     "store1Body": "orari di inizio/fine, il dominio della pagina e se la scheda ha riprodotto audio.",
@@ -39,7 +37,7 @@
     "store4Body": "soglia di obsolescenza, timeout di inattività, tema, conteggio audio, regole di categoria.",
     "retention": "I dati vengono conservati in una finestra mobile di 90 giorni, poi rimossi automaticamente.",
     "notTitle": "Cosa NON fa",
-    "not1": "Non invia dati fuori dal tuo dispositivo e non usa server, sincronizzazione cloud o analisi.",
+    "not1": "Non invia i tuoi dati di navigazione fuori dal dispositivo e non usa sincronizzazione cloud né analisi di terze parti.",
     "not2": "Non contiene pubblicità né tracker.",
     "not3": "Non legge il contenuto delle pagine — solo i metadati delle schede (URL/titolo) dalle API standard delle estensioni.",
     "accuracyTitle": "Come viene contato il tempo",
@@ -73,7 +71,8 @@
     "permAllSites": "Accesso opzionale a tutti i siti, solo per mostrare l'avviso di budget"
   },
   "support": {
-    "coffee": "Offrimi un caffè"
+    "coffee": "Offrimi un caffè",
+    "rate": "Valuta TabStyr"
   },
   "popup": {
     "tabs": "{count} scheda | {count} schede",
@@ -377,7 +376,7 @@
     "title": "Benvenuto in TabStyr",
     "stepLabel": "Passaggio {n} di {total}",
     "step1Title": "Tutto pronto",
-    "step1Body": "TabStyr sta già monitorando il tempo attivo in primo piano su ogni sito — nessuna configurazione necessaria. Tutto resta su questo dispositivo: nessun account, nessun server, nessuna chiamata di rete.",
+    "step1Body": "TabStyr sta già monitorando il tempo attivo in primo piano su ogni sito, nessuna configurazione necessaria. I tuoi dati di navigazione restano su questo dispositivo e non serve un account.",
     "step2Title": "Naviga normalmente",
     "step2Body": "Per ora non c'è nulla da fare. Clicca sull'icona nella barra degli strumenti in qualsiasi momento per un'occhiata rapida all'attività di oggi.",
     "step3Title": "Torna domani",

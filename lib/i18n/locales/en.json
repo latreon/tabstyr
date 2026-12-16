@@ -24,10 +24,8 @@
   },
   "privacy": {
     "title": "Privacy",
-    "badge": "0 bytes leave your device",
-    "badgeTitle": "No servers, no accounts, no network requests. Click for the privacy policy.",
-    "intro1": "TabStyr does not collect, transmit, or share any data.",
-    "intro2": "Everything stays on your device: no servers, no analytics, no accounts, and no network requests.",
+    "intro1": "Your browsing data never leaves your device.",
+    "intro2": "No accounts, no ads, nothing sold.",
     "storesTitle": "What it stores (locally, in your browser's IndexedDB)",
     "store1Label": "Session records",
     "store1Body": "start/end times, the page's domain, and whether the tab played audio.",
@@ -39,7 +37,7 @@
     "store4Body": "stale threshold, idle timeout, theme, audio counting.",
     "retention": "Data is kept for a rolling 90-day window, then pruned automatically.",
     "notTitle": "What it does NOT do",
-    "not1": "Does not send data off your device, or use servers, cloud sync, or analytics.",
+    "not1": "Does not send your browsing data off your device, or use cloud sync or third-party analytics.",
     "not2": "Does not contain ads or trackers.",
     "not3": "Does not read page contents, only tab metadata (URL/title) from standard extension APIs.",
     "accuracyTitle": "How time is counted",
@@ -73,7 +71,8 @@
     "permAllSites": "Optional access to all sites, only to show the budget alert"
   },
   "support": {
-    "coffee": "Buy me a coffee"
+    "coffee": "Buy me a coffee",
+    "rate": "Rate TabStyr"
   },
   "popup": {
     "tabs": "{count} tab | {count} tabs",
@@ -377,7 +376,7 @@
     "title": "Welcome to TabStyr",
     "stepLabel": "Step {n} of {total}",
     "step1Title": "You're all set",
-    "step1Body": "TabStyr is already tracking active foreground time on each site, no setup needed. Everything stays on this device: no account, no servers, no network calls.",
+    "step1Body": "TabStyr is already tracking active foreground time on each site, no setup needed. Your browsing data stays on this device, and there's no account.",
     "step2Title": "Just browse normally",
     "step2Body": "There's nothing to do right now. Click the toolbar icon any time for a quick look at today's activity.",
     "step3Title": "Check back tomorrow",

@@ -1,0 +1,552 @@
+{
+  "meta": {
+    "title": "TabStyr: Urmărire privată a timpului în browser",
+    "description": "Vezi unde se duce de fapt timpul tău în browser: timp activ pe site, tendințe, hărți termice, focalizare și mementouri pentru filele neutilizate. 100% local. Datele tale de navigare nu părăsesc dispozitivul.",
+    "ogDescription": "Timp activ pe site, tendințe, hărți termice, focalizare. 100% local, datele tale de navigare nu părăsesc dispozitivul.",
+    "privacyTitle": "Politica de confidențialitate | TabStyr",
+    "privacyDescription": "Extensia TabStyr nu trimite nicăieri datele tale de navigare. Fără conturi și fără reclame.",
+    "ideasTitle": "Trimite o idee | TabStyr",
+    "ideasDescription": "Propune o funcție sau raportează o eroare pentru TabStyr. Nu ai nevoie de cont. Mesajul tău ajunge la autor prin Formspree.",
+    "wrappedTitle": "Browsing Wrapped | TabStyr",
+    "wrappedDescription": "Încarcă exportul TabStyr și primești un Browsing Wrapped frumos, ușor de distribuit: timpul tău pe web, calculat 100% în browserul tău.",
+    "changelogTitle": "Jurnal de modificări | TabStyr",
+    "changelogDescription": "Fiecare versiune TabStyr, direct de pe GitHub: vezi ce e nou și ce s-a schimbat.",
+    "blogTitle": "Blog | TabStyr",
+    "blogDescription": "Cum urmărește TabStyr timpul, unde se află datele tale și cum se compară cu RescueTime și Toggl Track."
+  },
+  "nav": {
+    "features": "Funcții",
+    "dashboard": "Tablou de bord",
+    "privacy": "Confidențialitate",
+    "faq": "Întrebări",
+    "feedback": "Feedback",
+    "wrapped": "Wrapped",
+    "addToChrome": "Adaugă în Chrome",
+    "comingSoon": "În curând",
+    "language": "Limbă"
+  },
+  "hero": {
+    "eyebrow": "100% local · deschis prin design",
+    "titleLead": "Vezi unde se duce de fapt",
+    "titleAccent": "timpul tău în browser.",
+    "lede": "TabStyr măsoară discret timpul activ pe filă și pe site, apoi îl transformă într-un tablou de bord liniștit, tendințe, o hartă termică a activității, un scor de focalizare și mementouri blânde pentru filele neutilizate. Fiecare octet rămâne pe dispozitivul tău.",
+    "ctaPrimary": "Adaugă în Chrome (gratuit)",
+    "ctaComingSoon": "În curând în Chrome",
+    "micro": "Fără cont · fără reclame · rămâne pe dispozitivul tău · licență MIT",
+    "previewAlt": "Tabloul de bord TabStyr cu timpul activ de azi, împărțirea pe categorii, tendințe și o hartă termică a activității",
+    "stats": [
+      {
+        "unit": "octeți",
+        "label": "de date de navigare părăsesc dispozitivul"
+      },
+      {
+        "unit": "zile",
+        "label": "de istoric detaliat"
+      },
+      {
+        "unit": "limbi",
+        "label": "din start"
+      },
+      {
+        "unit": "%",
+        "label": "local și deschis prin design"
+      }
+    ],
+    "ctaFirefox": "Adaugă în Firefox (gratuit)",
+    "alsoOn": "Disponibil și pe {browser}"
+  },
+  "features": {
+    "eyebrow": "Ce face",
+    "titleLead": "Tot ce ai nevoie ca să înțelegi cum îți folosești timpul,",
+    "titleAccent": "nimic din ce nu ai cerut.",
+    "items": [
+      {
+        "title": "Urmărirea timpului activ",
+        "body": "Pe filă și pe site, secundă cu secundă. Sunetul din fundal se numără separat, deci totalurile nu depășesc niciodată timpul real petrecut la ecran."
+      },
+      {
+        "title": "Tendințe și comparații",
+        "body": "Tendințe de activitate pe zi, săptămână și lună, plus săptămâna aceasta față de cea trecută, pe categorii."
+      },
+      {
+        "title": "Măsurarea focalizării",
+        "body": "Propria ta împărțire între timpul productiv și cel care te distrage. Tu alegi ce categorii contează și îți stabilești ținta."
+      },
+      {
+        "title": "Hartă termică a activității",
+        "body": "În ce ore și în ce zile navighezi de fapt, dintr-o privire."
+      },
+      {
+        "title": "Categorii automate",
+        "body": "Muncă, Dezvoltare, Social, Media și altele, recunoscute automat. Reclasifică orice site cu un clic."
+      },
+      {
+        "title": "Copii de rezervă criptate",
+        "body": "Exportă tot istoricul ca JSON, opțional criptat cu o frază secretă (AES-256-GCM). Restaurează pe orice dispozitiv."
+      }
+    ]
+  },
+  "howItWorks": {
+    "eyebrow": "Cum funcționează",
+    "title": "De la instalare la informații în trei pași",
+    "sub": "Fără configurare, fără cont, fără setări de nimerit.",
+    "steps": [
+      {
+        "title": "Adaug-o în browser",
+        "body": "Un clic din Chrome Web Store sau Firefox Add-ons. Fără înregistrare. Fiecare permisiune e explicată în politica de confidențialitate și niciuna nu citește conținutul paginilor."
+      },
+      {
+        "title": "Navighează ca de obicei",
+        "body": "TabStyr urmărește timpul activ în fundal, ține cont de inactivitate și de sunet, totul pe dispozitivul tău."
+      },
+      {
+        "title": "Deschide tabloul de bord oricând",
+        "body": "Tendințe, hartă termică, scor de focalizare și o defalcare completă, chiar acolo, fără nimic de sincronizat sau de așteptat."
+      }
+    ],
+    "watchDemo": "Vezi o demonstrație de 40 de secunde",
+    "videoAria": "Prezentarea tabloului de bord TabStyr"
+  },
+  "workLog": {
+    "eyebrow": "Pentru freelanceri, cercetători și munca de la distanță",
+    "title": "La ce am lucrat azi?",
+    "sub": "TabStyr transformă navigarea fiecărei zile într-un raport scurt cu site-urile folosite. Lipește-l într-un standup, într-o fișă de pontaj sau în notițele tale de cercetare.",
+    "exampleAria": "Exemplu de jurnal zilnic de lucru",
+    "exampleLabel": "Exemplu",
+    "exampleDay": "Azi",
+    "exampleSummary": "ai petrecut 6h 10m pe 4 site-uri.",
+    "copy": "Copiază",
+    "copyTitle": "Un raport zilnic, gata de trimis",
+    "copyBody": "Deschide tabloul de bord la sfârșitul zilei și lista e deja acolo. Fără cronometre de pornit sau oprit.",
+    "bullets": [
+      "Fiecare site folosit în ziua respectivă, cu categoria și timpul activ",
+      "Copiază-l ca text simplu cu un clic",
+      "Exportă ziua ca CSV sau ca un card de raport PNG",
+      "Întoarce-te la oricare dintre ultimele 90 de zile"
+    ]
+  },
+  "showcase": {
+    "eyebrow": "Dintr-o privire, de oriunde",
+    "title": "O imagine liniștită și elegantă a zilei tale",
+    "sub": "Deschide fereastra din bara de instrumente pentru o privire rapidă; treci la tabloul de bord complet pentru detalii. Ambele teme, făcute ca să fie privite, nu studiate.",
+    "themeAria": "Previzualizarea temei",
+    "dark": "Întunecată",
+    "light": "Luminoasă",
+    "popupAlt": "Fereastra TabStyr, tema {theme}, cu totalul de azi și site-urile de top",
+    "copyTitle": "Ziua de azi, în două clicuri",
+    "copyBody": "Fereastra îți arată rapid cum stai azi, apoi se dă la o parte.",
+    "bullets": [
+      "Totalul „activ azi” în timp real, față de media ta săptămânală",
+      "Site-urile de top, cu pictogramele reale",
+      "Memento pentru filele neutilizate, cel mult o dată pe zi",
+      "Temă luminoasă sau întunecată, după sistem sau după alegerea ta"
+    ]
+  },
+  "privacyBand": {
+    "eyebrow": "Confidențialitatea nu e o funcție, e fundația",
+    "h2Num": "0 octeți",
+    "h2Rest": "de date de navigare părăsesc dispozitivul tău.",
+    "lede": "Datele tale se află în baza de date proprie a browserului (IndexedDB). Sesiunile și totalurile zilnice se șterg după 90 de zile, totalurile lunare pe site după 60 de luni. Le poți exporta, restaura sau șterge oricând, totul offline.",
+    "points": [
+      {
+        "k": "Navigarea rămâne locală",
+        "v": "Site-urile tale și timpul petrecut nu părăsesc niciodată dispozitivul."
+      },
+      {
+        "k": "Fără conturi",
+        "v": "Instalezi și gata. Fără înregistrare, fără e-mail, fără profil."
+      },
+      {
+        "k": "Fără citirea paginilor",
+        "v": "Doar metadatele filei (URL/titlu), din API-urile standard ale browserului."
+      }
+    ],
+    "policyLink": "Citește politica completă de confidențialitate →"
+  },
+  "faq": {
+    "eyebrow": "Întrebări",
+    "title": "Bine de știut",
+    "items": [
+      {
+        "q": "Sunt datele mele de navigare cu adevărat private?",
+        "a": "Datele tale de navigare nu părăsesc niciodată dispozitivul. Tot restul este stocat local în browser. Sesiunile și totalurile zilnice se șterg după 90 de zile, totalurile lunare pe site după 60 de luni. Poți exporta sau șterge totul oricând."
+      },
+      {
+        "q": "Ce urmărește exact?",
+        "a": "Timpul activ din prim-plan pe site, adică fila la care te uiți de fapt, plus sunetul din fundal, numărat separat. Nu citește niciodată conținutul paginilor, doar URL-ul și titlul pe care browserul le oferă deja extensiilor."
+      },
+      {
+        "q": "Îmi încetinește browserul?",
+        "a": "Nu. Funcționează pe bază de evenimente, cu un punct de control pe minut, folosește o bază de date locală eficientă și are ~130 KB de JavaScript comprimat. Fără interogări repetate în fundal, fără apeluri la distanță."
+      },
+      {
+        "q": "Ce browsere sunt compatibile?",
+        "a": "O instalezi din Chrome Web Store pentru Chrome, Brave, Opera, Arc și alte browsere Chromium, sau din Firefox Add-ons pentru Firefox 115+ (pictogramele apar acolo ca litere). Edge nu are încă o pagină în Edge Add-ons, dar o poți instala din Chrome Web Store după ce permiți extensii din alte magazine. Safari nu are încă o versiune în App Store; dezvoltatorii o pot compila pentru Safari din codul sursă."
+      },
+      {
+        "q": "E gratuită? E open source?",
+        "a": "Gratuită și cu licență MIT. Fără reclame, fără cont, fără funcții de bază blocate în spatele unei plăți."
+      },
+      {
+        "q": "Pot muta datele pe alt dispozitiv?",
+        "a": "Da, exportă o copie de rezervă completă (JSON, opțional criptat cu o frază secretă, AES-256-GCM) și restaureaz-o oriunde."
+      }
+    ]
+  },
+  "feedback": {
+    "eyebrow": "Feedback și idei",
+    "title": "Construită în deschis, împreună cu tine.",
+    "sub": "Fără widgeturi de feedback care trimit date acasă. Doar un formular simplu, fără cont și fără autentificare. Mesajul tău, și e-mailul tău dacă îl adaugi, ajung la autor prin Formspree.",
+    "ideaTitle": "Trimite o idee sau raportează o eroare",
+    "ideaBody": "Vrei o funcție, o metrică nouă sau ai dat peste ceva care nu merge? Spune-mi chiar aici, fără cont.",
+    "ideaCta": "Deschide formularul",
+    "supportTitle": "Susține proiectul",
+    "supportBody": "TabStyr este gratuită și open source. Un mic bacșiș o ține în viață.",
+    "supportCta": "Cumpără-mi o cafea",
+    "sourceTitle": "Vezi cum e construită",
+    "sourceBody": "TabStyr este open source (MIT). Citește codul, verifică singur promisiunile de confidențialitate sau urmărește versiunile noi.",
+    "sourceCta": "Vezi pe GitHub"
+  },
+  "cta": {
+    "title": "Află unde se duce timpul tău în browser.",
+    "sub": "Se instalează în două clicuri. Datele tale de navigare nu părăsesc dispozitivul. Dezinstalarea șterge tot.",
+    "primary": "Adaugă în Chrome (gratuit)",
+    "comingSoon": "În curând în Chrome",
+    "edge": "Edge Add-ons",
+    "edgeSoon": "Edge Add-ons în curând",
+    "firefox": "Firefox",
+    "firefoxSoon": "Firefox în curând",
+    "safariSoon": "Safari în curând",
+    "soonNote": "Paginile din magazine sunt pe drum, dă o stea repo-ului ca să afli când apar.",
+    "primaryFirefox": "Adaugă în Firefox (gratuit)"
+  },
+  "footer": {
+    "tag": "Informații private și locale despre timpul din browser.",
+    "product": "Produs",
+    "install": "Instalare",
+    "feedback": "Feedback",
+    "chromeSoon": "Chrome (în curând)",
+    "edgeSoon": "Edge (în curând)",
+    "firefoxSoon": "Firefox (în curând)",
+    "shareIdea": "Trimite o idee",
+    "coffee": "Cumpără-mi o cafea",
+    "builtBy": "Creat de",
+    "badge": "Datele de navigare rămân pe dispozitivul tău"
+  },
+  "privacyPage": {
+    "back": "← Înapoi la site",
+    "backCta": "← Înapoi la TabStyr",
+    "eyebrow": "Politica de confidențialitate",
+    "titleNum": "0 octeți",
+    "titleRest": "de date de navigare părăsesc dispozitivul tău.",
+    "updated": "Ultima actualizare: 2026-10-07",
+    "leadStrong": "Extensia TabStyr nu colectează, nu transmite și nu partajează datele tale de navigare.",
+    "leadRest": "Tot ce înregistrează rămâne pe dispozitivul tău. Nu există conturi și nu există reclame.",
+    "storesTitle": "Ce stochează (local, în IndexedDB-ul browserului tău)",
+    "stores": [
+      {
+        "label": "Înregistrări de sesiune",
+        "body": "orele de început și de sfârșit, domeniul paginii și dacă fila a redat sunet."
+      },
+      {
+        "label": "Totaluri zilnice pe domeniu",
+        "body": "secunde pe site pe zi."
+      },
+      {
+        "label": "Totaluri lunare pe domeniu",
+        "body": "secunde pe site pe lună, fără URL-uri, marcaje de timp sau detalii de sesiune."
+      },
+      {
+        "label": "Metadate ale filelor deschise",
+        "body": "titlu, URL, ora ultimei activități și un id local aleatoriu folosit pentru a atribui timpul."
+      },
+      {
+        "label": "Setări",
+        "body": "pragul pentru file neutilizate, pauza de inactivitate, tema, numărarea sunetului."
+      }
+    ],
+    "retention": "Înregistrările de sesiune și totalurile zilnice se păstrează 90 de zile, apoi se șterg automat. Totalurile lunare pe domeniu se păstrează până la 60 de luni, pentru tendințele pe termen lung.",
+    "notTitle": "Ce NU face",
+    "notItems": [
+      "Nu trimite date de navigare în afara dispozitivului tău și nu folosește sincronizare în cloud sau analiză de la terți.",
+      "Nu conține reclame sau trackere.",
+      "Nu citește conținutul paginilor, doar metadatele filei (URL/titlu) din API-urile standard ale extensiilor."
+    ],
+    "usageTitle": "Contorizări anonime de utilizare",
+    "usageBody": "TabStyr trimite contorizări anonime către propriul server, de exemplu ce butoane sunt folosite, cât de repede se încarcă ecranele și tipuri de bază de erori, cu un id anonim aleatoriu. Nu trimite niciodată site-uri, URL-uri, titluri de pagini, timpul pe site sau adresa ta IP. Serverul șterge aceste date după 13 luni. În Firefox sunt trimise doar dacă permiți aceste date în permisiunile add-on-ului.",
+    "permsTitle": "Permisiuni",
+    "permCol": "Permisiune",
+    "purposeCol": "Scop",
+    "perms": [
+      {
+        "perm": "tabs",
+        "why": "Vede URL-ul/titlul filei active ca să atribuie timpul site-ului potrivit."
+      },
+      {
+        "perm": "storage",
+        "why": "Salvează local statisticile și setările tale."
+      },
+      {
+        "perm": "idle",
+        "why": "Pune urmărirea pe pauză când te îndepărtezi, ca totalurile să rămână corecte."
+      },
+      {
+        "perm": "alarms",
+        "why": "Puncte de control periodice și sarcina zilnică de mentenanță."
+      },
+      {
+        "perm": "notifications",
+        "why": "Mementouri opționale despre file neutilizate, limite zilnice pe categorii și sesiuni lungi, plus un avertisment dacă spațiul de stocare e plin."
+      },
+      {
+        "perm": "webNavigation",
+        "why": "Observă schimbările de pagină în interiorul unui site, de exemplu următorul videoclip YouTube, ca timpul să meargă la pagina pe care ești."
+      },
+      {
+        "perm": "downloads",
+        "why": "Salvează fișierele de backup programate în folderul de descărcări. Backup-urile programate sunt dezactivate implicit."
+      },
+      {
+        "perm": "favicon (Chromium)",
+        "why": "Afișează pictogramele site-urilor în liste."
+      },
+      {
+        "perm": "sidePanel (Chromium)",
+        "why": "Afișează vizualizarea ferestrei în panoul lateral al browserului."
+      },
+      {
+        "perm": "scripting (Chromium)",
+        "why": "Desenează alerta opțională de buget pe pagina pe care o vezi. Se folosește doar după ce activezi alertele pe pagină și permiți accesul la toate site-urile. Nu citește nimic din pagină."
+      },
+      {
+        "perm": "unlimitedStorage (Chromium)",
+        "why": "Îți păstrează istoricul în siguranță: browserul nu îl va șterge ca să elibereze spațiu pe disc. Nimic nu este trimis nicăieri."
+      }
+    ],
+    "noHost": "Fără acces la pagini în mod implicit. Dacă activezi alertele pe pagină, browserul îți cere acces la toate site-urile. TabStyr doar desenează alerta acolo și nu citește nimic din pagină.",
+    "controlTitle": "Controlul tău",
+    "controlItems": [
+      "Pune urmărirea pe pauză oricând sau adaugă site-uri într-o listă de neurmărit. Ambele opresc doar urmărirea viitoare; timpul deja înregistrat rămâne până îl ștergi.",
+      "Exportă tot istoricul ca JSON, opțional criptat cu o frază secretă (AES-256-GCM).",
+      "Restaurează dintr-o copie de rezervă pe acest dispozitiv sau pe altul.",
+      "Șterge toate datele cu un clic; dezinstalarea extensiei șterge tot."
+    ],
+    "feedbackTitle": "Feedback-ul pe care alegi să îl trimiți",
+    "feedbackItems": [
+      "Formularul de idei de pe acest site trimite mesajul tău, tipul lui și e-mailul tău, dacă îl adaugi, către Formspree, un serviciu de formulare, care îl transmite autorului.",
+      "Când elimini extensia, browserul îți deschide acest formular pe tabstyr.com. Trimiterea lui este opțională."
+    ],
+    "captchaNote": "Când protecția anti-spam este activă, formularul încarcă și o verificare hCaptcha, pe care o procesează hCaptcha.",
+    "supportNote": "Linkul „Cumpără-mi o cafea” deschide o pagină de plată Polar. Dacă alegi să plătești, plata este gestionată de Polar."
+  },
+  "ideaPage": {
+    "back": "← Înapoi la site",
+    "eyebrow": "Trimite o idee",
+    "titleLead": "Ce ar trebui să facă",
+    "titleAccent": "TabStyr",
+    "titleTail": "în continuare?",
+    "lead": "Cereri de funcții, idei neșlefuite, mici nemulțumiri, toate sunt binevenite. Nu ai nevoie de cont. Mesajul tău ajunge la autor prin Formspree.",
+    "thankYou": "Mulțumesc!",
+    "successBody": "Ideea ta a ajuns, merge direct la autor. Dacă ai lăsat un e-mail, e posibil să primești un răspuns.",
+    "sendAnother": "Trimite încă una",
+    "notConfigured": "Formularul de idei nu este disponibil acum. Încearcă din nou mai târziu.",
+    "typeLabel": "Tip",
+    "ideaTypeAria": "Tipul ideii",
+    "ideaLabel": "Ideea ta",
+    "emailLabel": "E-mail",
+    "emailOpt": "(opțional, doar dacă vrei un răspuns)",
+    "placeholder": "Mi-ar plăcea ca TabStyr să poată…",
+    "send": "Trimite ideea",
+    "sending": "Se trimite…",
+    "error": "Nu s-a putut trimite, încearcă din nou într-un moment.",
+    "categories": [
+      "Idee de funcție",
+      "Îmbunătățire",
+      "Raport de eroare",
+      "Altceva"
+    ],
+    "captchaFailed": "Verificarea anti-spam nu s-a putut încărca. Dezactivează blocatorul de conținut sau reîncarcă pagina, apoi încearcă din nou."
+  },
+  "categories": {
+    "Work": "Muncă",
+    "Dev": "Dezvoltare",
+    "AI": "AI",
+    "Finance": "Finanțe",
+    "Social": "Social",
+    "Media": "Media",
+    "News": "Știri",
+    "Shopping": "Cumpărături",
+    "Other": "Altele"
+  },
+  "wrapped": {
+    "daysCovered": "{count} zile",
+    "daysCoveredOne": "{count} zi",
+    "prev": "Înapoi",
+    "next": "Înainte",
+    "pause": "Pauză",
+    "play": "Redă",
+    "startOver": "De la început",
+    "page": {
+      "back": "← Înapoi la site"
+    },
+    "drop": {
+      "title": "Browsing Wrapped",
+      "lede": "Vezi unde s-a dus de fapt timpul tău.",
+      "cta": "Trage aici exportul TabStyr",
+      "browse": "sau alege un fișier",
+      "hint": "Datele tale sunt procesate în întregime în browserul tău.",
+      "passPrompt": "Această copie de rezervă este criptată. Introdu fraza secretă ca să continui.",
+      "passLabel": "Frază secretă",
+      "decrypt": "Deblochează",
+      "cancel": "Anulează"
+    },
+    "error": {
+      "tooLarge": "Fișierul e prea mare ca să fie o copie de rezervă TabStyr.",
+      "parse": "Fișierul nu este o copie de rezervă TabStyr validă.",
+      "empty": "Nu există încă suficientă activitate urmărită în acest export ca să se creeze un Wrapped.",
+      "wrongPass": "Frază secretă greșită sau fișier deteriorat.",
+      "readFailed": "Fișierul nu a putut fi citit.",
+      "newerVersion": "Această copie de rezervă a fost făcută cu o versiune mai nouă de TabStyr. Actualizează mai întâi extensia."
+    },
+    "slide": {
+      "intro": {
+        "title": "Să dăm înapoi navigarea ta.",
+        "caption": "{days} zile din viața ta, pe web."
+      },
+      "total": {
+        "kicker": "Timp activ total",
+        "caption": "aproximativ {avg} într-o zi obișnuită"
+      },
+      "topSite": {
+        "kicker": "Obsesia ta numărul 1",
+        "caption": "adică {pct}% din tot timpul tău activ"
+      },
+      "top5": {
+        "kicker": "Site-urile tale de top"
+      },
+      "category": {
+        "kicker": "Unde s-a dus timpul tău",
+        "caption": "cea mai mare categorie a ta"
+      },
+      "peak": {
+        "kicker": "Ora ta de vârf",
+        "caption": "ai dat tot ce ai avut în jur de {when}"
+      },
+      "focus": {
+        "kicker": "Scor de focalizare",
+        "caption": "timp productiv față de timp care te distrage",
+        "streak": "Cea mai lungă serie de focalizare: {count} zile"
+      },
+      "persona": {
+        "kicker": "Anul acesta, ai fost"
+      },
+      "sites": {
+        "kicker": "Site-uri explorate",
+        "caption": "site-uri diferite pe care le-ai vizitat"
+      },
+      "busiest": {
+        "kicker": "Cea mai plină zi a ta",
+        "caption": "ziua în care ai navigat cel mai mult"
+      }
+    },
+    "chronotype": {
+      "earlyBird": {
+        "title": "Un om matinal"
+      },
+      "daytimer": {
+        "title": "Un om de zi"
+      },
+      "nightOwl": {
+        "title": "O bufniță de noapte"
+      },
+      "allHours": {
+        "title": "Un navigator non-stop"
+      }
+    },
+    "persona": {
+      "builder": {
+        "title": "Constructorul",
+        "subtitle": "Codul, documentele și uneltele de dezvoltare ți-au condus filele."
+      },
+      "operator": {
+        "title": "Operatorul",
+        "subtitle": "Inbox-uri, documente și ședințe, tu ai condus spectacolul."
+      },
+      "socialite": {
+        "title": "Sociabilul",
+        "subtitle": "Fluxuri, chaturi și discuții ți-au ținut companie."
+      },
+      "binger": {
+        "title": "Maratonistul",
+        "subtitle": "Streamuri, videoclipuri și muzică ți-au umplut orele."
+      },
+      "analyst": {
+        "title": "Analistul",
+        "subtitle": "Titluri și analize în profunzime te-au ținut la curent."
+      },
+      "tycoon": {
+        "title": "Magnatul",
+        "subtitle": "Piețe, bănci și bani în mișcare."
+      },
+      "collector": {
+        "title": "Colecționarul",
+        "subtitle": "Coșuri, liste de dorințe și fiorul plății."
+      },
+      "wanderer": {
+        "title": "Rătăcitorul",
+        "subtitle": "Câte puțin din toate, pe drumuri mai puțin bătute."
+      },
+      "explorer": {
+        "title": "Exploratorul",
+        "subtitle": "Fără un singur drum, ai colindat tot webul."
+      }
+    },
+    "card": {
+      "heading": "Browsing Wrapped",
+      "shareKicker": "Cardul tău de distribuit",
+      "hideSites": "Ascunde numele site-urilor",
+      "totalCaption": "navigare activă totală",
+      "topSite": "Site de top",
+      "topCategory": "Categorie de top",
+      "focus": "Scor de focalizare",
+      "peak": "Ora de vârf",
+      "days": "Zile urmărite",
+      "footer": "TabStyr · Datele de navigare rămân pe dispozitivul tău",
+      "shareText": "Browsing Wrapped al meu, făcut cu TabStyr",
+      "download": "Salvează imaginea",
+      "share": "Distribuie",
+      "saved": "Imagine salvată ✓",
+      "saveFailed": "Imaginea nu a putut fi creată.",
+      "preparing": "Se pregătește…"
+    },
+    "eyebrow": "Anul tău pe web",
+    "cta": "Creează-ți Wrapped-ul"
+  },
+  "a11y": {
+    "skipToContent": "Sari la conținut",
+    "replay": "Redă din nou",
+    "seek": "Caută",
+    "play": "Redă",
+    "pause": "Pauză",
+    "mute": "Fără sunet",
+    "unmute": "Cu sunet",
+    "fullscreen": "Ecran complet"
+  },
+  "changelogPage": {
+    "eyebrow": "Jurnal de modificări",
+    "title": "Ce e nou în TabStyr",
+    "sub": "Fiecare versiune, direct de pe GitHub.",
+    "back": "← Înapoi la site",
+    "backCta": "Înapoi acasă"
+  },
+  "blogPage": {
+    "eyebrow": "Blog",
+    "title": "Note despre TabStyr",
+    "sub": "Cum funcționează, de ce e construită așa și cum se compară.",
+    "back": "← Înapoi la site",
+    "backCta": "Înapoi acasă",
+    "readMore": "Citește mai departe",
+    "backToBlog": "Înapoi la toate articolele",
+    "notFound": "Acest articol nu există."
+  }
+}

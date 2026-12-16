@@ -7,7 +7,7 @@
 **See how you really use your browser, privately.**
 
 Active time per tab and site, trends, an hourly heatmap, category & focus
-breakdowns, and gentle stale-tab nudges. Every byte stays on your device.
+breakdowns, and gentle stale-tab nudges. Your browsing data stays on your device.
 
 [Features](#features) · [Privacy](#privacy) · [Browser support](#browser-support) ·
 [Install](#install) · [How metrics work](#how-the-metrics-work) ·
@@ -43,8 +43,9 @@ and websites, then turns it into clear, useful insights: a dashboard, trends, a
 when-you-browse heatmap, work/distraction breakdowns, and reminders about tabs
 you've forgotten.
 
-It is **100% local**. There are no servers, no accounts, no analytics, and no
-network requests. Your data lives in your browser's database and never leaves it.
+Your browsing data is **100% local**. There are no accounts and no ads. Your browsing data lives
+in your browser's database and never leaves it. TabStyr sends only anonymous usage
+counts, never sites, URLs or titles (see the privacy policy).
 
 > **The honest metric.** The headline number is your *active foreground time*.
 > Background audio is counted and shown **separately**, so your totals never
@@ -137,7 +138,7 @@ network requests. Your data lives in your browser's database and never leaves it
 
 ### Look & feel
 - System-aware **dark / light** themes with a manual toggle.
-- **11 languages**: English, Español, Deutsch, Français, Italiano, Português (BR),
+- **12 languages**: English, Español, Deutsch, Français, Italiano, Português, Română,
   Русский, Türkçe, 日本語, 한국어, 中文（简体）.
 - Accessible, keyboard-friendly UI.
 
@@ -181,26 +182,26 @@ without an account or your data leaving the device, that's what TabStyr is for.
 
 ## Privacy
 
-TabStyr collects **nothing** and sends **nothing**. All activity is stored locally
+TabStyr never sends your browsing data anywhere. All activity is stored locally
 in your browser's IndexedDB. Raw sessions and daily totals are pruned to a 90-day
 window; a compact per-domain monthly roll-up (no URLs, no timestamps) is kept for up
 to 60 months so long-range trends survive pruning, and it never leaves your device
 either. When you remove the extension, the browser opens a feedback page on tabstyr.com;
 sending feedback there is optional.
 
-- No servers, no cloud sync, no accounts.
-- No analytics, no ads, no third-party code.
+- No cloud sync, no accounts, no ads, no third-party code.
+- Anonymous usage counts (which buttons are used, load times, basic error types) go to
+  TabStyr's own server. They never include sites, URLs, titles or your IP address.
 - It does **not** read page content, only the tab metadata (URL/title) the
   browser already provides to extensions.
 
 Full policy: [docs/store/privacy-policy.md](docs/store/privacy-policy.md). The
-policy is also viewable in-app, the **0 bytes leave your device** badge opens it
+policy is also viewable in-app
 as an overlay (no new tab, no page navigation).
 
 ### Security
 
-- **No network surface**: zero `fetch`/XHR, no remote scripts, no content
-  scripts, no cross-origin messaging.
+- No remote scripts, no content scripts, no cross-origin messaging.
 - **Strict CSP** on extension pages in every build: `default-src 'self'`,
   `script-src 'self'`, `connect-src 'none'`, `frame-src 'none'`.
 - **Hardened backup import**: every record is type-checked and capped; the

@@ -8,7 +8,8 @@ const STALE: Record<string, string> & { en: string } = {
   de: '{count} Tabs seit über {days} Tagen unberührt',
   fr: '{count} onglets inactifs depuis plus de {days} jours',
   it: '{count} schede non toccate da {days}+ giorni',
-  'pt-BR': '{count} abas sem uso por {days}+ dias',
+  ro: 'File neatinse: {count} (peste {days} z)',
+  'pt-PT': '{count} separadores sem uso há {days}+ dias',
   ru: '{count} вкладок не открывались {days}+ дней',
   tr: '{count} sekme {days}+ gündür kullanılmadı',
   ja: '{count} 個のタブが {days} 日以上未使用です',
@@ -22,7 +23,8 @@ const STORAGE_FULL: Record<string, string> & { en: string } = {
   de: 'Speicher voll: neue Aktivität wird nicht gespeichert. Öffne TabStyr, um ein Backup zu exportieren und alte Daten zu löschen.',
   fr: "Stockage plein : la nouvelle activité n'est pas enregistrée. Ouvre TabStyr pour exporter une sauvegarde, puis effacer les anciennes données.",
   it: 'Spazio pieno: la nuova attività non viene salvata. Apri TabStyr per esportare un backup ed eliminare i vecchi dati.',
-  'pt-BR': 'Armazenamento cheio: a nova atividade não está sendo salva. Abra o TabStyr para exportar um backup e apagar dados antigos.',
+  ro: 'Spațiu plin: activitatea nouă nu se salvează. Deschide TabStyr pentru a exporta o copie de rezervă și a șterge datele vechi.',
+  'pt-PT': 'Armazenamento cheio: a nova atividade não está a ser guardada. Abre o TabStyr para exportar uma cópia de segurança e apagar dados antigos.',
   ru: 'Хранилище заполнено: новая активность не сохраняется. Откройте TabStyr, чтобы экспортировать копию и удалить старые данные.',
   tr: 'Depolama dolu: yeni etkinlik kaydedilmiyor. Yedek dışa aktarmak ve eski verileri silmek için TabStyr’ı açın.',
   ja: 'ストレージが満杯です。新しい計測は保存されていません。TabStyr を開いてバックアップを書き出し、古いデータを削除してください。',
@@ -37,7 +39,8 @@ const BUDGET: Record<string, string> & { en: string } = {
   de: 'Tagesbudget erreicht: {category}',
   fr: 'Budget quotidien atteint : {category}',
   it: 'Budget giornaliero raggiunto: {category}',
-  'pt-BR': 'Limite diário atingido: {category}',
+  ro: 'Bugetul zilnic a fost atins: {category}',
+  'pt-PT': 'Limite diário atingido: {category}',
   ru: 'Дневной лимит достигнут: {category}',
   tr: 'Günlük bütçe doldu: {category}',
   ja: '本日の上限に到達: {category}',
@@ -51,7 +54,8 @@ const PAGE_TOAST_CLOSE: Record<string, string> & { en: string } = {
   de: 'Schließen',
   fr: 'Fermer',
   it: 'Chiudi',
-  'pt-BR': 'Fechar',
+  ro: 'Închide',
+  'pt-PT': 'Fechar',
   ru: 'Закрыть',
   tr: 'Kapat',
   ja: '閉じる',
@@ -65,7 +69,8 @@ const OPEN_DASHBOARD: Record<string, string> & { en: string } = {
   de: 'Dashboard öffnen',
   fr: 'Ouvrir le tableau de bord',
   it: 'Apri dashboard',
-  'pt-BR': 'Abrir painel',
+  ro: 'Deschide tabloul de bord',
+  'pt-PT': 'Abrir painel',
   ru: 'Открыть панель',
   tr: 'Panoyu aç',
   ja: 'ダッシュボードを開く',
@@ -81,7 +86,8 @@ const SESSION_ALERT: Record<string, string> & { en: string } = {
   de: 'Du bist seit {minutes}+ Min. auf {domain}',
   fr: 'Vous êtes sur {domain} depuis {minutes}+ min',
   it: 'Sei su {domain} da {minutes}+ min',
-  'pt-BR': 'Você está em {domain} há {minutes}+ min',
+  ro: 'Ești pe {domain} de {minutes}+ min',
+  'pt-PT': 'Estás em {domain} há {minutes}+ min',
   ru: 'Вы на {domain} уже {minutes}+ мин',
   tr: '{domain} üzerinde {minutes}+ dk’dır bulunuyorsunuz',
   ja: '{domain} を {minutes} 分以上見ています',
@@ -98,7 +104,8 @@ const CATEGORY_LABELS: Record<string, Record<string, string>> & { en: Record<str
   de: { Work: 'Arbeit', Dev: 'Entwicklung', AI: 'KI', Finance: 'Finanzen', Social: 'Soziales', Media: 'Medien', News: 'Nachrichten', Shopping: 'Einkaufen', Other: 'Sonstiges' },
   fr: { Work: 'Travail', Dev: 'Développement', AI: 'IA', Finance: 'Finance', Social: 'Réseaux sociaux', Media: 'Médias', News: 'Actualités', Shopping: 'Achats', Other: 'Autre' },
   it: { Work: 'Lavoro', Dev: 'Sviluppo', AI: 'IA', Finance: 'Finanza', Social: 'Social', Media: 'Media', News: 'Notizie', Shopping: 'Acquisti', Other: 'Altro' },
-  'pt-BR': { Work: 'Trabalho', Dev: 'Desenvolvimento', AI: 'IA', Finance: 'Finanças', Social: 'Social', Media: 'Mídia', News: 'Notícias', Shopping: 'Compras', Other: 'Outros' },
+  ro: { Work: 'Muncă', Dev: 'Dezvoltare', AI: 'IA', Finance: 'Finanțe', Social: 'Social', Media: 'Media', News: 'Știri', Shopping: 'Cumpărături', Other: 'Altele' },
+  'pt-PT': { Work: 'Trabalho', Dev: 'Desenvolvimento', AI: 'IA', Finance: 'Finanças', Social: 'Social', Media: 'Multimédia', News: 'Notícias', Shopping: 'Compras', Other: 'Outros' },
   ru: { Work: 'Работа', Dev: 'Разработка', AI: 'ИИ', Finance: 'Финансы', Social: 'Соцсети', Media: 'Медиа', News: 'Новости', Shopping: 'Покупки', Other: 'Прочее' },
   tr: { Work: 'İş', Dev: 'Geliştirme', AI: 'Yapay zekâ', Finance: 'Finans', Social: 'Sosyal', Media: 'Medya', News: 'Haberler', Shopping: 'Alışveriş', Other: 'Diğer' },
   ja: { Work: '仕事', Dev: '開発', AI: 'AI', Finance: '金融', Social: 'ソーシャル', Media: 'メディア', News: 'ニュース', Shopping: 'ショッピング', Other: 'その他' },
@@ -109,6 +116,7 @@ const CATEGORY_LABELS: Record<string, Record<string, string>> & { en: Record<str
 const CODES = Object.keys(STALE);
 
 function resolve(pref: string | undefined): string {
+  if (pref === 'pt-BR') pref = 'pt-PT';
   if (pref && pref !== 'auto' && CODES.includes(pref)) return pref;
   const ui = (typeof navigator !== 'undefined' && navigator.language) || 'en';
   if (CODES.includes(ui)) return ui;

@@ -63,6 +63,17 @@ export async function getAllDailyStats(): Promise<DailyStat[]> {
   return (await getDB()).getAll('dailyDomainStats');
 }
 
+/** Number of days with any stats. Jumps from one date to the next, so it reads one key per day. */
+export async function countStatDays(): Promise<number> {
+  let cursor = await (await getDB()).transaction('dailyDomainStats').store.openKeyCursor();
+  let days = 0;
+  while (cursor) {
+    days++;
+    cursor = await cursor.continue([cursor.key[0], '￿']);
+  }
+  return days;
+}
+
 /** Every archived monthly total (per-domain), oldest-first is not guaranteed. */
 export async function getAllMonthlyStats(): Promise<MonthlyStat[]> {
   return (await getDB()).getAll('monthlyDomainStats');

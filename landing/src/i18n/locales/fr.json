@@ -4,7 +4,7 @@
     "description": "Découvrez où passe vraiment votre temps de navigation : temps actif par site, tendances, cartes de chaleur, concentration et rappels d'onglets oubliés. 100 % local. Vos données de navigation ne quittent jamais votre appareil.",
     "ogDescription": "Temps actif par site, tendances, cartes de chaleur, concentration. 100 % local : vos données de navigation ne quittent jamais votre appareil.",
     "privacyTitle": "Politique de confidentialité | TabStyr",
-    "privacyDescription": "L'extension TabStyr ne collecte aucune donnée de navigation. Pas de serveurs, pas d'analytique, pas de comptes et aucune requête réseau de l'extension.",
+    "privacyDescription": "L’extension TabStyr n’envoie jamais vos données de navigation. Pas de compte et pas de publicité.",
     "ideasTitle": "Partager une idée | TabStyr",
     "ideasDescription": "Proposez une fonctionnalité ou signalez un bug dans TabStyr. Aucun compte requis. Votre message parvient au créateur via Formspree.",
     "wrappedTitle": "Rétro de navigation | TabStyr",
@@ -12,7 +12,7 @@
     "changelogTitle": "Journal des modifications | TabStyr",
     "changelogDescription": "Chaque version de TabStyr, directement depuis GitHub, découvrez les nouveautés et les changements.",
     "blogTitle": "Blog | TabStyr",
-    "blogDescription": "Comment TabStyr suit le temps, pourquoi il n'a pas de serveurs, et comment il se compare à RescueTime et Toggl Track."
+    "blogDescription": "Comment TabStyr suit le temps, où vivent vos données, et comment il se compare à RescueTime et Toggl Track."
   },
   "nav": {
     "features": "Fonctionnalités",
@@ -32,7 +32,7 @@
     "lede": "TabStyr mesure discrètement le temps actif par onglet et par site, puis le transforme en un tableau de bord apaisant, tendances, carte de chaleur d'activité, score de concentration et rappels en douceur pour les onglets oubliés. Chaque byte reste sur votre appareil.",
     "ctaPrimary": "Ajouter à Chrome (gratuit)",
     "ctaComingSoon": "Bientôt disponible sur Chrome",
-    "micro": "Aucun compte · aucun serveur · aucun suivi · sous licence MIT",
+    "micro": "Sans compte · sans publicité · reste sur votre appareil · licence MIT",
     "previewAlt": "Tableau de bord TabStyr affichant le temps actif du jour, la répartition par catégorie, les tendances et une carte de chaleur d'activité",
     "stats": [
       {
@@ -149,16 +149,12 @@
     "lede": "Vos données vivent dans la base de données de votre navigateur (IndexedDB). Les sessions et les totaux quotidiens sont supprimés après 90 jours, les totaux mensuels par site après 60 mois. Exportez, restaurez ou effacez-les à tout moment, hors ligne.",
     "points": [
       {
-        "k": "Aucun serveur",
-        "v": "Rien n'est téléversé. Il n'existe aucun backend vers lequel envoyer des données."
+        "k": "La navigation reste locale",
+        "v": "Vos sites et vos temps ne quittent jamais votre appareil."
       },
       {
         "k": "Aucun compte",
         "v": "Installez et c'est parti. Aucune inscription, aucun e-mail, aucun profil."
-      },
-      {
-        "k": "Aucun traceur",
-        "v": "Aucune analyse, aucune publicité, aucun script tiers dans l'extension."
       },
       {
         "k": "Aucune lecture de page",
@@ -173,7 +169,7 @@
     "items": [
       {
         "q": "Mes données de navigation sont-elles vraiment privées ?",
-        "a": "Oui. L'extension ne fait aucune requête réseau, et sa politique de sécurité du contenu les bloque même. Tout est stocké localement dans votre navigateur. Les sessions et les totaux quotidiens sont supprimés après 90 jours, les totaux mensuels par site après 60 mois. Vous pouvez tout exporter ou effacer à tout moment."
+        "a": "Vos données de navigation ne quittent jamais votre appareil. Tout le reste est stocké localement dans votre navigateur. Les sessions et totaux quotidiens sont supprimés après 90 jours, les totaux mensuels par site après 60 mois. Vous pouvez tout exporter ou effacer à tout moment."
       },
       {
         "q": "Que suit-il exactement ?",
@@ -245,7 +241,7 @@
     "titleRest": "de données de navigation quittent votre appareil.",
     "updated": "Dernière mise à jour : 2026-10-07",
     "leadStrong": "L'extension TabStyr ne collecte, ne transmet ni ne partage vos données de navigation.",
-    "leadRest": "Tout ce qu'elle enregistre reste sur votre appareil. Il n'y a ni serveurs, ni analytique, ni comptes, et l'extension ne fait aucune requête réseau.",
+    "leadRest": "Tout ce qu’elle enregistre reste sur votre appareil. Il n’y a ni compte ni publicité.",
     "storesTitle": "Ce qu'il stocke (localement, dans l'IndexedDB de votre navigateur)",
     "stores": [
       {
@@ -272,10 +268,12 @@
     "retention": "Les sessions et les totaux quotidiens sont conservés 90 jours, puis supprimés automatiquement. Les totaux mensuels par domaine sont conservés jusqu'à 60 mois pour les tendances à long terme.",
     "notTitle": "Ce qu'il ne fait PAS",
     "notItems": [
-      "N'envoie aucune donnée de navigation hors de votre appareil et n'utilise ni serveurs, ni synchronisation cloud, ni analytique.",
+      "N’envoie pas de données de navigation hors de votre appareil et n’utilise ni synchronisation cloud ni analyse tierce.",
       "Ne contient ni publicités ni traceurs.",
       "Ne lit pas le contenu des pages, uniquement les métadonnées des onglets (URL/titre) issues des API standard d'extension."
     ],
+    "usageTitle": "Compteurs d'usage anonymes",
+    "usageBody": "TabStyr envoie des compteurs anonymes à son propre serveur, comme les boutons utilisés, la vitesse de chargement des écrans et les types d'erreurs de base, avec un identifiant anonyme aléatoire. Il n'envoie jamais de sites web, d'URL, de titres de page, de temps par site ni votre adresse IP. Le serveur supprime ces données après 13 mois. Dans Firefox, elles ne sont envoyées que si vous autorisez ces données dans les autorisations du module.",
     "permsTitle": "Autorisations",
     "permCol": "Autorisation",
     "purposeCol": "Objectif",
@@ -336,8 +334,7 @@
     "feedbackTitle": "Les retours que vous choisissez d'envoyer",
     "feedbackItems": [
       "Le formulaire d'idées de ce site envoie votre message, son type et votre e-mail si vous l'ajoutez à Formspree, un service de formulaires qui le transmet au créateur.",
-      "Quand vous supprimez l'extension, votre navigateur ouvre ce formulaire sur tabstyr.com. L'envoyer est facultatif.",
-      "Ce site n'utilise aucun script d'analytique ou de suivi."
+      "Quand vous supprimez l'extension, votre navigateur ouvre ce formulaire sur tabstyr.com. L'envoyer est facultatif."
     ],
     "captchaNote": "Quand la protection anti-spam est active, le formulaire charge aussi une vérification hCaptcha, traitée par hCaptcha.",
     "supportNote": "Le lien « Buy me a coffee » ouvre une page de paiement Polar. Si vous choisissez de payer, Polar gère le paiement."
@@ -511,7 +508,7 @@
       "focus": "Score de concentration",
       "peak": "Heure de gloire",
       "days": "Jours suivis",
-      "footer": "TabStyr · 0 octet ne quitte votre appareil",
+      "footer": "TabStyr · Vos données de navigation restent sur votre appareil",
       "shareText": "Ma Rétro de navigation, créée avec TabStyr 🔒",
       "download": "Enregistrer l'image",
       "share": "Partager",

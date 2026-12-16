@@ -1,7 +1,7 @@
 // Site icons for the Browsing Wrapped story + share card.
 //
 // PRIVACY: the Wrapped tool makes ZERO network requests, it must honor the
-// prominent "0 bytes leave your device / nothing leaves your browser" promise the
+// prominent "browsing data stays on your device" promise the
 // card itself renders. We previously fetched real favicons from icon.horse and
 // Google's S2 service, which disclosed the user's top-site hostnames (derived from
 // their private browsing history) to those third parties, a direct contradiction

@@ -1,0 +1,552 @@
+{
+  "meta": {
+    "title": "TabStyr: Monitorização privada do tempo no navegador",
+    "description": "Vê para onde vai mesmo o teu tempo no navegador: tempo ativo por site, tendências, mapas de calor, foco e avisos de separadores esquecidos. 100% local. Os teus dados de navegação nunca saem do teu dispositivo.",
+    "ogDescription": "Tempo ativo por site, tendências, mapas de calor, foco. 100% local: os teus dados de navegação nunca saem do teu dispositivo.",
+    "privacyTitle": "Política de privacidade | TabStyr",
+    "privacyDescription": "A extensão TabStyr nunca envia os teus dados de navegação para lado nenhum. Sem contas e sem anúncios.",
+    "ideasTitle": "Partilha uma ideia | TabStyr",
+    "ideasDescription": "Sugere uma funcionalidade ou reporta um erro do TabStyr. Não precisas de conta. A tua mensagem chega ao criador através do Formspree.",
+    "wrappedTitle": "Retrospetiva de Navegação | TabStyr",
+    "wrappedDescription": "Larga aqui a tua exportação do TabStyr e recebe uma linda Retrospetiva de Navegação, pronta a partilhar, o teu tempo na web, calculado 100% no teu navegador.",
+    "changelogTitle": "Changelog | TabStyr",
+    "changelogDescription": "Cada versão do TabStyr, diretamente do GitHub, vê o que há de novo e o que mudou.",
+    "blogTitle": "Blog | TabStyr",
+    "blogDescription": "Como o TabStyr regista o tempo, onde ficam os teus dados e como se compara ao RescueTime e ao Toggl Track."
+  },
+  "nav": {
+    "features": "Funcionalidades",
+    "dashboard": "Painel",
+    "privacy": "Privacidade",
+    "faq": "Perguntas frequentes",
+    "feedback": "Feedback",
+    "wrapped": "Retrospetiva",
+    "addToChrome": "Adicionar ao Chrome",
+    "comingSoon": "Em breve",
+    "language": "Idioma"
+  },
+  "hero": {
+    "eyebrow": "100% local · aberto por conceção",
+    "titleLead": "Vê para onde o teu tempo no navegador",
+    "titleAccent": "realmente vai.",
+    "lede": "O TabStyr mede discretamente o tempo ativo por separador e por site e transforma isso num painel tranquilo, tendências, um mapa de calor de atividade, pontuação de foco e lembretes suaves de separadores esquecidos. Cada byte fica no teu dispositivo.",
+    "ctaPrimary": "Adicionar ao Chrome (grátis)",
+    "ctaComingSoon": "Em breve no Chrome",
+    "micro": "Sem conta · sem anúncios · fica no teu dispositivo · licença MIT",
+    "previewAlt": "Painel do TabStyr a mostrar o tempo ativo de hoje, divisão por categoria, tendências e um mapa de calor de atividade",
+    "stats": [
+      {
+        "unit": "bytes",
+        "label": "de dados de navegação saem do teu dispositivo"
+      },
+      {
+        "unit": "dias",
+        "label": "de histórico detalhado"
+      },
+      {
+        "unit": "idiomas",
+        "label": "prontos a usar"
+      },
+      {
+        "unit": "%",
+        "label": "local e aberto por conceção"
+      }
+    ],
+    "ctaFirefox": "Adicionar ao Firefox (grátis)",
+    "alsoOn": "Também no {browser}"
+  },
+  "features": {
+    "eyebrow": "O que faz",
+    "titleLead": "Tudo o que precisas para perceber o teu tempo,",
+    "titleAccent": "nada que não pediste.",
+    "items": [
+      {
+        "title": "Monitorização do tempo ativo",
+        "body": "Por separador e por site, segundo a segundo. O áudio em segundo plano é contado em separado, por isso os totais nunca ultrapassam o tempo real diante do ecrã."
+      },
+      {
+        "title": "Tendências e comparação",
+        "body": "Tendências de atividade por dia / semana / mês, além de esta semana vs. semana passada por categoria."
+      },
+      {
+        "title": "Medida de foco",
+        "body": "A tua própria divisão entre tempo produtivo e distrações. Tu escolhes que categorias contam e defines a tua meta."
+      },
+      {
+        "title": "Mapa de calor de atividade",
+        "body": "Em que horas de que dias navegas realmente, num relance."
+      },
+      {
+        "title": "Categorização automática",
+        "body": "Trabalho, Programação, Social, Multimédia e muito mais, reconhecidos automaticamente. Reclassifica qualquer site com um clique."
+      },
+      {
+        "title": "Cópias de segurança encriptadas",
+        "body": "Exporta todo o teu histórico como JSON, opcionalmente encriptado com palavra-passe (AES-256-GCM). Restaura em qualquer dispositivo."
+      }
+    ]
+  },
+  "howItWorks": {
+    "eyebrow": "Como funciona",
+    "title": "Da instalação aos insights em três passos",
+    "sub": "Sem configuração, sem conta, nada para ajustar.",
+    "steps": [
+      {
+        "title": "Adiciona ao teu navegador",
+        "body": "Um clique na Chrome Web Store ou no Firefox Add-ons. Sem registo. Cada permissão é explicada na política de privacidade, e nenhuma delas lê o conteúdo das páginas."
+      },
+      {
+        "title": "Navega como sempre",
+        "body": "O TabStyr regista o tempo ativo em segundo plano, deteta inatividade e áudio, tudo no teu dispositivo."
+      },
+      {
+        "title": "Abre o painel quando quiseres",
+        "body": "Tendências, mapa de calor, pontuação de foco e um detalhe completo, sem sincronizar, sem esperar."
+      }
+    ],
+    "watchDemo": "Ver demonstração de 40 segundos",
+    "videoAria": "Visita guiada ao painel do TabStyr"
+  },
+  "workLog": {
+    "eyebrow": "Para freelancers, investigação e trabalho remoto",
+    "title": "Em que trabalhei hoje?",
+    "sub": "O TabStyr transforma cada dia de navegação num relatório curto dos sites que usaste. Cola numa daily, numa folha de horas ou nas tuas notas de investigação.",
+    "exampleAria": "Exemplo de registo diário de trabalho",
+    "exampleLabel": "Exemplo",
+    "exampleDay": "Hoje",
+    "exampleSummary": "passaste 6 h 10 min em 4 sites.",
+    "copy": "Copiar",
+    "copyTitle": "Um relatório diário, pronto a partilhar",
+    "copyBody": "Abre o painel ao fim do dia e a lista já lá está. Sem cronómetros para iniciar ou parar.",
+    "bullets": [
+      "Cada site que usaste no dia, com categoria e tempo ativo",
+      "Copia como texto com um clique",
+      "Exporta o dia em CSV ou como um cartão de relatório PNG",
+      "Volta a qualquer um dos últimos 90 dias"
+    ]
+  },
+  "showcase": {
+    "eyebrow": "Consulta de qualquer lugar",
+    "title": "Uma visão tranquila e premium do teu dia",
+    "sub": "Abre o popup da barra de ferramentas para uma leitura instantânea; vai ao painel completo para os detalhes. Ambos os temas, feitos para serem vistos num relance, não estudados.",
+    "themeAria": "Pré-visualização do tema",
+    "dark": "Escuro",
+    "light": "Claro",
+    "popupAlt": "Popup {theme} do TabStyr com o total de hoje e os principais sites",
+    "copyTitle": "Hoje, em dois cliques",
+    "copyBody": "O popup oferece uma leitura instantânea do teu dia, e depois sai do caminho.",
+    "bullets": [
+      "Total \"ativo hoje\" em direto vs. a tua média semanal",
+      "Principais sites com favicons reais",
+      "Lembrete de separadores esquecidos, no máximo uma vez por dia",
+      "Claro e escuro, a seguir o teu sistema ou a tua escolha"
+    ]
+  },
+  "privacyBand": {
+    "eyebrow": "Privacidade, não como funcionalidade, mas como alicerce",
+    "h2Num": "0 bytes",
+    "h2Rest": "de dados de navegação saem do teu dispositivo.",
+    "lede": "Os teus dados ficam na base de dados do próprio navegador (IndexedDB). As sessões e os totais diários são apagados após 90 dias; os totais mensais por site, após 60 meses. Exporta, restaura ou apaga quando quiseres, tudo offline.",
+    "points": [
+      {
+        "k": "A navegação fica local",
+        "v": "Os teus sites e tempos nunca saem do dispositivo."
+      },
+      {
+        "k": "Sem contas",
+        "v": "Instala e usa. Sem registo, sem e-mail, sem perfil."
+      },
+      {
+        "k": "Sem leitura de páginas",
+        "v": "Apenas metadados de separadores (URL/título) das APIs padrão do navegador."
+      }
+    ],
+    "policyLink": "Lê a política de privacidade completa →"
+  },
+  "faq": {
+    "eyebrow": "Perguntas",
+    "title": "Bom saber",
+    "items": [
+      {
+        "q": "Os meus dados de navegação são mesmo privados?",
+        "a": "Os teus dados de navegação nunca saem do teu dispositivo. Todo o resto fica guardado localmente no teu navegador. As sessões e os totais diários são apagados após 90 dias, e os totais mensais por site após 60 meses. Podes exportar ou apagar tudo a qualquer momento."
+      },
+      {
+        "q": "O que monitoriza exatamente?",
+        "a": "O tempo ativo em primeiro plano por site, o separador que estás realmente a ver, além do áudio em segundo plano, contado em separado. Nunca lê o conteúdo das páginas, apenas o URL/título que o navegador já expõe às extensões."
+      },
+      {
+        "q": "Torna o meu navegador mais lento?",
+        "a": "Não. É orientado a eventos, com um ponto de controlo por minuto, usa uma base de dados local eficiente e tem cerca de 130 KB de JavaScript comprimido em gzip. Sem sondagem em segundo plano, sem chamadas remotas."
+      },
+      {
+        "q": "Que navegadores são compatíveis?",
+        "a": "Instala pela Chrome Web Store para Chrome, Brave, Opera, Arc e outros navegadores Chromium, ou pelo Firefox Add-ons para Firefox 115+ (aí os favicons aparecem como fichas com letras). O Edge ainda não tem página no Edge Add-ons, mas podes instalar pela Chrome Web Store depois de permitires extensões de outras lojas. O Safari ainda não tem versão na App Store; os programadores podem compilá-la para o Safari a partir do código-fonte."
+      },
+      {
+        "q": "É gratuito? De código aberto?",
+        "a": "Gratuito e licenciado sob MIT. Sem anúncios, sem conta, sem barreira paga na experiência principal."
+      },
+      {
+        "q": "Posso mover os meus dados para outro dispositivo?",
+        "a": "Sim, exporta uma cópia de segurança completa (JSON, opcionalmente encriptada com palavra-passe através de AES-256-GCM) e restaura-a em qualquer lugar."
+      }
+    ]
+  },
+  "feedback": {
+    "eyebrow": "Feedback e ideias",
+    "title": "Construído de forma aberta, contigo.",
+    "sub": "Nenhum widget de feedback a ligar para casa. Só um formulário simples, sem conta e sem início de sessão. A tua mensagem e, se a indicares, o teu e-mail chegam ao criador através do Formspree.",
+    "ideaTitle": "Partilha uma ideia ou reporta um erro",
+    "ideaBody": "Queres uma funcionalidade, uma nova métrica ou encontraste algo avariado? Diz-me aqui mesmo, sem precisares de conta.",
+    "ideaCta": "Abrir o formulário",
+    "supportTitle": "Apoia o projeto",
+    "supportBody": "O TabStyr é gratuito e de código aberto. Uma pequena contribuição mantém-no em andamento.",
+    "supportCta": "Paga-me um café",
+    "sourceTitle": "Vê como é feito",
+    "sourceBody": "O TabStyr é open source (MIT). Lê o código, confirma tu próprio as promessas de privacidade ou acompanha as novas versões.",
+    "sourceCta": "Ver no GitHub"
+  },
+  "cta": {
+    "title": "Fica a saber para onde vai o teu tempo no navegador.",
+    "sub": "Instala em dois cliques. Os teus dados de navegação nunca saem do dispositivo. Desinstalar remove tudo.",
+    "primary": "Adicionar ao Chrome (grátis)",
+    "comingSoon": "Em breve no Chrome",
+    "edge": "Complementos do Edge",
+    "edgeSoon": "Edge Add-ons em breve",
+    "firefox": "Firefox",
+    "firefoxSoon": "Firefox em breve",
+    "safariSoon": "Safari em breve",
+    "soonNote": "As listagens nas lojas estão a caminho, marca o repositório como favorito para saberes quando chegarem.",
+    "primaryFirefox": "Adicionar ao Firefox (grátis)"
+  },
+  "footer": {
+    "tag": "Insights privados e locais sobre o tempo no navegador.",
+    "product": "Produto",
+    "install": "Instalar",
+    "feedback": "Feedback",
+    "chromeSoon": "Chrome (em breve)",
+    "edgeSoon": "Edge (em breve)",
+    "firefoxSoon": "Firefox (em breve)",
+    "shareIdea": "Partilha uma ideia",
+    "coffee": "Paga-me um café",
+    "builtBy": "Criado por",
+    "badge": "Os dados de navegação ficam no teu dispositivo"
+  },
+  "privacyPage": {
+    "back": "← Voltar ao site",
+    "backCta": "← Voltar ao TabStyr",
+    "eyebrow": "Política de privacidade",
+    "titleNum": "0 bytes",
+    "titleRest": "de dados de navegação saem do teu dispositivo.",
+    "updated": "Última atualização: 2026-10-07",
+    "leadStrong": "A extensão TabStyr não recolhe, transmite nem partilha os teus dados de navegação.",
+    "leadRest": "Tudo o que regista fica no teu dispositivo. Não há contas nem anúncios.",
+    "storesTitle": "O que guarda (localmente, no IndexedDB do teu navegador)",
+    "stores": [
+      {
+        "label": "Registos de sessão",
+        "body": "horas de início/fim, o domínio da página e se o separador reproduziu áudio."
+      },
+      {
+        "label": "Totais diários por domínio",
+        "body": "segundos por site por dia."
+      },
+      {
+        "label": "Totais mensais por domínio",
+        "body": "segundos por site por mês, sem URLs, horas ou detalhes de sessão."
+      },
+      {
+        "label": "Metadados de separadores abertos",
+        "body": "título, URL, hora da última atividade e um id local aleatório usado para atribuir o tempo."
+      },
+      {
+        "label": "Definições",
+        "body": "limite de inatividade, tempo limite de ociosidade, tema, contagem de áudio, regras de categoria."
+      }
+    ],
+    "retention": "Os registos de sessão e os totais diários ficam guardados durante 90 dias e depois são apagados automaticamente. Os totais mensais por domínio ficam guardados até 60 meses para as tendências de longo prazo.",
+    "notTitle": "O que NÃO faz",
+    "notItems": [
+      "Não envia dados de navegação para fora do dispositivo nem usa sincronização na nuvem ou análise de terceiros.",
+      "Não contém anúncios nem rastreadores.",
+      "Não lê o conteúdo das páginas, apenas metadados de separadores (URL/título) das APIs padrão de extensões."
+    ],
+    "usageTitle": "Contagens de utilização anónimas",
+    "usageBody": "O TabStyr envia contagens anónimas para o próprio servidor, como os botões que são usados, a rapidez com que os ecrãs carregam e tipos básicos de erro, com um id anónimo aleatório. Nunca envia sites, URLs, títulos de página, tempo por site nem o teu endereço IP. O servidor apaga estes dados após 13 meses. No Firefox, só são enviados se permitires estes dados nas permissões do complemento.",
+    "permsTitle": "Permissões",
+    "permCol": "Permissão",
+    "purposeCol": "Finalidade",
+    "perms": [
+      {
+        "perm": "tabs",
+        "why": "Ver o URL/título do separador ativo para atribuir o tempo ao site correto."
+      },
+      {
+        "perm": "storage",
+        "why": "Guardar as tuas estatísticas e definições localmente."
+      },
+      {
+        "perm": "idle",
+        "why": "Pausar a monitorização quando te afastas, para que os totais fiquem precisos."
+      },
+      {
+        "perm": "alarms",
+        "why": "Pontos de controlo periódicos e a tarefa de manutenção diária."
+      },
+      {
+        "perm": "notifications",
+        "why": "Lembretes opcionais sobre separadores esquecidos, limites diários por categoria e sessões longas, além de um aviso se o armazenamento estiver cheio."
+      },
+      {
+        "perm": "webNavigation",
+        "why": "Perceber mudanças de página dentro de um site, como o próximo vídeo do YouTube, para registar o tempo na página que estás a ver."
+      },
+      {
+        "perm": "downloads",
+        "why": "Guardar as cópias de segurança agendadas na tua pasta de transferências. As cópias agendadas vêm desativadas."
+      },
+      {
+        "perm": "favicon (Chromium)",
+        "why": "Mostrar ícones dos sites nas listas."
+      },
+      {
+        "perm": "sidePanel (Chromium)",
+        "why": "Mostra a vista do popup no painel lateral do navegador."
+      },
+      {
+        "perm": "scripting (Chromium)",
+        "why": "Desenha o alerta opcional de limite na página que estás a ver. Só é usado depois de ativares os alertas na página e permitires acesso a todos os sites. Não lê nada da página."
+      },
+      {
+        "perm": "unlimitedStorage (Chromium)",
+        "why": "Protege o teu histórico: o navegador não o vai apagar para libertar espaço em disco. Nada é enviado para lado nenhum."
+      }
+    ],
+    "noHost": "Sem acesso a páginas por predefinição. Se ativares os alertas na página, o navegador pede acesso a todos os sites. O TabStyr só desenha o alerta e não lê nada da página.",
+    "controlTitle": "O teu controlo",
+    "controlItems": [
+      "Pausa o registo quando quiseres ou adiciona sites a uma lista de nunca registar. Os dois só param o registo futuro; o tempo já registado continua guardado até o apagares.",
+      "Exporta todo o teu histórico como JSON, opcionalmente encriptado com palavra-passe (AES-256-GCM).",
+      "Restaura a partir de uma cópia de segurança neste ou noutro dispositivo.",
+      "Apaga todos os dados com um clique; remover a extensão elimina tudo."
+    ],
+    "feedbackTitle": "Feedback que escolhes enviar",
+    "feedbackItems": [
+      "O formulário de ideias deste site envia a tua mensagem, o tipo dela e, se o indicares, o teu e-mail ao Formspree, um serviço de formulários que reencaminha tudo ao criador.",
+      "Quando removes a extensão, o navegador abre este formulário em tabstyr.com. Enviar é opcional."
+    ],
+    "captchaNote": "Quando a proteção contra spam está ativa, o formulário também carrega uma verificação do hCaptcha, processada pelo hCaptcha.",
+    "supportNote": "A ligação “Buy me a coffee” abre uma página de pagamento da Polar. Se decidires pagar, a Polar trata do pagamento."
+  },
+  "ideaPage": {
+    "back": "← Voltar ao site",
+    "eyebrow": "Partilha uma ideia",
+    "titleLead": "O que deve o",
+    "titleAccent": "TabStyr",
+    "titleTail": "fazer a seguir?",
+    "lead": "Pedidos de funcionalidades, ideias soltas, pequenos incómodos: tudo é bem-vindo. Não precisas de conta. A tua mensagem chega ao criador através do Formspree.",
+    "thankYou": "Obrigado!",
+    "successBody": "A tua ideia foi enviada, vai diretamente para o criador. Se deixaste um e-mail, talvez recebas uma resposta.",
+    "sendAnother": "Enviar outra",
+    "notConfigured": "O formulário de ideias não está disponível neste momento. Tenta novamente mais tarde.",
+    "typeLabel": "Tipo",
+    "ideaTypeAria": "Tipo de ideia",
+    "ideaLabel": "A tua ideia",
+    "emailLabel": "E-mail",
+    "emailOpt": "(opcional, apenas se quiseres uma resposta)",
+    "placeholder": "Adorava que o TabStyr pudesse…",
+    "send": "Enviar ideia",
+    "sending": "A enviar…",
+    "error": "Não foi possível enviar, tenta novamente daqui a pouco.",
+    "categories": [
+      "Ideia de funcionalidade",
+      "Melhoria",
+      "Relatório de erro",
+      "Outro"
+    ],
+    "captchaFailed": "Não foi possível carregar a verificação antispam. Desativa o bloqueador de conteúdo ou recarrega a página e tenta novamente."
+  },
+  "categories": {
+    "Work": "Trabalho",
+    "Dev": "Programação",
+    "AI": "IA",
+    "Finance": "Finanças",
+    "Social": "Social",
+    "Media": "Multimédia",
+    "News": "Notícias",
+    "Shopping": "Compras",
+    "Other": "Outros"
+  },
+  "wrapped": {
+    "daysCovered": "{count} dias",
+    "daysCoveredOne": "{count} dia",
+    "prev": "Anterior",
+    "next": "Seguinte",
+    "pause": "Pausar",
+    "play": "Reproduzir",
+    "startOver": "Recomeçar",
+    "page": {
+      "back": "← Voltar ao site"
+    },
+    "drop": {
+      "title": "Retrospetiva de Navegação",
+      "lede": "Vê para onde o teu tempo realmente foi.",
+      "cta": "Larga aqui a tua exportação do TabStyr",
+      "browse": "ou escolhe um ficheiro",
+      "hint": "Os teus dados são processados inteiramente no teu navegador.",
+      "passPrompt": "Esta cópia de segurança está encriptada. Introduz a frase secreta para continuar.",
+      "passLabel": "Frase secreta",
+      "decrypt": "Desbloquear",
+      "cancel": "Cancelar"
+    },
+    "error": {
+      "tooLarge": "Esse ficheiro é demasiado grande para ser uma cópia de segurança do TabStyr.",
+      "parse": "Esse ficheiro não é uma cópia de segurança válida do TabStyr.",
+      "empty": "Ainda não há atividade registada suficiente para montar uma Retrospetiva, volta depois de navegares durante algum tempo.",
+      "wrongPass": "Palavra-passe incorreta ou ficheiro corrompido.",
+      "readFailed": "Não foi possível ler esses dados.",
+      "newerVersion": "Esta cópia de segurança foi feita por uma versão mais recente do TabStyr. Atualiza primeiro a extensão."
+    },
+    "slide": {
+      "intro": {
+        "title": "Vamos rebobinar a tua navegação.",
+        "caption": "{days} dias de ti, na web."
+      },
+      "total": {
+        "kicker": "Tempo ativo total",
+        "caption": "cerca de {avg} num dia típico"
+      },
+      "topSite": {
+        "kicker": "A tua obsessão n.º 1",
+        "caption": "isto é {pct}% de todo o teu tempo ativo 👀"
+      },
+      "top5": {
+        "kicker": "Os teus principais sites"
+      },
+      "category": {
+        "kicker": "Para onde foi o teu tempo",
+        "caption": "a tua maior categoria"
+      },
+      "peak": {
+        "kicker": "A tua hora de pico",
+        "caption": "foste com tudo por volta das {when}"
+      },
+      "focus": {
+        "kicker": "Pontuação de foco",
+        "caption": "tempo produtivo vs. distrativo",
+        "streak": "🔥 a tua maior sequência de foco: {count} dias"
+      },
+      "persona": {
+        "kicker": "Este ano, foste"
+      },
+      "sites": {
+        "kicker": "Sites explorados",
+        "caption": "sites diferentes que visitaste"
+      },
+      "busiest": {
+        "kicker": "O teu maior dia",
+        "caption": "o teu dia de mais navegação"
+      }
+    },
+    "chronotype": {
+      "earlyBird": {
+        "title": "Um Madrugador"
+      },
+      "daytimer": {
+        "title": "Uma Pessoa Diurna"
+      },
+      "nightOwl": {
+        "title": "Uma Coruja Noturna"
+      },
+      "allHours": {
+        "title": "Um Navegador de Todas as Horas"
+      }
+    },
+    "persona": {
+      "builder": {
+        "title": "O Construtor",
+        "subtitle": "Código, documentação e ferramentas de programação dominaram os teus separadores."
+      },
+      "operator": {
+        "title": "O Operador",
+        "subtitle": "Caixas de entrada, documentos e reuniões, comandaste tudo."
+      },
+      "socialite": {
+        "title": "O Sociável",
+        "subtitle": "Feeds, conversas e threads fizeram-te companhia."
+      },
+      "binger": {
+        "title": "O Maratonista",
+        "subtitle": "Streams, vídeos e música preencheram as tuas horas."
+      },
+      "analyst": {
+        "title": "O Analista",
+        "subtitle": "Manchetes e análises a fundo mantiveram-te informado."
+      },
+      "tycoon": {
+        "title": "O Magnata",
+        "subtitle": "Mercados, bancos e dinheiro em movimento."
+      },
+      "collector": {
+        "title": "O Colecionador",
+        "subtitle": "Carrinhos, listas de desejos e a emoção de finalizar a compra."
+      },
+      "wanderer": {
+        "title": "O Andarilho",
+        "subtitle": "Um pouco de tudo, fora do caminho comum."
+      },
+      "explorer": {
+        "title": "O Explorador",
+        "subtitle": "Sem uma única rota, percorreste a web inteira."
+      }
+    },
+    "card": {
+      "heading": "Retrospetiva de Navegação",
+      "shareKicker": "O teu cartão para partilhar",
+      "hideSites": "Ocultar nomes dos sites",
+      "totalCaption": "navegação ativa total",
+      "topSite": "Site principal",
+      "topCategory": "Categoria principal",
+      "focus": "Pontuação de foco",
+      "peak": "Hora de pico",
+      "days": "Dias registados",
+      "footer": "TabStyr · Os teus dados de navegação ficam no teu dispositivo",
+      "shareText": "A minha Retrospetiva de Navegação, feita com o TabStyr 🔒",
+      "download": "Guardar imagem",
+      "share": "Partilhar",
+      "saved": "Imagem guardada ✓",
+      "saveFailed": "Não foi possível criar a imagem.",
+      "preparing": "A preparar…"
+    },
+    "eyebrow": "O teu ano na web",
+    "cta": "Cria a tua Retrospetiva"
+  },
+  "a11y": {
+    "skipToContent": "Saltar para o conteúdo",
+    "replay": "Repetir",
+    "seek": "Barra de progresso",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "mute": "Silenciar",
+    "unmute": "Ativar som",
+    "fullscreen": "Ecrã inteiro"
+  },
+  "changelogPage": {
+    "eyebrow": "Changelog",
+    "title": "Novidades do TabStyr",
+    "sub": "Cada versão, diretamente do GitHub.",
+    "back": "← Voltar ao site",
+    "backCta": "Voltar ao início"
+  },
+  "blogPage": {
+    "eyebrow": "Blog",
+    "title": "Notas sobre o TabStyr",
+    "sub": "Como funciona, porque foi construído assim e como se compara.",
+    "back": "← Voltar ao site",
+    "backCta": "Voltar ao início",
+    "readMore": "Ler mais",
+    "backToBlog": "Voltar a todos os artigos",
+    "notFound": "Este artigo não existe."
+  }
+}

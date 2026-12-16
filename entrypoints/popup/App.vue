@@ -136,6 +136,7 @@ async function togglePause() {
       </span>
       <button
         class="pause-toggle tip-right"
+        data-track="popup_pause"
         :class="{ paused: trackingPaused }"
         :aria-label="t(trackingPaused ? 'popup.resumeTracking' : 'popup.pauseTracking')"
         :data-tip="trackingPaused ? undefined : t('popup.pauseTracking')"
@@ -161,11 +162,11 @@ async function togglePause() {
 
     <div v-else-if="loadError" class="load-error" role="alert">
       <p class="label error">{{ t('popup.loadError') }}</p>
-      <button type="button" class="retry-btn" @click="load()">{{ t('common.retry') }}</button>
+      <button type="button" class="retry-btn" data-track="popup_retry" @click="load()">{{ t('common.retry') }}</button>
     </div>
 
     <template v-else>
-      <section class="hero">
+      <section class="hero" data-track-area="popup_hero" data-track-hover="popup_hero" data-track-view="popup_hero">
         <span class="total gradient-text">{{ formatDuration(todaySeconds) }}</span>
         <span v-if="deltaPct !== null" class="delta" :class="deltaPct > 0 ? 'up' : 'down'">
           <span aria-hidden="true">{{ deltaPct > 0 ? '↑' : '↓' }}</span> {{ Math.abs(deltaPct) }}%
@@ -175,7 +176,7 @@ async function togglePause() {
 
       <ul v-if="topDomains.length" class="sites" :aria-label="t('popup.topSitesAria')">
         <li v-for="d in topDomains" :key="d.domain">
-          <button class="site-row" :title="t('popup.openAria', { domain: displayDomain(d.domain), time: formatDuration(d.seconds) })" @click="openDomain(d.domain)">
+          <button class="site-row" data-track="popup_site_row" data-track-hover="popup_site_row" :title="t('popup.openAria', { domain: displayDomain(d.domain), time: formatDuration(d.seconds) })" @click="openDomain(d.domain)">
             <FaviconChip :domain="d.domain" />
             <span class="site-main">
               <span class="site-line">
@@ -190,11 +191,11 @@ async function togglePause() {
       <p v-else class="label empty">{{ t('popup.noActivityToday') }}</p>
 
       <footer class="actions">
-        <button class="cta" @click="openDashboard()">{{ t('popup.dashboard') }}</button>
-        <button v-if="staleCount" class="stale-btn" @click="openDashboard('#stale')">{{ t('popup.stale', { count: staleCount }) }}</button>
+        <button class="cta" data-track="popup_open_dashboard" @click="openDashboard()">{{ t('popup.dashboard') }}</button>
+        <button v-if="staleCount" class="stale-btn" data-track="popup_stale" @click="openDashboard('#stale')">{{ t('popup.stale', { count: staleCount }) }}</button>
       </footer>
 
-      <button v-if="COFFEE_URL" class="coffee" :aria-label="t('support.coffee')" @click="openCoffee">
+      <button v-if="COFFEE_URL" class="coffee" data-track="popup_coffee" :aria-label="t('support.coffee')" @click="openCoffee">
         <svg class="coffee-icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M10 2v2M14 2v2M6 2v2" />
           <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />

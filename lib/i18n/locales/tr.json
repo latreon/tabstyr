@@ -24,10 +24,8 @@
   },
   "privacy": {
     "title": "Gizlilik",
-    "badge": "Cihazınızdan 0 bayt ayrılır",
-    "badgeTitle": "Sunucu yok, hesap yok, ağ isteği yok. Gizlilik politikası için tıklayın.",
-    "intro1": "TabStyr hiçbir veriyi toplamaz, iletmez veya paylaşmaz.",
-    "intro2": "Her şey cihazınızda kalır — sunucu yok, analiz yok, hesap yok ve ağ isteği yok.",
+    "intro1": "Gezinme verileriniz cihazınızdan asla çıkmaz.",
+    "intro2": "Hesap yok, reklam yok, hiçbir şey satılmaz.",
     "storesTitle": "Neleri saklar (yerel olarak, tarayıcınızın IndexedDB'sinde)",
     "store1Label": "Oturum kayıtları",
     "store1Body": "başlangıç/bitiş zamanları, sayfanın alan adı ve sekmenin ses çalıp çalmadığı.",
@@ -39,7 +37,7 @@
     "store4Body": "eskime eşiği, boşta kalma zaman aşımı, tema, ses sayımı, kategori kuralları.",
     "retention": "Veriler 90 günlük kayan bir pencerede tutulur, sonra otomatik olarak silinir.",
     "notTitle": "Yapmadıkları",
-    "not1": "Verileri cihazınızın dışına göndermez; sunucu, bulut eşitleme veya analiz kullanmaz.",
+    "not1": "Gezinme verilerinizi cihazınızdan göndermez; bulut eşitleme veya üçüncü taraf analiz kullanmaz.",
     "not2": "Reklam veya izleyici içermez.",
     "not3": "Sayfa içeriğini okumaz — yalnızca standart uzantı API'lerinden sekme meta verilerini (URL/başlık) kullanır.",
     "accuracyTitle": "Süre nasıl sayılır",
@@ -73,7 +71,8 @@
     "permAllSites": "Tüm sitelere isteğe bağlı erişim, yalnızca bütçe uyarısını göstermek için"
   },
   "support": {
-    "coffee": "Bana bir kahve ısmarla"
+    "coffee": "Bana bir kahve ısmarla",
+    "rate": "TabStyr’ı değerlendir"
   },
   "popup": {
     "tabs": "{count} sekme",
@@ -377,7 +376,7 @@
     "title": "TabStyr'a hoş geldiniz",
     "stepLabel": "{total} adımdan {n}.",
     "step1Title": "Her şey hazır",
-    "step1Body": "TabStyr her sitedeki aktif ön plan süresini zaten izliyor — kurulum gerekmez. Her şey bu cihazda kalır: hesap yok, sunucu yok, ağ çağrısı yok.",
+    "step1Body": "TabStyr her sitedeki aktif ön plan süresini zaten izliyor, kurulum gerekmez. Tarama verileriniz bu cihazda kalır ve hesap gerekmez.",
     "step2Title": "Normal şekilde gezinmeye devam edin",
     "step2Body": "Şu an yapılacak bir şey yok. Bugünün etkinliğine hızlıca göz atmak için istediğiniz zaman araç çubuğu simgesine tıklayın.",
     "step3Title": "Yarın tekrar bakın",

@@ -21,7 +21,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 ## The basic idea
 
-TabStyr watches which tab has focus and books time to it while your browser window is focused, your OS isn't idle, and (if the tab isn't producing audio) you've interacted recently enough to count as "here." Switch tabs, and the clock moves with you. Nothing is measured server-side, there's no server. It's a background script counting seconds and writing them to your browser's own IndexedDB.
+TabStyr watches which tab has focus and books time to it while your browser window is focused, your OS isn't idle, and (if the tab isn't producing audio) you've interacted recently enough to count as "here." Switch tabs, and the clock moves with you. Nothing is measured server-side. It's a background script counting seconds and writing them to your browser's own IndexedDB.
 
 ## Where it gets interesting
 
@@ -43,39 +43,37 @@ If you want the exhaustive list of edge cases and deliberate limitations (there 
   },
   {
     slug: 'why-tabstyr-has-no-servers',
-    title: "Why TabStyr has no servers (and what that actually means)",
+    title: 'Why your browsing data stays on your device (and what that means)',
     date: '2026-07-13',
     excerpt:
-      'No account, no cloud sync, no analytics beacon, not as a privacy slogan, but as an actual architectural constraint. Here is what that rules out and what it costs.',
-    body: `"Privacy-focused" gets printed on a lot of software that still phones home for analytics, crash reports, or a sign-in check. TabStyr's claim is narrower and more literal: there is no server for it to phone home *to*.
+      'No account, no cloud sync, and browsing data that never leaves your browser, as an actual architectural constraint. Here is what that rules out, and what it costs.',
+    body: `"Privacy-focused" gets printed on a lot of software that still sends your activity somewhere. TabStyr's claim is narrower and more literal: what you browse, and for how long, never leaves your browser.
 
-## What "no servers" actually means
+## Where your data lives
 
-Every session TabStyr records, which tab, how long, when, is written to [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) inside your browser profile. That's it. There's no account to create because there's nowhere to send an account's data. There's no cloud sync because there's no cloud. The extension's [Content Security Policy](https://developer.chrome.com/docs/extensions/mv3/manifest/content_security_policy/) is set to \`connect-src 'none'\` on its own pages, a network request to anywhere isn't just avoided, it's blocked at the platform level.
+Every session TabStyr records, which tab, how long, when, is written to [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) inside your browser profile. There's no account to create and no cloud sync, because that data has nowhere to go. By default the extension's [Content Security Policy](https://developer.chrome.com/docs/extensions/mv3/manifest/content_security_policy/) is set to \`connect-src 'none'\` on its own pages, so a network request isn't just avoided, it's blocked at the platform level.
 
-## What that rules out
+## What local-first rules out
 
-Being local-only isn't free. It rules out:
+Keeping your data local isn't free. It rules out:
 
 - **Cross-device sync**, automatically. If you want your data on a second machine, you export a backup file and import it there yourself, optionally encrypted with a passphrase before it ever leaves the device.
 - **Any second opinion on your data.** There's no dashboard you can check from your phone. It's a browser extension; your data lives where the browser lives.
-- **Remote debugging or crash reporting.** If something breaks, we find out from a GitHub issue, not a telemetry beacon.
+- **Remote crash reports.** If something breaks, we usually find out from a GitHub issue.
 
-For a tool whose entire premise is "tell me the truth about my own screen time," that trade felt like the right one to make deliberately, not something to work around later with an opt-out toggle.
+For a tool whose entire premise is "tell me the truth about my own screen time," keeping that data local felt like the right trade to make deliberately.
 
 ## The parts people don't think about
 
-Local-only also shapes decisions that aren't obviously "privacy" features:
+Local-first also shapes decisions that aren't obviously "privacy" features:
 
 **Encrypted backups use real cryptography**, not obfuscation, AES-256-GCM with a PBKDF2-derived key, computed with the browser's own [Web Crypto API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API). A wrong passphrase fails to decrypt cleanly rather than returning garbage data, because authenticated encryption catches tampering by construction.
 
 **Import is hardened, not just parsed.** A backup file is untrusted input the moment it's dropped into the restore dialog, even if it's your own file. Every record is type-checked, sizes are capped, and the passphrase KDF's iteration count is clamped to a safe range, so a crafted file can't be used to exhaust CPU or corrupt the database.
 
-**The marketing site doesn't get a pass either.** The landing page you're reading this on ships with zero analytics by default, no Cloudflare beacon, no Plausible, nothing, until a token is deliberately pasted into a config file before a build. "No tracking" isn't a claim that stops at the extension's edge.
-
 ## Verifying it yourself
 
-The whole point of "no servers" as a claim rather than a slogan is that it's checkable. The repo is [open source (MIT)](https://github.com/latreon/tabstyr), open a network tab, use the extension, and count the requests. There should be exactly zero to anywhere but the browser's own extension pages.`,
+The repo is [open source (MIT)](https://github.com/latreon/tabstyr). Open a network tab, use the extension, and count the requests.`,
   },
   {
     slug: 'tabstyr-vs-rescuetime-vs-toggl',
@@ -93,7 +91,7 @@ People land on TabStyr's page after searching for a "RescueTime alternative" or 
 
 **Toggl Track** is a manual-first time tracker built for billing and project accounting, you start a timer, tag it to a client or project, and stop it. The core workflow assumes you're deliberately tracking work to invoice against. It's account-based with data on Toggl's servers, and it has a free plan plus paid plans from $9 per user a month ([pricing](https://toggl.com/track/pricing/)).
 
-**TabStyr** only sees browser tabs. It doesn't know or care what's happening in your terminal or your email client. In exchange, there's no account, no server, and no setup beyond installing the extension, it starts working the moment you add it.
+**TabStyr** only sees browser tabs. It doesn't know or care what's happening in your terminal or your email client. In exchange, there's no account and no setup beyond installing the extension, it starts working the moment you add it.
 
 ## The actual decision
 
@@ -175,7 +173,7 @@ Two controls help when you do not want tracking at all:
 
 **Can I see how last week compared?** Yes. The comparison tile shows the last 7 or 30 finished days against the period before, per category. Today is not counted until it is over.
 
-**Where is the data?** In your browser's own IndexedDB. See [why TabStyr has no servers](/blog/why-tabstyr-has-no-servers).`,
+**Where is the data?** In your browser's own IndexedDB. See [where TabStyr keeps your data](/blog/why-tabstyr-has-no-servers).`,
   },
   {
     slug: 'read-your-browsing-heatmap',
@@ -308,7 +306,7 @@ The **Open tabs by time** list shows, for each site you have open, its total act
 
 ## Why a file instead of sync
 
-TabStyr has no account and no server, so nothing can sync your data for you. A backup file is the whole mechanism, and that is a feature: the file only goes where you put it. The background is in [why TabStyr has no servers](/blog/why-tabstyr-has-no-servers).
+TabStyr has no account and no cloud sync, so nothing can sync your data for you. A backup file is the whole mechanism, and that is a feature: the file only goes where you put it. The background is in [where TabStyr keeps your data](/blog/why-tabstyr-has-no-servers).
 
 ## Making a backup
 
@@ -381,7 +379,6 @@ Pause and the never-track list only stop future tracking. Time already recorded 
 ## Best-effort features
 
 - The on-page budget alert shows once a day, only on the tab you are viewing, and not on pages the browser protects. The system notification still fires there.
-- Optional anonymous usage stats are off by default. They are sent when a page is hidden, at most once every 5 minutes, so a closed browser can leave a few events unsent. Turning the switch off deletes your anonymous id and asks the server to delete its rows.
 
 ## Edge cases around restarts
 
@@ -395,6 +392,6 @@ A tracker you cannot audit is a tracker you cannot trust. The full list is in th
 
 **Does TabStyr read page content?** No. It uses only the URL and title that the browser already provides to extensions.
 
-**Can I verify the data stays local?** Yes. Open the network tab, use the extension and count the requests. See [why TabStyr has no servers](/blog/why-tabstyr-has-no-servers).`,
+**Can I verify the data stays local?** Yes. Open the network tab, use the extension and count the requests. See [where TabStyr keeps your data](/blog/why-tabstyr-has-no-servers).`,
   },
 ];

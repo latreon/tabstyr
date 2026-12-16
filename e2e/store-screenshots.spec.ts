@@ -162,8 +162,8 @@ test('screenshots for visual review', async ({ context, extensionId }) => {
     await dash.waitForTimeout(300);
     await shootModal('domain');
     await closeModal();
-    // Privacy dialog — opened from the header badge.
-    await dash.locator('.privacy-badge').click();
+    // Privacy dialog — opened from the #privacy link.
+    await dash.goto(`chrome-extension://${extensionId}/dashboard.html#privacy`);
     await dash.waitForSelector('.backdrop', { state: 'visible' });
     await dash.waitForTimeout(300);
     await shootModal('privacy');

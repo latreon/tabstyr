@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { CATEGORIES, CATEGORY_META } from '@/lib/categories';
 import { useFocusTrap } from '@/composables/useFocusTrap';
+import { trackFlow } from '@/lib/usage/track';
 
 const emit = defineEmits<{ dismiss: [] }>();
 const { t } = useI18n();
@@ -30,8 +31,10 @@ const isLastStep = computed(() => currentStep.value === TOTAL_STEPS - 1);
 const step = computed(() => STEPS[currentStep.value]!);
 
 function next() {
-  if (isLastStep.value) close();
-  else currentStep.value += 1;
+  if (isLastStep.value) {
+    trackFlow('onboarding', 'done');
+    close();
+  } else currentStep.value += 1;
 }
 function back() {
   if (currentStep.value > 0) currentStep.value -= 1;
@@ -39,6 +42,7 @@ function back() {
 
 // Dismiss persists (onboarded flag), so any close path means "never show again".
 function close() {
+  if (!isLastStep.value) trackFlow('onboarding', 'cancel');
   emit('dismiss');
 }
 function onKey(e: KeyboardEvent) {
@@ -80,7 +84,7 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <ul v-if="isLastStep" class="legend" :aria-label="t('onboarding.legendAria')">
+      <ul v-if="step.icon === 'tag'" class="legend" :aria-label="t('onboarding.legendAria')">
         <li v-for="l in legend" :key="l.category">
           <span class="dot" :style="{ background: l.color }" aria-hidden="true" />
           {{ t(`categories.${l.category}`) }}

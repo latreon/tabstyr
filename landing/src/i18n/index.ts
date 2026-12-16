@@ -21,12 +21,13 @@ export const LOCALES: readonly Locale[] = [
   { code: 'de', label: 'Deutsch', flag: '🇩🇪', slug: 'de', hreflang: 'de' },
   { code: 'fr', label: 'Français', flag: '🇫🇷', slug: 'fr', hreflang: 'fr' },
   { code: 'it', label: 'Italiano', flag: '🇮🇹', slug: 'it', hreflang: 'it' },
-  { code: 'pt-BR', label: 'Português (BR)', flag: '🇧🇷', slug: 'pt-br', hreflang: 'pt-BR' },
+  { code: 'pt-PT', label: 'Português', flag: '🇵🇹', slug: 'pt-pt', hreflang: 'pt-PT' },
   { code: 'ru', label: 'Русский', flag: '🇷🇺', slug: 'ru', hreflang: 'ru' },
   { code: 'tr', label: 'Türkçe', flag: '🇹🇷', slug: 'tr', hreflang: 'tr' },
   { code: 'ja', label: '日本語', flag: '🇯🇵', slug: 'ja', hreflang: 'ja' },
   { code: 'ko', label: '한국어', flag: '🇰🇷', slug: 'ko', hreflang: 'ko' },
   { code: 'zh-CN', label: '中文（简体）', flag: '🇨🇳', slug: 'zh-cn', hreflang: 'zh-CN' },
+  { code: 'ro', label: 'Română', flag: '🇷🇴', slug: 'ro', hreflang: 'ro' },
 ] as const;
 
 export type Messages = typeof en;
@@ -48,12 +49,13 @@ const loaders: Record<string, () => Promise<{ default: PartialMessages }>> = {
   de: () => import('./locales/de.json'),
   fr: () => import('./locales/fr.json'),
   it: () => import('./locales/it.json'),
-  'pt-BR': () => import('./locales/pt-BR.json'),
+  'pt-PT': () => import('./locales/pt-PT.json'),
   ru: () => import('./locales/ru.json'),
   tr: () => import('./locales/tr.json'),
   ja: () => import('./locales/ja.json'),
   ko: () => import('./locales/ko.json'),
   'zh-CN': () => import('./locales/zh-CN.json'),
+  ro: () => import('./locales/ro.json'),
 };
 
 const cache: Record<string, PartialMessages> = { en };

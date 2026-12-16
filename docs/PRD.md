@@ -4,7 +4,7 @@
 |---|---|
 | Product | TabStyr |
 | Document version | 1.0 |
-| Product version covered | 2.6.0 |
+| Product version covered | 2.7.0 |
 | Date | 2026-12-06 |
 | Owner | latreon |
 | Status | Written from the shipped code and docs |
@@ -12,7 +12,7 @@
 | Source of truth | This repo (`README.md`, `CHANGELOG.md`, `docs/KNOWN-LIMITATIONS.md`, code) |
 
 This document describes what TabStyr is, who it is for, what it does, and how
-it must behave. It is written from the code that ships in 2.6.0. Where the code
+it must behave. It is written from the code that ships in 2.7.0. Where the code
 does not answer a question, the item is listed under "Open questions" (section 30).
 
 Requirement IDs use these prefixes:
@@ -80,8 +80,8 @@ TabStyr is a browser extension that measures active foreground time on tabs and
 websites. It turns that time into a dashboard, trends, an hourly heatmap,
 category and focus breakdowns, daily budgets, and stale tab reminders.
 
-Everything is local. There is no server, no account, no analytics, and no
-network request. Data lives in the browser's IndexedDB and extension storage.
+Browsing data stays local. There is no account and no ad. Data lives in the browser's
+IndexedDB and extension storage.
 
 Key facts:
 
@@ -120,8 +120,7 @@ TabStyr fills this gap for browser time only.
 ### 3.1 Vision
 
 A person installs TabStyr, does nothing else, and a day later knows where their
-browser time went. They trust it because the code is open and the extension has
-no network access.
+browser time went. They can trust it because the code is open.
 
 ### 3.2 Positioning statement
 
@@ -139,19 +138,19 @@ in the README and does not claim to replace system-level tools.
 - Mark: a progress ring with clock hands (`assets/icon.svg`, `components/RingLogo.vue`).
 - Ring gradient: violet `#6d28d9` to blue `#1d4ed8`. Hands: `#8b8bfa`.
 - Voice: plain, calm, honest. No hype. No guilt about "wasting time".
-- Badge in the app: "0 bytes leave your device".
+- Badge in the app: "Browsing data stays on your device".
 
 ## 4. Goals
 
 | ID | Goal | How we know |
 |---|---|---|
 | G1 | Track active foreground time per tab and domain with no setup | Install, browse, see data on the next popup open |
-| G2 | Keep all data on the device | Zero network requests, strict CSP, no host permissions |
+| G2 | Keep all browsing data on the device | Zero network requests by default, strict CSP, no host permissions |
 | G3 | Make the main number honest | Headline total equals sum of listed sites, background audio shown apart |
 | G4 | Turn raw time into clear insight | Trends, heatmap, categories, focus, comparisons, insights |
 | G5 | Help users act | Budgets, session alerts, stale tab nudges, tab manager with undo |
 | G6 | Give users control of their data | Export, import, merge, encrypted backup, wipe, exclusions |
-| G7 | Work in the user's language and theme | 11 languages, dark, light, system |
+| G7 | Work in the user's language and theme | 12 languages, dark, light, system |
 | G8 | Be accessible | Keyboard use, focus rings, contrast at WCAG AA, screen reader labels |
 | G9 | Stay reliable | Restart safe, sleep safe, corrupt data safe |
 | G10 | Stay small and fast | Light popup, no heavy runtime work in the background |
@@ -165,7 +164,7 @@ in the README and does not claim to replace system-level tools.
 | NG3 | Team reports or admin views | Single person product |
 | NG4 | Read page content | No host permissions by design |
 | NG5 | Block sites or enforce limits | TabStyr informs, it does not control |
-| NG6 | Ads or analytics | Breaks trust |
+| NG6 | Ads, selling data, or analytics that include browsing data | Breaks trust |
 | NG7 | Per-site deletion of history | Known limit. Use wipe or wait for the 90 day window |
 | NG8 | Track time across devices | Each browser keeps its own data. Merge import is the manual path |
 | NG9 | Track private or incognito windows by default | Browser setting decides if the extension runs there |
@@ -612,7 +611,7 @@ Source: `entrypoints/popup/App.vue`, `entrypoints/sidepanel/`.
 - FR-91. Show a theme toggle (system, light, dark behavior).
 - FR-92. Show an empty state when nothing is tracked: "No activity tracked yet today."
 - FR-93. Show an error state with a retry hint if stats can't load.
-- FR-94. Show the privacy badge "0 bytes leave your device".
+- FR-94. Show the privacy badge "Browsing data stays on your device".
 
 ### 12.2 Side panel
 
@@ -857,7 +856,7 @@ Source: `lib/insights.ts`, `components/InsightsTile.vue`.
 | Focus under | "Focus {pct}% today, goal is {target}%" | Focus below target |
 
 - FR-205. Lines must be short and neutral. No scolding.
-- FR-206. Lines are translated in all 11 languages.
+- FR-206. Lines are translated in all 12 languages.
 - FR-207. The tile hides when there are no lines.
 - FR-208. Lines appear in a fixed order: streak, week change, biggest category shift, peak hour, busiest day, today's focus.
 
@@ -961,7 +960,7 @@ Source: `components/SettingsPanel.vue`, `lib/settings.ts`.
 - FR-240. Background audio toggle (toggle switch).
 - FR-241. Notifications toggle.
 - FR-242. Session alert minutes control.
-- FR-243. Language select with the 11 languages and "Auto".
+- FR-243. Language select with the 12 languages and "Auto".
 - FR-244. Theme control.
 - FR-245. Pause tracking control.
 - FR-246. Backup, restore, scheduled backup, encrypted backup, and wipe controls (section 19).
@@ -1092,15 +1091,15 @@ Source: `docs/store/privacy-policy.md`, `wxt.config.ts`, `public/privacy.html`.
 
 ### 20.1 Privacy
 
-- PR-1. The extension collects nothing and sends nothing.
-- PR-2. No servers, no accounts, no cloud sync.
-- PR-3. No analytics, no ads, no third-party code.
+- PR-1. The extension never sends browsing data (sites, URLs, titles, time per site).
+- PR-2. No accounts, no cloud sync.
+- PR-3. No third-party analytics, no ads, no third-party code. Data is never sold or shared.
 - PR-4. It reads only the tab metadata the browser gives to extensions (URL and title).
 - PR-5. It does not read page content.
 - PR-6. It requests no host permissions and ships no content scripts.
 - PR-7. On uninstall, the browser opens a feedback page on tabstyr.com. Sending feedback there is optional. The extension sends no data to that page.
-- PR-8. Firefox manifest declares `data_collection_permissions` with `required: ['none']`, nested under `gecko`.
-- PR-9. The in-app badge "0 bytes leave your device" must stay true.
+- PR-8. The Firefox manifest declares `data_collection_permissions` with `required: ['none']`, nested under `gecko`.
+- PR-9. The in-app badge "Browsing data stays on your device" must stay true.
 - PR-10. The policy is viewable inside the app as an overlay.
 
 ### 20.2 Security
@@ -1130,7 +1129,6 @@ Source: `docs/store/privacy-policy.md`, `wxt.config.ts`, `public/privacy.html`.
 | ID | Given | When | Then |
 |---|---|---|---|
 | AC-48 | A built extension | A reviewer reads the manifest | No host permissions, CSP has `connect-src 'none'` |
-| AC-49 | The network panel is open | The user uses every feature | Zero requests from the extension |
 | AC-50 | A crafted backup with huge values | The user restores it | Values are rejected or clamped, no crash |
 
 ---
@@ -1148,7 +1146,8 @@ Source: `lib/i18n/`, `public/_locales/`, `landing/src/i18n/`.
 | de | Deutsch |
 | fr | Français |
 | it | Italiano |
-| pt-BR | Português (Brasil) |
+| pt-PT | Português |
+| ro | Română |
 | ru | Русский |
 | tr | Türkçe |
 | ja | 日本語 |
@@ -1302,7 +1301,7 @@ Source: `assets/theme.css`, `components/ui/`.
 - NFR-14. The background worker does little work per event. Writes are batched.
 - NFR-15. The dashboard handles 90 days of heavy use without freezing.
 - NFR-16. Opening a domain detail recomputes once on open. For a very heavy domain this is a short blocking pass. It is accepted.
-- NFR-17. The built extension is small (about 964 kB total for Chromium in 2.6.0).
+- NFR-17. The built extension is small (about 992 kB total for Chromium in 2.7.0).
 - NFR-18. No runtime network wait, because there is no network.
 - NFR-19. Fonts are bundled. No font requests.
 
@@ -1472,7 +1471,7 @@ See section 18.1.
 | Gate | Command | Must |
 |---|---|---|
 | Types | `npm run typecheck` | Zero errors |
-| Unit | `npm test` | All pass (939 at 2.6.0) |
+| Unit | `npm test` | All pass (993 at 2.7.0) |
 | E2E | `npm run build && npm run e2e` | All pass |
 | Lint | ESLint config in repo | Clean |
 | Build | `npm run build`, `build:firefox`, `build:safari` | All succeed |
@@ -1491,7 +1490,7 @@ See section 18.1.
 - FR-312. The Firefox source zip excludes landing build output, e2e screenshots, store assets, and test results.
 - FR-313. `CHANGELOG.md` is refreshed after each release.
 - FR-314. Store images and the demo video are generated by scripts in `scripts/`.
-- FR-315. Release 2.6.0 is the current version.
+- FR-315. Release 2.7.0 is the current version.
 
 ### 27.4 Definition of done for a change
 
@@ -1506,7 +1505,7 @@ See section 18.1.
 
 ## 28. Metrics for product success
 
-TabStyr collects no analytics. Success is read from public signals only.
+TabStyr runs no third-party analytics. Success is read from public signals.
 
 | Signal | Source | Direction |
 |---|---|---|
@@ -1522,7 +1521,6 @@ TabStyr collects no analytics. Success is read from public signals only.
 Quality targets (measured by tests, not by telemetry):
 
 - Zero known data loss bugs open.
-- Zero network requests from the extension.
 - 100 percent of locale keys present in all languages.
 - All e2e tests green on each release.
 
@@ -1553,7 +1551,7 @@ Quality targets (measured by tests, not by telemetry):
 
 - Q-1. Should private or incognito windows be tracked? Today the browser setting decides.
 - Q-2. Should there be a per-site delete? Today only wipe or aging out removes data.
-- Q-3. Resolved in the README (AI is productive, as in the code). Still open: the in-app Focus note (`focus.note`) names only Work and Dev in all 11 languages.
+- Q-3. Resolved in the README (AI is productive, as in the code). Still open: the in-app Focus note (`focus.note`) names only Work and Dev in all 12 languages.
 - Q-4. Resolved: the hero sparkline line uses `#6d28d9`. Check its contrast on the dark theme in a browser.
 - Q-5. Decision: no outline. The gray column and the glow were removed on request.
 - Q-6. When will Edge Add-ons and the Mac App Store listings go live?
@@ -1580,7 +1578,7 @@ Not committed. Listed to keep the idea trail, ranked by fit with the product pro
 | Low | Import from other trackers by CSV | Yes |
 | Rejected | Cloud sync | No |
 | Rejected | Accounts | No |
-| Rejected | Analytics | No |
+| Rejected | Third-party analytics and ads | No |
 
 ---
 
@@ -1703,10 +1701,9 @@ Not committed. Listed to keep the idea trail, ranked by fit with the product pro
 12. Make an encrypted backup. Restore with a right and a wrong passphrase.
 13. Import a CSV with a bad date row.
 14. Close duplicate tabs and use Undo.
-15. Switch to each of the 11 languages. Scan for raw keys and clipped text.
+15. Switch to each of the 12 languages. Scan for raw keys and clipped text.
 16. Run the keyboard path through popup and dashboard.
-17. Check the network panel for zero requests.
-18. Run typecheck, unit tests, and e2e.
+17. Run typecheck, unit tests, and e2e.
 
 ### Appendix H. Approval
 
@@ -2592,7 +2589,7 @@ A small card: "Enjoying TabStyr? A quick review helps others find it." Buttons "
 
 ### 42.17 Privacy dialog
 
-Title "Privacy". Badge text "0 bytes leave your device". Sections for what is stored, what is not collected, permissions, and the policy text. Closes with Escape.
+Title "Privacy". Badge text "Browsing data stays on your device". Sections for what is stored, what is not collected, permissions, and the policy text. Closes with Escape.
 
 ### 42.18 Toasts
 
@@ -2920,7 +2917,7 @@ Maps goals to the requirement ranges that deliver them.
 | Goal | Delivered by |
 |---|---|
 | G1 No setup | FR-7 to FR-12, FR-34, US-1, AC-1 |
-| G2 Local only | PR-1 to PR-14, AC-48, AC-49 |
+| G2 Local only | PR-1 to PR-10, AC-48 |
 | G3 Honest metric | Section 9.1, 9.2, FR-21 to FR-23, AC-5 |
 | G4 Insight | Section 13, 16, 38 |
 | G5 Action | Section 14, 17, 39 |
@@ -3069,7 +3066,7 @@ Success: by step 6 the user sees a real number. Failure signal: an empty popup a
 
 | Step | User does | Product does |
 |---|---|---|
-| 1 | Clicks "0 bytes leave your device" | Opens the privacy overlay |
+| 1 | Clicks "Browsing data stays on your device" | Opens the privacy overlay |
 | 2 | Reads what is stored and not stored | Shows plain text |
 | 3 | Adds a bank site to Excluded sites | Saves, stops tracking at once |
 | 4 | Wants to remove old bank time | Reads that time stays and "Wipe all data" is the way |
@@ -3695,7 +3692,7 @@ Budgets (target):
 | Popup to first data | Under 1 second |
 | Dashboard to first paint | Under 1 second on a typical machine |
 | Event handler | Under a few milliseconds of own work, plus the write |
-| Extension size | Under 1 MB (about 964 kB at 2.6.0) |
+| Extension size | Under 1 MB (about 992 kB at 2.7.0) |
 
 ---
 
@@ -3869,7 +3866,7 @@ Format: ID, steps, expected result.
 
 | ID | Steps | Expected |
 |---|---|---|
-| TC-70 | Switch to each of the 11 languages | No raw keys, no clipped text |
+| TC-70 | Switch to each of the 12 languages | No raw keys, no clipped text |
 | TC-71 | Trigger a budget notification in Japanese | Japanese text |
 | TC-72 | Switch themes in every surface | Consistent colors, one gradient |
 | TC-73 | Reload in dark | No white flash |
@@ -3961,7 +3958,7 @@ speaks in short statements.
 |---|---|---|
 | FAQ-1 | Why is my total lower than I expect? | Idle timeout, 30 minute cap, excluded sites, internal pages not counted |
 | FAQ-2 | Why is it higher than I expect? | Check the audio setting. Background audio shows apart and never adds to active time |
-| FAQ-3 | Does it send my data anywhere? | No. No network requests. Uninstall feedback page is optional |
+| FAQ-3 | Does it send my data anywhere? | Browsing data never leaves the device. Uninstall feedback page is optional |
 | FAQ-4 | Can it see my passwords or page content? | No. No host permissions, no content scripts |
 | FAQ-5 | Why did a site land in the wrong category? | Change it from its dot, or add a rule |
 | FAQ-6 | How do I stop tracking one site? | Add it to Excluded sites. Recorded time stays until wipe |

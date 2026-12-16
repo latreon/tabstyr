@@ -4,7 +4,7 @@
     "description": "Scopri dove va davvero il tuo tempo nel browser: tempo attivo per sito, tendenze, heatmap, concentrazione e promemoria per le schede inattive. 100% locale. I tuoi dati di navigazione non lasciano mai il dispositivo.",
     "ogDescription": "Tempo attivo per sito, tendenze, heatmap, concentrazione. 100% locale: i tuoi dati di navigazione non lasciano mai il dispositivo.",
     "privacyTitle": "Informativa sulla privacy | TabStyr",
-    "privacyDescription": "L'estensione TabStyr non raccoglie dati di navigazione. Niente server, niente analytics, niente account e nessuna richiesta di rete dall'estensione.",
+    "privacyDescription": "L’estensione TabStyr non invia mai i tuoi dati di navigazione da nessuna parte. Nessun account e nessuna pubblicità.",
     "ideasTitle": "Condividi un'idea | TabStyr",
     "ideasDescription": "Suggerisci una funzione o segnala un bug di TabStyr. Nessun account necessario. Il tuo messaggio arriva allo sviluppatore tramite Formspree.",
     "wrappedTitle": "Browsing Wrapped | TabStyr",
@@ -12,7 +12,7 @@
     "changelogTitle": "Changelog | TabStyr",
     "changelogDescription": "Ogni versione di TabStyr, direttamente da GitHub: scopri le novità e le modifiche.",
     "blogTitle": "Blog | TabStyr",
-    "blogDescription": "Come TabStyr traccia il tempo, perché non ha server e come si confronta con RescueTime e Toggl Track."
+    "blogDescription": "Come TabStyr traccia il tempo, dove restano i tuoi dati e come si confronta con RescueTime e Toggl Track."
   },
   "nav": {
     "features": "Funzioni",
@@ -32,7 +32,7 @@
     "lede": "TabStyr misura silenziosamente il tempo attivo per ogni scheda e sito, poi lo trasforma in una dashboard serena, andamenti, una mappa di calore delle attività, un punteggio di focus e delicati promemoria per le schede dimenticate. Ogni byte rimane sul tuo dispositivo.",
     "ctaPrimary": "Aggiungi a Chrome (gratis)",
     "ctaComingSoon": "Presto su Chrome",
-    "micro": "Nessun account · nessun server · nessun tracciamento · licenza MIT",
+    "micro": "Nessun account · nessuna pubblicità · resta sul tuo dispositivo · licenza MIT",
     "previewAlt": "Dashboard di TabStyr che mostra il tempo attivo di oggi, la suddivisione per categoria, gli andamenti e una mappa di calore delle attività",
     "stats": [
       {
@@ -149,16 +149,12 @@
     "lede": "I tuoi dati vivono nel database del tuo browser (IndexedDB). Sessioni e totali giornalieri vengono eliminati dopo 90 giorni, i totali mensili per sito dopo 60 mesi. Esporta, ripristina o cancella quando vuoi, tutto offline.",
     "points": [
       {
-        "k": "Nessun server",
-        "v": "Niente viene caricato. Non esiste alcun backend a cui inviare dati."
+        "k": "La navigazione resta locale",
+        "v": "I tuoi siti e i tuoi tempi non lasciano mai il dispositivo."
       },
       {
         "k": "Nessun account",
         "v": "Installa e parti. Nessuna registrazione, nessuna email, nessun profilo."
-      },
-      {
-        "k": "Nessun tracker",
-        "v": "Nessuna analisi, nessuna pubblicità, nessuno script di terze parti nell'estensione."
       },
       {
         "k": "Nessuna lettura delle pagine",
@@ -173,7 +169,7 @@
     "items": [
       {
         "q": "I miei dati di navigazione sono davvero privati?",
-        "a": "Sì. L'estensione non fa alcuna richiesta di rete, e la sua content security policy le blocca persino. Tutto è salvato localmente nel browser. Sessioni e totali giornalieri vengono eliminati dopo 90 giorni, i totali mensili per sito dopo 60 mesi. Puoi esportare o cancellare tutto in qualsiasi momento."
+        "a": "I tuoi dati di navigazione non lasciano mai il dispositivo. Tutto il resto è salvato in locale nel tuo browser. Le sessioni e i totali giornalieri vengono eliminati dopo 90 giorni, i totali mensili per sito dopo 60 mesi. Puoi esportare o cancellare tutto in qualsiasi momento."
       },
       {
         "q": "Cosa monitora esattamente?",
@@ -245,7 +241,7 @@
     "titleRest": "di dati di navigazione lasciano il tuo dispositivo.",
     "updated": "Ultimo aggiornamento: 2026-10-07",
     "leadStrong": "L'estensione TabStyr non raccoglie, trasmette né condivide i tuoi dati di navigazione.",
-    "leadRest": "Tutto ciò che registra resta sul tuo dispositivo. Non ci sono server, analytics o account, e l'estensione non fa richieste di rete.",
+    "leadRest": "Tutto ciò che registra resta sul tuo dispositivo. Non ci sono account né pubblicità.",
     "storesTitle": "Cosa memorizza (localmente, nell'IndexedDB del tuo browser)",
     "stores": [
       {
@@ -272,10 +268,12 @@
     "retention": "Le sessioni e i totali giornalieri vengono conservati per 90 giorni, poi eliminati automaticamente. I totali mensili per dominio restano fino a 60 mesi per le tendenze di lungo periodo.",
     "notTitle": "Cosa NON fa",
     "notItems": [
-      "Non invia dati di navigazione fuori dal tuo dispositivo e non usa server, sincronizzazione cloud o analytics.",
+      "Non invia dati di navigazione fuori dal dispositivo e non usa sincronizzazione cloud né analisi di terze parti.",
       "Non contiene pubblicità né tracker.",
       "Non legge il contenuto delle pagine, solo i metadati delle schede (URL/titolo) dalle API standard delle estensioni."
     ],
+    "usageTitle": "Conteggi d'uso anonimi",
+    "usageBody": "TabStyr invia conteggi anonimi al proprio server, ad esempio quali pulsanti vengono usati, quanto velocemente si caricano le schermate e i tipi di errore di base, con un id anonimo casuale. Non invia mai siti web, URL, titoli di pagina, tempo per sito né il tuo indirizzo IP. Il server elimina questi dati dopo 13 mesi. In Firefox vengono inviati solo se consenti questi dati nelle autorizzazioni del componente aggiuntivo.",
     "permsTitle": "Autorizzazioni",
     "permCol": "Autorizzazione",
     "purposeCol": "Scopo",
@@ -336,8 +334,7 @@
     "feedbackTitle": "Il feedback che scegli di inviare",
     "feedbackItems": [
       "Il modulo per le idee su questo sito invia il tuo messaggio, il suo tipo e, se la aggiungi, la tua email a Formspree, un servizio di moduli che lo inoltra allo sviluppatore.",
-      "Quando rimuovi l'estensione, il browser apre questo modulo su tabstyr.com. Inviarlo è facoltativo.",
-      "Questo sito non usa script di analytics o di tracciamento."
+      "Quando rimuovi l'estensione, il browser apre questo modulo su tabstyr.com. Inviarlo è facoltativo."
     ],
     "captchaNote": "Quando la protezione antispam è attiva, il modulo carica anche una verifica hCaptcha, gestita da hCaptcha.",
     "supportNote": "Il link «Buy me a coffee» apre una pagina di pagamento Polar. Se scegli di pagare, il pagamento è gestito da Polar."
@@ -511,7 +508,7 @@
       "focus": "Punteggio di concentrazione",
       "peak": "Ora di punta",
       "days": "Giorni registrati",
-      "footer": "TabStyr · 0 byte lasciano il tuo dispositivo",
+      "footer": "TabStyr · I dati di navigazione restano sul tuo dispositivo",
       "shareText": "Il mio Browsing Wrapped, creato con TabStyr 🔒",
       "download": "Salva immagine",
       "share": "Condividi",

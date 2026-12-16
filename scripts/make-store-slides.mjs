@@ -248,7 +248,7 @@ async function slideFeatures() {
     { accent: '#7c3aed', glyph: gClock, title: 'Automatic tracking', desc: 'Active time per site — no timers to start.' },
     { accent: '#0279be', glyph: gHeat, title: 'Hourly heatmap', desc: 'See exactly when you browse most.' },
     { accent: '#34d399', glyph: gFocus, title: 'Focus score', desc: 'Productive vs distracting, every day.' },
-    { accent: '#f472b6', glyph: gShield, title: '100% local', desc: 'No servers. No accounts. No tracking.' },
+    { accent: '#f472b6', glyph: gShield, title: '100% local', desc: 'Browsing data stays local. No accounts.' },
   ];
   const cw = 496, ch = 196, gap = 32;
   const sx = (W - (cw * 2 + gap)) / 2, sy = 230;
@@ -288,7 +288,7 @@ async function slide1Hero() {
     ${chipRowCentered(cx, 618, [
       { label: 'Automatic time tracking', color: '#7c3aed' },
       { label: 'Hourly heatmap', color: '#0279be' },
-      { label: '100% local — 0 bytes leave', color: '#34d399' },
+      { label: 'Browsing data stays local', color: '#34d399' },
     ])}`;
   await write('1-hero', body, [{ input: iconImg, left: Math.round(cx - ICON / 2), top: iconTop }]);
 }
@@ -412,8 +412,8 @@ async function slide5Privacy() {
   const body = `
     ${eyebrow(cx, 150, 'PRIVATE BY DESIGN', 'middle')}
     ${shield}
-    <text x="${cx}" y="520" text-anchor="middle" font-family="${FONT}" font-size="62" font-weight="800" letter-spacing="-1.5" fill="url(#title)">0 bytes leave your device.</text>
-    <text x="${cx}" y="566" text-anchor="middle" font-family="${FONT}" font-size="24" font-weight="500" fill="#a7a5bd">Stored in your browser. No servers, no accounts, no ads, no tracking.</text>
+    <text x="${cx}" y="520" text-anchor="middle" font-family="${FONT}" font-size="62" font-weight="800" letter-spacing="-1.5" fill="url(#title)">Browsing data stays local.</text>
+    <text x="${cx}" y="566" text-anchor="middle" font-family="${FONT}" font-size="24" font-weight="500" fill="#a7a5bd">Stored in your browser. No accounts, no ads.</text>
     ${chipRowCentered(cx, 626, [
       { label: 'Stays on-device', color: '#34d399' },
       { label: 'Encrypted backups', color: '#7c3aed' },

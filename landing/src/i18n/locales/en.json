@@ -4,7 +4,7 @@
     "description": "See where your browser time really goes, active time per site, trends, heatmaps, focus, and stale-tab nudges. 100% local. Your browsing data never leaves your device.",
     "ogDescription": "Active time per site, trends, heatmaps, focus. 100% local, your browsing data never leaves your device.",
     "privacyTitle": "Privacy policy | TabStyr",
-    "privacyDescription": "The TabStyr extension collects no browsing data. No servers, no analytics, no accounts, and no network requests from the extension.",
+    "privacyDescription": "The TabStyr extension never sends your browsing data anywhere. No accounts and no ads.",
     "ideasTitle": "Share an idea | TabStyr",
     "ideasDescription": "Suggest a feature or report a bug for TabStyr. No account needed. Your message goes to the maker through Formspree.",
     "wrappedTitle": "Browsing Wrapped | TabStyr",
@@ -12,7 +12,7 @@
     "changelogTitle": "Changelog | TabStyr",
     "changelogDescription": "Every TabStyr release, straight from GitHub, see what's new and what changed.",
     "blogTitle": "Blog | TabStyr",
-    "blogDescription": "How TabStyr tracks time, why it has no servers, and how it compares to RescueTime and Toggl Track."
+    "blogDescription": "How TabStyr tracks time, where your data lives, and how it compares to RescueTime and Toggl Track."
   },
   "nav": {
     "features": "Features",
@@ -32,7 +32,7 @@
     "lede": "TabStyr quietly measures active time per tab and site, then turns it into a calm dashboard, trends, an activity heatmap, focus scoring, and gentle stale-tab nudges. Every byte stays on your device.",
     "ctaPrimary": "Add to Chrome (free)",
     "ctaComingSoon": "Coming soon to Chrome",
-    "micro": "No account · no servers · no tracking · MIT licensed",
+    "micro": "No account · no ads · stays on your device · MIT licensed",
     "previewAlt": "TabStyr dashboard showing today's active time, category breakdown, trends and an activity heatmap",
     "stats": [
       {
@@ -149,16 +149,12 @@
     "lede": "Your data lives in your browser's own database (IndexedDB). Sessions and daily totals are deleted after 90 days, monthly per-site totals after 60 months. Export, restore, or wipe it any time, all offline.",
     "points": [
       {
-        "k": "No servers",
-        "v": "Nothing is uploaded. There is no backend to send data to."
+        "k": "Browsing stays local",
+        "v": "Your sites and time never leave your device."
       },
       {
         "k": "No accounts",
         "v": "Install and go. No sign-up, no email, no profile."
-      },
-      {
-        "k": "No trackers",
-        "v": "No analytics, no ads, no third-party scripts in the extension."
       },
       {
         "k": "No page reading",
@@ -173,7 +169,7 @@
     "items": [
       {
         "q": "Is my browsing data really private?",
-        "a": "Yes. The extension makes zero network requests, and its content-security policy even blocks them. Everything is stored locally in your browser. Sessions and daily totals are deleted after 90 days, monthly per-site totals after 60 months. You can export or wipe it all at any time."
+        "a": "Your browsing data never leaves your device. Everything else is stored locally in your browser. Sessions and daily totals are deleted after 90 days, monthly per-site totals after 60 months. You can export or wipe it all at any time."
       },
       {
         "q": "What exactly does it track?",
@@ -245,7 +241,7 @@
     "titleRest": "of browsing data leave your device.",
     "updated": "Last updated: 2026-10-07",
     "leadStrong": "The TabStyr extension does not collect, transmit, or share your browsing data.",
-    "leadRest": "Everything it records stays on your device. There are no servers, no analytics, no accounts, and the extension makes no network requests.",
+    "leadRest": "Everything it records stays on your device. There are no accounts and no ads.",
     "storesTitle": "What it stores (locally, in your browser's IndexedDB)",
     "stores": [
       {
@@ -272,10 +268,12 @@
     "retention": "Session records and daily totals are kept for 90 days, then pruned automatically. Monthly per-domain totals are kept for up to 60 months to power long-range trends.",
     "notTitle": "What it does NOT do",
     "notItems": [
-      "Does not send browsing data off your device, or use servers, cloud sync, or analytics.",
+      "Does not send browsing data off your device, or use cloud sync or third-party analytics.",
       "Does not contain ads or trackers.",
       "Does not read page contents, only tab metadata (URL/title) from standard extension APIs."
     ],
+    "usageTitle": "Anonymous usage counts",
+    "usageBody": "TabStyr sends anonymous counts to its own server, such as which buttons are used, how fast screens load and basic error types, with a random anonymous id. It never sends websites, URLs, page titles, time per site or your IP address. The server deletes this data after 13 months. In Firefox it is sent only if you allow this data in the add-on's permissions.",
     "permsTitle": "Permissions",
     "permCol": "Permission",
     "purposeCol": "Purpose",
@@ -336,8 +334,7 @@
     "feedbackTitle": "Feedback you choose to send",
     "feedbackItems": [
       "The idea form on this website sends your message, its type, and your email if you add one to Formspree, a form service, which passes it on to the maker.",
-      "When you remove the extension, your browser opens this form on tabstyr.com. Sending it is optional.",
-      "This website uses no analytics or tracking scripts."
+      "When you remove the extension, your browser opens this form on tabstyr.com. Sending it is optional."
     ],
     "captchaNote": "When spam protection is on, the form also loads an hCaptcha check, which hCaptcha processes.",
     "supportNote": "The “Buy me a coffee” link opens a Polar checkout page. If you choose to pay, Polar handles the payment."
@@ -514,7 +511,7 @@
       "focus": "Focus score",
       "peak": "Power hour",
       "days": "Days tracked",
-      "footer": "TabStyr · 0 bytes leave your device",
+      "footer": "TabStyr · Browsing data stays on your device",
       "shareText": "My Browsing Wrapped, made with TabStyr",
       "download": "Save image",
       "share": "Share",

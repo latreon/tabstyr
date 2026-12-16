@@ -24,10 +24,8 @@
   },
   "privacy": {
     "title": "Confidentialité",
-    "badge": "0 octet ne quitte votre appareil",
-    "badgeTitle": "Aucun serveur, aucun compte, aucune requête réseau. Cliquez pour la politique de confidentialité.",
-    "intro1": "TabStyr ne collecte, ne transmet ni ne partage aucune donnée.",
-    "intro2": "Tout reste sur votre appareil — aucun serveur, aucune analyse, aucun compte et aucune requête réseau.",
+    "intro1": "Vos données de navigation ne quittent jamais votre appareil.",
+    "intro2": "Pas de compte, pas de publicité, rien n’est vendu.",
     "storesTitle": "Ce qu'il stocke (localement, dans l'IndexedDB de votre navigateur)",
     "store1Label": "Enregistrements de session",
     "store1Body": "heures de début/fin, le domaine de la page et si l'onglet a joué de l'audio.",
@@ -39,7 +37,7 @@
     "store4Body": "seuil d'obsolescence, délai d'inactivité, thème, comptage audio, règles de catégorie.",
     "retention": "Les données sont conservées sur une fenêtre glissante de 90 jours, puis supprimées automatiquement.",
     "notTitle": "Ce qu'il ne fait PAS",
-    "not1": "N'envoie aucune donnée hors de votre appareil et n'utilise ni serveurs, ni synchronisation cloud, ni analyse.",
+    "not1": "N’envoie pas vos données de navigation hors de votre appareil et n’utilise ni synchronisation cloud ni analyse tierce.",
     "not2": "Ne contient ni publicités ni traqueurs.",
     "not3": "Ne lit pas le contenu des pages — uniquement les métadonnées d'onglet (URL/titre) via les API d'extension standard.",
     "accuracyTitle": "Comment le temps est compté",
@@ -73,7 +71,8 @@
     "permAllSites": "Accès optionnel à tous les sites, uniquement pour afficher l'alerte de budget"
   },
   "support": {
-    "coffee": "Offre-moi un café"
+    "coffee": "Offre-moi un café",
+    "rate": "Noter TabStyr"
   },
   "popup": {
     "tabs": "{count} onglet | {count} onglets",
@@ -377,7 +376,7 @@
     "title": "Bienvenue dans TabStyr",
     "stepLabel": "Étape {n} sur {total}",
     "step1Title": "Tout est prêt",
-    "step1Body": "TabStyr enregistre déjà le temps actif au premier plan sur chaque site — sans configuration. Tout reste sur cet appareil : aucun compte, aucun serveur, aucun appel réseau.",
+    "step1Body": "TabStyr enregistre déjà le temps actif au premier plan sur chaque site, sans configuration. Vos données de navigation restent sur cet appareil, et aucun compte n’est nécessaire.",
     "step2Title": "Naviguez normalement",
     "step2Body": "Il n'y a rien à faire pour l'instant. Cliquez sur l'icône de la barre d'outils à tout moment pour un aperçu rapide de l'activité du jour.",
     "step3Title": "Revenez demain",
