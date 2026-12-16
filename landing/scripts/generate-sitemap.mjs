@@ -11,7 +11,7 @@ const ORIGIN = 'https://tabstyr.com';
 
 const LOCALES = [
   { slug: '', hreflang: 'en' }, { slug: 'es', hreflang: 'es' }, { slug: 'de', hreflang: 'de' },
-  { slug: 'fr', hreflang: 'fr' }, { slug: 'it', hreflang: 'it' }, { slug: 'pt-br', hreflang: 'pt-BR' },
+  { slug: 'fr', hreflang: 'fr' }, { slug: 'it', hreflang: 'it' }, { slug: 'pt-pt', hreflang: 'pt-PT' },
   { slug: 'ru', hreflang: 'ru' }, { slug: 'tr', hreflang: 'tr' }, { slug: 'ja', hreflang: 'ja' },
   { slug: 'ko', hreflang: 'ko' }, { slug: 'zh-cn', hreflang: 'zh-CN' }, { slug: 'ro', hreflang: 'ro' },
 ];

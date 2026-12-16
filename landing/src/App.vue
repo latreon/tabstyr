@@ -34,7 +34,7 @@ const BlogIndexPage = defineAsyncComponent(() => import('@/components/BlogIndexP
 const BlogPostPage = defineAsyncComponent(() => import('@/components/BlogPostPage.vue'));
 
 // Clean-URL router (no '#') with a leading locale slug: '/', '/de', '/fr/privacy',
-// '/pt-br/ideas'. English is the un-prefixed root. Works on static hosts via a
+// '/pt-pt/ideas'. English is the un-prefixed root. Works on static hosts via a
 // 404.html mirroring index.html, so any deep link boots the SPA and this reads it.
 // BASE is the deploy base path ('/' on the custom domain).
 const { t } = useI18n();
