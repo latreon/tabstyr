@@ -425,13 +425,14 @@ export default defineBackground(() => {
     const lastExportAt = (autoExportState as { lastExportAt?: number } | undefined)?.lastExportAt ?? 0;
     if (now - lastExportAt < settings.autoExportDays * DAY_MS) return;
     try {
-      const [dailyStats, monthlyStats, sessions, tabMeta] = await Promise.all([
+      const [dailyStats, monthlyStats, sessions, tabMeta, stashes] = await Promise.all([
         repo.getAllDailyStats(),
         repo.getAllMonthlyStats(),
         repo.getAllSessions(),
         repo.getAllTabMeta(),
+        repo.getAllStashes(),
       ]);
-      const json = toJsonBackup({ dailyStats, monthlyStats, sessions, tabMeta, settings }, now);
+      const json = toJsonBackup({ dailyStats, monthlyStats, sessions, tabMeta, stashes, settings }, now);
       // URL.createObjectURL doesn't exist in an MV3 service worker (confirmed:
       // it's simply absent, not just quota-limited) — a data: URL is the one
       // reliable way to hand file content to downloads.download() from here.

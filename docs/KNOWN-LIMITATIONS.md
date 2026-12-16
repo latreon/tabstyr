@@ -64,6 +64,13 @@ so they aren't mistaken for defects during review or QA.
   profile sync, which the extension can neither read nor target, so it can't know
   or restore which device/sync session a tab belonged to.
 
+- **Stashed links keep the full URL.** A stash stores the page URL with its query and
+  fragment so the page reopens as it was, unlike tracked sessions, which drop them.
+  The URLs stay on this device but are included in backups. Scroll position, form
+  state, and history are not saved. Stashing and reopening need `tabs`, `windows`,
+  and an `http(s)` URL; pinned tabs, private windows, and internal pages (`chrome://`,
+  `about:`) are skipped and stay open. "Open all" uses `browser.windows.create`,
+  which is untested in Safari.
 - **Sleeping tabs needs `tabs.discard`.** The Sleep idle tabs setting is hidden
   where the browser lacks it (Safari). It uses the browser's last-viewed time,
   so a tab restored after a browser restart counts from when the browser

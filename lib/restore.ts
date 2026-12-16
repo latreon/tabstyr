@@ -5,13 +5,14 @@ import { DEFAULT_SETTINGS, getSettings, saveSettings, updateSettings } from './s
 import { domainOf, isWebDomain, pageOf } from './domain';
 import { MAX_MONTHLY_RETENTION_MONTHS, monthKeyBefore } from './monthly';
 import { isCalendarDate } from './time';
-import type { DailyStat, MonthlyStat, Session, Settings, TabMeta } from './types';
+import type { DailyStat, MonthlyStat, Session, Settings, Stash, TabMeta } from './types';
 
 export interface ParsedBackup {
   dailyStats: DailyStat[];
   monthlyStats: MonthlyStat[];
   sessions: Session[];
   tabMeta: TabMeta[];
+  stashes?: Stash[];
   settings?: Record<string, unknown>;
   exportedAt?: string;
 }
@@ -25,6 +26,8 @@ const MAX_STATS = 200_000;
 const MAX_MONTHLY = 200_000;
 const MAX_SESSIONS = 1_000_000;
 const MAX_TABMETA = 20_000;
+const MAX_STASHES = 10_000;
+const MAX_STASH_TABS = 20_000;
 const MAX_SETTINGS_KEYS = 1_000;
 const RECORD_KEYS = ['dailyStats', 'monthlyStats', 'sessions', 'tabMeta'] as const;
 
@@ -103,6 +106,14 @@ function isMeta(v: unknown): v is TabMeta {
     isBoundedStr(o.url, MAX_URL_LEN) && /^https?:\/\//i.test(o.url) &&
     isBoundedStr(o.title, MAX_TITLE_LEN) && isTs(o.lastActiveAt) && isTs(o.createdAt) &&
     (o.snoozedUntil === undefined || isTs(o.snoozedUntil))
+  );
+}
+function isStash(v: unknown): v is Stash {
+  const o = v as Stash;
+  return (
+    !!o && isBoundedStr(o.id, MAX_KEY_LEN) && isBoundedStr(o.name, MAX_TITLE_LEN) && isTs(o.savedAt) &&
+    Array.isArray(o.tabs) &&
+    o.tabs.every((tab) => !!tab && isBoundedStr(tab.url, MAX_URL_LEN) && /^https?:\/\//i.test(tab.url) && isBoundedStr(tab.title, MAX_TITLE_LEN) && isBoundedStr(tab.domain, MAX_KEY_LEN))
   );
 }
 // Accept only a plausible ISO-ish timestamp string that parses to a real date.
@@ -189,6 +200,14 @@ export function parseBackup(text: string): ParsedBackup {
     tabMeta: Array.isArray(o.tabMeta)
       ? o.tabMeta.filter(isMeta).slice(0, MAX_TABMETA).map((m) => ({ tabId: m.tabId, key: m.key, url: pageOf(m.url), title: m.title, lastActiveAt: m.lastActiveAt, createdAt: m.createdAt, ...(m.snoozedUntil === undefined ? {} : { snoozedUntil: m.snoozedUntil }) }))
       : [],
+    stashes: Array.isArray(o.stashes)
+      ? o.stashes.filter(isStash).slice(0, MAX_STASHES).map(({ id, name, savedAt, tabs }) => ({
+          id,
+          name,
+          savedAt,
+          tabs: tabs.slice(0, MAX_STASH_TABS).map(({ url, title, domain }) => ({ url, title, domain })),
+        }))
+      : undefined,
     settings: safeSettings(o.settings),
     exportedAt: isExportedAt(o.exportedAt) ? o.exportedAt : undefined,
   };
@@ -227,7 +246,7 @@ export async function restoreBackup(parsed: ParsedBackup): Promise<RestoreResult
   // A hand-edited or combined file can list the same session twice.
   const sessions = mergeSessions([], data.sessions);
   try {
-    await repo.restoreAll(sessions, data.dailyStats, data.tabMeta, data.monthlyStats);
+    await repo.restoreAll(sessions, data.dailyStats, data.tabMeta, data.monthlyStats, data.stashes);
   } catch (error) {
     if (previousSettings) await saveSettings(previousSettings);
     throw error;

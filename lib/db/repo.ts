@@ -1,6 +1,6 @@
 import { getDB } from './db';
 import { monthOf } from '../monthly';
-import type { DailyStat, MonthlyStat, Session, TabMeta } from '../types';
+import type { DailyStat, MonthlyStat, Session, Stash, TabMeta } from '../types';
 
 function mergeStat(existing: DailyStat | undefined, d: DailyStat): DailyStat {
   return existing
@@ -212,9 +212,10 @@ export async function restoreAll(
   stats: DailyStat[],
   tabMeta: TabMeta[],
   monthlyStats: MonthlyStat[] = [],
+  stashes?: Stash[],
 ): Promise<void> {
   const db = await getDB();
-  const tx = db.transaction(['sessions', 'dailyDomainStats', 'monthlyDomainStats', 'tabMeta'], 'readwrite');
+  const tx = db.transaction(['sessions', 'dailyDomainStats', 'monthlyDomainStats', 'tabMeta', 'stashes'], 'readwrite');
   const sessionStore = tx.objectStore('sessions');
   const statStore = tx.objectStore('dailyDomainStats');
   const monthlyStore = tx.objectStore('monthlyDomainStats');
@@ -228,6 +229,11 @@ export async function restoreAll(
     for (const d of stats) await statStore.put(d);
     for (const m of monthlyStats) await monthlyStore.put(m);
     for (const m of tabMeta) await metaStore.put(m);
+    // A backup without stashes (older file) leaves the saved stashes alone.
+    if (stashes) {
+      await tx.objectStore('stashes').clear();
+      for (const stash of stashes) await tx.objectStore('stashes').put(stash);
+    }
   })();
   // Await BOTH the writes and the transaction. A failing write auto-aborts the tx,
   // so tx.done ALSO rejects — Promise.all would surface one and leave the other as
@@ -277,12 +283,35 @@ export async function mergeAll(combine: (local: StoredHistory) => StoredHistory)
 
 export async function wipeAll(): Promise<void> {
   const db = await getDB();
-  const tx = db.transaction(['sessions', 'dailyDomainStats', 'monthlyDomainStats', 'tabMeta'], 'readwrite');
+  const tx = db.transaction(['sessions', 'dailyDomainStats', 'monthlyDomainStats', 'tabMeta', 'stashes'], 'readwrite');
   await Promise.all([
+    tx.objectStore('stashes').clear(),
     tx.objectStore('sessions').clear(),
     tx.objectStore('dailyDomainStats').clear(),
     tx.objectStore('monthlyDomainStats').clear(),
     tx.objectStore('tabMeta').clear(),
   ]);
+  await tx.done;
+}
+
+export async function getAllStashes(): Promise<Stash[]> {
+  return (await getDB()).getAll('stashes');
+}
+
+export async function putStash(stash: Stash): Promise<void> {
+  await (await getDB()).put('stashes', stash);
+}
+
+export async function deleteStash(id: string): Promise<void> {
+  await (await getDB()).delete('stashes', id);
+}
+
+/** Adds stashes whose id is not stored yet, so merging a backup twice changes nothing. */
+export async function addMissingStashes(stashes: Stash[]): Promise<void> {
+  const db = await getDB();
+  const tx = db.transaction('stashes', 'readwrite');
+  for (const stash of stashes) {
+    if (!(await tx.store.get(stash.id))) await tx.store.put(stash);
+  }
   await tx.done;
 }

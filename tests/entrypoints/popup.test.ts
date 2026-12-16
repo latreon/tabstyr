@@ -155,3 +155,73 @@ describe('popup', () => {
     expect(w.get('.counts').text()).toBe('2 tabs');
   });
 });
+
+describe('popup stash', () => {
+  const tabs = [
+    { id: 1, windowId: 1, url: 'https://a.com/', title: 'A' },
+    { id: 2, windowId: 1, url: 'https://b.com/', title: 'B' },
+    { id: 3, windowId: 1, url: 'https://pinned.com/', pinned: true },
+  ];
+
+  test('stashes the window under the typed name and closes the saved tabs', async () => {
+    const remove = vi.spyOn(browser.tabs, 'remove').mockResolvedValue(undefined as never);
+    const create = vi.spyOn(browser.tabs, 'create').mockResolvedValue({} as never);
+    const w = await mountPopup(tabs);
+    await w.get('.stash-btn').trigger('click');
+    await flushPromises();
+    const input = w.get('.stash-input');
+    expect((input.element as HTMLInputElement).value).toContain('a.com');
+    await input.setValue('Apartment hunt');
+    await w.get('.stash-form').trigger('submit');
+    await flushPromises();
+    const [saved] = await repo.getAllStashes();
+    expect(saved!.name).toBe('Apartment hunt');
+    expect(saved!.tabs.map((tab) => tab.url)).toEqual(['https://a.com/', 'https://b.com/']);
+    expect(remove).toHaveBeenCalledTimes(2);
+    expect(create).not.toHaveBeenCalled();
+    expect(w.find('.stash-message').exists()).toBe(true);
+    expect(w.find('.stash-form').exists()).toBe(false);
+  });
+
+  test('says so when nothing can be stashed', async () => {
+    const pinnedOnly = [{ id: 3, url: 'https://pinned.com/', pinned: true }];
+    const w = await mountPopup(pinnedOnly);
+    await w.get('.stash-btn').trigger('click');
+    await flushPromises();
+    expect(w.find('.stash-form').exists()).toBe(false);
+    expect(w.get('.stash-message').text().length).toBeGreaterThan(0);
+  });
+
+  test('cancel closes the name field and a failed save keeps every tab open', async () => {
+    const remove = vi.spyOn(browser.tabs, 'remove').mockResolvedValue(undefined as never);
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    vi.spyOn(repo, 'putStash').mockRejectedValue(new Error('quota'));
+    const w = await mountPopup(tabs);
+    await w.get('.stash-btn').trigger('click');
+    await flushPromises();
+    await w.findAll('.stash-form .stash-btn')[1]!.trigger('click');
+    expect(w.find('.stash-form').exists()).toBe(false);
+    await w.get('.stash-btn').trigger('click');
+    await flushPromises();
+    await w.get('.stash-form').trigger('submit');
+    await flushPromises();
+    expect(remove).not.toHaveBeenCalled();
+    expect(w.get('.stash-message').text().length).toBeGreaterThan(0);
+  });
+
+  test('offers to stash stale tabs only when some exist', async () => {
+    const old = Date.now() - 30 * 86_400_000;
+    await repo.upsertTabMeta({ tabId: 1, key: 'k1', url: 'https://a.com/', title: 'A', lastActiveAt: old, createdAt: old });
+    const remove = vi.spyOn(browser.tabs, 'remove').mockResolvedValue(undefined as never);
+    vi.spyOn(browser.tabs, 'create').mockResolvedValue({} as never);
+    const w = await mountPopup(tabs);
+    const buttons = w.findAll('.stash-actions .stash-btn');
+    expect(buttons).toHaveLength(2);
+    await buttons[1]!.trigger('click');
+    await flushPromises();
+    await w.get('.stash-form').trigger('submit');
+    await flushPromises();
+    expect((await repo.getAllStashes())[0]!.tabs.map((tab) => tab.url)).toEqual(['https://a.com/']);
+    expect(remove).toHaveBeenCalledTimes(1);
+  });
+});

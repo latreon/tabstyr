@@ -1,5 +1,11 @@
 [
   {
+    "body": "### TabStyr 2.7.0\n\n#### New\n\n- **Tab stash**: pack a whole window, or all your stale tabs, into a named list and close them in one click. Use \"Stash this window\" or \"Stash stale tabs\" in the popup and side panel. The name is prefilled and you can change it.\n- **Stash tile** on the dashboard: see every group with its tab count and date, open one link or the whole group in a new window, rename or delete a group, and remove single links. There is no limit on groups or tabs.\n- Stashes are included in JSON backups, restore, merge and \"Wipe all data\".\n\n#### Notes\n\n- Tabs close only after the stash is saved. Pinned tabs, private windows, TabStyr pages and internal browser pages are never stashed. A window that would end up empty keeps one new tab.\n",
+    "name": "v2.7.0",
+    "publishedAt": "2026-12-11T12:00:00Z",
+    "tag": "v2.7.0"
+  },
+  {
     "body": "### TabStyr 2.6.0\n\n#### New\n\n- **Sleep idle tabs** (optional, off by default): tabs you have not looked at for 30 minutes to 4 hours go to sleep to free memory and battery. They stay in the tab bar and reload when you click them. Pinned tabs, tabs playing sound and the tab you are on are never touched. Not available in Safari.",
     "name": "v2.6.0",
     "publishedAt": "2026-12-12T13:48:36Z",
