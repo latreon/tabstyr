@@ -24,8 +24,6 @@
   },
   "privacy": {
     "title": "Privacy",
-    "badge": "I dati di navigazione restano sul tuo dispositivo",
-    "badgeTitle": "La tua navigazione non lascia mai il dispositivo. Clicca per l’informativa sulla privacy.",
     "intro1": "I tuoi dati di navigazione non lasciano mai il dispositivo.",
     "intro2": "Nessun account, nessuna pubblicità, niente viene venduto.",
     "storesTitle": "Cosa memorizza (localmente, nell'IndexedDB del tuo browser)",
@@ -73,7 +71,8 @@
     "permAllSites": "Accesso opzionale a tutti i siti, solo per mostrare l'avviso di budget"
   },
   "support": {
-    "coffee": "Offrimi un caffè"
+    "coffee": "Offrimi un caffè",
+    "rate": "Valuta TabStyr"
   },
   "popup": {
     "tabs": "{count} scheda | {count} schede",

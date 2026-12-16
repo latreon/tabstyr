@@ -24,8 +24,6 @@
   },
   "privacy": {
     "title": "隐私",
-    "badge": "浏览数据留在您的设备上",
-    "badgeTitle": "您的浏览数据绝不会离开设备。点击查看隐私政策。",
     "intro1": "您的浏览数据绝不会离开设备。",
     "intro2": "无需账号，没有广告，不出售任何数据。",
     "storesTitle": "它存储的内容（本地保存在浏览器的 IndexedDB 中）",
@@ -73,7 +71,8 @@
     "permAllSites": "可选的所有网站访问权限，仅用于显示预算提醒"
   },
   "support": {
-    "coffee": "请我喝杯咖啡"
+    "coffee": "请我喝杯咖啡",
+    "rate": "为 TabStyr 评分"
   },
   "popup": {
     "tabs": "{count} 个标签页",

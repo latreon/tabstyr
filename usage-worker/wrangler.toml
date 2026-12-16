@@ -12,3 +12,8 @@ crons = ["0 3 * * *"]
 binding = "DB"
 database_name = "tabstyr-usage"
 database_id = "6e11854e-cdeb-495b-a999-2b09599c7382"
+
+# /admin is served by the tabstyr-admin worker (private repo tabstyr-admin).
+[[services]]
+binding = "ADMIN_PAGE"
+service = "tabstyr-admin"

@@ -24,8 +24,6 @@
   },
   "privacy": {
     "title": "Confidentialité",
-    "badge": "Vos données de navigation restent sur votre appareil",
-    "badgeTitle": "Votre navigation ne quitte jamais votre appareil. Cliquez pour voir la politique de confidentialité.",
     "intro1": "Vos données de navigation ne quittent jamais votre appareil.",
     "intro2": "Pas de compte, pas de publicité, rien n’est vendu.",
     "storesTitle": "Ce qu'il stocke (localement, dans l'IndexedDB de votre navigateur)",
@@ -73,7 +71,8 @@
     "permAllSites": "Accès optionnel à tous les sites, uniquement pour afficher l'alerte de budget"
   },
   "support": {
-    "coffee": "Offre-moi un café"
+    "coffee": "Offre-moi un café",
+    "rate": "Noter TabStyr"
   },
   "popup": {
     "tabs": "{count} onglet | {count} onglets",

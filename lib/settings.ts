@@ -163,7 +163,7 @@ function coerce(raw: unknown): Partial<Settings> {
     ...(typeof r.notificationsEnabled === 'boolean' && { notificationsEnabled: r.notificationsEnabled }),
     ...(typeof r.pageToast === 'boolean' && { pageToast: r.pageToast }),
     ...(isNum(r.sessionAlertMinutes) && { sessionAlertMinutes: clamp(Math.round(r.sessionAlertMinutes), 0, MAX_SESSION_ALERT_MINUTES) }),
-    ...(typeof r.language === 'string' && { language: r.language.slice(0, 20) }),
+    ...(typeof r.language === 'string' && { language: r.language === 'pt-BR' ? 'pt-PT' : r.language.slice(0, 20) }),
     excludedDomains: sanitizeExcludedDomains(r.excludedDomains),
     ...(typeof r.trackingPaused === 'boolean' && { trackingPaused: r.trackingPaused }),
     ...(isNum(r.autoExportDays) && { autoExportDays: r.autoExportDays <= 0 ? 0 : clamp(Math.round(r.autoExportDays), 1, 365) }),

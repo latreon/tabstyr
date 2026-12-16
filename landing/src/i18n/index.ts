@@ -27,6 +27,7 @@ export const LOCALES: readonly Locale[] = [
   { code: 'ja', label: '日本語', flag: '🇯🇵', slug: 'ja', hreflang: 'ja' },
   { code: 'ko', label: '한국어', flag: '🇰🇷', slug: 'ko', hreflang: 'ko' },
   { code: 'zh-CN', label: '中文（简体）', flag: '🇨🇳', slug: 'zh-cn', hreflang: 'zh-CN' },
+  { code: 'ro', label: 'Română', flag: '🇷🇴', slug: 'ro', hreflang: 'ro' },
 ] as const;
 
 export type Messages = typeof en;
@@ -54,6 +55,7 @@ const loaders: Record<string, () => Promise<{ default: PartialMessages }>> = {
   ja: () => import('./locales/ja.json'),
   ko: () => import('./locales/ko.json'),
   'zh-CN': () => import('./locales/zh-CN.json'),
+  ro: () => import('./locales/ro.json'),
 };
 
 const cache: Record<string, PartialMessages> = { en };

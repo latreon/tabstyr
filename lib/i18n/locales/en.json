@@ -24,8 +24,6 @@
   },
   "privacy": {
     "title": "Privacy",
-    "badge": "Browsing data stays on your device",
-    "badgeTitle": "Your browsing never leaves your device. Click for the privacy policy.",
     "intro1": "Your browsing data never leaves your device.",
     "intro2": "No accounts, no ads, nothing sold.",
     "storesTitle": "What it stores (locally, in your browser's IndexedDB)",
@@ -73,7 +71,8 @@
     "permAllSites": "Optional access to all sites, only to show the budget alert"
   },
   "support": {
-    "coffee": "Buy me a coffee"
+    "coffee": "Buy me a coffee",
+    "rate": "Rate TabStyr"
   },
   "popup": {
     "tabs": "{count} tab | {count} tabs",

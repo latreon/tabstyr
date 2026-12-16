@@ -24,8 +24,6 @@
   },
   "privacy": {
     "title": "Gizlilik",
-    "badge": "Gezinme verileri cihazınızda kalır",
-    "badgeTitle": "Gezinme verileriniz cihazınızdan asla çıkmaz. Gizlilik politikası için tıklayın.",
     "intro1": "Gezinme verileriniz cihazınızdan asla çıkmaz.",
     "intro2": "Hesap yok, reklam yok, hiçbir şey satılmaz.",
     "storesTitle": "Neleri saklar (yerel olarak, tarayıcınızın IndexedDB'sinde)",
@@ -73,7 +71,8 @@
     "permAllSites": "Tüm sitelere isteğe bağlı erişim, yalnızca bütçe uyarısını göstermek için"
   },
   "support": {
-    "coffee": "Bana bir kahve ısmarla"
+    "coffee": "Bana bir kahve ısmarla",
+    "rate": "TabStyr’ı değerlendir"
   },
   "popup": {
     "tabs": "{count} sekme",

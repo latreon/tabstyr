@@ -24,8 +24,6 @@
   },
   "privacy": {
     "title": "Privacidad",
-    "badge": "Tus datos de navegación se quedan en tu dispositivo",
-    "badgeTitle": "Tu navegación nunca sale de tu dispositivo. Haz clic para ver la política de privacidad.",
     "intro1": "Tus datos de navegación nunca salen de tu dispositivo.",
     "intro2": "Sin cuentas, sin anuncios, nada se vende.",
     "storesTitle": "Qué almacena (localmente, en la IndexedDB de tu navegador)",
@@ -73,7 +71,8 @@
     "permAllSites": "Acceso opcional a todos los sitios, solo para mostrar el aviso de límite"
   },
   "support": {
-    "coffee": "Invítame a un café"
+    "coffee": "Invítame a un café",
+    "rate": "Valora TabStyr"
   },
   "popup": {
     "tabs": "{count} pestaña | {count} pestañas",

@@ -24,8 +24,6 @@
   },
   "privacy": {
     "title": "Confidențialitate",
-    "badge": "Datele de navigare rămân pe dispozitivul tău",
-    "badgeTitle": "Navigarea ta nu părăsește niciodată dispozitivul. Apasă pentru politica de confidențialitate.",
     "intro1": "Datele tale de navigare nu părăsesc niciodată dispozitivul.",
     "intro2": "Fără conturi, fără reclame, nimic vândut.",
     "storesTitle": "Ce se stochează (local, în IndexedDB-ul browserului tău)",
@@ -73,7 +71,8 @@
     "permAllSites": "Acces opțional la toate site-urile, doar pentru a afișa alerta de buget"
   },
   "support": {
-    "coffee": "Cumpără-mi o cafea"
+    "coffee": "Cumpără-mi o cafea",
+    "rate": "Evaluează TabStyr"
   },
   "popup": {
     "tabs": "File: {count} | File: {count}",

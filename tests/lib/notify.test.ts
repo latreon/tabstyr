@@ -100,8 +100,12 @@ describe('notification language resolution', () => {
   });
 
   test("'auto' matches on the base language of a regional UI locale", () => {
-    stubUiLanguage('pt-PT'); // we ship pt-BR
-    expect(staleNotification('auto', 2, 3)).toContain('abas');
+    stubUiLanguage('pt-BR'); // we ship pt-PT
+    expect(staleNotification('auto', 2, 3)).toContain('separadores');
+  });
+
+  test('a stored pt-BR preference maps to pt-PT', () => {
+    expect(staleNotification('pt-BR', 2, 3)).toContain('separadores');
   });
 
   test('an unsupported language falls back to English', () => {

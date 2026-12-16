@@ -13,7 +13,7 @@ const LOCALES = [
   { slug: '', hreflang: 'en' }, { slug: 'es', hreflang: 'es' }, { slug: 'de', hreflang: 'de' },
   { slug: 'fr', hreflang: 'fr' }, { slug: 'it', hreflang: 'it' }, { slug: 'pt-br', hreflang: 'pt-BR' },
   { slug: 'ru', hreflang: 'ru' }, { slug: 'tr', hreflang: 'tr' }, { slug: 'ja', hreflang: 'ja' },
-  { slug: 'ko', hreflang: 'ko' }, { slug: 'zh-cn', hreflang: 'zh-CN' },
+  { slug: 'ko', hreflang: 'ko' }, { slug: 'zh-cn', hreflang: 'zh-CN' }, { slug: 'ro', hreflang: 'ro' },
 ];
 const LOCALIZED_PAGES = [
   { path: '', priority: '1.0', changefreq: 'weekly' },

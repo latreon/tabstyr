@@ -5,7 +5,7 @@ import { expect, openExtensionPage, seedHistory, test, todayKey, writeSettings }
 // Screenshot baselines. Update them with `npx playwright test e2e/visual.spec.ts --update-snapshots`
 // after an intended UI change, on both macOS and Linux (CI); see docs/testing/README.md.
 
-const LOCALES = ['en', 'es', 'de', 'fr', 'it', 'pt-BR', 'ru', 'tr', 'ja', 'ko', 'zh-CN'] as const;
+const LOCALES = ['en', 'es', 'de', 'fr', 'it', 'pt-PT', 'ru', 'tr', 'ja', 'ko', 'zh-CN'] as const;
 const NOW = new Date('2026-06-17T15:00:00');
 const SITES = [
   { domain: 'github.test', minutes: 95 },

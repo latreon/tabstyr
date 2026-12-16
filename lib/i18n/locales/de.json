@@ -24,8 +24,6 @@
   },
   "privacy": {
     "title": "Datenschutz",
-    "badge": "Browserdaten bleiben auf Ihrem Gerät",
-    "badgeTitle": "Ihr Browserverlauf verlässt nie Ihr Gerät. Klicken für die Datenschutzerklärung.",
     "intro1": "Ihr Browserverlauf verlässt nie Ihr Gerät.",
     "intro2": "Keine Konten, keine Werbung, nichts wird verkauft.",
     "storesTitle": "Was lokal gespeichert wird (in der IndexedDB deines Browsers)",
@@ -73,7 +71,8 @@
     "permAllSites": "Optionaler Zugriff auf alle Seiten, nur um den Budget-Hinweis zu zeigen"
   },
   "support": {
-    "coffee": "Spendier mir einen Kaffee"
+    "coffee": "Spendier mir einen Kaffee",
+    "rate": "TabStyr bewerten"
   },
   "popup": {
     "tabs": "{count} Tab | {count} Tabs",

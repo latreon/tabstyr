@@ -10,13 +10,14 @@ import ptBR from '@/i18n/locales/pt-BR.json';
 import ru from '@/i18n/locales/ru.json';
 import tr from '@/i18n/locales/tr.json';
 import zhCN from '@/i18n/locales/zh-CN.json';
+import ro from '@/i18n/locales/ro.json';
 import { LOCALES } from '@/i18n';
 
 type Tree = { [k: string]: string | Tree };
 // Unlike the extension, landing locales are deliberately PARTIAL overlays on
 // English (t() falls back to English per-key for anything not yet
 // translated), so this does NOT assert every locale has every en key.
-const LOCALES_JSON: Record<string, Tree> = { es, de, fr, it, ja, ko, 'pt-BR': ptBR, ru, tr, 'zh-CN': zhCN };
+const LOCALES_JSON: Record<string, Tree> = { es, de, fr, it, ja, ko, 'pt-BR': ptBR, ru, tr, 'zh-CN': zhCN, ro };
 
 function flatten(obj: Tree, prefix = ''): Record<string, string> {
   const out: Record<string, string> = {};

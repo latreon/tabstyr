@@ -11,7 +11,7 @@ export const SUPPORTED_LOCALES = [
   { code: 'fr', label: 'Français', flag: '🇫🇷' },
   { code: 'it', label: 'Italiano', flag: '🇮🇹' },
   { code: 'ro', label: 'Română', flag: '🇷🇴' },
-  { code: 'pt-BR', label: 'Português (BR)', flag: '🇧🇷' },
+  { code: 'pt-PT', label: 'Português (PT)', flag: '🇵🇹' },
   { code: 'ru', label: 'Русский', flag: '🇷🇺' },
   { code: 'tr', label: 'Türkçe', flag: '🇹🇷' },
   { code: 'ja', label: '日本語', flag: '🇯🇵' },
@@ -27,6 +27,7 @@ const CACHE_KEY = 'tabstyr:lang';
 /** Resolve a stored preference ('auto' or a code) to a concrete supported locale,
  * falling back through the browser UI language to English. */
 export function resolveLocale(pref: string | undefined): LocaleCode {
+  if (pref === 'pt-BR') pref = 'pt-PT'; // Brazilian Portuguese was replaced by European
   if (pref && pref !== 'auto' && CODES.includes(pref)) return pref as LocaleCode;
   const ui = (typeof navigator !== 'undefined' && navigator.language) || 'en';
   if (CODES.includes(ui)) return ui as LocaleCode;
@@ -66,7 +67,7 @@ const loaders: Record<string, () => Promise<{ default: typeof en }>> = {
   fr: () => import('./locales/fr.json'),
   it: () => import('./locales/it.json'),
   ro: () => import('./locales/ro.json'),
-  'pt-BR': () => import('./locales/pt-BR.json'),
+  'pt-PT': () => import('./locales/pt-PT.json'),
   ru: () => import('./locales/ru.json'),
   tr: () => import('./locales/tr.json'),
   ja: () => import('./locales/ja.json'),

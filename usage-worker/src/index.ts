@@ -17,6 +17,7 @@ export interface D1Like {
 export interface Env {
   DB: D1Like;
   ADMIN_TOKEN?: string;
+  ADMIN_PAGE?: { fetch(request: Request): Promise<Response> };
 }
 
 export const MAX_BODY_BYTES = 64 * 1024;
@@ -120,6 +121,8 @@ export async function handleRequest(request: Request, env: Env, now = new Date()
   if (request.method === 'DELETE' && pathname === '/v1/me') return handleDelete(request, env);
   if (request.method === 'DELETE' && pathname === '/v1/admin/events') return handleWipeAll(request, env);
   if (request.method === 'GET' && pathname === '/v1/report') return handleReport(request, env, now);
+  // The dashboard page lives in the tabstyr-admin worker, reached through a service binding.
+  if (request.method === 'GET' && pathname === '/admin' && env.ADMIN_PAGE) return env.ADMIN_PAGE.fetch(new Request(new URL('/', request.url)));
   return json({ error: 'not_found' }, 404);
 }
 
