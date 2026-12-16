@@ -11,7 +11,7 @@ export const SUPPORTED_LOCALES = [
   { code: 'fr', label: 'Français', flag: '🇫🇷' },
   { code: 'it', label: 'Italiano', flag: '🇮🇹' },
   { code: 'ro', label: 'Română', flag: '🇷🇴' },
-  { code: 'pt-PT', label: 'Português (PT)', flag: '🇵🇹' },
+  { code: 'pt-PT', label: 'Português', flag: '🇵🇹' },
   { code: 'ru', label: 'Русский', flag: '🇷🇺' },
   { code: 'tr', label: 'Türkçe', flag: '🇹🇷' },
   { code: 'ja', label: '日本語', flag: '🇯🇵' },
