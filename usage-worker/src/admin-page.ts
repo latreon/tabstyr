@@ -10,7 +10,7 @@ body{margin:0;min-height:100vh;font:15px/1.5 system-ui,-apple-system,sans-serif;
 ::selection{background:rgba(124,58,237,.3)}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1200px;margin:0 auto;padding:28px 24px 64px}
+.wrap{max-width:1200px;min-height:100vh;margin:0 auto;padding:28px 24px 64px;display:flex;flex-direction:column}
 header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
 header h1{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0;margin-right:auto}
 .brand{display:flex;align-items:center;gap:10px}
@@ -31,7 +31,7 @@ header h1{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0;margin-r
 .segmented button{border:0;background:none;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--text-2);cursor:pointer}
 .segmented button[aria-pressed=true]{background:var(--accent);color:#fff}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--tile-shadow)}
-.login{max-width:640px;margin:12vh auto 0;padding:40px}
+.login{margin:auto 0;padding:40px}
 .login h2{font-size:24px;margin:0 0 6px;letter-spacing:-.02em}
 .login p{margin:0 0 22px;color:var(--text-3);font-size:14px}
 .login form{display:flex;gap:10px}
