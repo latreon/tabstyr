@@ -2,6 +2,21 @@
 
 All notable changes to TabStyr. Generated from [GitHub Releases](https://github.com/latreon/tabstyr/releases) — the release page is the source of truth; run `npm run changelog:fetch && node scripts/generate-changelog.mjs` to refresh this file after a new release.
 
+## v2.7.0 — 2026-12-16
+
+#### TabStyr 2.7.0
+
+#### New
+
+- **Romanian** is now available in the extension and on tabstyr.com.
+- **Rate TabStyr**: a star button in the dashboard header opens the Chrome Web Store review page.
+
+#### Changed
+
+- **Portuguese is now European Portuguese.** If you had picked Brazilian Portuguese, the extension switches you over without a message.
+- TabStyr now sends anonymous usage counts to its own server, such as which buttons are used and how fast screens load. It never sends sites, URLs, page titles, time per site or your IP address. The server deletes the data after 13 months. See the privacy policy at tabstyr.com/privacy.
+- The privacy button is removed from the dashboard header. The policy is on tabstyr.com/privacy.
+
 ## v2.6.0 — 2026-12-12
 
 #### TabStyr 2.6.0
