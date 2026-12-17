@@ -217,7 +217,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--border);
   box-shadow: var(--shadow-pop);
   background: #000;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   cursor: pointer;
 }
 .player video {
