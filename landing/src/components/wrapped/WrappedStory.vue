@@ -8,7 +8,7 @@ import { PERSONA_META } from '@ext/wrapped-persona';
 import { PERSONA_ICON, CHRONOTYPE_ICON, type IconName } from '@ext/wrapped-icons';
 import type { WrappedData } from '@ext/wrapped';
 import { preloadFavicons } from '@/lib/favicon';
-import { isPlaying, startMusic, stopMusic } from '@/lib/wrapped-music';
+import { isPlaying, setSlideMood, startMusic, stopMusic } from '@/lib/wrapped-music';
 import WrappedIcon from './WrappedIcon.vue';
 import SiteIcon from './SiteIcon.vue';
 import CountUp from './CountUp.vue';
@@ -71,6 +71,8 @@ const slides = computed<StorySlide[]>(() => {
 
   out.push({ kind: 'num', id: 'total', icon: 'timer', kicker: t('wrapped.slide.total.kicker'), value: d.totalSeconds, format: formatDuration, caption: t('wrapped.slide.total.caption', { avg: formatDuration(d.dailyAverageSeconds) }) });
 
+  out.push({ kind: 'num', id: 'average', icon: 'calendar', kicker: t('wrapped.slide.average.kicker'), value: d.dailyAverageSeconds, format: formatDuration, caption: t('wrapped.slide.average.caption') });
+
   out.push({ kind: 'num', id: 'sites', icon: 'globe', kicker: t('wrapped.slide.sites.kicker'), value: d.distinctDomains, caption: t('wrapped.slide.sites.caption') });
 
   if (d.topSite) {
@@ -86,12 +88,32 @@ const slides = computed<StorySlide[]>(() => {
     out.push({ kind: 'bars', id: 'breakdown', icon: 'layers', kicker: t('wrapped.slide.category.kicker'), bars: d.categories.slice(0, 5).map((c) => ({ label: categoryLabel(c.category, t), pct: c.pct, color: categoryColor(c.category, props.custom) })) });
   }
 
+  if (d.topCategory) {
+    out.push({ kind: 'num', id: 'topCategory', icon: 'layers', kicker: t('wrapped.slide.topCategory.kicker'), title: categoryLabel(d.topCategory.category, t), value: d.topCategory.seconds, format: formatDuration, caption: t('wrapped.slide.topCategory.caption', { pct: d.topCategory.pct }), dot: categoryColor(d.topCategory.category, props.custom) });
+  }
+
+  if (d.visitCount > 0) {
+    out.push({ kind: 'num', id: 'visits', icon: 'globe', kicker: t('wrapped.slide.visits.kicker'), value: d.visitCount, caption: t('wrapped.slide.visits.caption') });
+  }
+
+  if (d.longestVisitSeconds > 0) {
+    out.push({ kind: 'num', id: 'longestVisit', icon: 'eye', kicker: t('wrapped.slide.longestVisit.kicker'), value: d.longestVisitSeconds, format: formatDuration, caption: t('wrapped.slide.longestVisit.caption') });
+  }
+
+  if (d.totalAudioSeconds > 0) {
+    out.push({ kind: 'num', id: 'audio', icon: 'sparkles', kicker: t('wrapped.slide.audio.kicker'), value: d.totalAudioSeconds, format: formatDuration, caption: t('wrapped.slide.audio.caption') });
+  }
+
   if (d.busiestDate) {
     out.push({ kind: 'num', id: 'busiest', icon: 'calendar', kicker: t('wrapped.slide.busiest.kicker'), title: longDateLabel(d.busiestDate), value: d.busiestDateSeconds, format: formatDuration, caption: t('wrapped.slide.busiest.caption') });
   }
 
   if (d.peak) {
     out.push({ kind: 'msg', id: 'peak', icon: CHRONOTYPE_ICON[d.chronotype], kicker: t('wrapped.slide.peak.kicker'), title: t(`wrapped.chronotype.${d.chronotype}.title`), caption: t('wrapped.slide.peak.caption', { when: peakLabel.value }) });
+  }
+
+  if (d.productiveSeconds > 0) {
+    out.push({ kind: 'num', id: 'productive', icon: 'target', kicker: t('wrapped.slide.productive.kicker'), value: d.productiveSeconds, format: formatDuration, caption: t('wrapped.slide.productive.caption') });
   }
 
   out.push({ kind: 'num', id: 'focus', icon: 'target', kicker: t('wrapped.slide.focus.kicker'), value: d.focusPct, format: formatPct, caption: d.longestStreak > 0 ? t('wrapped.slide.focus.streak', { count: d.longestStreak }) : t('wrapped.slide.focus.caption') });
@@ -107,6 +129,7 @@ const index = ref(0);
 const lastIndex = computed(() => slides.value.length - 1);
 const current = computed(() => slides.value[index.value]);
 const onShare = computed(() => current.value?.kind === 'share');
+watch(index, setSlideMood);
 
 // Each slide's visual content is aria-hidden (animated/decorative); this single
 // polite live region carries the slide's text so screen readers hear each one as
@@ -220,12 +243,20 @@ function onZoneClick(e: MouseEvent): void {
   else next();
 }
 
-const rootStyle = computed(() => ({ '--w-a': persona.value.accentA, '--w-b': persona.value.accentB }));
+const rootStyle = computed(() => ({ '--w-a': persona.value.accentA, '--w-b': persona.value.accentB, '--w-angle': `${160 + index.value * 47}deg` }));
 </script>
 
 <template>
   <div class="story" :style="rootStyle" role="region" :aria-label="t('wrapped.drop.title')">
     <p class="sr-only" aria-live="polite" aria-atomic="true">{{ liveText }}</p>
+    <div class="backdrop" aria-hidden="true">
+      <Transition name="pattern">
+        <span :key="index % 4" class="pattern" :class="`pattern-${index % 4}`" />
+      </Transition>
+      <span v-for="orb in 12" :key="orb" class="orb" :style="{ '--orb': orb }" />
+      <span class="wave" />
+      <span class="wave wave-back" />
+    </div>
     <div class="bars" role="presentation">
       <div v-for="(s, i) in slides" :key="s.id" class="bar">
         <span
@@ -305,7 +336,7 @@ const rootStyle = computed(() => ({ '--w-a': persona.value.accentA, '--w-b': per
               <span v-else-if="current?.dot" class="title-dot" :style="{ background: current.dot }" aria-hidden="true" />
               <span><template v-for="(part, partIndex) in current.title.split('.')" :key="partIndex">{{ partIndex ? '.' : '' }}<wbr v-if="partIndex">{{ part }}</template></span>
             </p>
-            <p v-if="current?.kind === 'num'" class="big"><CountUp :value="current.value ?? 0" :format="current.format" /></p>
+            <p v-if="current?.kind === 'num'" class="big"><CountUp :value="current.value ?? 0" :format="current.format" :duration-ms="1300" /></p>
             <p v-if="current?.caption" class="caption">{{ current.caption }}</p>
           </template>
         </div>
@@ -321,6 +352,7 @@ const rootStyle = computed(() => ({ '--w-a': persona.value.accentA, '--w-b': per
 </template>
 
 <style scoped>
+@property --w-angle { syntax: '<angle>'; inherits: true; initial-value: 160deg; }
 .story {
   position: relative;
   width: min(460px, 100%);
@@ -331,8 +363,24 @@ const rootStyle = computed(() => ({ '--w-a': persona.value.accentA, '--w-b': per
   display: flex;
   flex-direction: column;
   color: #fff;
-  background: linear-gradient(160deg, var(--w-a), var(--w-b));
-  box-shadow: var(--shadow-lg);
+  background: linear-gradient(var(--w-angle), var(--w-a), var(--w-b));
+  transition: --w-angle 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-lg), 0 40px 90px -40px var(--w-a);
+}
+.story::after {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(circle at 25% 30%, rgba(255, 255, 255, 0.22), transparent 32%),
+    radial-gradient(circle at 75% 70%, var(--w-a), transparent 38%),
+    radial-gradient(circle at 70% 20%, var(--w-b), transparent 34%);
+  filter: blur(40px);
+  animation: drift 16s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes drift {
+  from { transform: translate3d(-6%, -4%, 0) rotate(0deg) scale(1); }
+  to { transform: translate3d(6%, 5%, 0) rotate(25deg) scale(1.15); }
 }
 .story::before {
   content: '';
@@ -343,9 +391,42 @@ const rootStyle = computed(() => ({ '--w-a': persona.value.accentA, '--w-b': per
   pointer-events: none;
 }
 
+.backdrop { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.pattern {
+  position: absolute; inset: -25%; opacity: 0.14;
+  mask-image: radial-gradient(circle at 50% 45%, #000 20%, transparent 70%);
+  animation: pan 50s linear infinite;
+}
+.pattern-0 { background: radial-gradient(circle, #fff 1.5px, transparent 2px) 0 0 / 26px 26px; }
+.pattern-1 { background: repeating-radial-gradient(circle at 50% 45%, transparent 0 38px, rgba(255, 255, 255, 0.8) 38px 40px); animation: pulse-rings 9s ease-in-out infinite alternate; }
+.pattern-2 { background: repeating-linear-gradient(45deg, transparent 0 22px, rgba(255, 255, 255, 0.6) 22px 24px); }
+.pattern-3 { background: linear-gradient(#fff 1px, transparent 1px) 0 0 / 34px 34px, linear-gradient(90deg, #fff 1px, transparent 1px) 0 0 / 34px 34px; }
+@keyframes pan { to { transform: translate3d(104px, 104px, 0); } }
+@keyframes pulse-rings { from { transform: scale(0.9); } to { transform: scale(1.2); } }
+.pattern-enter-active, .pattern-leave-active { transition: opacity 900ms ease; }
+.pattern-enter-from, .pattern-leave-to { opacity: 0; }
+.orb {
+  position: absolute; bottom: -40px; left: calc(var(--orb) * 8.3% - 6%);
+  width: calc(8px + var(--orb) * 3px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08) 70%);
+  animation: bubble calc(9s + var(--orb) * 1.1s) linear calc(var(--orb) * -2.3s) infinite;
+}
+@keyframes bubble {
+  from { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  15% { opacity: 0.7; }
+  to { transform: translate3d(40px, -900px, 0) scale(1.2); opacity: 0; }
+}
+.wave {
+  position: absolute; left: 0; bottom: 0; width: 200%; height: 110px; opacity: 0.1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 120' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 60 C100 10 200 110 300 60 S500 10 600 60 V120 H0Z'/%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x;
+  animation: wave 14s linear infinite;
+}
+.wave-back { height: 150px; opacity: 0.06; animation-duration: 23s; animation-direction: reverse; }
+@keyframes wave { to { transform: translate3d(-50%, 0, 0); } }
+
 .bars { display: flex; gap: 5px; padding: 14px 14px 0; position: relative; z-index: 2; }
 .bar { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.3); overflow: hidden; }
-.bar-fill { display: block; height: 100%; width: 0; background: #fff; border-radius: 2px; }
+.bar-fill { display: block; height: 100%; width: 0; background: #fff; border-radius: 2px; box-shadow: 0 0 8px rgba(255, 255, 255, 0.8); }
 .bar-fill.done, .bar-fill.here { width: 100%; }
 .bar-fill.run { width: 0; animation: fillbar 5500ms linear forwards; }
 @keyframes fillbar { to { width: 100%; } }
@@ -359,7 +440,8 @@ const rootStyle = computed(() => ({ '--w-a': persona.value.accentA, '--w-b': per
   background: rgba(255, 255, 255, 0.18); color: #fff; cursor: pointer;
   display: grid; place-items: center;
 }
-.icon-btn:hover { background: rgba(255, 255, 255, 0.3); }
+.icon-btn { backdrop-filter: blur(8px); transition: background 160ms ease, transform 160ms ease; }
+.icon-btn:hover { background: rgba(255, 255, 255, 0.3); transform: scale(1.08); }
 
 .stage { flex: 1; display: grid; place-items: center; padding: 16px 30px; position: relative; z-index: 1; cursor: pointer; min-height: 0; overflow-y: auto; }
 .slide { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
@@ -409,12 +491,34 @@ const rootStyle = computed(() => ({ '--w-a': persona.value.accentA, '--w-b': per
 .nav-btn:disabled { opacity: 0.3; cursor: default; }
 .nav-count { font-size: 12px; font-weight: 700; opacity: 0.8; min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; }
 
-.slide-enter-active { transition: opacity 360ms ease, transform 360ms cubic-bezier(0.16, 1, 0.3, 1); }
-.slide-leave-active { transition: opacity 200ms ease; }
-.slide-enter-from { opacity: 0; transform: translateY(24px) scale(0.98); }
-.slide-leave-to { opacity: 0; }
+.slide > * { animation: rise 620ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.slide > :nth-child(2) { animation-delay: 90ms; }
+.slide > :nth-child(3) { animation-delay: 180ms; }
+.slide > :nth-child(4) { animation-delay: 270ms; }
+.slide > :nth-child(5) { animation-delay: 360ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(22px) scale(0.96); } }
+.slide > .badge { animation: rise 620ms cubic-bezier(0.16, 1, 0.3, 1) both, float 5s ease-in-out 620ms infinite alternate; backdrop-filter: blur(10px); }
+@keyframes float { to { transform: translateY(-8px) rotate(-3deg); } }
+.rank-row, .cat-row { animation: rise 520ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.rank-row:nth-child(2), .cat-row:nth-child(2) { animation-delay: 260ms; }
+.rank-row:nth-child(3), .cat-row:nth-child(3) { animation-delay: 340ms; }
+.rank-row:nth-child(4), .cat-row:nth-child(4) { animation-delay: 420ms; }
+.rank-row:nth-child(5), .cat-row:nth-child(5) { animation-delay: 500ms; }
+.rank-row:nth-child(n + 6), .cat-row:nth-child(n + 6) { animation-delay: 580ms; }
+.rank-row { border: 1px solid rgba(255, 255, 255, 0.16); backdrop-filter: blur(10px); }
+.cat-fill { transform-origin: left; animation: grow 900ms cubic-bezier(0.16, 1, 0.3, 1) 400ms both; box-shadow: 0 0 12px rgba(255, 255, 255, 0.35); }
+@keyframes grow { from { transform: scaleX(0); } }
+
+.big { animation: focus-in 900ms cubic-bezier(0.16, 1, 0.3, 1) 270ms both; }
+@keyframes focus-in { from { opacity: 0; filter: blur(14px); transform: scale(0.8); } }
+.slide-enter-active { transition: opacity 420ms ease, transform 520ms cubic-bezier(0.16, 1, 0.3, 1), filter 420ms ease; }
+.slide-leave-active { transition: opacity 260ms ease, transform 260ms ease-in, filter 260ms ease; }
+.slide-enter-from { opacity: 0; transform: translateX(36px) scale(0.94); filter: blur(10px); }
+.slide-leave-to { opacity: 0; transform: translateX(-36px) scale(1.06); filter: blur(10px); }
 @media (prefers-reduced-motion: reduce) {
   .slide-enter-active, .slide-leave-active { transition-duration: 0.01ms; }
   .bar-fill.run { animation: none; width: 100%; }
+  .story { transition: none; }
+  .story::after, .pattern, .orb, .wave, .big, .slide > *, .slide > .badge, .rank-row, .cat-row, .cat-fill { animation: none; }
 }
 </style>

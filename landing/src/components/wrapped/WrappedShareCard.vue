@@ -280,7 +280,7 @@ const cardAria = computed(() => {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-3);
+  color: rgba(255, 255, 255, 0.92);
   margin: 0;
 }
 /* Height-bounded so the card + buttons always fit the story without a scrollbar:
