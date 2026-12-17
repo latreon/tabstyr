@@ -8,7 +8,6 @@ All notable changes to TabStyr. Generated from [GitHub Releases](https://github.
 
 #### New
 
-- **Usage counts switch**: turn off the anonymous usage counts in Settings.
 - **Privacy policy link** at the bottom of Settings opens the in-app policy again.
 - **Music in Browsing Wrapped**: soft background music plays while you watch your story. Turn it off with the speaker button.
 - The YouTube logo shows instead of a letter when the site icon can't load.
