@@ -439,6 +439,30 @@
       "persona": {
         "kicker": "这一年，你是"
       },
+      "average": {
+        "kicker": "普通的一天",
+        "caption": "在线的每一天的平均活跃浏览时间"
+      },
+      "topCategory": {
+        "kicker": "你最大的类别",
+        "caption": "你 {pct}% 的时间花在这里"
+      },
+      "longestVisit": {
+        "kicker": "最长的一次访问",
+        "caption": "一个网站,一直没有离开"
+      },
+      "visits": {
+        "kicker": "访问次数",
+        "caption": "你打开网站的次数"
+      },
+      "productive": {
+        "kicker": "高效时间",
+        "caption": "花在推动工作的网站上"
+      },
+      "audio": {
+        "kicker": "后台收听",
+        "caption": "做其他事情时播放的音频"
+      },
       "sites": {
         "kicker": "探索的网站",
         "caption": "个不同的网站"

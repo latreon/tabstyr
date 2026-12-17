@@ -442,6 +442,30 @@
       "persona": {
         "kicker": "Anul acesta, ai fost"
       },
+      "average": {
+        "kicker": "O zi obișnuită",
+        "caption": "de navigare activă în fiecare zi în care ai fost online"
+      },
+      "topCategory": {
+        "kicker": "Cea mai mare categorie a ta",
+        "caption": "{pct}% din timpul tău a ajuns aici"
+      },
+      "longestVisit": {
+        "kicker": "Cea mai lungă vizită",
+        "caption": "un singur site, fără să-ți iei ochii de la el"
+      },
+      "visits": {
+        "kicker": "Vizite",
+        "caption": "de câte ori ai deschis un site"
+      },
+      "productive": {
+        "kicker": "Timp productiv",
+        "caption": "petrecut pe site-uri care îți duc munca mai departe"
+      },
+      "audio": {
+        "kicker": "Ascultare în fundal",
+        "caption": "de audio în timp ce făceai altceva"
+      },
       "sites": {
         "kicker": "Site-uri explorate",
         "caption": "site-uri diferite pe care le-ai vizitat"

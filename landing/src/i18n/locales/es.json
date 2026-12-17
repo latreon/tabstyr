@@ -439,6 +439,30 @@
       "persona": {
         "kicker": "Este año, fuiste"
       },
+      "average": {
+        "kicker": "Un día típico",
+        "caption": "de navegación activa cada día que estuviste en línea"
+      },
+      "topCategory": {
+        "kicker": "Tu categoría principal",
+        "caption": "el {pct}% de tu tiempo fue aquí"
+      },
+      "longestVisit": {
+        "kicker": "La visita más larga",
+        "caption": "un solo sitio, sin apartar la mirada"
+      },
+      "visits": {
+        "kicker": "Visitas",
+        "caption": "veces que abriste un sitio"
+      },
+      "productive": {
+        "kicker": "Tiempo productivo",
+        "caption": "en sitios que hacen avanzar tu trabajo"
+      },
+      "audio": {
+        "kicker": "Escucha de fondo",
+        "caption": "de audio sonando mientras hacías otras cosas"
+      },
       "sites": {
         "kicker": "Sitios explorados",
         "caption": "sitios diferentes que visitaste"
