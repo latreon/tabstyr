@@ -1,5 +1,11 @@
 [
   {
+    "body": "### TabStyr 2.7.1\n\n#### New\n\n- **Usage counts switch**: turn off the anonymous usage counts in Settings.\n- **Privacy policy link** at the bottom of Settings opens the in-app policy again.\n- **Music in Browsing Wrapped**: soft background music plays while you watch your story. Turn it off with the speaker button.\n- The YouTube logo shows instead of a letter when the site icon can't load.\n\n#### Changed\n\n- The privacy policy now lists every anonymous count TabStyr sends.\n- \"Delete everything\" also removes the anonymous id and asks the server to delete its data.\n- The rate button opens the Firefox add-on page in Firefox and is hidden in Safari.\n- Română is listed below Italiano on tabstyr.com.\n\n#### Fixes\n\n- A failed send now waits 5 minutes before the next try, and rejected batches are dropped.\n- Two open pages no longer send the same counts twice, and each visit counts as one session.\n- Storage errors no longer lose counts or log fake errors.\n- The server checks the real request size and keeps data for exactly 13 months.\n",
+    "name": "v2.7.1",
+    "publishedAt": "2026-12-17T08:15:20Z",
+    "tag": "v2.7.1"
+  },
+  {
     "body": "### TabStyr 2.7.0\n\n#### New\n\n- **Romanian** is now available in the extension and on tabstyr.com.\n- **Rate TabStyr**: a star button in the dashboard header opens the Chrome Web Store review page.\n\n#### Changed\n\n- **Portuguese is now European Portuguese.** If you had picked Brazilian Portuguese, the extension switches you over without a message.\n- TabStyr now sends anonymous usage counts to its own server, such as which buttons are used and how fast screens load. It never sends sites, URLs, page titles, time per site or your IP address. The server deletes the data after 13 months. See the privacy policy at tabstyr.com/privacy.\n- The privacy button is removed from the dashboard header. The policy is on tabstyr.com/privacy.\n",
     "name": "v2.7.0",
     "publishedAt": "2026-12-16T22:32:15Z",

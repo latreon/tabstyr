@@ -2,6 +2,31 @@
 
 All notable changes to TabStyr. Generated from [GitHub Releases](https://github.com/latreon/tabstyr/releases) — the release page is the source of truth; run `npm run changelog:fetch && node scripts/generate-changelog.mjs` to refresh this file after a new release.
 
+## v2.7.1 — 2026-12-17
+
+#### TabStyr 2.7.1
+
+#### New
+
+- **Usage counts switch**: turn off the anonymous usage counts in Settings.
+- **Privacy policy link** at the bottom of Settings opens the in-app policy again.
+- **Music in Browsing Wrapped**: soft background music plays while you watch your story. Turn it off with the speaker button.
+- The YouTube logo shows instead of a letter when the site icon can't load.
+
+#### Changed
+
+- The privacy policy now lists every anonymous count TabStyr sends.
+- "Delete everything" also removes the anonymous id and asks the server to delete its data.
+- The rate button opens the Firefox add-on page in Firefox and is hidden in Safari.
+- Română is listed below Italiano on tabstyr.com.
+
+#### Fixes
+
+- A failed send now waits 5 minutes before the next try, and rejected batches are dropped.
+- Two open pages no longer send the same counts twice, and each visit counts as one session.
+- Storage errors no longer lose counts or log fake errors.
+- The server checks the real request size and keeps data for exactly 13 months.
+
 ## v2.7.0 — 2026-12-16
 
 #### TabStyr 2.7.0
