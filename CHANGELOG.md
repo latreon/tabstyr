@@ -8,9 +8,8 @@ All notable changes to TabStyr. Generated from [GitHub Releases](https://github.
 
 #### New
 
-- **Privacy policy link** at the bottom of Settings opens the in-app policy again.
 - **Music in Browsing Wrapped**: soft background music plays while you watch your story. Turn it off with the speaker button.
-- The YouTube logo shows instead of a letter when the site icon can't load.
+- **Real site logos everywhere**: TabStyr saves each site's own icon from your open tabs, on your device, and shows it in the dashboard, popup and Browsing Wrapped instead of a letter.
 
 #### Changed
 
