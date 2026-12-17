@@ -12,7 +12,7 @@ import * as repo from '@/lib/db/repo';
 import { downloadCsv, downloadFile, toCsvBackup, toJsonBackup } from '@/lib/export';
 import { encryptToEnvelope, isEncryptedEnvelope, decryptFromEnvelope, MIN_PASSPHRASE } from '@/lib/crypto';
 import { WRAPPED_URL } from '@/lib/links';
-import { parseBackup, restoreBackup, MAX_BACKUP_BYTES, type ParsedBackup } from '@/lib/restore';
+import { parseBackup, restoreBackup, toStoredFavicons, MAX_BACKUP_BYTES, type ParsedBackup } from '@/lib/restore';
 import { mergeBackup, mergeSettingsMaps } from '@/lib/merge';
 import { parseCsvImport } from '@/lib/import-csv';
 import { addDays, dateKey, RETENTION_DAYS } from '@/lib/time';
@@ -210,15 +210,16 @@ const exporting = ref(false);
 
 // Downloads everything stored on this device as a restorable JSON backup.
 async function downloadBackup(fileName: string, isEmptySkipped = false): Promise<void> {
-  const [dailyStats, monthlyStats, sessions, tabMeta, settings] = await Promise.all([
+  const [dailyStats, monthlyStats, sessions, tabMeta, settings, favicons] = await Promise.all([
     repo.getAllDailyStats(),
     repo.getAllMonthlyStats(),
     repo.getAllSessions(),
     repo.getAllTabMeta(),
     getSettings(),
+    repo.getAllFavicons(),
   ]);
   if (isEmptySkipped && !dailyStats.length && !monthlyStats.length && !sessions.length) return;
-  const json = toJsonBackup({ dailyStats, monthlyStats, sessions, tabMeta, settings }, Date.now());
+  const json = toJsonBackup({ dailyStats, monthlyStats, sessions, tabMeta, settings, favicons }, Date.now());
   downloadFile(fileName, json, 'application/json');
 }
 
@@ -263,14 +264,15 @@ const encPass2 = ref('');
 const encError = ref('');
 
 async function buildBackupJson(): Promise<string> {
-  const [dailyStats, monthlyStats, sessions, tabMeta, settings] = await Promise.all([
+  const [dailyStats, monthlyStats, sessions, tabMeta, settings, favicons] = await Promise.all([
     repo.getAllDailyStats(),
     repo.getAllMonthlyStats(),
     repo.getAllSessions(),
     repo.getAllTabMeta(),
     getSettings(),
+    repo.getAllFavicons(),
   ]);
-  return toJsonBackup({ dailyStats, monthlyStats, sessions, tabMeta, settings }, Date.now());
+  return toJsonBackup({ dailyStats, monthlyStats, sessions, tabMeta, settings, favicons }, Date.now());
 }
 
 async function exportEncrypted() {
@@ -442,6 +444,7 @@ async function confirmMerge() {
     const incoming = { sessions: data.sessions, dailyStats: data.dailyStats, monthlyStats: data.monthlyStats };
     // Read, merge and write in one transaction so live tracking writes are not erased.
     const merged = await repo.mergeAll((local) => mergeBackup(local, incoming));
+    await repo.addMissingFavicons(toStoredFavicons(data.favicons));
     await saveSettings(mergeSettingsMaps(await getSettings(), data.settings) as Partial<Settings>);
     pendingRestore.value = null;
     await broadcastSettingsChanged();

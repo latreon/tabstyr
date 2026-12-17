@@ -1,5 +1,6 @@
 import * as repo from './db/repo';
 import { SCHEMA_VERSION } from './export';
+import { sanitizeFavicons, type StoredFavicon } from './captured-favicons';
 import { mergeSessions } from './merge';
 import { DEFAULT_SETTINGS, getSettings, saveSettings, updateSettings } from './settings';
 import { domainOf, isWebDomain, pageOf } from './domain';
@@ -12,6 +13,7 @@ export interface ParsedBackup {
   monthlyStats: MonthlyStat[];
   sessions: Session[];
   tabMeta: TabMeta[];
+  favicons: Record<string, string>;
   settings?: Record<string, unknown>;
   exportedAt?: string;
 }
@@ -189,9 +191,16 @@ export function parseBackup(text: string): ParsedBackup {
     tabMeta: Array.isArray(o.tabMeta)
       ? o.tabMeta.filter(isMeta).slice(0, MAX_TABMETA).map((m) => ({ tabId: m.tabId, key: m.key, url: pageOf(m.url), title: m.title, lastActiveAt: m.lastActiveAt, createdAt: m.createdAt, ...(m.snoozedUntil === undefined ? {} : { snoozedUntil: m.snoozedUntil }) }))
       : [],
+    // Absent in backups made before icons were captured, so it defaults to {}.
+    favicons: sanitizeFavicons(o.favicons),
     settings: safeSettings(o.settings),
     exportedAt: isExportedAt(o.exportedAt) ? o.exportedAt : undefined,
   };
+}
+
+export function toStoredFavicons(favicons: Record<string, string> | undefined): StoredFavicon[] {
+  const savedAt = Date.now();
+  return Object.entries(favicons ?? {}).map(([domain, dataUrl]) => ({ domain, dataUrl, savedAt }));
 }
 
 export interface RestoreResult {
@@ -227,7 +236,7 @@ export async function restoreBackup(parsed: ParsedBackup): Promise<RestoreResult
   // A hand-edited or combined file can list the same session twice.
   const sessions = mergeSessions([], data.sessions);
   try {
-    await repo.restoreAll(sessions, data.dailyStats, data.tabMeta, data.monthlyStats);
+    await repo.restoreAll(sessions, data.dailyStats, data.tabMeta, data.monthlyStats, toStoredFavicons(data.favicons));
   } catch (error) {
     if (previousSettings) await saveSettings(previousSettings);
     throw error;

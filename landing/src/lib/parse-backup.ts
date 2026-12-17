@@ -6,12 +6,14 @@
 
 import { domainOf, isWebDomain, pageOf } from '@ext/domain';
 import { SCHEMA_VERSION } from '@ext/export';
+import { sanitizeFavicons } from '@ext/captured-favicons';
 import { isCategory, isProductivity, type CategoryId, type CustomCategory } from '@ext/categories';
 import type { DailyStat, Session } from '@ext/types';
 
 export interface ParsedBackup {
   dailyStats: DailyStat[];
   sessions: Session[];
+  favicons: Record<string, string>;
   settings?: Record<string, unknown>;
   exportedAt?: string;
 }
@@ -109,6 +111,7 @@ export function parseBackup(text: string): ParsedBackup {
           })
           .filter((s) => isWebDomain(s.domain))
       : [],
+    favicons: sanitizeFavicons(o.favicons),
     settings: safeSettings(o.settings),
     exportedAt: isExportedAt(o.exportedAt) ? o.exportedAt : undefined,
   };

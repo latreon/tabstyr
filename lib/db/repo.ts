@@ -1,5 +1,6 @@
 import { getDB } from './db';
 import { monthOf } from '../monthly';
+import type { StoredFavicon } from '../captured-favicons';
 import type { DailyStat, MonthlyStat, Session, TabMeta } from '../types';
 
 function mergeStat(existing: DailyStat | undefined, d: DailyStat): DailyStat {
@@ -223,22 +224,26 @@ export async function restoreAll(
   stats: DailyStat[],
   tabMeta: TabMeta[],
   monthlyStats: MonthlyStat[] = [],
+  favicons: StoredFavicon[] = [],
 ): Promise<void> {
   const db = await getDB();
-  const tx = db.transaction(['sessions', 'dailyDomainStats', 'monthlyDomainStats', 'tabMeta'], 'readwrite');
+  const tx = db.transaction(['sessions', 'dailyDomainStats', 'monthlyDomainStats', 'tabMeta', 'favicons'], 'readwrite');
   const sessionStore = tx.objectStore('sessions');
   const statStore = tx.objectStore('dailyDomainStats');
   const monthlyStore = tx.objectStore('monthlyDomainStats');
   const metaStore = tx.objectStore('tabMeta');
+  const faviconStore = tx.objectStore('favicons');
   const writes = (async () => {
     await sessionStore.clear();
     await statStore.clear();
     await monthlyStore.clear();
     await metaStore.clear();
+    await faviconStore.clear();
     for (const s of sessions) await sessionStore.add(s);
     for (const d of stats) await statStore.put(d);
     for (const m of monthlyStats) await monthlyStore.put(m);
     for (const m of tabMeta) await metaStore.put(m);
+    for (const favicon of favicons) await faviconStore.put(favicon);
   })();
   // Await BOTH the writes and the transaction. A failing write auto-aborts the tx,
   // so tx.done ALSO rejects — Promise.all would surface one and leave the other as
@@ -288,12 +293,37 @@ export async function mergeAll(combine: (local: StoredHistory) => StoredHistory)
 
 export async function wipeAll(): Promise<void> {
   const db = await getDB();
-  const tx = db.transaction(['sessions', 'dailyDomainStats', 'monthlyDomainStats', 'tabMeta'], 'readwrite');
+  const tx = db.transaction(['sessions', 'dailyDomainStats', 'monthlyDomainStats', 'tabMeta', 'favicons'], 'readwrite');
   await Promise.all([
     tx.objectStore('sessions').clear(),
     tx.objectStore('dailyDomainStats').clear(),
     tx.objectStore('monthlyDomainStats').clear(),
     tx.objectStore('tabMeta').clear(),
+    tx.objectStore('favicons').clear(),
   ]);
+  await tx.done;
+}
+
+export async function getFavicon(domain: string): Promise<StoredFavicon | undefined> {
+  return (await getDB()).get('favicons', domain);
+}
+
+export async function putFavicon(favicon: StoredFavicon): Promise<void> {
+  await (await getDB()).put('favicons', favicon);
+}
+
+/** Domain -> data URL for every stored icon. */
+export async function getAllFavicons(): Promise<Record<string, string>> {
+  const stored = await (await getDB()).getAll('favicons');
+  return Object.fromEntries(stored.map(({ domain, dataUrl }) => [domain, dataUrl]));
+}
+
+/** Adds icons from an imported backup. An icon already stored on this device wins. */
+export async function addMissingFavicons(favicons: StoredFavicon[]): Promise<void> {
+  const db = await getDB();
+  const tx = db.transaction('favicons', 'readwrite');
+  for (const favicon of favicons) {
+    if (!(await tx.store.get(favicon.domain))) await tx.store.put(favicon);
+  }
   await tx.done;
 }

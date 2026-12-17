@@ -268,3 +268,16 @@ describe('monthly rollup archive', () => {
     expect(await repo.getAllMonthlyStats()).toEqual([]);
   });
 });
+
+describe('captured favicons', () => {
+  const icon = (domain: string, dataUrl = 'data:image/png;base64,AAAA') => ({ domain, dataUrl, savedAt: T0 });
+
+  test('are stored per domain, imports never replace a saved icon, and a wipe clears them', async () => {
+    await repo.putFavicon(icon('a.com'));
+    await repo.addMissingFavicons([icon('a.com', 'data:image/png;base64,BBBB'), icon('b.com')]);
+    expect((await repo.getFavicon('a.com'))?.dataUrl).toBe('data:image/png;base64,AAAA');
+    expect(Object.keys(await repo.getAllFavicons()).sort()).toEqual(['a.com', 'b.com']);
+    await repo.wipeAll();
+    expect(await repo.getAllFavicons()).toEqual({});
+  });
+});

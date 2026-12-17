@@ -144,19 +144,18 @@ counts, never sites, URLs or titles (see the privacy policy).
 
 ## Screenshots
 
-| Dashboard (light) | Dashboard (dark) |
-|---|---|
-| ![Dashboard light](docs/store/screenshots/dashboard-light.png) | ![Dashboard dark](docs/store/screenshots/dashboard-dark.png) |
+### Dashboard
 
-| Popup (light) | Popup (dark) |
-|---|---|
-| ![Popup light](docs/store/screenshots/popup-light.png) | ![Popup dark](docs/store/screenshots/popup-dark.png) |
+![Dashboard](docs/store/screenshots/dashboard-dark.png)
 
-> Captured from the live extension with sample data. Your own dashboard fills in
-> as you browse.
+### Toolbar popup
 
-**[Watch a 40-second demo](https://tabstyr.com/#how-it-works)**: a real screen
-recording of the dashboard, not a slideshow.
+<p align="center">
+  <img src="docs/store/screenshots/popup-dark.png" alt="Popup in dark mode" width="420">
+</p>
+
+Captured from the live extension with sample data. Your own dashboard fills in
+as you browse.
 
 ## TabStyr vs. RescueTime / Toggl Track
 
@@ -203,7 +202,7 @@ as an overlay (no new tab, no page navigation).
 
 - No remote scripts, no content scripts, no cross-origin messaging.
 - **Strict CSP** on extension pages in every build: `default-src 'self'`,
-  `script-src 'self'`, `connect-src 'none'`, `frame-src 'none'`.
+  `script-src 'self'`, `connect-src 'self'` (no remote address), `frame-src 'none'`.
 - **Hardened backup import**: every record is type-checked and capped; the
   passphrase KDF iteration count is clamped to a safe range to block downgrade and
   CPU-exhaustion from a crafted file.

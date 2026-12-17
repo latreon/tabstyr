@@ -13,12 +13,12 @@ export const CHIP_COLORS: readonly string[] = [
  * Chromium-only _favicon API (requires the 'favicon' permission).
  * Returns null on non-Chromium runtimes — caller falls back to letterChip.
  */
-export function faviconUrl(domain: string): string | null {
+export function faviconUrl(domain: string, size = 64): string | null {
   const getURL = browser.runtime?.getURL as ((path: string) => string) | undefined;
   const base = getURL?.('/_favicon/');
   if (!base || !base.startsWith('chrome-extension://')) return null;
   // 64px source for crisp rendering on retina (chip displays at 18px CSS).
-  return `${base}?pageUrl=${encodeURIComponent(`https://${domain}/`)}&size=64`;
+  return `${base}?pageUrl=${encodeURIComponent(`https://${domain}/`)}&size=${size}`;
 }
 
 export function letterChip(domain: string): { letter: string; color: string } {

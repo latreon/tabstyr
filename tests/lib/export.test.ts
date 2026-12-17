@@ -18,6 +18,7 @@ describe('toJsonBackup', () => {
     expect(parsed.exportedAt).toBe('2026-06-12T08:00:00.000Z');
     expect(parsed.settings).toEqual(SETTINGS);
     expect(Array.isArray(parsed.sessions)).toBe(true);
+    expect(parsed).not.toHaveProperty('favicons');
   });
 });
 

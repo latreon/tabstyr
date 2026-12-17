@@ -52,8 +52,8 @@ export default defineConfig({
       ...(manifestVersion === 3 ? { optional_host_permissions: ['<all_urls>'] } : { optional_permissions: ['<all_urls>'] }),
       action: { default_title: 'TabStyr' },
       // Explicit, auditable CSP for extension pages. Tightens the secure MV3
-      // default: no remote scripts/eval, connect-src 'none' (the extension makes
-      // zero network requests), img-src limited to same-origin (the
+      // default: no remote scripts/eval, connect-src limited to the extension's own
+      // files and data: URLs (the extension makes zero network requests), img-src limited to same-origin (the
       // chrome-extension://…/_favicon source) + data:. style-src keeps
       // 'unsafe-inline' for Vue's runtime styles.
       //
@@ -66,10 +66,12 @@ export default defineConfig({
       // form so the three builds can't drift apart.
       ...(() => {
         // Anonymous stats go to this one address and nowhere else. Without it
-        // (the default) connect-src stays 'none'.
-        const usageEndpoint = process.env.WXT_USAGE_ENDPOINT ? new URL(process.env.WXT_USAGE_ENDPOINT).origin : "'none'";
+        // (the default) connect-src has no remote address.
+        // 'self' and data: only read the extension's own files and inline icons, so the
+        // icon capture can use fetch() without allowing any remote address.
+        const connectSources = ["'self'", 'data:', ...(process.env.WXT_USAGE_ENDPOINT ? [new URL(process.env.WXT_USAGE_ENDPOINT).origin] : [])].join(' ');
         const csp =
-          `default-src 'self'; script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ${usageEndpoint}; frame-src 'none'; base-uri 'none'; form-action 'none'`;
+          `default-src 'self'; script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ${connectSources}; frame-src 'none'; base-uri 'none'; form-action 'none'`;
         if (chromium && manifestVersion === 3) {
           return { content_security_policy: { extension_pages: csp } };
         }

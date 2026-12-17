@@ -2,12 +2,16 @@
 import { computed, ref, watch } from 'vue';
 import { faviconUrl, isLightFavicon, letterChip } from '@/lib/favicon';
 import { brandIconUrl } from '@/lib/brand-icons';
+import { useCapturedFavicons } from '@/composables/useCapturedFavicons';
 
 const props = defineProps<{ domain: string }>();
 const failed = ref(false);
+const capturedFailed = ref(false);
 const isLight = ref(false);
 const src = computed(() => faviconUrl(props.domain));
 const chip = computed(() => letterChip(props.domain));
+const capturedFavicons = useCapturedFavicons();
+const captured = computed(() => capturedFailed.value ? null : capturedFavicons.value[props.domain] ?? null);
 const brandIcon = computed(() => brandIconUrl(props.domain));
 // Internal browser pages (chrome://, edge://, about:) have no real favicon —
 // show the browser's own glyph instead of a letter chip.
@@ -15,6 +19,7 @@ const special = computed(() => SPECIAL_ICONS[props.domain] ?? null);
 
 watch(() => props.domain, () => {
   failed.value = false;
+  capturedFailed.value = false;
   isLight.value = false;
 });
 
@@ -23,7 +28,8 @@ watch(() => props.domain, () => {
 function onLoad(e: Event): void {
   const img = e.target as HTMLImageElement;
   if (img.naturalWidth === 0) {
-    failed.value = true;
+    if (captured.value) capturedFailed.value = true;
+    else failed.value = true;
     return;
   }
   // A white/near-white icon (e.g. a mono glyph exported on transparent) would
@@ -59,6 +65,16 @@ const SPECIAL_ICONS: Record<string, 'chrome' | 'edge'> = {
     <path fill="#fff" d="M13 30c0-7 6-12 14-12 4.5 0 8 2.6 8 6.2 0 2.6-1.9 4.3-4.6 4.3H19c-2.6 0-3.6 2.6-1.7 4.4C14 35.7 13 32.6 13 30Z" opacity="0.96" />
   </svg>
   <img
+    v-else-if="captured"
+    class="favicon raster"
+    :class="{ 'raster-dark': isLight }"
+    :src="captured"
+    alt=""
+    @error="capturedFailed = true"
+    @load="onLoad"
+  />
+  <img v-else-if="brandIcon" class="favicon" :src="brandIcon" alt="" />
+  <img
     v-else-if="src && !failed"
     class="favicon raster"
     :class="{ 'raster-dark': isLight }"
@@ -67,7 +83,6 @@ const SPECIAL_ICONS: Record<string, 'chrome' | 'edge'> = {
     @error="failed = true"
     @load="onLoad"
   />
-  <img v-else-if="brandIcon" class="favicon raster" :src="brandIcon" alt="" />
   <span v-else class="favicon chip" :style="{ background: chip.color }" aria-hidden="true">{{ chip.letter }}</span>
 </template>
 
