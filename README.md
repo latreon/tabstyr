@@ -144,10 +144,6 @@ counts, never sites, URLs or titles (see the privacy policy).
 
 ## Screenshots
 
-<img src="docs/store/promo/tabstyr-promo.gif" alt="TabStyr demo" width="100%">
-
-[Watch the 35-second demo with sound](docs/store/promo/tabstyr-promo.mp4)
-
 ### Dashboard
 
 ![Dashboard](docs/store/screenshots/dashboard-dark.png)
