@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="docs/store/promo/tabstyr-promo.gif" alt="TabStyr demo" width="100%">
-
-[Watch the 35-second demo with sound](docs/store/promo/tabstyr-promo.mp4)
+![TabStyr](docs/store/promo/marquee-1400x560.png)
 
 # TabStyr
 
@@ -145,6 +143,10 @@ counts, never sites, URLs or titles (see the privacy policy).
 - Accessible, keyboard-friendly UI.
 
 ## Screenshots
+
+<img src="docs/store/promo/tabstyr-promo.gif" alt="TabStyr demo" width="100%">
+
+[Watch the 35-second demo with sound](docs/store/promo/tabstyr-promo.mp4)
 
 ### Dashboard
 
