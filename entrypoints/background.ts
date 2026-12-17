@@ -90,13 +90,13 @@ export default defineBackground(() => {
   // Wrap an async event listener so it runs after the previous handler finishes,
   // and so a thrown error is logged, not left as an unhandled rejection that
   // silently stops tracking for this worker.
-  function guard<A extends unknown[]>(fn: (...a: A) => Promise<unknown>): (...a: A) => Promise<void> {
+  function guard<A extends unknown[]>(fn: (...a: A) => Promise<unknown>): (...a: A) => Promise<unknown> {
     return (...a: A) => {
       const run = queue
         .catch(() => {}) // a prior handler's failure must not break the chain
         .then(() => fn(...a))
         .then(
-          () => {},
+          (result) => result,
           (e) => {
             console.error('[tab-time] handler failed', e);
           },
@@ -573,9 +573,11 @@ export default defineBackground(() => {
       }
       const settings = await getSettings();
       const excluded = settings.trackingPaused || isExcludedDomain(domainOf(tab.url), settings.excludedDomains);
-      const closed = eng.handleFocus(tab.id, tab.url, now, !!tab.audible, excluded);
+      // Input in another app also ends idle, and then the browser is not in front.
+      const isBrowserFocused = await isInFocusedWindow(tab.windowId);
+      const closed = isBrowserFocused ? eng.handleFocus(tab.id, tab.url, now, !!tab.audible, excluded) : [];
       closed.push(...(await syncAudioSessions(eng, now))); // resume audio after idle
-      await touchTab(tab.id, now);
+      if (isBrowserFocused) await touchTab(tab.id, now);
       await persist(eng, closed);
     } else if (state === 'locked') {
       // Screen locked / system asleep — definitely away; close everything (capped).
@@ -738,6 +740,11 @@ export default defineBackground(() => {
       const [tab] = await browser.tabs.query({ active: true, lastFocusedWindow: true });
       if (tab?.id && tab.id === eng.getState().focused?.tabId) eng.setFocusedAudible(!!tab.audible);
       await persist(eng, eng.checkpoint(now));
+      // After an update or browser start no focus event fires for the tab already in front.
+      if (!eng.getState().focused && tab && (await isInFocusedWindow(tab.windowId))) {
+        const settings = await getSettings();
+        if (!settings.trackingPaused) await persist(eng, await refocusActiveTab(eng, settings, now));
+      }
       // Reading one tab for days is activity, so keep it from turning stale.
       if (tab?.id && tab.id === eng.getState().focused?.tabId) await touchTab(tab.id, now, tab);
       // Every heartbeat, not the coarser badge cadence — a continuous-session nudge
@@ -847,31 +854,38 @@ export default defineBackground(() => {
     } else if (msg?.type === 'open-dashboard') {
       await browser.tabs.create({ url: browser.runtime.getURL('/dashboard.html') });
     } else if (msg?.type === 'wipe-data') {
-      // Drop the in-memory engine first so its open session can't be written back
-      // by the next heartbeat after the stores are cleared.
-      enginePromise = null;
-      await repo.wipeAll();
-      await sessionStore.remove('engineState');
-      // Everything derived from the wiped data goes too, so "delete everything"
-      // really does. Deliberately KEPT: `installedAt` and `reviewPromptDismissed`
-      // (install trivia, not user data — and clearing the dismissal would start
-      // nagging someone who already said no), plus `settings`, which is the user's
-      // preferences and has its own controls.
-      await deleteRemoteUsage();
-      await browser.storage.local.remove([
-        USAGE_STORAGE_KEY,
-        'notifyState',
-        'keyMigrationV2',
-        'budgetNotifyState',
-        'sessionAlertState',
-        'autoExportState',
-        'storageWarning',
-        'storageWarnDate',
-      ]);
-      storageWarned = null; // drop the in-memory mirror of the flag we just cleared
-      const eng = await getEngine();
-      await persist(eng, await refocusActiveTab(eng, await getSettings(), Date.now()));
-      await updateBadge();
+      // The page shows the result, so a failed wipe answers instead of only logging.
+      try {
+        // Drop the in-memory engine first so its open session can't be written back
+        // by the next heartbeat after the stores are cleared.
+        enginePromise = null;
+        await repo.wipeAll();
+        await sessionStore.remove('engineState');
+        // Everything derived from the wiped data goes too, so "delete everything"
+        // really does. Deliberately KEPT: `installedAt` and `reviewPromptDismissed`
+        // (install trivia, not user data — and clearing the dismissal would start
+        // nagging someone who already said no), plus `settings`, which is the user's
+        // preferences and has its own controls.
+        await deleteRemoteUsage();
+        await browser.storage.local.remove([
+          USAGE_STORAGE_KEY,
+          'notifyState',
+          'keyMigrationV2',
+          'budgetNotifyState',
+          'sessionAlertState',
+          'autoExportState',
+          'storageWarning',
+          'storageWarnDate',
+        ]);
+        storageWarned = null; // drop the in-memory mirror of the flag we just cleared
+        const eng = await getEngine();
+        await persist(eng, await refocusActiveTab(eng, await getSettings(), Date.now()));
+        await updateBadge();
+        return { ok: true };
+      } catch (e) {
+        console.error('[tab-time] wipe failed', e);
+        return { ok: false };
+      }
     }
   }));
 

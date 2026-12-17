@@ -519,7 +519,8 @@ async function confirmWipe() {
   if (wiping.value) return;
   wiping.value = true;
   try {
-    await browser.runtime.sendMessage({ type: 'wipe-data' });
+    const reply = (await browser.runtime.sendMessage({ type: 'wipe-data' })) as { ok?: boolean } | undefined;
+    if (reply?.ok === false) throw new Error('wipe-data failed');
     showWipeModal.value = false;
     trackFlow('wipe', 'done');
     showToast(t('settings.wiped'));
