@@ -22,40 +22,40 @@ async function fireLoad(w: ReturnType<typeof mount>, naturalWidth: number) {
 describe('FaviconChip', () => {
   test('renders the letter chip when no favicon API is available (Firefox/Safari)', () => {
     vi.spyOn(favicon, 'faviconUrl').mockReturnValue(null);
-    const w = mount(FaviconChip, { props: { domain: 'github.com' } });
+    const w = mount(FaviconChip, { props: { domain: 'example.com' } });
     expect(w.find('img').exists()).toBe(false);
     const chip = w.get('.chip');
-    expect(chip.text()).toBe('G');
+    expect(chip.text()).toBe('E');
     // Decorative: the domain is always written next to it in the surrounding row.
     expect(chip.attributes('aria-hidden')).toBe('true');
   });
 
   test('renders the image when the privileged favicon URL exists (Chromium)', () => {
     vi.spyOn(favicon, 'faviconUrl').mockReturnValue('chrome-extension://x/_favicon/?pageUrl=y');
-    const w = mount(FaviconChip, { props: { domain: 'github.com' } });
+    const w = mount(FaviconChip, { props: { domain: 'example.com' } });
     expect(w.get('img').attributes('src')).toContain('_favicon');
   });
 
   test('falls back to the letter chip when the image fails to load', async () => {
     vi.spyOn(favicon, 'faviconUrl').mockReturnValue('chrome-extension://x/_favicon/?pageUrl=y');
-    const w = mount(FaviconChip, { props: { domain: 'github.com' } });
+    const w = mount(FaviconChip, { props: { domain: 'example.com' } });
     await w.get('img').trigger('error');
     expect(w.find('img').exists()).toBe(false);
-    expect(w.get('.chip').text()).toBe('G');
+    expect(w.get('.chip').text()).toBe('E');
   });
 
   test('a 0×0 decode counts as a failure even though no error fired', async () => {
     vi.spyOn(favicon, 'faviconUrl').mockReturnValue('chrome-extension://x/_favicon/?pageUrl=y');
-    const w = mount(FaviconChip, { props: { domain: 'github.com' } });
+    const w = mount(FaviconChip, { props: { domain: 'example.com' } });
     await fireLoad(w, 0);
     expect(w.find('img').exists()).toBe(false);
-    expect(w.get('.chip').text()).toBe('G');
+    expect(w.get('.chip').text()).toBe('E');
   });
 
   test('a near-white favicon gets the dark tile so it stays visible', async () => {
     vi.spyOn(favicon, 'faviconUrl').mockReturnValue('chrome-extension://x/_favicon/?pageUrl=y');
     vi.spyOn(favicon, 'isLightFavicon').mockReturnValue(true);
-    const w = mount(FaviconChip, { props: { domain: 'github.com' } });
+    const w = mount(FaviconChip, { props: { domain: 'example.com' } });
     await fireLoad(w, 16);
     expect(w.get('img').classes()).toContain('raster-dark');
   });
@@ -63,7 +63,7 @@ describe('FaviconChip', () => {
   test('a normal favicon keeps the default tile', async () => {
     vi.spyOn(favicon, 'faviconUrl').mockReturnValue('chrome-extension://x/_favicon/?pageUrl=y');
     vi.spyOn(favicon, 'isLightFavicon').mockReturnValue(false);
-    const w = mount(FaviconChip, { props: { domain: 'github.com' } });
+    const w = mount(FaviconChip, { props: { domain: 'example.com' } });
     await fireLoad(w, 16);
     expect(w.get('img').classes()).not.toContain('raster-dark');
   });
@@ -79,18 +79,18 @@ describe('FaviconChip', () => {
 
   test('changing the domain resets the failure state so the new icon is attempted', async () => {
     vi.spyOn(favicon, 'faviconUrl').mockReturnValue('chrome-extension://x/_favicon/?pageUrl=y');
-    const w = mount(FaviconChip, { props: { domain: 'github.com' } });
+    const w = mount(FaviconChip, { props: { domain: 'example.com' } });
     await w.get('img').trigger('error');
     expect(w.find('img').exists()).toBe(false);
-    await w.setProps({ domain: 'gitlab.com' });
+    await w.setProps({ domain: 'example.org' });
     expect(w.find('img').exists()).toBe(true);
   });
 
   test('the letter chip is deterministic per domain', () => {
     vi.spyOn(favicon, 'faviconUrl').mockReturnValue(null);
-    const first = mount(FaviconChip, { props: { domain: 'reddit.com' } }).get('.chip');
-    const second = mount(FaviconChip, { props: { domain: 'reddit.com' } }).get('.chip');
+    const first = mount(FaviconChip, { props: { domain: 'example.net' } }).get('.chip');
+    const second = mount(FaviconChip, { props: { domain: 'example.net' } }).get('.chip');
     expect(first.attributes('style')).toBe(second.attributes('style'));
-    expect(first.text()).toBe('R');
+    expect(first.text()).toBe('E');
   });
 });

@@ -144,19 +144,28 @@ counts, never sites, URLs or titles (see the privacy policy).
 
 ## Screenshots
 
-| Dashboard (light) | Dashboard (dark) |
-|---|---|
-| ![Dashboard light](docs/store/screenshots/dashboard-light.png) | ![Dashboard dark](docs/store/screenshots/dashboard-dark.png) |
+[![Watch the TabStyr demo video](docs/store/promo/promo-poster.jpg)](docs/store/promo/tabstyr-promo.mp4)
 
-| Popup (light) | Popup (dark) |
-|---|---|
-| ![Popup light](docs/store/screenshots/popup-light.png) | ![Popup dark](docs/store/screenshots/popup-dark.png) |
+Click the picture to watch the 35-second demo video.
 
-> Captured from the live extension with sample data. Your own dashboard fills in
-> as you browse.
+### Dashboard
 
-**[Watch a 40-second demo](https://tabstyr.com/#how-it-works)**: a real screen
-recording of the dashboard, not a slideshow.
+![Dashboard in light mode](docs/store/screenshots/dashboard-light.png)
+
+![Dashboard in dark mode](docs/store/screenshots/dashboard-dark.png)
+
+### Toolbar popup
+
+<p align="center">
+  <img src="docs/store/screenshots/popup-light.png" alt="Popup in light mode" width="420">
+</p>
+
+<p align="center">
+  <img src="docs/store/screenshots/popup-dark.png" alt="Popup in dark mode" width="420">
+</p>
+
+Captured from the live extension with sample data. Your own dashboard fills in
+as you browse.
 
 ## TabStyr vs. RescueTime / Toggl Track
 
