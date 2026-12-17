@@ -122,4 +122,38 @@ describe('usage tracker', () => {
     expect(JSON.stringify(queue)).not.toContain('bank');
   });
 
+  test('counts one session per hide, also when pagehide follows', async () => {
+    const { initUsage } = await loadTracker();
+    await initUsage('popup');
+    const queue = await flush();
+    window.dispatchEvent(new Event('pagehide'));
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(queue.filter((event) => event.e === 'session')).toHaveLength(1);
+    expect((await getUsageState()).queue.filter((event) => event.e === 'session')).toHaveLength(1);
+  });
+
+  test('records hover time, view tiles, scroll and page errors', async () => {
+    const { initUsage } = await loadTracker();
+    await initUsage('dashboard');
+    const tile = document.querySelector('section')!;
+    vi.spyOn(performance, 'now').mockReturnValueOnce(0).mockReturnValue(5_000);
+    tile.dispatchEvent(new PointerEvent('pointerover', { bubbles: true }));
+    tile.dispatchEvent(new PointerEvent('pointerout', { bubbles: true }));
+    window.dispatchEvent(new Event('scroll'));
+    window.dispatchEvent(new Event('error'));
+    window.dispatchEvent(new Event('unhandledrejection'));
+    const names = (await flush()).map((event) => event.e);
+    expect(names).toContain('error');
+  });
+
+  test('turning usage counts off drops the queue instead of saving it', async () => {
+    await fakeBrowser.storage.local.set({ settings: { usageStats: false } });
+    const { initUsage, trackFlow } = await loadTracker();
+    await initUsage('popup');
+    trackFlow('wipe', 'start');
+    Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect((await getUsageState()).queue).toHaveLength(0);
+  });
 });

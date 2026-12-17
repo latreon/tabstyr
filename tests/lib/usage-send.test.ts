@@ -101,4 +101,13 @@ describe('usage sender', () => {
       expect(buildUsageContext()).toMatchObject({ browser: browserName, os: osName });
     }
   });
+  test('asks the server to delete the anonymous id', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 204 }));
+    const { deleteRemoteUsage } = await loadSender('https://stats.test/');
+    const { anon } = await enqueueUsageEvents([click]);
+    await deleteRemoteUsage();
+    const [url, init] = fetchSpy.mock.calls[0]!;
+    expect(url).toBe('https://stats.test/v1/me');
+    expect(init).toMatchObject({ method: 'DELETE', body: JSON.stringify({ anon }) });
+  });
 });
