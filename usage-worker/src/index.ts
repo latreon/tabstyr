@@ -112,7 +112,7 @@ async function handleReport(request: Request, env: Env, now: Date): Promise<Resp
   if (!isAdmin(request, env)) return json({ error: 'unauthorized' }, 401);
   const url = new URL(request.url);
   const view = url.searchParams.get('view') as ReportView | null;
-  if (!view || !(view in REPORT_VIEWS)) return json({ error: 'unknown_view', views: Object.keys(REPORT_VIEWS) }, 400);
+  if (!view || !Object.hasOwn(REPORT_VIEWS, view)) return json({ error: 'unknown_view', views: Object.keys(REPORT_VIEWS) }, 400);
   const requested = Number(url.searchParams.get('days'));
   const days = Number.isInteger(requested) && requested > 0 ? Math.min(requested, MAX_REPORT_DAYS) : DEFAULT_REPORT_DAYS;
   const { results } = await env.DB.prepare(REPORT_VIEWS[view]).bind(daysAgo(now, days)).all();
@@ -122,7 +122,9 @@ async function handleReport(request: Request, env: Env, now: Date): Promise<Resp
 export async function handleRequest(request: Request, env: Env, now = new Date()): Promise<Response> {
   try {
     return await routeRequest(request, env, now);
-  } catch {
+  } catch (error) {
+    // Without this line a database failure leaves no trace.
+    console.error('[usage] request failed', error);
     return json({ error: 'server_error' }, 500);
   }
 }
