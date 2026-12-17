@@ -442,6 +442,30 @@
       "persona": {
         "kicker": "This year, you were"
       },
+      "average": {
+        "kicker": "A typical day",
+        "caption": "of active browsing on each day you were online"
+      },
+      "topCategory": {
+        "kicker": "Your biggest category",
+        "caption": "{pct}% of your time went here"
+      },
+      "longestVisit": {
+        "kicker": "Longest single visit",
+        "caption": "one site, without looking away"
+      },
+      "visits": {
+        "kicker": "Visits made",
+        "caption": "times you opened a site"
+      },
+      "productive": {
+        "kicker": "Productive time",
+        "caption": "spent on sites that move your work forward"
+      },
+      "audio": {
+        "kicker": "Background listening",
+        "caption": "of audio playing while you did other things"
+      },
       "sites": {
         "kicker": "Sites explored",
         "caption": "different sites you visited"

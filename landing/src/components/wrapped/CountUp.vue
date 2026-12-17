@@ -25,6 +25,9 @@ const prefersReducedMotion = (): boolean =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const ease = (t: number): number => 1 - Math.pow(1 - t, 3); // easeOutCubic
+// Starts near the final value in a few readable ticks. Counting from zero made durations change shape mid-way.
+const START_SHARE = 0.7;
+const TICK_COUNT = 14;
 
 function animate(to: number): void {
   cancelAnimationFrame(raf);
@@ -36,7 +39,8 @@ function animate(to: number): void {
   const step = (ts: number): void => {
     if (!startTs) startTs = ts;
     const progress = Math.min(1, (ts - startTs) / props.durationMs);
-    display.value = to * ease(progress);
+    const tickProgress = Math.floor(progress * TICK_COUNT) / TICK_COUNT;
+    display.value = to * (START_SHARE + (1 - START_SHARE) * ease(tickProgress));
     if (progress < 1) raf = requestAnimationFrame(step);
     else display.value = to;
   };
