@@ -128,7 +128,5 @@ export interface Settings {
    * pinned or audible tabs.
    */
   autoSleepEnabled: boolean;
-  /** Whether anonymous usage counts are sent. Only matters in builds with a stats address. */
-  usageStatsEnabled: boolean;
   autoSleepMinutes: number;
 }

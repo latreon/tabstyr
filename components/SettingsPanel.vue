@@ -3,7 +3,6 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n';
 import { browser } from 'wxt/browser';
 import { trackFlow } from '@/lib/usage/track';
-import { USAGE_ENDPOINT } from '@/lib/usage/send';
 import { broadcastSettingsChanged, getSettings, saveSettings } from '@/lib/settings';
 import { useTheme } from '@/composables/useTheme';
 import { useLocale } from '@/composables/useLocale';
@@ -46,7 +45,6 @@ const theme = useTheme();
 const staleDays = ref(3);
 const idleSeconds = ref(180);
 const audioEnabled = ref(true);
-const usageStatsEnabled = ref(true);
 const notificationsEnabled = ref(true);
 const pageToast = ref(false);
 const trackingPaused = ref(false);
@@ -99,7 +97,6 @@ onMounted(async () => {
   staleDays.value = s.staleDays;
   idleSeconds.value = s.idleSeconds;
   audioEnabled.value = s.audioEnabled;
-  usageStatsEnabled.value = s.usageStatsEnabled;
   notificationsEnabled.value = s.notificationsEnabled;
   // A restored backup can say on while this browser never granted the access.
   pageToast.value = s.pageToast && (await browser.permissions.contains({ origins: ['<all_urls>'] }));
@@ -135,7 +132,7 @@ async function setTheme(next: 'light' | 'dark') {
 
 // Auto-save the numeric/toggle preferences. Debounced so rapid stepper clicks
 // collapse into one write + one toast, and one settings-changed broadcast.
-const settingRefs = { staleDays, idleSeconds, audioEnabled, usageStatsEnabled, notificationsEnabled, trackingPaused, autoExportDays, sessionAlertMinutes, autoSleepEnabled, autoSleepMinutes, focusTarget };
+const settingRefs = { staleDays, idleSeconds, audioEnabled, notificationsEnabled, trackingPaused, autoExportDays, sessionAlertMinutes, autoSleepEnabled, autoSleepMinutes, focusTarget };
 type SettingKey = keyof typeof settingRefs;
 // Only keys the user changed here are saved, so a stale value of an untouched key
 // (e.g. pause toggled in the popup) is never written back.
@@ -609,10 +606,6 @@ async function confirmWipe() {
         />
       </div>
     </template>
-    <div v-if="USAGE_ENDPOINT" class="field check">
-      <span class="field-label">{{ t('settings.usageStats') }}</span>
-      <ToggleSwitch v-model="usageStatsEnabled" :label="t('settings.usageStats')" />
-    </div>
     <div class="field">
       <span class="field-label">{{ t('settings.focusTarget') }}</span>
       <NumberStepper v-model="focusTarget" :min="10" :max="90" :step="5" :label="t('settings.focusTarget')" />

@@ -43,7 +43,6 @@ export const DEFAULT_SETTINGS: Settings = {
   trackingPaused: false,
   autoExportDays: 0,
   autoSleepEnabled: false,
-  usageStatsEnabled: true,
   autoSleepMinutes: 60,
 };
 
@@ -169,7 +168,6 @@ function coerce(raw: unknown): Partial<Settings> {
     ...(typeof r.trackingPaused === 'boolean' && { trackingPaused: r.trackingPaused }),
     ...(isNum(r.autoExportDays) && { autoExportDays: r.autoExportDays <= 0 ? 0 : clamp(Math.round(r.autoExportDays), 1, 365) }),
     ...(typeof r.autoSleepEnabled === 'boolean' && { autoSleepEnabled: r.autoSleepEnabled }),
-    ...(typeof r.usageStatsEnabled === 'boolean' && { usageStatsEnabled: r.usageStatsEnabled }),
     ...(isNum(r.autoSleepMinutes) && { autoSleepMinutes: clamp(Math.round(r.autoSleepMinutes), 5, 1440) }),
   };
 }
