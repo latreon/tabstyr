@@ -2,6 +2,19 @@
 
 All notable changes to TabStyr. Generated from [GitHub Releases](https://github.com/latreon/tabstyr/releases) — the release page is the source of truth; run `npm run changelog:fetch && node scripts/generate-changelog.mjs` to refresh this file after a new release.
 
+## v2.7.3 — 2026-12-17
+
+#### TabStyr 2.7.3
+
+#### Changed
+
+- The six new Browsing Wrapped slides are now translated into all 12 languages.
+
+#### Fixes
+
+- Pausing a Wrapped story holds the progress bar where it is, and play continues from there.
+- The stats server now logs failed requests, and its report page answers odd view names with a clear error.
+
 ## v2.7.2 — 2026-12-17
 
 #### TabStyr 2.7.2
