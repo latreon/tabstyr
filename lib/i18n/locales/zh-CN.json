@@ -258,7 +258,6 @@
     "idleSeconds": "空闲超时（秒）",
     "pauseTracking": "暂停跟踪",
     "pauseTrackingHint": "停止所有跟踪，直到你重新开启。已记录的时间会保留。",
-    "privacyLink": "隐私政策",
     "countAudio": "统计后台音频",
     "wipe": "清除所有数据",
     "saved": "设置已保存",

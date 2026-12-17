@@ -258,7 +258,6 @@
     "idleSeconds": "Idle timeout (seconds)",
     "pauseTracking": "Pause tracking",
     "pauseTrackingHint": "Stops all tracking until you turn it back on. Recorded time stays.",
-    "privacyLink": "Privacy policy",
     "countAudio": "Count background audio",
     "wipe": "Wipe all data",
     "saved": "Settings saved",

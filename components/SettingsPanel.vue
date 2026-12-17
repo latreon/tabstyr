@@ -187,11 +187,6 @@ async function handlePageToastToggle(isOn: boolean) {
   }
 }
 
-// The dashboard listens for this hash and opens the privacy dialog.
-function openPrivacy() {
-  location.hash = '#privacy';
-}
-
 // Re-show the first-run intro on the dashboard. Clearing `onboarded` makes the
 // dashboard's showOnboarding turn true again; emit('changed') reloads it.
 async function replayOnboarding() {
@@ -680,10 +675,6 @@ async function confirmWipe() {
       </div>
       <p class="rules-hint backup-foot">{{ t('settings.backupNote') }} {{ t('settings.uninstallHint') }}</p>
     </div>
-
-    <p class="rules-hint backup-foot">
-      <button type="button" class="cancel-link" @click="openPrivacy">{{ t('settings.privacyLink') }}</button>
-    </p>
 
     <div class="tile settings-tile wrapped-tile" data-track-area="wrapped" data-track-view="wrapped">
       <svg class="wrapped-art" viewBox="0 0 64 64" aria-hidden="true">

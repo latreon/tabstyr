@@ -258,7 +258,6 @@
     "idleSeconds": "Délai d'inactivité (secondes)",
     "pauseTracking": "Mettre le suivi en pause",
     "pauseTrackingHint": "Arrête tout le suivi jusqu'à ce que vous le réactiviez. Le temps enregistré est conservé.",
-    "privacyLink": "Politique de confidentialité",
     "countAudio": "Compter l'audio en arrière-plan",
     "wipe": "Effacer toutes les données",
     "saved": "Paramètres enregistrés",

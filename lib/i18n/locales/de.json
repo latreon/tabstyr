@@ -258,7 +258,6 @@
     "idleSeconds": "Leerlauf-Zeitlimit (Sekunden)",
     "pauseTracking": "Tracking pausieren",
     "pauseTrackingHint": "Stoppt das gesamte Tracking, bis du es wieder einschaltest. Erfasste Zeit bleibt.",
-    "privacyLink": "Datenschutzerklärung",
     "countAudio": "Hintergrund-Audio zählen",
     "wipe": "Alle Daten löschen",
     "saved": "Einstellungen gespeichert",
