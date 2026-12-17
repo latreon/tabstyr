@@ -2,6 +2,26 @@
 
 All notable changes to TabStyr. Generated from [GitHub Releases](https://github.com/latreon/tabstyr/releases) — the release page is the source of truth; run `npm run changelog:fetch && node scripts/generate-changelog.mjs` to refresh this file after a new release.
 
+## v2.7.2 — 2026-12-17
+
+#### TabStyr 2.7.2
+
+#### New
+
+- **More Browsing Wrapped slides**: up to six new slides show your typical day, biggest category, number of visits, longest single visit, background listening and productive time.
+- **A livelier Wrapped story**: moving backdrops, smoother slide changes, and music with a soft drum, an echo and a different mood for each slide.
+
+#### Changed
+
+- Wrapped numbers count up in clear steps and start near the final value.
+- The "Your shareable card" label in Wrapped is easier to read.
+
+#### Fixes
+
+- Time is no longer counted when you come back from a break while another app is in front.
+- After an update or a browser restart, the tab already in front is tracked within a minute.
+- "Delete everything" now shows "Wipe failed" when the delete did not work.
+
 ## v2.7.1 — 2026-12-17
 
 #### TabStyr 2.7.1

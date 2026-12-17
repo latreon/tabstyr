@@ -1,5 +1,11 @@
 [
   {
+    "body": "### TabStyr 2.7.2\n\n#### New\n\n- **More Browsing Wrapped slides**: up to six new slides show your typical day, biggest category, number of visits, longest single visit, background listening and productive time.\n- **A livelier Wrapped story**: moving backdrops, smoother slide changes, and music with a soft drum, an echo and a different mood for each slide.\n\n#### Changed\n\n- Wrapped numbers count up in clear steps and start near the final value.\n- The \"Your shareable card\" label in Wrapped is easier to read.\n\n#### Fixes\n\n- Time is no longer counted when you come back from a break while another app is in front.\n- After an update or a browser restart, the tab already in front is tracked within a minute.\n- \"Delete everything\" now shows \"Wipe failed\" when the delete did not work.\n",
+    "name": "v2.7.2",
+    "publishedAt": "2026-12-17T14:11:13Z",
+    "tag": "v2.7.2"
+  },
+  {
     "body": "### TabStyr 2.7.1\n\n#### New\n\n- **Music in Browsing Wrapped**: soft background music plays while you watch your story. Turn it off with the speaker button.\n- **Real site logos everywhere**: TabStyr saves each site's own icon from your open tabs, on your device, and shows it in the dashboard, popup and Browsing Wrapped instead of a letter.\n\n#### Changed\n\n- The privacy policy now lists every anonymous count TabStyr sends.\n- \"Delete everything\" also removes the anonymous id and asks the server to delete its data.\n- The rate button opens the Firefox add-on page in Firefox and is hidden in Safari.\n- Română is listed below Italiano on tabstyr.com.\n\n#### Fixes\n\n- A failed send now waits 5 minutes before the next try, and rejected batches are dropped.\n- Two open pages no longer send the same counts twice, and each visit counts as one session.\n- Storage errors no longer lose counts or log fake errors.\n- The server checks the real request size and keeps data for exactly 13 months.\n\n\n",
     "name": "v2.7.1",
     "publishedAt": "2026-12-17T08:15:20Z",
