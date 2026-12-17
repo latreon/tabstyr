@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useI18n } from '@/i18n';
+import { setBackupFavicons } from '@/lib/favicon';
 import { BackupParseError, parseBackup, sanitizeCategoryConfig, MAX_BACKUP_BYTES } from '@/lib/parse-backup';
 import { isEncryptedEnvelope, decryptFromEnvelope } from '@ext/crypto';
 import { buildWrapped, type WrappedData } from '@ext/wrapped';
@@ -28,6 +29,7 @@ function finishFromText(text: string): void {
   let customCategories: CustomCategory[];
   try {
     const parsed = parseBackup(text);
+    setBackupFavicons(parsed.favicons);
     const config = sanitizeCategoryConfig(parsed.settings);
     customCategories = config.customCategories;
     data = buildWrapped({ dailyStats: parsed.dailyStats, sessions: parsed.sessions, overrides: config.overrides, customCategories });

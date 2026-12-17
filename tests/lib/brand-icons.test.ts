@@ -7,6 +7,8 @@ test('known sites get a built-in logo and unknown sites get none', () => {
   expect(brandIconUrl('music.youtube.com')).toBe(brandIconUrl('youtube.com'));
   expect(brandIconUrl('github.com')).not.toBeNull();
   expect(brandIconUrl('mail.google.com')).not.toBe(brandIconUrl('google.com'));
-  expect(brandIconUrl('team.atlassian.net')).not.toBeNull();
+  expect(brandIconUrl('www.reddit.com')).not.toBeNull();
+  expect(brandIconUrl('amazon.com')).not.toBeNull();
+  expect(brandIconUrl('team.atlassian.net')).toBeNull();
   expect(brandIconUrl('example.invalid')).toBeNull();
 });

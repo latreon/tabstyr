@@ -105,6 +105,15 @@ describe('parseBackup', () => {
     expect(parsed.sessions).toEqual([]);
     expect(parsed.settings).toBeUndefined();
     expect(parsed.exportedAt).toBeUndefined();
+    expect(parsed.favicons).toEqual({});
+  });
+
+  test('keeps only small data:image/ icons for web domains', () => {
+    const icon = 'data:image/png;base64,iVBORw0KGgo=';
+    const parsed = parseBackup(
+      validBackupJson({ favicons: { 'github.com': icon, 'evil.com': 'https://evil.com/i.png', 'big.com': `data:image/png;base64,${'A'.repeat(20_000)}`, chrome: icon } }),
+    );
+    expect(parsed.favicons).toEqual({ 'github.com': icon });
   });
 });
 

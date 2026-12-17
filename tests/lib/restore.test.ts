@@ -269,6 +269,29 @@ describe('backup files end to end', () => {
     expect(await repo.getAllTabMeta()).toEqual(before.tabMeta);
   });
 
+  test('captured icons round-trip through export and restore, and bad values are dropped', async () => {
+    const icon = 'data:image/png;base64,iVBORw0KGgo=';
+    const file = JSON.parse(
+      toJsonBackup(
+        {
+          dailyStats: [stat],
+          monthlyStats: [],
+          sessions: [],
+          tabMeta: [],
+          settings: DEFAULT_SETTINGS,
+          favicons: { 'github.com': icon, 'unused.com': icon },
+        },
+        Date.now(),
+      ),
+    );
+    expect(Object.keys(file.favicons)).toEqual(['github.com']);
+    file.favicons['evil.com'] = 'javascript:alert(1)';
+    file.favicons['big.com'] = `data:image/png;base64,${'A'.repeat(20_000)}`;
+    await restoreBackup(parseBackup(JSON.stringify(file)));
+    expect(await repo.getAllFavicons()).toEqual({ 'github.com': icon });
+    expect(parseBackup(JSON.stringify({ ...file, favicons: undefined })).favicons).toEqual({});
+  });
+
   test('settings are replaced, not merged, and onboarding state stays', async () => {
     await saveSettings({ staleDays: 20, focusTarget: 80, onboarded: true });
     const file = JSON.stringify({ app: 'tabstyr', schemaVersion: 3, dailyStats: [], settings: { staleDays: 7, onboarded: false, categoryRules: [{ pattern: 'x', category: 'Work' }] } });

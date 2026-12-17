@@ -144,21 +144,15 @@ counts, never sites, URLs or titles (see the privacy policy).
 
 ## Screenshots
 
-[![Watch the TabStyr demo video](docs/store/promo/promo-poster.jpg)](docs/store/promo/tabstyr-promo.mp4)
+![TabStyr demo](docs/store/promo/tabstyr-promo.gif)
 
-Click the picture to watch the 35-second demo video.
+The 35-second demo. [Watch it with sound](docs/store/promo/tabstyr-promo.mp4).
 
 ### Dashboard
 
-![Dashboard in light mode](docs/store/screenshots/dashboard-light.png)
-
-![Dashboard in dark mode](docs/store/screenshots/dashboard-dark.png)
+![Dashboard](docs/store/screenshots/dashboard-dark.png)
 
 ### Toolbar popup
-
-<p align="center">
-  <img src="docs/store/screenshots/popup-light.png" alt="Popup in light mode" width="420">
-</p>
 
 <p align="center">
   <img src="docs/store/screenshots/popup-dark.png" alt="Popup in dark mode" width="420">
@@ -212,7 +206,7 @@ as an overlay (no new tab, no page navigation).
 
 - No remote scripts, no content scripts, no cross-origin messaging.
 - **Strict CSP** on extension pages in every build: `default-src 'self'`,
-  `script-src 'self'`, `connect-src 'none'`, `frame-src 'none'`.
+  `script-src 'self'`, `connect-src 'self'` (no remote address), `frame-src 'none'`.
 - **Hardened backup import**: every record is type-checked and capped; the
   passphrase KDF iteration count is clamped to a safe range to block downgrade and
   CPU-exhaustion from a crafted file.

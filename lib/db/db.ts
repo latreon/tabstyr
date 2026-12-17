@@ -1,5 +1,6 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import type { DailyStat, MonthlyStat, Session, TabMeta } from '../types';
+import type { StoredFavicon } from '../captured-favicons';
 
 interface TabTimeDB extends DBSchema {
   sessions: {
@@ -18,10 +19,12 @@ interface TabTimeDB extends DBSchema {
   // 90-day window (see repo.pruneBefore). Keyed by [month, domain].
   monthlyDomainStats: { key: [string, string]; value: MonthlyStat };
   tabMeta: { key: number; value: TabMeta };
+  // Site icons captured from the user's own tabs, keyed by tracked domain.
+  favicons: { key: string; value: StoredFavicon };
 }
 
 const DB_NAME = 'tab-time';
-const DB_VERSION = 4;
+const DB_VERSION = 5;
 
 let dbPromise: Promise<IDBPDatabase<TabTimeDB>> | null = null;
 
@@ -63,6 +66,9 @@ function openAt(version: number | undefined): Promise<IDBPDatabase<TabTimeDB>> {
       }
       if (oldVersion >= 1 && oldVersion < 4) {
         tx.objectStore('sessions').createIndex('by-end', 'end');
+      }
+      if (oldVersion < 5) {
+        db.createObjectStore('favicons', { keyPath: 'domain' });
       }
     },
     blocking,

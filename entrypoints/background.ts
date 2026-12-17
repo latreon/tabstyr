@@ -17,6 +17,7 @@ import { toJsonBackup } from '@/lib/export';
 import { domainOf, isWebDomain, pageOf } from '@/lib/domain';
 import { isExcludedDomain } from '@/lib/excluded-domains';
 import { UNINSTALL_FEEDBACK_URL } from '@/lib/links';
+import { captureFavicon, captureOpenTabFavicons } from '@/lib/favicon-capture';
 import { recordInstallDate } from '@/lib/review-prompt';
 import { deleteRemoteUsage } from '@/lib/usage/send';
 import { USAGE_STORAGE_KEY } from '@/lib/usage/store';
@@ -427,13 +428,14 @@ export default defineBackground(() => {
     const lastExportAt = (autoExportState as { lastExportAt?: number } | undefined)?.lastExportAt ?? 0;
     if (now - lastExportAt < settings.autoExportDays * DAY_MS) return;
     try {
-      const [dailyStats, monthlyStats, sessions, tabMeta] = await Promise.all([
+      const [dailyStats, monthlyStats, sessions, tabMeta, favicons] = await Promise.all([
         repo.getAllDailyStats(),
         repo.getAllMonthlyStats(),
         repo.getAllSessions(),
         repo.getAllTabMeta(),
+        repo.getAllFavicons(),
       ]);
-      const json = toJsonBackup({ dailyStats, monthlyStats, sessions, tabMeta, settings }, now);
+      const json = toJsonBackup({ dailyStats, monthlyStats, sessions, tabMeta, settings, favicons }, now);
       // URL.createObjectURL doesn't exist in an MV3 service worker (confirmed:
       // it's simply absent, not just quota-limited) — a data: URL is the one
       // reliable way to hand file content to downloads.download() from here.
@@ -583,6 +585,10 @@ export default defineBackground(() => {
       await persist(eng, eng.handleIdle(now));
     }
   }));
+
+  browser.tabs.onUpdated.addListener((_tabId, changeInfo, tab) => {
+    if (changeInfo.favIconUrl) void captureFavicon(tab);
+  });
 
   browser.tabs.onUpdated.addListener(guard(async (tabId, changeInfo, tab) => {
     if (changeInfo.url === undefined && changeInfo.audible === undefined && changeInfo.title === undefined) return;
@@ -755,6 +761,7 @@ export default defineBackground(() => {
   // (which lives on the dashboard) would never surface. Only on 'install', never
   // on 'update'/'browser_update', so upgrades don't reopen a tab each time.
   browser.runtime.onInstalled.addListener((details) => {
+    void captureOpenTabFavicons();
     if (details.reason === 'install') {
       void browser.tabs.create({ url: browser.runtime.getURL('/dashboard.html') });
       void recordInstallDate(Date.now());
@@ -775,6 +782,7 @@ export default defineBackground(() => {
     const live = tabs.flatMap((t) => (t.id && t.url && !t.incognito ? [{ id: t.id, url: pageOf(t.url) }] : []));
     await repo.replaceAllTabMeta(rematchTabMeta(metas, live));
     await updateBadge();
+    void captureOpenTabFavicons();
   }));
 
   browser.notifications?.onClicked?.addListener((notificationId) => {

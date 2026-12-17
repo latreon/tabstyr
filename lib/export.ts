@@ -12,6 +12,8 @@ export interface BackupData {
   sessions: Session[];
   tabMeta: TabMeta[];
   settings: Settings;
+  // Captured site icons (domain -> data URL). Absent in older backups.
+  favicons?: Record<string, string>;
 }
 
 // Backup file format version. Bump when the on-disk shape changes in a way that
@@ -20,16 +22,21 @@ export interface BackupData {
 // partial garbage. The single source of truth for both the writer and reader.
 // v3 adds monthlyStats (the pruned-day archive); older fields are unchanged, so a
 // v2 backup restores fine (its monthlyStats is simply absent → []).
+// The optional favicons map was added without a bump: it is purely additive, so older
+// builds and the Wrapped site ignore it and newer ones treat its absence as empty.
 export const SCHEMA_VERSION = 3;
 
 /** Full, restorable JSON backup. `now` is passed in so the builder stays pure. */
-export function toJsonBackup(data: BackupData, now: number): string {
+export function toJsonBackup({ favicons, ...data }: BackupData, now: number): string {
+  // Only the icons of sites that appear in the backup.
+  const domains = new Set([...data.dailyStats, ...data.monthlyStats, ...data.sessions].map((row) => row.domain));
   return JSON.stringify(
     {
       app: 'tabstyr',
       schemaVersion: SCHEMA_VERSION,
       exportedAt: new Date(now).toISOString(),
       ...data,
+      ...(favicons && { favicons: Object.fromEntries(Object.entries(favicons).filter(([domain]) => domains.has(domain))) }),
     },
     null,
     2,
