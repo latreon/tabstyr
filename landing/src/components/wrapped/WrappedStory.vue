@@ -8,6 +8,7 @@ import { PERSONA_META } from '@ext/wrapped-persona';
 import { PERSONA_ICON, CHRONOTYPE_ICON, type IconName } from '@ext/wrapped-icons';
 import type { WrappedData } from '@ext/wrapped';
 import { preloadFavicons } from '@/lib/favicon';
+import { isPlaying, startMusic, stopMusic } from '@/lib/wrapped-music';
 import WrappedIcon from './WrappedIcon.vue';
 import SiteIcon from './SiteIcon.vue';
 import CountUp from './CountUp.vue';
@@ -172,13 +173,43 @@ function onKey(e: KeyboardEvent): void {
     togglePause();
   }
 }
+
+const MUSIC_KEY = 'tabstyr.wrapped.music';
+function readMusicPreference(): boolean {
+  try {
+    return localStorage.getItem(MUSIC_KEY) !== 'off';
+  } catch {
+    return true;
+  }
+}
+const isMusicWanted = ref(readMusicPreference());
+function toggleMusic(): void {
+  // Follows what plays, so a start the browser blocked turns into an on press.
+  isMusicWanted.value = !isPlaying.value;
+  try {
+    localStorage.setItem(MUSIC_KEY, isMusicWanted.value ? 'on' : 'off');
+  } catch {
+    // Storage blocked: the choice only lasts for this visit.
+  }
+  if (isMusicWanted.value) void startMusic();
+  else stopMusic();
+}
+function onVisibilityChange(): void {
+  if (document.hidden) stopMusic();
+  else if (isMusicWanted.value) void startMusic();
+}
+
 onMounted(() => {
   window.addEventListener('keydown', onKey);
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  if (isMusicWanted.value) void startMusic();
   motionMedia?.addEventListener('change', onMotionChange);
   preloadSiteIcons();
 });
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey);
+  document.removeEventListener('visibilitychange', onVisibilityChange);
+  stopMusic();
   motionMedia?.removeEventListener('change', onMotionChange);
 });
 
@@ -210,6 +241,22 @@ const rootStyle = computed(() => ({ '--w-a': persona.value.accentA, '--w-b': per
         <WrappedIcon :name="paused ? 'play' : 'pause'" :size="15" />
       </button>
       <span v-else class="spacer" />
+      <button
+        type="button"
+        class="icon-btn music-btn"
+        :aria-label="isPlaying ? t('wrapped.musicOff') : t('wrapped.musicOn')"
+        :aria-pressed="isPlaying"
+        @click="toggleMusic"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" class="music-icon" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+          <template v-if="isPlaying">
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+          </template>
+          <path v-else d="m16 9 5 6m0-6-5 6" />
+        </svg>
+      </button>
       <button type="button" class="icon-btn" :aria-label="t('wrapped.startOver')" @click="emit('restart')">
         <WrappedIcon name="restart" :size="15" />
       </button>
@@ -303,8 +350,10 @@ const rootStyle = computed(() => ({ '--w-a': persona.value.accentA, '--w-b': per
 .bar-fill.run { width: 0; animation: fillbar 5500ms linear forwards; }
 @keyframes fillbar { to { width: 100%; } }
 
-.top-controls { display: flex; justify-content: space-between; padding: 10px 16px 0; position: relative; z-index: 2; }
+.top-controls { display: flex; justify-content: space-between; gap: 8px; padding: 10px 16px 0; position: relative; z-index: 2; }
 .spacer { width: 34px; }
+.music-btn { margin-left: auto; }
+.music-icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .icon-btn {
   width: 34px; height: 34px; border-radius: 50%; border: none;
   background: rgba(255, 255, 255, 0.18); color: #fff; cursor: pointer;

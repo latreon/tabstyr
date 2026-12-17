@@ -18,6 +18,8 @@ import { domainOf, isWebDomain, pageOf } from '@/lib/domain';
 import { isExcludedDomain } from '@/lib/excluded-domains';
 import { UNINSTALL_FEEDBACK_URL } from '@/lib/links';
 import { recordInstallDate } from '@/lib/review-prompt';
+import { deleteRemoteUsage } from '@/lib/usage/send';
+import { USAGE_STORAGE_KEY } from '@/lib/usage/store';
 import type { ClosedSession, EngineState, Session, Settings } from '@/lib/types';
 
 // Firefox MV2 builds expose browserAction; Chromium MV3 exposes action.
@@ -847,7 +849,9 @@ export default defineBackground(() => {
       // (install trivia, not user data — and clearing the dismissal would start
       // nagging someone who already said no), plus `settings`, which is the user's
       // preferences and has its own controls.
+      await deleteRemoteUsage();
       await browser.storage.local.remove([
+        USAGE_STORAGE_KEY,
         'notifyState',
         'keyMigrationV2',
         'budgetNotifyState',

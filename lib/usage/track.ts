@@ -5,7 +5,7 @@ import { bucketDays, bucketMs, bucketScroll } from './buckets';
 import type { UsageEvent, UsageEventName, UsageProps, UsageSurface } from './events';
 import { USAGE_ID_PATTERN } from './events';
 import { USAGE_ENDPOINT, buildSettingsSnapshot, claimSettingsSnapshot, sendQueuedUsage } from './send';
-import { enqueueUsageEvents } from './store';
+import { enqueueUsageEvents, updateUsageState } from './store';
 
 // Anonymous usage stats. Runs only in builds with a stats address. Pages mark
 // elements with data-track="id" (click), data-track-hover, data-track-view and
@@ -33,7 +33,12 @@ async function flushPending(): Promise<void> {
   if (!pendingEvents.length) return;
   const events = pendingEvents;
   pendingEvents = [];
-  await enqueueUsageEvents(events);
+  try {
+    if ((await getSettings()).usageStats) await enqueueUsageEvents(events);
+    else await updateUsageState(() => ({ queue: [] }));
+  } catch {
+    pendingEvents = [...events, ...pendingEvents];
+  }
 }
 
 function readId(element: Element | null, attribute: string): string {
@@ -59,6 +64,8 @@ function whenIdle(task: () => void): void {
 function startTracking(surface: UsageSurface): void {
   activeSurface = surface;
   const openedAt = performance.now();
+  let sessionStartedAt = openedAt;
+  let isHidden = false;
   const hoverStart = new Map<string, number>();
   const hoverTotal = new Map<string, number>();
   const viewStart = new Map<string, number>();
@@ -161,14 +168,23 @@ function startTracking(surface: UsageSurface): void {
     viewTotal.clear();
     const pageHeight = document.documentElement.scrollHeight;
     const isScrollable = deepestBottom > 0 && pageHeight > window.innerHeight;
-    trackEvent('session', { length: bucketMs(now - openedAt), scroll: isScrollable ? bucketScroll(deepestBottom / pageHeight) : '25' });
+    trackEvent('session', { length: bucketMs(now - sessionStartedAt), scroll: isScrollable ? bucketScroll(deepestBottom / pageHeight) : '25' });
     deepestBottom = 0;
   };
 
-  const handleHide = () => {
-    if (document.visibilityState !== 'hidden') return;
+  // One session per hidden period, even when visibilitychange and pagehide both fire.
+  const closeSession = () => {
+    if (isHidden) return;
+    isHidden = true;
     closeAggregates();
-    void flushPending().then(() => sendQueuedUsage());
+    flushPending().then(() => sendQueuedUsage()).catch(() => {});
+  };
+  const handleVisibilityChange = () => {
+    if (document.visibilityState === 'hidden') closeSession();
+    else {
+      isHidden = false;
+      sessionStartedAt = performance.now();
+    }
   };
 
   document.addEventListener('click', handleClick, true);
@@ -177,15 +193,17 @@ function startTracking(surface: UsageSurface): void {
   window.addEventListener('scroll', handleScroll, { passive: true });
   window.addEventListener('error', handleError);
   window.addEventListener('unhandledrejection', handleRejection);
-  document.addEventListener('visibilitychange', handleHide);
-  window.addEventListener('pagehide', handleHide);
+  document.addEventListener('visibilitychange', handleVisibilityChange);
+  window.addEventListener('pagehide', closeSession);
 
   whenIdle(() => {
-    void countHistoryDays().then((days) => trackEvent('app_open', { load: bucketMs(openedAt), history: bucketDays(days) }));
-    void claimSettingsSnapshot().then(async (isFirstToday) => {
-      if (isFirstToday) trackEvent('settings', buildSettingsSnapshot(await getSettings()));
-    });
-    void sendQueuedUsage();
+    countHistoryDays().then((days) => trackEvent('app_open', { load: bucketMs(openedAt), history: bucketDays(days) })).catch(() => {});
+    claimSettingsSnapshot()
+      .then(async (isFirstToday) => {
+        if (isFirstToday) trackEvent('settings', buildSettingsSnapshot(await getSettings()));
+      })
+      .catch(() => {});
+    sendQueuedUsage().catch(() => {});
   });
 }
 

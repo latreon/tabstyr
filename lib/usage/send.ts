@@ -1,5 +1,6 @@
 import { browser } from 'wxt/browser';
 import { dateKey } from '@/lib/time';
+import { getSettings } from '@/lib/settings';
 import type { Settings } from '@/lib/types';
 import { bucketCount, bucketDays, bucketViewport } from './buckets';
 import {
@@ -77,20 +78,39 @@ export async function claimSettingsSnapshot(now = Date.now()): Promise<boolean> 
   return isFirst;
 }
 
-/** Sends the queue in batches. At most once every 5 minutes. A failed send keeps the events for later. */
+/** Sends the queue in batches. At most once every 5 minutes, also after a failed send. */
 export async function sendQueuedUsage(now = Date.now()): Promise<boolean> {
-  if (!USAGE_ENDPOINT) return false;
-  const state = await getUsageState();
-  if (!state.anon || !state.queue.length || now - state.lastSentAt < MIN_SEND_GAP_MS) return false;
+  if (!USAGE_ENDPOINT || !(await getSettings()).usageStats) return false;
+  // The attempt is claimed before the request, so a second page or a failed send waits for the gap.
+  let isClaimed = false;
+  const state = await updateUsageState((current) => {
+    isClaimed = !!current.anon && current.queue.length > 0 && now - current.lastSentAt >= MIN_SEND_GAP_MS;
+    return isClaimed ? { lastSentAt: now } : {};
+  });
+  if (!isClaimed) return false;
   const events: UsageEvent[] = state.queue.slice(0, MAX_BATCH_EVENTS);
   const batch: UsageBatch = { anon: state.anon, ctx: buildUsageContext(), events };
+  let response: Response;
   try {
     // text/plain keeps this a simple request, so the browser sends no preflight first.
-    const response = await fetch(`${USAGE_ENDPOINT}/v1/events`, { method: 'POST', body: JSON.stringify(batch), headers: { 'content-type': 'text/plain' }, keepalive: true });
-    if (!response.ok) return false;
+    response = await fetch(`${USAGE_ENDPOINT}/v1/events`, { method: 'POST', body: JSON.stringify(batch), headers: { 'content-type': 'text/plain' }, keepalive: true });
   } catch {
     return false;
   }
-  await updateUsageState((latest) => (latest.anon === state.anon ? { queue: latest.queue.slice(events.length), lastSentAt: now } : {}));
-  return true;
+  // A rejected batch (4xx except 429) can never succeed, so it is dropped too.
+  const isRejected = response.status >= 400 && response.status < 500 && response.status !== 429;
+  if (!response.ok && !isRejected) return false;
+  await updateUsageState((latest) => (latest.anon === state.anon ? { queue: latest.queue.slice(events.length) } : {}));
+  return response.ok;
+}
+
+/** Asks the stats server to delete everything held for this anonymous id. Errors are ignored. */
+export async function deleteRemoteUsage(): Promise<void> {
+  if (!USAGE_ENDPOINT) return;
+  try {
+    const { anon } = await getUsageState();
+    if (anon) await fetch(`${USAGE_ENDPOINT}/v1/me`, { method: 'DELETE', body: JSON.stringify({ anon }), headers: { 'content-type': 'text/plain' }, keepalive: true });
+  } catch {
+    // The local copy is removed either way.
+  }
 }

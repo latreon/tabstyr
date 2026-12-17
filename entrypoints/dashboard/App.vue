@@ -32,7 +32,7 @@ import RingLogo from '@/components/RingLogo.vue';
 import ThemeToggle from '@/components/ThemeToggle.vue';
 import PrivacyDialog from '@/components/PrivacyDialog.vue';
 import { COFFEE_URL } from '@/lib/support';
-import { CHROME_STORE_REVIEW_URL } from '@/lib/links';
+import { HAS_REVIEW_PAGE, REVIEW_URL } from '@/lib/links';
 import { budgetNotification } from '@/lib/i18n/notify';
 
 const { t, locale: activeLocale } = useI18n();
@@ -190,6 +190,11 @@ function onGoto(tabId: number) {
   tabsMode.value = null;
   void focusTab(tabId);
 }
+function openPrivacyFromHash() {
+  if (location.hash !== '#privacy') return;
+  showPrivacy.value = true;
+  history.replaceState(null, '', location.pathname); // drop the hash from the URL
+}
 onMounted(async () => {
   await locale.load();
   await reload();
@@ -197,10 +202,8 @@ onMounted(async () => {
   refreshTimer = setInterval(onVisible, POLL_MS);
   // Deep-linked with #privacy (from the site's privacy page, or a bookmark) — show
   // the in-app overlay rather than a separate page.
-  if (location.hash === '#privacy') {
-    showPrivacy.value = true;
-    history.replaceState(null, '', location.pathname); // drop the hash from the URL
-  }
+  openPrivacyFromHash();
+  window.addEventListener('hashchange', openPrivacyFromHash);
   if (location.hash === '#stale') {
     history.replaceState(null, '', location.pathname); // drop the hash from the URL
     // Opened from the popup's stale button — jump straight into the actionable
@@ -214,12 +217,13 @@ onMounted(async () => {
   }
   // Never alongside onboarding — a brand-new install is nowhere near the
   // day-6 threshold anyway, but the check is explicit rather than assumed.
-  if (!s.showOnboarding.value) showReviewPrompt.value = await shouldShowReviewPrompt(Date.now());
+  if (HAS_REVIEW_PAGE && !s.showOnboarding.value) showReviewPrompt.value = await shouldShowReviewPrompt(Date.now());
 });
 
 onBeforeUnmount(() => {
   document.removeEventListener('visibilitychange', onVisible);
   clearInterval(refreshTimer);
+  window.removeEventListener('hashchange', openPrivacyFromHash);
   clearTimeout(toastTimer);
 });
 </script>
@@ -230,7 +234,7 @@ onBeforeUnmount(() => {
     <header class="head">
       <h1 class="brand"><RingLogo :size="24" /> TabStyr</h1>
       <div class="head-right">
-        <a class="coffee-badge tip-right" data-track="rate" :href="CHROME_STORE_REVIEW_URL" target="_blank" rel="noopener"
+        <a v-if="HAS_REVIEW_PAGE" class="coffee-badge tip-right" data-track="rate" :href="REVIEW_URL" target="_blank" rel="noopener"
            :data-tip="t('support.rate')" :aria-label="t('support.rate')">
           <svg class="coffee-icon" viewBox="0 0 24 24" aria-hidden="true">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />

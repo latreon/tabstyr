@@ -79,6 +79,9 @@ onUnmounted(() => {
           <li>{{ t('privacy.not3') }}</li>
         </ul>
 
+        <h3>{{ t('privacy.usageTitle') }}</h3>
+        <p>{{ t('privacy.usageBody') }}</p>
+
         <h3>{{ t('privacy.accuracyTitle') }}</h3>
         <ul>
           <li>{{ t('privacy.accuracy1') }}</li>

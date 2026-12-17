@@ -1,3 +1,5 @@
+import { brandIconUrl } from '@ext/brand-icons';
+
 // Site icons for the Browsing Wrapped story + share card.
 //
 // PRIVACY: the Wrapped tool makes ZERO network requests, it must honor the
@@ -12,9 +14,9 @@
 // preloader need no changes: `faviconUrl` returns null (card → letter chip),
 // `resolvedFavicon` stays null (SiteIcon → letter chip), and preloading is inert.
 
-/** Always null, no remote favicon is fetched. Callers render a letter chip. */
-export function faviconUrl(_domain: string): string | null {
-  return null;
+/** A built-in logo for a few well-known sites, else null (letter chip). Never remote. */
+export function faviconUrl(domain: string): string | null {
+  return brandIconUrl(domain);
 }
 
 /** No remote favicon sources, kept for callers that expect the array shape. */
@@ -22,9 +24,9 @@ export function faviconSources(_domain: string): string[] {
   return [];
 }
 
-/** Always null, the icon is never resolved to a remote URL. */
-export function resolvedFavicon(_domain: string): string | null | undefined {
-  return null;
+/** A built-in logo for a few well-known sites, else null. Never a remote URL. */
+export function resolvedFavicon(domain: string): string | null | undefined {
+  return brandIconUrl(domain);
 }
 
 /** No-op: nothing is preloaded because nothing is fetched. */

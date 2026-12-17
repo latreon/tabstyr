@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import { CHROME_STORE_REVIEW_URL } from '@/lib/links';
+import { REVIEW_URL } from '@/lib/links';
 
 const emit = defineEmits<{ dismiss: [] }>();
 const { t } = useI18n();
 
 function rate() {
-  window.open(CHROME_STORE_REVIEW_URL, '_blank', 'noopener');
+  window.open(REVIEW_URL, '_blank', 'noopener');
   emit('dismiss');
 }
 </script>

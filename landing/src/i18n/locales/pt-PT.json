@@ -239,7 +239,7 @@
     "eyebrow": "Política de privacidade",
     "titleNum": "0 bytes",
     "titleRest": "de dados de navegação saem do teu dispositivo.",
-    "updated": "Última atualização: 2026-10-07",
+    "updated": "Última atualização: 2026-12-17",
     "leadStrong": "A extensão TabStyr não recolhe, transmite nem partilha os teus dados de navegação.",
     "leadRest": "Tudo o que regista fica no teu dispositivo. Não há contas nem anúncios.",
     "storesTitle": "O que guarda (localmente, no IndexedDB do teu navegador)",
@@ -273,7 +273,7 @@
       "Não lê o conteúdo das páginas, apenas metadados de separadores (URL/título) das APIs padrão de extensões."
     ],
     "usageTitle": "Contagens de utilização anónimas",
-    "usageBody": "O TabStyr envia contagens anónimas para o próprio servidor, como os botões que são usados, a rapidez com que os ecrãs carregam e tipos básicos de erro, com um id anónimo aleatório. Nunca envia sites, URLs, títulos de página, tempo por site nem o teu endereço IP. O servidor apaga estes dados após 13 meses. No Firefox, só são enviados se permitires estes dados nas permissões do complemento.",
+    "usageBody": "O TabStyr envia contagens anónimas para o seu próprio servidor: que botões e mosaicos são usados, tempos de hover e de deslocamento, tempos de carregamento, cliques repetidos ou sem efeito, se os passos de importação, exportação e restauro terminam, códigos de erro básicos, uma imagem geral das suas definições (valores ligado ou desligado e contagens), a versão da extensão, o navegador, o sistema, o idioma, o intervalo do tamanho da janela e um ID anónimo aleatório. Nunca envia sites, URLs, títulos de página, tempo por site nem o seu endereço IP. O servidor elimina estes dados após 13 meses. Pode desativar nas Definições da extensão. No Firefox só é enviado se o permitir nas permissões do suplemento.",
     "permsTitle": "Permissões",
     "permCol": "Permissão",
     "purposeCol": "Finalidade",
@@ -386,6 +386,8 @@
     "pause": "Pausar",
     "play": "Reproduzir",
     "startOver": "Recomeçar",
+    "musicOn": "Ativar a música",
+    "musicOff": "Desativar a música",
     "page": {
       "back": "← Voltar ao site"
     },

@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { faviconUrl, isLightFavicon, letterChip } from '@/lib/favicon';
+import { brandIconUrl } from '@/lib/brand-icons';
 
 const props = defineProps<{ domain: string }>();
 const failed = ref(false);
 const isLight = ref(false);
 const src = computed(() => faviconUrl(props.domain));
 const chip = computed(() => letterChip(props.domain));
+const brandIcon = computed(() => brandIconUrl(props.domain));
 // Internal browser pages (chrome://, edge://, about:) have no real favicon —
 // show the browser's own glyph instead of a letter chip.
 const special = computed(() => SPECIAL_ICONS[props.domain] ?? null);
@@ -65,6 +67,7 @@ const SPECIAL_ICONS: Record<string, 'chrome' | 'edge'> = {
     @error="failed = true"
     @load="onLoad"
   />
+  <img v-else-if="brandIcon" class="favicon raster" :src="brandIcon" alt="" />
   <span v-else class="favicon chip" :style="{ background: chip.color }" aria-hidden="true">{{ chip.letter }}</span>
 </template>
 

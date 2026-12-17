@@ -239,7 +239,7 @@
     "eyebrow": "Informativa sulla privacy",
     "titleNum": "0 byte",
     "titleRest": "di dati di navigazione lasciano il tuo dispositivo.",
-    "updated": "Ultimo aggiornamento: 2026-10-07",
+    "updated": "Ultimo aggiornamento: 2026-12-17",
     "leadStrong": "L'estensione TabStyr non raccoglie, trasmette né condivide i tuoi dati di navigazione.",
     "leadRest": "Tutto ciò che registra resta sul tuo dispositivo. Non ci sono account né pubblicità.",
     "storesTitle": "Cosa memorizza (localmente, nell'IndexedDB del tuo browser)",
@@ -273,7 +273,7 @@
       "Non legge il contenuto delle pagine, solo i metadati delle schede (URL/titolo) dalle API standard delle estensioni."
     ],
     "usageTitle": "Conteggi d'uso anonimi",
-    "usageBody": "TabStyr invia conteggi anonimi al proprio server, ad esempio quali pulsanti vengono usati, quanto velocemente si caricano le schermate e i tipi di errore di base, con un id anonimo casuale. Non invia mai siti web, URL, titoli di pagina, tempo per sito né il tuo indirizzo IP. Il server elimina questi dati dopo 13 mesi. In Firefox vengono inviati solo se consenti questi dati nelle autorizzazioni del componente aggiuntivo.",
+    "usageBody": "TabStyr invia conteggi anonimi al proprio server: quali pulsanti e riquadri vengono usati, tempi di hover e di scorrimento, tempi di caricamento, clic ripetuti o a vuoto, se i passaggi di importazione, esportazione e ripristino si concludono, codici di errore di base, un quadro generale delle tue impostazioni (valori attivo o disattivo e conteggi), la versione dell'estensione, il browser, il sistema, la lingua, l'intervallo della dimensione della finestra e un ID anonimo casuale. Non invia mai siti web, URL, titoli di pagina, tempo per sito né il tuo indirizzo IP. Il server elimina questi dati dopo 13 mesi. Puoi disattivarlo nelle Impostazioni dell'estensione. In Firefox viene inviato solo se lo consenti nei permessi del componente aggiuntivo.",
     "permsTitle": "Autorizzazioni",
     "permCol": "Autorizzazione",
     "purposeCol": "Scopo",
@@ -386,6 +386,8 @@
     "pause": "Pausa",
     "play": "Riproduci",
     "startOver": "Ricomincia",
+    "musicOn": "Attiva la musica",
+    "musicOff": "Disattiva la musica",
     "drop": {
       "title": "Browsing Wrapped",
       "lede": "Scopri dove è finito davvero il tuo tempo.",

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import ReviewPrompt from '@/components/ReviewPrompt.vue';
-import { CHROME_STORE_REVIEW_URL } from '@/lib/links';
+import { REVIEW_URL } from '@/lib/links';
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -49,7 +49,7 @@ describe('ReviewPrompt', () => {
     const openSpy = vi.spyOn(window, 'open').mockReturnValue(null);
     const w = mount(ReviewPrompt);
     w.get('.actions .btn-primary').trigger('click');
-    expect(openSpy).toHaveBeenCalledWith(CHROME_STORE_REVIEW_URL, '_blank', 'noopener');
+    expect(openSpy).toHaveBeenCalledWith(REVIEW_URL, '_blank', 'noopener');
     expect(w.emitted('dismiss')).toHaveLength(1);
     w.unmount();
   });
