@@ -354,7 +354,7 @@ async function slideTrends() {
 const slideDetail = () =>
   panelSlide(
     '8-detail',
-    'docs/store/producthunt/screenshots/modal-domain-dark.png',
+    'e2e/__screenshots__/modal-domain-dark.png',
     'Drill into any site.',
     'Tap a domain for the full picture: when you visit, how long, and how it trends.',
   );
