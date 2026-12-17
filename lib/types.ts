@@ -114,8 +114,6 @@ export interface Settings {
    * — the same treatment an excluded domain gets, just applied to everything.
    */
   trackingPaused: boolean;
-  /** Sends anonymous usage counts, in builds that have a stats address. */
-  usageStats: boolean;
   /**
    * Days between automatic backup exports (a JSON file saved to the browser's
    * downloads location, same format as the manual "Export JSON" button).

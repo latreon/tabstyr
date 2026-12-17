@@ -273,7 +273,7 @@
       "No lee el contenido de las páginas: solo metadatos de las pestañas (URL/título) desde las API estándar de extensiones."
     ],
     "usageTitle": "Recuentos de uso anónimos",
-    "usageBody": "TabStyr envía recuentos anónimos a su propio servidor: qué botones y tarjetas se usan, tiempos de hover y de desplazamiento, tiempos de carga, clics repetidos o sin efecto, si terminan los pasos de importar, exportar y restaurar, códigos de error básicos, una imagen aproximada de tus ajustes (valores de activado o desactivado y recuentos), la versión de la extensión, el navegador, el sistema, el idioma, el rango del tamaño de ventana y un ID anónimo aleatorio. Nunca envía sitios web, URL, títulos de página, tiempo por sitio ni tu dirección IP. El servidor borra estos datos a los 13 meses. Puedes desactivarlo en los Ajustes de la extensión. En Firefox solo se envía si lo permites en los permisos del complemento.",
+    "usageBody": "TabStyr envía recuentos anónimos a su propio servidor: qué botones y tarjetas se usan, tiempos de hover y de desplazamiento, tiempos de carga, clics repetidos o sin efecto, si terminan los pasos de importar, exportar y restaurar, códigos de error básicos, una imagen aproximada de tus ajustes (valores de activado o desactivado y recuentos), la versión de la extensión, el navegador, el sistema, el idioma, el rango del tamaño de ventana y un ID anónimo aleatorio. Nunca envía sitios web, URL, títulos de página, tiempo por sitio ni tu dirección IP. El servidor borra estos datos a los 13 meses. En Firefox solo se envía si lo permites en los permisos del complemento.",
     "permsTitle": "Permisos",
     "permCol": "Permiso",
     "purposeCol": "Propósito",

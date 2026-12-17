@@ -5,7 +5,7 @@ import { bucketDays, bucketMs, bucketScroll } from './buckets';
 import type { UsageEvent, UsageEventName, UsageProps, UsageSurface } from './events';
 import { USAGE_ID_PATTERN } from './events';
 import { USAGE_ENDPOINT, buildSettingsSnapshot, claimSettingsSnapshot, sendQueuedUsage } from './send';
-import { enqueueUsageEvents, updateUsageState } from './store';
+import { enqueueUsageEvents } from './store';
 
 // Anonymous usage stats. Runs only in builds with a stats address. Pages mark
 // elements with data-track="id" (click), data-track-hover, data-track-view and
@@ -34,8 +34,7 @@ async function flushPending(): Promise<void> {
   const events = pendingEvents;
   pendingEvents = [];
   try {
-    if ((await getSettings()).usageStats) await enqueueUsageEvents(events);
-    else await updateUsageState(() => ({ queue: [] }));
+    await enqueueUsageEvents(events);
   } catch {
     pendingEvents = [...events, ...pendingEvents];
   }

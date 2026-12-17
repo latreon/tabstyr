@@ -146,14 +146,5 @@ describe('usage tracker', () => {
     expect(names).toContain('error');
   });
 
-  test('turning usage counts off drops the queue instead of saving it', async () => {
-    await fakeBrowser.storage.local.set({ settings: { usageStats: false } });
-    const { initUsage, trackFlow } = await loadTracker();
-    await initUsage('popup');
-    trackFlow('wipe', 'start');
-    Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
-    document.dispatchEvent(new Event('visibilitychange'));
-    await new Promise((resolve) => setTimeout(resolve, 20));
-    expect((await getUsageState()).queue).toHaveLength(0);
-  });
+
 });

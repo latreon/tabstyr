@@ -1,5 +1,5 @@
 // Store and review screenshots (not an assertion test): writes to e2e/__screenshots__/,
-// which scripts/make-producthunt-shots.mjs and the store QA checklist use.
+// which scripts/make-store-slides.mjs uses.
 declare const chrome: any;
 
 import { test as base, chromium, expect, type BrowserContext } from '@playwright/test';
