@@ -13,6 +13,7 @@ e2e/__screenshots__/
 .env
 .env.*
 !.env.example
+.dev.vars
 
 # Coverage output (vitest --coverage)
 coverage/
