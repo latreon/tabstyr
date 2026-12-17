@@ -3,8 +3,6 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n';
 import { browser } from 'wxt/browser';
 import { trackFlow } from '@/lib/usage/track';
-import { USAGE_ENDPOINT } from '@/lib/usage/send';
-import { updateUsageState } from '@/lib/usage/store';
 import { broadcastSettingsChanged, getSettings, saveSettings } from '@/lib/settings';
 import { useTheme } from '@/composables/useTheme';
 import { useLocale } from '@/composables/useLocale';
@@ -50,7 +48,6 @@ const audioEnabled = ref(true);
 const notificationsEnabled = ref(true);
 const pageToast = ref(false);
 const trackingPaused = ref(false);
-const usageStats = ref(true);
 // SelectBox works over string values; converted to/from the numeric setting
 // (days, 0 = off) at the read/write boundary.
 const autoExportDays = ref('0');
@@ -104,7 +101,6 @@ onMounted(async () => {
   // A restored backup can say on while this browser never granted the access.
   pageToast.value = s.pageToast && (await browser.permissions.contains({ origins: ['<all_urls>'] }));
   trackingPaused.value = s.trackingPaused;
-  usageStats.value = s.usageStats;
   autoExportDays.value = String(s.autoExportDays);
   sessionAlertMinutes.value = s.sessionAlertMinutes;
   autoSleepEnabled.value = s.autoSleepEnabled;
@@ -136,7 +132,7 @@ async function setTheme(next: 'light' | 'dark') {
 
 // Auto-save the numeric/toggle preferences. Debounced so rapid stepper clicks
 // collapse into one write + one toast, and one settings-changed broadcast.
-const settingRefs = { staleDays, idleSeconds, audioEnabled, notificationsEnabled, trackingPaused, usageStats, autoExportDays, sessionAlertMinutes, autoSleepEnabled, autoSleepMinutes, focusTarget };
+const settingRefs = { staleDays, idleSeconds, audioEnabled, notificationsEnabled, trackingPaused, autoExportDays, sessionAlertMinutes, autoSleepEnabled, autoSleepMinutes, focusTarget };
 type SettingKey = keyof typeof settingRefs;
 // Only keys the user changed here are saved, so a stale value of an untouched key
 // (e.g. pause toggled in the popup) is never written back.
@@ -149,7 +145,6 @@ async function persistSettings() {
     await saveSettings(
       Object.fromEntries(keys.map((key) => [key, key === 'autoExportDays' ? Number(autoExportDays.value) : key === 'autoSleepMinutes' ? Number(autoSleepMinutes.value) : settingRefs[key].value])),
     );
-    if (keys.includes('usageStats') && !usageStats.value) await updateUsageState(() => ({ queue: [] }));
     await broadcastSettingsChanged();
     emit('changed'); // refresh the dashboard so the focus goal reflects immediately
     showToast(t('settings.saved'));
@@ -617,13 +612,6 @@ async function confirmWipe() {
       <NumberStepper v-model="focusTarget" :min="10" :max="90" :step="5" :label="t('settings.focusTarget')" />
     </div>
     <p class="field-hint">{{ t('settings.focusTargetHint') }}</p>
-    <template v-if="USAGE_ENDPOINT">
-      <div class="field check">
-        <span class="field-label">{{ t('settings.usageStats') }}</span>
-        <ToggleSwitch v-model="usageStats" :label="t('settings.usageStats')" />
-      </div>
-      <p class="field-hint">{{ t('settings.usageStatsHint') }}</p>
-    </template>
     <div class="actions">
       <button type="button" class="btn btn-ghost btn-sm" @click="replayOnboarding">{{ t('settings.showIntro') }}</button>
       <button class="btn btn-danger btn-sm" @click="showWipeModal = true">{{ t('settings.wipe') }}</button>

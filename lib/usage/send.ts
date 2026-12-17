@@ -1,6 +1,5 @@
 import { browser } from 'wxt/browser';
 import { dateKey } from '@/lib/time';
-import { getSettings } from '@/lib/settings';
 import type { Settings } from '@/lib/types';
 import { bucketCount, bucketDays, bucketViewport } from './buckets';
 import {
@@ -80,7 +79,7 @@ export async function claimSettingsSnapshot(now = Date.now()): Promise<boolean> 
 
 /** Sends the queue in batches. At most once every 5 minutes, also after a failed send. */
 export async function sendQueuedUsage(now = Date.now()): Promise<boolean> {
-  if (!USAGE_ENDPOINT || !(await getSettings()).usageStats) return false;
+  if (!USAGE_ENDPOINT) return false;
   // The attempt is claimed before the request, so a second page or a failed send waits for the gap.
   let isClaimed = false;
   const state = await updateUsageState((current) => {
