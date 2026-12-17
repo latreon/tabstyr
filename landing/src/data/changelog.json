@@ -1,5 +1,11 @@
 [
   {
+    "body": "### TabStyr 2.7.3\n\n#### Changed\n\n- The six new Browsing Wrapped slides are now translated into all 12 languages.\n\n#### Fixes\n\n- Pausing a Wrapped story holds the progress bar where it is, and play continues from there.\n- The stats server now logs failed requests, and its report page answers odd view names with a clear error.\n",
+    "name": "v2.7.3",
+    "publishedAt": "2026-12-17T16:06:53Z",
+    "tag": "v2.7.3"
+  },
+  {
     "body": "### TabStyr 2.7.2\n\n#### New\n\n- **More Browsing Wrapped slides**: up to six new slides show your typical day, biggest category, number of visits, longest single visit, background listening and productive time.\n- **A livelier Wrapped story**: moving backdrops, smoother slide changes, and music with a soft drum, an echo and a different mood for each slide.\n\n#### Changed\n\n- Wrapped numbers count up in clear steps and start near the final value.\n- The \"Your shareable card\" label in Wrapped is easier to read.\n\n#### Fixes\n\n- Time is no longer counted when you come back from a break while another app is in front.\n- After an update or a browser restart, the tab already in front is tracked within a minute.\n- \"Delete everything\" now shows \"Wipe failed\" when the delete did not work.\n",
     "name": "v2.7.2",
     "publishedAt": "2026-12-17T14:11:13Z",
