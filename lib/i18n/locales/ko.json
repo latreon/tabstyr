@@ -258,7 +258,6 @@
     "idleSeconds": "유휴 시간 제한 (초)",
     "pauseTracking": "추적 일시 중지",
     "pauseTrackingHint": "다시 켤 때까지 모든 추적을 멈춥니다. 기록된 시간은 남습니다.",
-    "privacyLink": "개인정보 처리방침",
     "countAudio": "백그라운드 오디오 집계",
     "wipe": "모든 데이터 지우기",
     "saved": "설정이 저장되었습니다",
