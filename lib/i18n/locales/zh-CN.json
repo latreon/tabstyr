@@ -259,6 +259,7 @@
     "pauseTracking": "暂停跟踪",
     "pauseTrackingHint": "停止所有跟踪，直到你重新开启。已记录的时间会保留。",
     "countAudio": "统计后台音频",
+    "usageStats": "发送匿名使用统计",
     "wipe": "清除所有数据",
     "saved": "设置已保存",
     "saveFailed": "无法保存设置",

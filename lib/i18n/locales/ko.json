@@ -259,6 +259,7 @@
     "pauseTracking": "추적 일시 중지",
     "pauseTrackingHint": "다시 켤 때까지 모든 추적을 멈춥니다. 기록된 시간은 남습니다.",
     "countAudio": "백그라운드 오디오 집계",
+    "usageStats": "익명 사용 통계 보내기",
     "wipe": "모든 데이터 지우기",
     "saved": "설정이 저장되었습니다",
     "saveFailed": "설정을 저장하지 못했습니다",

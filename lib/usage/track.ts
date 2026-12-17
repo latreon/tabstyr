@@ -219,6 +219,6 @@ async function isAllowedByBrowser(): Promise<boolean> {
 
 /** Call once from a page entry point. Does nothing in builds without a stats address. */
 export async function initUsage(surface: UsageSurface): Promise<void> {
-  if (!USAGE_ENDPOINT || activeSurface || !(await isAllowedByBrowser())) return;
+  if (!USAGE_ENDPOINT || activeSurface || !(await isAllowedByBrowser()) || !(await getSettings()).usageStatsEnabled) return;
   startTracking(surface);
 }

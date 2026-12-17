@@ -259,6 +259,7 @@
     "pauseTracking": "Pausar seguimiento",
     "pauseTrackingHint": "Detiene todo el seguimiento hasta que lo vuelvas a activar. El tiempo registrado se conserva.",
     "countAudio": "Contar audio en segundo plano",
+    "usageStats": "Enviar recuentos de uso anónimos",
     "wipe": "Borrar todos los datos",
     "saved": "Ajustes guardados",
     "saveFailed": "No se pudieron guardar los ajustes",

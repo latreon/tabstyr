@@ -259,6 +259,7 @@
     "pauseTracking": "Tracking pausieren",
     "pauseTrackingHint": "Stoppt das gesamte Tracking, bis du es wieder einschaltest. Erfasste Zeit bleibt.",
     "countAudio": "Hintergrund-Audio zählen",
+    "usageStats": "Anonyme Nutzungszahlen senden",
     "wipe": "Alle Daten löschen",
     "saved": "Einstellungen gespeichert",
     "saveFailed": "Einstellungen konnten nicht gespeichert werden",

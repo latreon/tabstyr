@@ -259,6 +259,7 @@
     "pauseTracking": "Pausar o registo",
     "pauseTrackingHint": "Pára todo o registo até o voltares a ativar. O tempo já registado continua guardado.",
     "countAudio": "Contar áudio em segundo plano",
+    "usageStats": "Enviar contagens de utilização anónimas",
     "wipe": "Apagar todos os dados",
     "saved": "Definições guardadas",
     "saveFailed": "Não foi possível guardar as definições",
