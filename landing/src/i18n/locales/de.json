@@ -442,6 +442,30 @@
       "persona": {
         "kicker": "Dieses Jahr warst du"
       },
+      "average": {
+        "kicker": "Ein typischer Tag",
+        "caption": "aktives Surfen an jedem Tag, an dem du online warst"
+      },
+      "topCategory": {
+        "kicker": "Deine größte Kategorie",
+        "caption": "{pct}% deiner Zeit sind hier gelandet"
+      },
+      "longestVisit": {
+        "kicker": "Längster einzelner Besuch",
+        "caption": "eine Seite, ohne wegzuschauen"
+      },
+      "visits": {
+        "kicker": "Besuche",
+        "caption": "so oft hast du eine Seite geöffnet"
+      },
+      "productive": {
+        "kicker": "Produktive Zeit",
+        "caption": "auf Seiten, die deine Arbeit voranbringen"
+      },
+      "audio": {
+        "kicker": "Im Hintergrund gehört",
+        "caption": "Audio lief, während du anderes gemacht hast"
+      },
       "sites": {
         "kicker": "Erkundete Seiten",
         "caption": "verschiedene Websites besucht"

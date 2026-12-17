@@ -439,6 +439,30 @@
       "persona": {
         "kicker": "Bu yıl şuydunuz"
       },
+      "average": {
+        "kicker": "Sıradan bir gün",
+        "caption": "çevrimiçi olduğun her gün etkin gezinme"
+      },
+      "topCategory": {
+        "kicker": "En büyük kategorin",
+        "caption": "zamanının %{pct} kadarı buraya gitti"
+      },
+      "longestVisit": {
+        "kicker": "En uzun tek ziyaret",
+        "caption": "tek bir site, gözünü ayırmadan"
+      },
+      "visits": {
+        "kicker": "Ziyaretler",
+        "caption": "bir siteyi açma sayın"
+      },
+      "productive": {
+        "kicker": "Verimli zaman",
+        "caption": "işini ilerleten sitelerde geçti"
+      },
+      "audio": {
+        "kicker": "Arka planda dinleme",
+        "caption": "başka işler yaparken çalan ses"
+      },
       "sites": {
         "kicker": "Keşfedilen siteler",
         "caption": "farklı site ziyaret ettin"

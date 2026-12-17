@@ -439,6 +439,30 @@
       "persona": {
         "kicker": "今年のあなたは"
       },
+      "average": {
+        "kicker": "いつもの1日",
+        "caption": "オンラインだった日の平均アクティブ時間"
+      },
+      "topCategory": {
+        "kicker": "いちばん多いカテゴリ",
+        "caption": "全体の{pct}%がここでした"
+      },
+      "longestVisit": {
+        "kicker": "最長の1回の訪問",
+        "caption": "ひとつのサイトを見続けた時間"
+      },
+      "visits": {
+        "kicker": "訪問回数",
+        "caption": "サイトを開いた回数"
+      },
+      "productive": {
+        "kicker": "生産的な時間",
+        "caption": "仕事が進むサイトで過ごした時間"
+      },
+      "audio": {
+        "kicker": "バックグラウンド再生",
+        "caption": "ほかの作業をしながら流れていた音声"
+      },
       "sites": {
         "kicker": "訪れたサイト数",
         "caption": "種類のサイトを閲覧"

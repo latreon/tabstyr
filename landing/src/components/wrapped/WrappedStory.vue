@@ -261,7 +261,7 @@ const rootStyle = computed(() => ({ '--w-a': persona.value.accentA, '--w-b': per
       <div v-for="(s, i) in slides" :key="s.id" class="bar">
         <span
           class="bar-fill"
-          :class="{ done: i < index, run: i === index && animating, here: i === index && !animating }"
+          :class="{ done: i < index, run: i === index && autoplay && !onShare, 'is-paused': paused, here: i === index && !(autoplay && !onShare) }"
           @animationend="i === index && animating ? next() : null"
         />
       </div>
@@ -429,6 +429,7 @@ const rootStyle = computed(() => ({ '--w-a': persona.value.accentA, '--w-b': per
 .bar-fill { display: block; height: 100%; width: 0; background: #fff; border-radius: 2px; box-shadow: 0 0 8px rgba(255, 255, 255, 0.8); }
 .bar-fill.done, .bar-fill.here { width: 100%; }
 .bar-fill.run { width: 0; animation: fillbar 5500ms linear forwards; }
+.bar-fill.run.is-paused { animation-play-state: paused; }
 @keyframes fillbar { to { width: 100%; } }
 
 .top-controls { display: flex; justify-content: space-between; gap: 8px; padding: 10px 16px 0; position: relative; z-index: 2; }
