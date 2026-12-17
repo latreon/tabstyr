@@ -58,6 +58,18 @@ describe('usage sender', () => {
     expect((await getUsageState()).queue).toHaveLength(1);
   });
 
+  test('a failed send starts the gap, and a rejected batch is dropped', async () => {
+    const { sendQueuedUsage, MIN_SEND_GAP_MS } = await loadSender('https://stats.test');
+    await enqueueUsageEvents([click]);
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 500 }));
+    expect(await sendQueuedUsage(1_000_000)).toBe(false);
+    expect(await sendQueuedUsage(1_000_001)).toBe(false);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    fetchSpy.mockResolvedValue(new Response(null, { status: 400 }));
+    await sendQueuedUsage(1_000_000 + MIN_SEND_GAP_MS);
+    expect((await getUsageState()).queue).toHaveLength(0);
+  });
+
   test('the settings snapshot holds only buckets and on/off values', async () => {
     const { buildSettingsSnapshot } = await loadSender('');
     const snapshot = buildSettingsSnapshot({ ...DEFAULT_SETTINGS, excludedDomains: ['bank.example', 'a.test'], autoExportDays: 7, focusTarget: 60, trackingPaused: true });
@@ -88,5 +100,14 @@ describe('usage sender', () => {
       vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(userAgent);
       expect(buildUsageContext()).toMatchObject({ browser: browserName, os: osName });
     }
+  });
+  test('asks the server to delete the anonymous id', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 204 }));
+    const { deleteRemoteUsage } = await loadSender('https://stats.test/');
+    const { anon } = await enqueueUsageEvents([click]);
+    await deleteRemoteUsage();
+    const [url, init] = fetchSpy.mock.calls[0]!;
+    expect(url).toBe('https://stats.test/v1/me');
+    expect(init).toMatchObject({ method: 'DELETE', body: JSON.stringify({ anon }) });
   });
 });

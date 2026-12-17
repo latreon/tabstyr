@@ -21,13 +21,13 @@ export const LOCALES: readonly Locale[] = [
   { code: 'de', label: 'Deutsch', flag: '🇩🇪', slug: 'de', hreflang: 'de' },
   { code: 'fr', label: 'Français', flag: '🇫🇷', slug: 'fr', hreflang: 'fr' },
   { code: 'it', label: 'Italiano', flag: '🇮🇹', slug: 'it', hreflang: 'it' },
+  { code: 'ro', label: 'Română', flag: '🇷🇴', slug: 'ro', hreflang: 'ro' },
   { code: 'pt-PT', label: 'Português', flag: '🇵🇹', slug: 'pt-pt', hreflang: 'pt-PT' },
   { code: 'ru', label: 'Русский', flag: '🇷🇺', slug: 'ru', hreflang: 'ru' },
   { code: 'tr', label: 'Türkçe', flag: '🇹🇷', slug: 'tr', hreflang: 'tr' },
   { code: 'ja', label: '日本語', flag: '🇯🇵', slug: 'ja', hreflang: 'ja' },
   { code: 'ko', label: '한국어', flag: '🇰🇷', slug: 'ko', hreflang: 'ko' },
   { code: 'zh-CN', label: '中文（简体）', flag: '🇨🇳', slug: 'zh-cn', hreflang: 'zh-CN' },
-  { code: 'ro', label: 'Română', flag: '🇷🇴', slug: 'ro', hreflang: 'ro' },
 ] as const;
 
 export type Messages = typeof en;

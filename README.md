@@ -138,7 +138,7 @@ counts, never sites, URLs or titles (see the privacy policy).
 
 ### Look & feel
 - System-aware **dark / light** themes with a manual toggle.
-- **12 languages**: English, Español, Deutsch, Français, Italiano, Português, Română,
+- **12 languages**: English, Español, Deutsch, Français, Italiano, Română, Português,
   Русский, Türkçe, 日本語, 한국어, 中文（简体）.
 - Accessible, keyboard-friendly UI.
 

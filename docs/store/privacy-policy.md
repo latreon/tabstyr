@@ -1,12 +1,12 @@
 # TabStyr — Privacy Policy
 
-_Last updated: 2026-12-16_
+_Last updated: 2026-12-17_
 
 ## Summary
 
 **Your browsing data never leaves your device.** Everything TabStyr records about
 the sites you visit stays in your browser. There are no accounts and no ads, and
-nothing is sold or shared. Outbound connections happen only when you click a link: the optional "Buy me a coffee" link (a Polar checkout page,
+nothing is sold or shared. The extension sends anonymous usage counts to TabStyr's own server, described below. Other outbound connections happen only when you click a link: the optional "Buy me a coffee" link (a Polar checkout page,
 buy.polar.sh), the TabStyr website, the store review page, or a site from your own
 history. Each opens in a new browser tab.
 
@@ -43,11 +43,7 @@ trends. All of it stays on your device.
 
 ## Anonymous usage counts
 
-TabStyr sends anonymous counts to its own server, such as which buttons are used,
-how fast screens load and basic error types, with a random anonymous id. It never
-sends websites, URLs, page titles, time per site or your IP address. The server
-deletes this data after 13 months. In Firefox it is sent only if you allow this
-data in the add-on's permissions.
+TabStyr sends anonymous counts to its own server: which buttons and tiles are used, hover and scroll timings, load times, repeated or dead clicks, whether import, export and restore steps finish, basic error codes, a coarse picture of your settings (on or off values and counts), the extension version, browser, system, language, window size range and a random anonymous id. It never sends websites, URLs, page titles, time per site or your IP address. The server deletes this data after 13 months. You can turn it off in Settings. In Firefox it is sent only if you allow it in the add-on's permissions.
 
 ## Permissions and why they're needed
 

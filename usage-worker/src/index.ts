@@ -44,14 +44,16 @@ function daysAgo(now: Date, days: number): string {
 }
 
 function monthsAgo(now: Date, months: number): string {
-  const date = new Date(now);
-  date.setUTCMonth(date.getUTCMonth() - months);
-  return today(date);
+  const year = now.getUTCFullYear();
+  const month = now.getUTCMonth() - months;
+  const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  return today(new Date(Date.UTC(year, month, Math.min(now.getUTCDate(), lastDay))));
 }
 
 async function handleEvents(request: Request, env: Env, now: Date): Promise<Response> {
+  if (Number(request.headers.get('content-length')) > MAX_BODY_BYTES) return json({ error: 'too_large' }, 413);
   const text = await request.text();
-  if (text.length > MAX_BODY_BYTES) return json({ error: 'too_large' }, 413);
+  if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) return json({ error: 'too_large' }, 413);
   let raw: unknown;
   try {
     raw = JSON.parse(text);
@@ -65,10 +67,14 @@ async function handleEvents(request: Request, env: Env, now: Date): Promise<Resp
   const used = await env.DB.prepare('SELECT COUNT(*) AS total FROM events WHERE anon = ? AND day = ?').bind(batch.anon, day).first<{ total: number }>();
   if ((used?.total ?? 0) + batch.events.length > MAX_EVENTS_PER_ANON_PER_DAY) return json({ error: 'rate_limited' }, 429);
 
-  const insert = 'INSERT INTO events (day, anon, v, browser, os, lang, viewport, surface, event, props) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+  // Each insert checks the count again, so two batches arriving together cannot pass the daily limit.
+  const insert =
+    'INSERT INTO events (day, anon, v, browser, os, lang, viewport, surface, event, props) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM events WHERE anon = ? AND day = ?) < ?';
   const { v, browser, os, lang, viewport } = batch.ctx;
   await env.DB.batch(
-    batch.events.map((event) => env.DB.prepare(insert).bind(day, batch.anon, v, browser, os, lang, viewport, event.s, event.e, JSON.stringify(event.p))),
+    batch.events.map((event) =>
+      env.DB.prepare(insert).bind(day, batch.anon, v, browser, os, lang, viewport, event.s, event.e, JSON.stringify(event.p), batch.anon, day, MAX_EVENTS_PER_ANON_PER_DAY),
+    ),
   );
   return json({ accepted: batch.events.length }, 202);
 }
@@ -114,6 +120,14 @@ async function handleReport(request: Request, env: Env, now: Date): Promise<Resp
 }
 
 export async function handleRequest(request: Request, env: Env, now = new Date()): Promise<Response> {
+  try {
+    return await routeRequest(request, env, now);
+  } catch {
+    return json({ error: 'server_error' }, 500);
+  }
+}
+
+async function routeRequest(request: Request, env: Env, now: Date): Promise<Response> {
   const { pathname } = new URL(request.url);
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders });
   if (request.method === 'GET' && pathname === '/v1/health') return json({ ok: true });

@@ -239,7 +239,7 @@
     "eyebrow": "Politica de confidențialitate",
     "titleNum": "0 octeți",
     "titleRest": "de date de navigare părăsesc dispozitivul tău.",
-    "updated": "Ultima actualizare: 2026-10-07",
+    "updated": "Ultima actualizare: 2026-12-17",
     "leadStrong": "Extensia TabStyr nu colectează, nu transmite și nu partajează datele tale de navigare.",
     "leadRest": "Tot ce înregistrează rămâne pe dispozitivul tău. Nu există conturi și nu există reclame.",
     "storesTitle": "Ce stochează (local, în IndexedDB-ul browserului tău)",
@@ -273,7 +273,7 @@
       "Nu citește conținutul paginilor, doar metadatele filei (URL/titlu) din API-urile standard ale extensiilor."
     ],
     "usageTitle": "Contorizări anonime de utilizare",
-    "usageBody": "TabStyr trimite contorizări anonime către propriul server, de exemplu ce butoane sunt folosite, cât de repede se încarcă ecranele și tipuri de bază de erori, cu un id anonim aleatoriu. Nu trimite niciodată site-uri, URL-uri, titluri de pagini, timpul pe site sau adresa ta IP. Serverul șterge aceste date după 13 luni. În Firefox sunt trimise doar dacă permiți aceste date în permisiunile add-on-ului.",
+    "usageBody": "TabStyr trimite numărători anonime către propriul server: ce butoane și carduri sunt folosite, timpii de hover și de derulare, timpii de încărcare, clicuri repetate sau fără efect, dacă pașii de import, export și restaurare se termină, coduri de eroare de bază, o imagine generală a setărilor tale (valori pornit sau oprit și numere), versiunea extensiei, browserul, sistemul, limba, intervalul dimensiunii ferestrei și un ID anonim aleatoriu. Nu trimite niciodată site-uri, URL-uri, titluri de pagină, timp pe site sau adresa ta IP. Serverul șterge aceste date după 13 luni. Le poți opri din Setările extensiei. În Firefox se trimit doar dacă permiți asta în permisiunile add-on-ului.",
     "permsTitle": "Permisiuni",
     "permCol": "Permisiune",
     "purposeCol": "Scop",
@@ -386,6 +386,8 @@
     "pause": "Pauză",
     "play": "Redă",
     "startOver": "De la început",
+    "musicOn": "Pornește muzica",
+    "musicOff": "Oprește muzica",
     "page": {
       "back": "← Înapoi la site"
     },

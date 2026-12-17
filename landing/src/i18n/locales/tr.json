@@ -239,7 +239,7 @@
     "eyebrow": "Gizlilik politikası",
     "titleNum": "0 bayt",
     "titleRest": "tarama verisi cihazınızdan çıkar.",
-    "updated": "Son güncelleme: 2026-10-07",
+    "updated": "Son güncelleme: 2026-12-17",
     "leadStrong": "TabStyr uzantısı tarama verilerinizi toplamaz, iletmez veya paylaşmaz.",
     "leadRest": "Kaydettiği her şey cihazınızda kalır. Hesap ve reklam yoktur.",
     "storesTitle": "Neyi saklar (yerel olarak, tarayıcınızın IndexedDB'sinde)",
@@ -273,7 +273,7 @@
       "Sayfa içeriklerini okumaz, yalnızca standart uzantı API'lerinden gelen sekme meta verileri (URL/başlık)."
     ],
     "usageTitle": "Anonim kullanım sayıları",
-    "usageBody": "TabStyr, hangi düğmelerin kullanıldığı, ekranların ne kadar hızlı yüklendiği ve temel hata türleri gibi anonim sayıları, rastgele bir anonim kimlikle kendi sunucusuna gönderir. Web sitelerini, URL'leri, sayfa başlıklarını, site başına süreyi veya IP adresini asla göndermez. Sunucu bu verileri 13 ay sonra siler. Firefox'ta bu veriler yalnızca eklentinin izinlerinde buna izin verirsen gönderilir.",
+    "usageBody": "TabStyr kendi sunucusuna anonim sayılar gönderir: hangi düğmelerin ve kutucukların kullanıldığı, üzerine gelme ve kaydırma süreleri, yüklenme süreleri, tekrarlanan veya boşa giden tıklamalar, içe aktarma, dışa aktarma ve geri yükleme adımlarının tamamlanıp tamamlanmadığı, temel hata kodları, ayarlarının kaba bir görünümü (açık veya kapalı değerleri ve sayılar), uzantı sürümü, tarayıcı, sistem, dil, pencere boyutu aralığı ve rastgele bir anonim kimlik. Web sitelerini, URL'leri, sayfa başlıklarını, site başına süreyi veya IP adresini asla göndermez. Sunucu bu verileri 13 ay sonra siler. Bunu uzantının Ayarlar bölümünden kapatabilirsin. Firefox'ta yalnızca eklentinin izinlerinde izin verirsen gönderilir.",
     "permsTitle": "İzinler",
     "permCol": "İzin",
     "purposeCol": "Amaç",
@@ -386,6 +386,8 @@
     "pause": "Duraklat",
     "play": "Oynat",
     "startOver": "Baştan başla",
+    "musicOn": "Müziği aç",
+    "musicOff": "Müziği kapat",
     "drop": {
       "title": "Tarama Özeti",
       "lede": "Zamanınızın gerçekte nereye gittiğini görün.",
