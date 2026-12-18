@@ -181,7 +181,7 @@
       },
       {
         "q": "Какие браузеры поддерживаются?",
-        "a": "Установите его из Chrome Web Store для Chrome, Brave, Opera, Arc и других браузеров на Chromium или из Firefox Add-ons для Firefox 115+ (там значки сайтов показываются как буквы). В Edge Add-ons страницы пока нет, но Edge может установить расширение из Chrome Web Store, если разрешить расширения из других магазинов. Версии для Safari в App Store пока нет; разработчики могут собрать её для Safari из исходного кода."
+        "a": "Установите его из Chrome Web Store для Chrome, Brave, Opera, Arc и других браузеров на Chromium или из Firefox Add-ons для Firefox 115+ (там значки сайтов показываются как буквы). Edge может установить расширение из Chrome Web Store, если разрешить расширения из других магазинов. Версии для Safari в App Store пока нет; разработчики могут собрать её для Safari из исходного кода."
       },
       {
         "q": "Это бесплатно? С открытым кодом?",
@@ -212,8 +212,6 @@
     "sub": "Установка в два клика. Данные о посещениях никогда не покидают устройство. При удалении стирается всё.",
     "primary": "Добавить в Chrome (бесплатно)",
     "comingSoon": "Скоро в Chrome",
-    "edge": "Дополнения Edge",
-    "edgeSoon": "Edge Add-ons скоро",
     "firefox": "Firefox",
     "firefoxSoon": "Firefox скоро",
     "safariSoon": "Safari скоро",
@@ -226,7 +224,6 @@
     "install": "Установка",
     "feedback": "Обратная связь",
     "chromeSoon": "Chrome (скоро)",
-    "edgeSoon": "Edge (скоро)",
     "firefoxSoon": "Firefox (скоро)",
     "shareIdea": "Поделиться идеей",
     "coffee": "Купите мне кофе",

@@ -181,7 +181,7 @@
       },
       {
         "q": "Hangi tarayıcılar destekleniyor?",
-        "a": "Chrome, Brave, Opera, Arc ve diğer Chromium tarayıcılar için Chrome Web Store'dan, Firefox 115+ için Firefox Add-ons'tan yükleyin (Firefox'ta site simgeleri harf rozetleri olarak görünür). Edge Add-ons'ta henüz sayfası yok, ancak başka mağazalardan uzantılara izin verdiğinizde Edge, Chrome Web Store'dan yükleyebilir. Safari için henüz App Store sürümü yok; geliştiriciler kaynak koddan Safari için derleyebilir."
+        "a": "Chrome, Brave, Opera, Arc ve diğer Chromium tarayıcılar için Chrome Web Store'dan, Firefox 115+ için Firefox Add-ons'tan yükleyin (Firefox'ta site simgeleri harf rozetleri olarak görünür). Başka mağazalardan uzantılara izin verdiğinizde Edge, Chrome Web Store'dan yükleyebilir. Safari için henüz App Store sürümü yok; geliştiriciler kaynak koddan Safari için derleyebilir."
       },
       {
         "q": "Ücretsiz mi? Açık kaynak mı?",
@@ -212,8 +212,6 @@
     "sub": "İki tıkla yükleyin. Tarama verileriniz cihazdan asla çıkmaz. Kaldırınca her şey silinir.",
     "primary": "Chrome'a ekle (ücretsiz)",
     "comingSoon": "Yakında Chrome'da",
-    "edge": "Edge Eklentileri",
-    "edgeSoon": "Edge Add-ons yakında",
     "firefox": "Firefox",
     "firefoxSoon": "Firefox yakında",
     "safariSoon": "Safari yakında",
@@ -226,7 +224,6 @@
     "install": "Kur",
     "feedback": "Geri bildirim",
     "chromeSoon": "Chrome (yakında)",
-    "edgeSoon": "Edge (yakında)",
     "firefoxSoon": "Firefox (yakında)",
     "shareIdea": "Bir fikir paylaşın",
     "coffee": "Bana bir kahve ısmarla",

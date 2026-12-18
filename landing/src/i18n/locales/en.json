@@ -181,7 +181,7 @@
       },
       {
         "q": "Which browsers are supported?",
-        "a": "Install it from the Chrome Web Store for Chrome, Brave, Opera, Arc and other Chromium browsers, or from Firefox Add-ons for Firefox 115+ (favicons show as letter chips there). Edge has no Edge Add-ons listing yet, but it can install from the Chrome Web Store once you allow extensions from other stores. Safari has no App Store release yet; developers can build it for Safari from the source code."
+        "a": "Install it from the Chrome Web Store for Chrome, Brave, Opera, Arc and other Chromium browsers, or from Firefox Add-ons for Firefox 115+ (favicons show as letter chips there). Edge can install it from the Chrome Web Store once you allow extensions from other stores. Safari has no App Store release yet; developers can build it for Safari from the source code."
       },
       {
         "q": "Is it free? Open source?",
@@ -212,8 +212,6 @@
     "sub": "Install in two clicks. Your browsing data never leaves the device. Uninstall removes everything.",
     "primary": "Add to Chrome (free)",
     "comingSoon": "Coming soon to Chrome",
-    "edge": "Edge Add-ons",
-    "edgeSoon": "Edge Add-ons soon",
     "firefox": "Firefox",
     "firefoxSoon": "Firefox soon",
     "safariSoon": "Safari soon",
@@ -226,7 +224,6 @@
     "install": "Install",
     "feedback": "Feedback",
     "chromeSoon": "Chrome (soon)",
-    "edgeSoon": "Edge (soon)",
     "firefoxSoon": "Firefox (soon)",
     "shareIdea": "Share an idea",
     "coffee": "Buy me a coffee",

@@ -24,9 +24,6 @@ const isFirefoxStore = computed(() => isFirefox.value && STORE_LIVE.firefox);
         </div>
 
         <div class="stores">
-          <a v-if="STORE_LIVE.edge" :href="LINKS.edge" target="_blank" rel="noopener">{{ t('cta.edge') }}</a>
-          <span v-else class="muted">{{ t('cta.edgeSoon') }}</span>
-          <span aria-hidden="true">·</span>
           <a v-if="isFirefoxStore" :href="LINKS.chrome" target="_blank" rel="noopener">Chrome</a>
           <a v-else-if="STORE_LIVE.firefox" :href="LINKS.firefox" target="_blank" rel="noopener">{{ t('cta.firefox') }}</a>
           <span v-else class="muted">{{ t('cta.firefoxSoon') }}</span>

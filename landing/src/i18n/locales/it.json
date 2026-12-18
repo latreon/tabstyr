@@ -181,7 +181,7 @@
       },
       {
         "q": "Quali browser sono supportati?",
-        "a": "Installala dal Chrome Web Store per Chrome, Brave, Opera, Arc e gli altri browser Chromium, oppure da Firefox Add-ons per Firefox 115+ (lì le favicon appaiono come badge con iniziali). Edge non ha ancora una pagina su Edge Add-ons, ma può installarla dal Chrome Web Store dopo aver consentito le estensioni da altri store. Safari non ha ancora una versione sull'App Store; gli sviluppatori possono compilarla per Safari dal codice sorgente."
+        "a": "Installala dal Chrome Web Store per Chrome, Brave, Opera, Arc e gli altri browser Chromium, oppure da Firefox Add-ons per Firefox 115+ (lì le favicon appaiono come badge con iniziali). Edge può installarla dal Chrome Web Store dopo aver consentito le estensioni da altri store. Safari non ha ancora una versione sull'App Store; gli sviluppatori possono compilarla per Safari dal codice sorgente."
       },
       {
         "q": "È gratuito? Open source?",
@@ -212,8 +212,6 @@
     "sub": "Si installa in due clic. I tuoi dati di navigazione non lasciano mai il dispositivo. Disinstallando si elimina tutto.",
     "primary": "Aggiungi a Chrome (gratis)",
     "comingSoon": "Presto su Chrome",
-    "edge": "Componenti aggiuntivi Edge",
-    "edgeSoon": "Edge Add-ons in arrivo",
     "firefox": "Firefox",
     "firefoxSoon": "Firefox in arrivo",
     "safariSoon": "Safari in arrivo",
@@ -226,7 +224,6 @@
     "install": "Installazione",
     "feedback": "Feedback",
     "chromeSoon": "Chrome (in arrivo)",
-    "edgeSoon": "Edge (in arrivo)",
     "firefoxSoon": "Firefox (in arrivo)",
     "shareIdea": "Condividi un'idea",
     "coffee": "Offrimi un caffè",

@@ -181,7 +181,7 @@
       },
       {
         "q": "Quels navigateurs sont pris en charge ?",
-        "a": "Installez-la depuis le Chrome Web Store pour Chrome, Brave, Opera, Arc et les autres navigateurs Chromium, ou depuis Firefox Add-ons pour Firefox 115+ (les favicons y apparaissent sous forme de pastilles de lettres). Edge n'a pas encore de fiche sur Edge Add-ons, mais il peut l'installer depuis le Chrome Web Store une fois les extensions d'autres boutiques autorisées. Safari n'a pas encore de version sur l'App Store ; les développeurs peuvent la compiler pour Safari à partir du code source."
+        "a": "Installez-la depuis le Chrome Web Store pour Chrome, Brave, Opera, Arc et les autres navigateurs Chromium, ou depuis Firefox Add-ons pour Firefox 115+ (les favicons y apparaissent sous forme de pastilles de lettres). Edge peut l'installer depuis le Chrome Web Store une fois les extensions d'autres boutiques autorisées. Safari n'a pas encore de version sur l'App Store ; les développeurs peuvent la compiler pour Safari à partir du code source."
       },
       {
         "q": "Est-il gratuit ? Open source ?",
@@ -212,8 +212,6 @@
     "sub": "Installation en deux clics. Vos données de navigation ne quittent jamais l'appareil. La désinstallation supprime tout.",
     "primary": "Ajouter à Chrome (gratuit)",
     "comingSoon": "Bientôt disponible sur Chrome",
-    "edge": "Modules Edge",
-    "edgeSoon": "Edge Add-ons bientôt",
     "firefox": "Firefox",
     "firefoxSoon": "Firefox bientôt",
     "safariSoon": "Safari bientôt",
@@ -226,7 +224,6 @@
     "install": "Installer",
     "feedback": "Retours",
     "chromeSoon": "Chrome (bientôt)",
-    "edgeSoon": "Edge (bientôt)",
     "firefoxSoon": "Firefox (bientôt)",
     "shareIdea": "Partager une idée",
     "coffee": "Offrez-moi un café",

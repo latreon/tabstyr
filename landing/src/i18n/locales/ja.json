@@ -181,7 +181,7 @@
       },
       {
         "q": "どのブラウザに対応していますか？",
-        "a": "Chrome、Brave、Opera、Arc などの Chromium ブラウザは Chrome ウェブストアから、Firefox 115+ は Firefox Add-ons からインストールできます（Firefox では favicon が頭文字のチップで表示されます）。Edge Add-ons にはまだ掲載がありませんが、他のストアからの拡張機能を許可すれば Edge でも Chrome ウェブストアからインストールできます。Safari 版はまだ App Store にありません。開発者はソースコードから Safari 向けにビルドできます。"
+        "a": "Chrome、Brave、Opera、Arc などの Chromium ブラウザは Chrome ウェブストアから、Firefox 115+ は Firefox Add-ons からインストールできます（Firefox では favicon が頭文字のチップで表示されます）。他のストアからの拡張機能を許可すれば Edge でも Chrome ウェブストアからインストールできます。Safari 版はまだ App Store にありません。開発者はソースコードから Safari 向けにビルドできます。"
       },
       {
         "q": "無料ですか？ オープンソースですか？",
@@ -212,8 +212,6 @@
     "sub": "2 クリックでインストール。閲覧データが端末の外に出ることはありません。アンインストールするとすべて削除されます。",
     "primary": "Chrome に追加 (無料)",
     "comingSoon": "Chrome 版は近日公開",
-    "edge": "Edge アドオン",
-    "edgeSoon": "Edge Add-ons 版は近日",
     "firefox": "Firefox",
     "firefoxSoon": "Firefox 版は近日",
     "safariSoon": "Safari 版は近日",
@@ -226,7 +224,6 @@
     "install": "インストール",
     "feedback": "フィードバック",
     "chromeSoon": "Chrome（近日）",
-    "edgeSoon": "Edge（近日）",
     "firefoxSoon": "Firefox（近日）",
     "shareIdea": "アイデアを共有",
     "coffee": "コーヒーをおごる",

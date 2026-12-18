@@ -181,7 +181,7 @@
       },
       {
         "q": "Welche Browser werden unterstützt?",
-        "a": "Installiere sie aus dem Chrome Web Store für Chrome, Brave, Opera, Arc und andere Chromium-Browser oder bei Firefox Add-ons für Firefox 115+ (Favicons erscheinen dort als Buchstaben-Chips). Für Edge gibt es noch keinen Eintrag bei Edge Add-ons, aber Edge kann sie aus dem Chrome Web Store installieren, sobald du Erweiterungen aus anderen Stores erlaubst. Für Safari gibt es noch keine App-Store-Version; Entwickler können sie aus dem Quellcode für Safari bauen."
+        "a": "Installiere sie aus dem Chrome Web Store für Chrome, Brave, Opera, Arc und andere Chromium-Browser oder bei Firefox Add-ons für Firefox 115+ (Favicons erscheinen dort als Buchstaben-Chips). Edge kann sie aus dem Chrome Web Store installieren, sobald du Erweiterungen aus anderen Stores erlaubst. Für Safari gibt es noch keine App-Store-Version; Entwickler können sie aus dem Quellcode für Safari bauen."
       },
       {
         "q": "Ist es kostenlos? Open Source?",
@@ -212,8 +212,6 @@
     "sub": "In zwei Klicks installiert. Deine Browserdaten verlassen nie das Gerät. Deinstallieren entfernt alles.",
     "primary": "Zu Chrome hinzufügen (kostenlos)",
     "comingSoon": "Demnächst für Chrome",
-    "edge": "Edge-Add-ons",
-    "edgeSoon": "Edge Add-ons demnächst",
     "firefox": "Firefox",
     "firefoxSoon": "Firefox demnächst",
     "safariSoon": "Safari demnächst",
@@ -226,7 +224,6 @@
     "install": "Installieren",
     "feedback": "Feedback",
     "chromeSoon": "Chrome (demnächst)",
-    "edgeSoon": "Edge (demnächst)",
     "firefoxSoon": "Firefox (demnächst)",
     "shareIdea": "Idee teilen",
     "coffee": "Spendier mir einen Kaffee",

@@ -7,7 +7,7 @@ few engine APIs** — summarized here.
 | Browser | Build | Install | Favicons | Notes |
 |---|---|---|---|---|
 | Chrome | `npm run build` → `dist/chrome-mv3` | Load unpacked / Chrome Web Store | Real (`_favicon`) | Reference target |
-| Edge | `dist/chrome-mv3` | Load unpacked / Edge Add-ons | Real | Chromium |
+| Edge | `dist/chrome-mv3` | Load unpacked / Chrome Web Store | Real | Chromium |
 | Opera | `dist/chrome-mv3` | Opera Add-ons, or "Install Chrome Extensions" helper | Real | Chromium |
 | Arc / Brave / Vivaldi | `dist/chrome-mv3` | Chrome Web Store | Real | Chromium |
 | Firefox | `npm run build:firefox` → `dist/firefox-mv2` | `about:debugging` (temp) / AMO | Letter chips | MV2; needs FF 115+ |

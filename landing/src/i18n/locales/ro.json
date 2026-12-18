@@ -181,7 +181,7 @@
       },
       {
         "q": "Ce browsere sunt compatibile?",
-        "a": "O instalezi din Chrome Web Store pentru Chrome, Brave, Opera, Arc și alte browsere Chromium, sau din Firefox Add-ons pentru Firefox 115+ (pictogramele apar acolo ca litere). Edge nu are încă o pagină în Edge Add-ons, dar o poți instala din Chrome Web Store după ce permiți extensii din alte magazine. Safari nu are încă o versiune în App Store; dezvoltatorii o pot compila pentru Safari din codul sursă."
+        "a": "O instalezi din Chrome Web Store pentru Chrome, Brave, Opera, Arc și alte browsere Chromium, sau din Firefox Add-ons pentru Firefox 115+ (pictogramele apar acolo ca litere). În Edge o poți instala din Chrome Web Store după ce permiți extensii din alte magazine. Safari nu are încă o versiune în App Store; dezvoltatorii o pot compila pentru Safari din codul sursă."
       },
       {
         "q": "E gratuită? E open source?",
@@ -212,8 +212,6 @@
     "sub": "Se instalează în două clicuri. Datele tale de navigare nu părăsesc dispozitivul. Dezinstalarea șterge tot.",
     "primary": "Adaugă în Chrome (gratuit)",
     "comingSoon": "În curând în Chrome",
-    "edge": "Edge Add-ons",
-    "edgeSoon": "Edge Add-ons în curând",
     "firefox": "Firefox",
     "firefoxSoon": "Firefox în curând",
     "safariSoon": "Safari în curând",
@@ -226,7 +224,6 @@
     "install": "Instalare",
     "feedback": "Feedback",
     "chromeSoon": "Chrome (în curând)",
-    "edgeSoon": "Edge (în curând)",
     "firefoxSoon": "Firefox (în curând)",
     "shareIdea": "Trimite o idee",
     "coffee": "Cumpără-mi o cafea",
