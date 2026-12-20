@@ -269,8 +269,6 @@
       "Reklam veya izleyici içermez.",
       "Sayfa içeriklerini okumaz, yalnızca standart uzantı API'lerinden gelen sekme meta verileri (URL/başlık)."
     ],
-    "usageTitle": "Anonim kullanım sayıları",
-    "usageBody": "TabStyr kendi sunucusuna anonim sayılar gönderir: hangi düğmelerin ve kutucukların kullanıldığı, üzerine gelme ve kaydırma süreleri, yüklenme süreleri, tekrarlanan veya boşa giden tıklamalar, içe aktarma, dışa aktarma ve geri yükleme adımlarının tamamlanıp tamamlanmadığı, temel hata kodları, ayarlarının kaba bir görünümü (açık veya kapalı değerleri ve sayılar), uzantı sürümü, tarayıcı, sistem, dil, pencere boyutu aralığı ve rastgele bir anonim kimlik. Web sitelerini, URL'leri, sayfa başlıklarını, site başına süreyi veya IP adresini asla göndermez. Sunucu bu verileri 13 ay sonra siler. Firefox'ta yalnızca eklentinin izinlerinde izin verirsen gönderilir.",
     "permsTitle": "İzinler",
     "permCol": "İzin",
     "purposeCol": "Amaç",

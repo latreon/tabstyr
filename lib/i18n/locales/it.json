@@ -40,8 +40,6 @@
     "not1": "Non invia i tuoi dati di navigazione fuori dal dispositivo e non usa sincronizzazione cloud né analisi di terze parti.",
     "not2": "Non contiene pubblicità né tracker.",
     "not3": "Non legge il contenuto delle pagine — solo i metadati delle schede (URL/titolo) dalle API standard delle estensioni.",
-    "usageTitle": "Conteggi di utilizzo anonimi",
-    "usageBody": "TabStyr invia conteggi anonimi al proprio server: quali pulsanti e riquadri vengono usati, tempi di hover e di scorrimento, tempi di caricamento, clic ripetuti o a vuoto, se i passaggi di importazione, esportazione e ripristino si concludono, codici di errore di base, un quadro generale delle tue impostazioni (valori attivo o disattivo e conteggi), la versione dell'estensione, il browser, il sistema, la lingua, l'intervallo della dimensione della finestra e un ID anonimo casuale. Non invia mai siti web, URL, titoli di pagina, tempo per sito né il tuo indirizzo IP. Il server elimina questi dati dopo 13 mesi. In Firefox viene inviato solo se lo consenti nei permessi del componente aggiuntivo.",
     "accuracyTitle": "Come viene contato il tempo",
     "accuracy1": "Conta come tempo attivo solo la scheda in primo piano nella finestra del browser in primo piano.",
     "accuracy2": "Il conteggio si ferma quando sei inattivo oltre il limite di inattività nelle Impostazioni e quando il browser perde il focus.",

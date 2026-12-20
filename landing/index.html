@@ -62,7 +62,8 @@
         "description": "See where your browser time really goes, active time per site, trends, heatmaps, focus, and stale-tab nudges. 100% local. Your browsing data never leaves your device.",
         "url": "https://tabstyr.com/",
         "applicationCategory": "BrowserApplication",
-        "operatingSystem": "Chrome",
+        "operatingSystem": "Chrome, Edge, Brave, Opera, Vivaldi, Arc, Dia, Firefox",
+        "license": "https://opensource.org/licenses/MIT",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -75,7 +76,40 @@
         },
         "sameAs": [
           "https://github.com/latreon/tabstyr",
-          "https://chromewebstore.google.com/detail/tabstyr/mgckngagefippkemgmmccfaaljmgllpa"
+          "https://chromewebstore.google.com/detail/tabstyr/mgckngagefippkemgmmccfaaljmgllpa",
+          "https://addons.mozilla.org/en-US/firefox/addon/tabstyr/"
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is TabStyr?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TabStyr is a free, MIT-licensed browser extension for Chrome, Edge, Brave, Opera, Vivaldi, Arc, Dia, and Firefox that tracks active foreground time per tab and site, 90-day trends, hourly heatmaps, focus scores, and stale tabs 100% locally in IndexedDB."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does TabStyr send my browsing history to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your browsing data stays in your browser's local IndexedDB database with no account and no ads. Optional JSON backups can be encrypted locally with AES-256-GCM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does TabStyr avoid inflating time totals?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TabStyr counts only active foreground time second-by-second, pauses when you are idle, and tracks background audio separately so leaving tabs open never inflates your work time."
+            }
+          }
         ]
       }
     </script>
