@@ -1,4 +1,5 @@
 import { addDays, dateKey, RETENTION_DAYS } from './time';
+import { monthOf } from './monthly';
 import { rollup } from './tracker/aggregate';
 import type { DailyStat, MonthlyStat, Session, Settings } from './types';
 
@@ -96,11 +97,25 @@ export function mergeDaily(local: DailyStat[], incoming: DailyStat[], mergedSess
   return [...out.values()];
 }
 
+/** Adds past-retention daily rows to the monthly archive, as pruning would. */
+function foldIntoMonthly(monthly: MonthlyStat[], oldDaily: DailyStat[]): MonthlyStat[] {
+  const map = new Map<string, MonthlyStat>(monthly.map((m) => [`${m.month}|${m.domain}`, { ...m }]));
+  for (const d of oldDaily) {
+    const month = monthOf(d.date);
+    const key = `${month}|${d.domain}`;
+    const cur = map.get(key) ?? { month, domain: d.domain, seconds: 0, audioSeconds: 0 };
+    cur.seconds += d.seconds;
+    cur.audioSeconds += d.audioSeconds;
+    map.set(key, cur);
+  }
+  return [...map.values()];
+}
+
 /**
  * Merge an imported backup's data into the local data (tabMeta handled by caller).
- * Incoming sessions and daily rows older than the retention window are dropped: the
- * next prune would archive them into the monthly rows again, double counting days
- * the local archive (or the backup's own) already holds.
+ * Incoming sessions and daily rows older than the retention window are not kept raw.
+ * The daily rows are folded into the monthly archive instead, and monthly rows merge
+ * by max, so days the local archive already holds are not counted twice.
  */
 export function mergeBackup(local: MergeInput, incoming: MergeInput, now = Date.now()): MergeResult {
   const cutoffTs = now - RETENTION_DAYS * 86_400_000;
@@ -108,7 +123,10 @@ export function mergeBackup(local: MergeInput, incoming: MergeInput, now = Date.
   const recent: MergeInput = {
     sessions: incoming.sessions.filter((s) => s.start >= cutoffTs),
     dailyStats: incoming.dailyStats.filter((d) => d.date >= cutoffDate),
-    monthlyStats: incoming.monthlyStats,
+    monthlyStats: foldIntoMonthly(
+      incoming.monthlyStats,
+      incoming.dailyStats.filter((d) => d.date < cutoffDate),
+    ),
   };
   const sessions = mergeSessions(local.sessions, recent.sessions);
   return {
