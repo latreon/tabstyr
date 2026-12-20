@@ -2,6 +2,15 @@
 
 All notable changes to TabStyr. Generated from [GitHub Releases](https://github.com/latreon/tabstyr/releases) — the release page is the source of truth; run `npm run changelog:fetch && node scripts/generate-changelog.mjs` to refresh this file after a new release.
 
+## v2.7.4 — 2026-12-20
+
+#### TabStyr 2.7.4
+
+#### Changed
+
+- Removed all anonymous usage counts. TabStyr no longer sends any data to a server.
+- Added AI search metadata (llms.txt, FAQ and browser coverage) to tabstyr.com.
+
 ## v2.7.3 — 2026-12-17
 
 #### TabStyr 2.7.3
@@ -70,7 +79,7 @@ All notable changes to TabStyr. Generated from [GitHub Releases](https://github.
 #### Changed
 
 - **Portuguese is now European Portuguese.** If you had picked Brazilian Portuguese, the extension switches you over without a message.
-- TabStyr now sends anonymous usage counts to its own server, such as which buttons are used and how fast screens load. It never sends sites, URLs, page titles, time per site or your IP address. This was removed in a later version, TabStyr sends no usage data.
+- TabStyr now sends anonymous usage counts to its own server, such as which buttons are used and how fast screens load. It never sends sites, URLs, page titles, time per site or your IP address. The server deletes the data after 13 months. See the privacy policy at tabstyr.com/privacy.
 - The privacy button is removed from the dashboard header. The policy is on tabstyr.com/privacy.
 
 ## v2.6.0 — 2026-12-12

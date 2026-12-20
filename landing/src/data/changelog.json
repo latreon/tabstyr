@@ -1,5 +1,11 @@
 [
   {
+    "body": "### TabStyr 2.7.4\n\n#### Changed\n\n- Removed all anonymous usage counts. TabStyr no longer sends any data to a server.\n- Added AI search metadata (llms.txt, FAQ and browser coverage) to tabstyr.com.",
+    "name": "v2.7.4",
+    "publishedAt": "2026-12-20T19:50:06Z",
+    "tag": "v2.7.4"
+  },
+  {
     "body": "### TabStyr 2.7.3\n\n#### Changed\n\n- The six new Browsing Wrapped slides are now translated into all 12 languages.\n\n#### Fixes\n\n- Pausing a Wrapped story holds the progress bar where it is, and play continues from there.\n- The stats server now logs failed requests, and its report page answers odd view names with a clear error.\n",
     "name": "v2.7.3",
     "publishedAt": "2026-12-17T16:06:53Z",
@@ -18,7 +24,7 @@
     "tag": "v2.7.1"
   },
   {
-    "body": "### TabStyr 2.7.0\n\n#### New\n\n- **Romanian** is now available in the extension and on tabstyr.com.\n- **Rate TabStyr**: a star button in the dashboard header opens the Chrome Web Store review page.\n\n#### Changed\n\n- **Portuguese is now European Portuguese.** If you had picked Brazilian Portuguese, the extension switches you over without a message.\n- TabStyr now sends anonymous usage counts to its own server, such as which buttons are used and how fast screens load. It never sends sites, URLs, page titles, time per site or your IP address. This was removed in a later version, TabStyr sends no usage data.\n- The privacy button is removed from the dashboard header. The policy is on tabstyr.com/privacy.\n",
+    "body": "### TabStyr 2.7.0\n\n#### New\n\n- **Romanian** is now available in the extension and on tabstyr.com.\n- **Rate TabStyr**: a star button in the dashboard header opens the Chrome Web Store review page.\n\n#### Changed\n\n- **Portuguese is now European Portuguese.** If you had picked Brazilian Portuguese, the extension switches you over without a message.\n- TabStyr now sends anonymous usage counts to its own server, such as which buttons are used and how fast screens load. It never sends sites, URLs, page titles, time per site or your IP address. The server deletes the data after 13 months. See the privacy policy at tabstyr.com/privacy.\n- The privacy button is removed from the dashboard header. The policy is on tabstyr.com/privacy.\n",
     "name": "v2.7.0",
     "publishedAt": "2026-12-16T22:32:15Z",
     "tag": "v2.7.0"
