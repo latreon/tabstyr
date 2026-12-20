@@ -2,6 +2,14 @@
 
 All notable changes to TabStyr. Generated from [GitHub Releases](https://github.com/latreon/tabstyr/releases) — the release page is the source of truth; run `npm run changelog:fetch && node scripts/generate-changelog.mjs` to refresh this file after a new release.
 
+## v2.7.5 — 2026-12-20
+
+#### TabStyr 2.7.5
+
+#### Fixed
+
+- Merging an older backup now keeps its days past 90 days as monthly totals, so those months are no longer lost. Old sessions are still not restored.
+
 ## v2.7.4 — 2026-12-20
 
 #### TabStyr 2.7.4

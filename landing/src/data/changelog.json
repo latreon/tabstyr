@@ -1,5 +1,11 @@
 [
   {
+    "body": "### TabStyr 2.7.5\n\n#### Fixed\n\n- Merging an older backup now keeps its days past 90 days as monthly totals, so those months are no longer lost. Old sessions are still not restored.",
+    "name": "v2.7.5",
+    "publishedAt": "2026-12-20T20:14:45Z",
+    "tag": "v2.7.5"
+  },
+  {
     "body": "### TabStyr 2.7.4\n\n#### Changed\n\n- Removed all anonymous usage counts. TabStyr no longer sends any data to a server.\n- Added AI search metadata (llms.txt, FAQ and browser coverage) to tabstyr.com.",
     "name": "v2.7.4",
     "publishedAt": "2026-12-20T19:50:06Z",
