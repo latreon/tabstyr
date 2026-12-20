@@ -52,9 +52,6 @@ const feedbackItems = computed(() => [
           <li v-for="(n, i) in notItems" :key="i">{{ n }}</li>
         </ul>
 
-        <h2>{{ t('privacyPage.usageTitle') }}</h2>
-        <p>{{ t('privacyPage.usageBody') }}</p>
-
         <h2>{{ t('privacyPage.permsTitle') }}</h2>
         <table>
           <thead><tr><th>{{ t('privacyPage.permCol') }}</th><th>{{ t('privacyPage.purposeCol') }}</th></tr></thead>

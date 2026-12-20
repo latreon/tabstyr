@@ -9,59 +9,50 @@ TabStyr — Local Browsing Time Tracker
 
 ## Short description (≤132 chars, Chrome)
 
-See how you really use your browser — active time per site, trends, heatmaps,
-and focus. 100% private, all data stays local.
+See where your browser time goes: active time per site, trends, heatmap and focus. Your browsing history stays on your device.
 
 ## Summary (Firefox AMO, ≤250 chars)
 
 TabStyr tracks your active time per tab and site and turns it into trends, an
 hourly heatmap, category and focus breakdowns, and gentle stale-tab nudges.
-Your browsing data stays on your device — no accounts, no ads, nothing sold.
+Your browsing history stays on your device. No accounts, no ads, nothing sold.
 
 ## Detailed description
 
-TabStyr shows how you actually spend time in your browser — and keeps every
-byte of it on your own machine.
+TabStyr shows where your browser time really goes, and keeps your browsing history on your own device.
+
+It measures the time you actively spend on each tab and site, then shows it in a calm dashboard: today first, then trends, an activity heatmap, categories and focus. No account and no setup.
 
 WHAT YOU GET
-• Today at a glance — active time, vs your weekly average, with a sparkline.
-• Any day, not just today — pick one of the last 90 days and see its categories,
-  top sites, and focus.
-• Trends — day, week, and month views.
-• Activity heatmap — see which hours of which days you browse most.
-• Time by category — Work, Dev, Finance, Social, Media, News, Shopping. Hundreds
-  of sites recognized worldwide; re-classify any site.
-• Focus — your own split of productive vs distracting time. You choose which
-  categories count and set the target; a streak shows for today.
-• Top sites & per-tab table — with a detail view for any site.
-• "What did I work on?" — follows the day you picked and lets you copy a tidy list of sites, perfect for
-  standups and invoices, or export it as CSV or a PNG report card.
-• Pause tracking with one click, and keep chosen sites off the record entirely.
-• Daily budgets — set a limit per category. An optional alert can also appear on the page you are viewing, with a link to the dashboard (off by default; needs all-sites access, nothing is read from pages).
-• Stale-tab nudges — a badge count and an optional once-a-day reminder for tabs
-  you've forgotten.
-• Tab manager — click the Open-tabs or Stale-tabs tile for a tidy, alphabetical
-  list: jump to any tab, close one or close them all, with one-tap Undo.
-• Week-over-week & month-over-month comparison, with per-category deltas.
-• Export — your full history as JSON, plus passphrase-encrypted backups you can restore on any device.
+• Today at a glance: active time, compared with your weekly average.
+• Any day, not only today: pick one of the last 90 days and see its categories, top sites and focus.
+• Trends: day, week and month views. Click a day in the chart to open it.
+• Activity heatmap: see which hours of which days you browse most.
+• Categories: Work, Dev, Finance, Social, Media, News and Shopping. Hundreds of sites are recognized. Move any site, add your own rules or create your own categories.
+• Focus: your own split of productive and distracting time, with a daily target and a streak.
+• Real site logos: each site shows its own icon, saved from your open tabs.
+• Top sites and a per-tab table, with a detail view for any site.
+• "What did I work on?": copy a tidy list of sites for standups, timesheets and invoices, or export it as CSV or an image.
+• Daily budgets: set a time limit per category, with an optional alert on the page you are viewing.
+• Stale-tab nudges: a badge count and an optional daily reminder for tabs you forgot.
+• Tab manager: jump to any open tab, close one or close them all, with Undo.
+• Week-over-week and month-over-month comparison, per category.
+• Browsing Wrapped: turn a backup into a shareable story on tabstyr.com. The file is read in your browser and never uploaded.
+• Pause tracking with one click, and keep chosen sites off the record.
+• Export and backup: your full history as JSON, with optional passphrase encryption, and restore or merge it on any device.
 
-PRIVACY FIRST — YOUR BROWSING DATA NEVER LEAVES YOUR DEVICE
-• 100% local. Stored in your browser (IndexedDB). Detailed history is kept for
-  90 days; monthly per-site totals for up to 60 months.
-• No accounts, no ads, nothing sold.
-• Sends only anonymous usage counts, never sites, URLs or titles.
-  Links (the optional "Buy me a coffee" button, the website,
-  review page, sites from your history) open in a new tab only when you click them.
-• Doesn't read page content — only the tab info the browser already provides.
-• Your data is portable without a cloud: passphrase-encrypted backup (AES-256-GCM),
-  restore on any device, or wipe everything in one click.
-• Unlike cloud trackers, nothing is ever uploaded — there's no backend to upload to.
+PRIVACY
+• Your browsing history is stored only in your browser (IndexedDB). Detailed history is kept for 90 days, and monthly totals per site for up to 60 months.
+• No accounts, no ads, no telemetry, nothing sold.
+• It never reads page content, only the tab details the browser already provides.
+• Erase everything in one click.
 
 HONEST METRICS
-The headline number is your active foreground time. Background audio is counted
-and shown separately, so your totals never exceed real time at the computer.
+The main number is your active time in the front tab. Background audio is counted separately, which means your total never exceeds real time at the computer.
 
-Open source. Works on Chrome and other Chromium-based browsers.
+Open source. Works on Chrome and other Chromium browsers, in 12 languages.
+
+Learn more: https://tabstyr.com
 
 > Chrome Web Store note: do NOT list competing browser brands (Edge, Brave, Opera,
 > Vivaldi, Arc, Firefox, …) in the CWS description — it is rejected as "keyword
@@ -102,6 +93,7 @@ entirely on your own device, to help you understand and manage your browsing.
 ## Screenshots & promo images
 
 - Promo tiles: `docs/store/promo/*.png` (regenerate with `node scripts/make-promo.mjs`).
+- Chrome Web Store screenshots (1280x800, max 5): `docs/store/slides/1-hero.png`, `3-popup.png`, `4-dashboard.png`, `6-heatmap.png`, `9-worklog.png` (regenerate with `node scripts/make-store-slides.mjs`).
 - UI screenshots: `docs/store/screenshots/*.png` — popup + dashboard, light + dark,
   refreshed from the current build (`npm run e2e`). These show seeded sample data,
   not empty states. Recapture if the UI changes again before submitting.
@@ -112,6 +104,6 @@ Use the live policy page on the marketing site:
 
   https://tabstyr.com/privacy
 
-The same policy also ships inside the extension at `/privacy.html` (linked from the
-popup and dashboard). Keep the wording on tabstyr.com/privacy, this file, and the
+The same policy also ships inside the extension at `/privacy.html` (opened with
+`dashboard.html#privacy`). Keep the wording on tabstyr.com/privacy, this file, and the
 in-extension page in sync.

@@ -207,7 +207,7 @@ in the README and does not claim to replace system-level tools.
 
 - Store reviewer or security-minded user.
 - Reads the manifest, permissions, and CSP.
-- Success: finds no host permissions, one network address (the anonymous usage counts server, only in builds that set it), clear reasons for each permission.
+- Success: finds no host permissions, `connect-src 'self' data:` (no remote endpoints), clear reasons for each permission.
 
 ## 7. User stories
 
@@ -1302,7 +1302,7 @@ Source: `assets/theme.css`, `components/ui/`.
 - NFR-15. The dashboard handles 90 days of heavy use without freezing.
 - NFR-16. Opening a domain detail recomputes once on open. For a very heavy domain this is a short blocking pass. It is accepted.
 - NFR-17. The built extension is small (about 1.02 MB total for Chromium in 2.7.3).
-- NFR-18. No runtime network wait. Usage counts are sent in the background when a page is hidden, at most once every 5 minutes.
+- NFR-18. No runtime network requests or telemetry.
 - NFR-19. Fonts are bundled. No font requests.
 
 ### 24.2 Reliability
