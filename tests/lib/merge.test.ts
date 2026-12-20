@@ -102,7 +102,7 @@ describe('mergeBackup', () => {
     expect(r.monthlyStats).toEqual([monthly({ seconds: 300 })]);
   });
 
-  test('drops incoming rows older than the retention window', () => {
+  test('keeps incoming sessions and daily rows past retention only as monthly totals', () => {
     const empty = { sessions: [], dailyStats: [], monthlyStats: [] };
     const incoming = {
       sessions: [session({ start: T0 - 100 * 86_400_000, end: T0 - 100 * 86_400_000 + 60_000 })],
@@ -112,7 +112,7 @@ describe('mergeBackup', () => {
     const r = mergeBackup(empty, incoming, T0);
     expect(r.sessions).toHaveLength(0);
     expect(r.dailyStats).toHaveLength(0);
-    expect(r.monthlyStats).toHaveLength(1);
+    expect(r.monthlyStats).toEqual([monthly({}), monthly({ month: '2026-02', seconds: 60 })]);
   });
 
   test('idempotent — merging a backup into itself is a no-op on totals', () => {
