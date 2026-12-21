@@ -72,12 +72,13 @@ test('screenshots for visual review', async ({ context, extensionId }) => {
 
     // domain, seconds/day (active), optional background-audio seconds — chosen so
     // the built-in category rules spread them across Dev/Work/Social/Media/Shopping.
+    // h: hours the site is used, spread out to give the heatmap a realistic shape.
     const sites = [
-      { d: 'github.com', s: 5400, h: 10 },
-      { d: 'mail.google.com', s: 2700, h: 9 },
-      { d: 'www.reddit.com', s: 1500, h: 21 },
-      { d: 'youtube.com', s: 1800, a: 1500, h: 20 },
-      { d: 'amazon.com', s: 600, h: 13 },
+      { d: 'github.com', s: 5400, h: [10, 11, 14, 15, 16] },
+      { d: 'mail.google.com', s: 2700, h: [8, 9, 13, 17] },
+      { d: 'www.reddit.com', s: 1500, h: [12, 18, 22] },
+      { d: 'youtube.com', s: 1800, a: 1500, h: [19, 20, 21] },
+      { d: 'amazon.com', s: 600, h: [13, 20] },
     ];
     const mult = [1, 0.85, 0.95, 1.1, 0.7, 0.5, 1, 0.9, 0.8, 1.05, 0.75, 0.6, 1, 0.9];
     const pad = (n: number) => String(n).padStart(2, '0');
@@ -95,10 +96,16 @@ test('screenshots for visual review', async ({ context, extensionId }) => {
         const seconds = Math.round(site.s * m);
         if (seconds <= 0) continue;
         stats.push({ date, domain: site.d, seconds, audioSeconds: Math.round((site.a ?? 0) * m) });
-        const start = start0 + site.h * 3_600_000;
-        sessions.push({
-          tabId: tabId++, tabKey: `seed-${site.d}-${off}`, url: `https://${site.d}/`,
-          domain: site.d, start, end: start + Math.min(seconds, 1800), audio: false,
+        // Uneven split per day, which keeps neighbouring cells from looking identical.
+        const weights = site.h.map((_, index) => 1 + ((off * 7 + index * 3) % 5));
+        const weightSum = weights.reduce((sum, weight) => sum + weight, 0);
+        site.h.forEach((hour, index) => {
+          const start = start0 + hour * 3_600_000 + ((off * 13 + index * 7) % 20) * 60_000;
+          const share = Math.min(Math.round((seconds * weights[index]!) / weightSum), 2400);
+          sessions.push({
+            tabId: tabId++, tabKey: `seed-${site.d}-${off}-${hour}`, url: `https://${site.d}/`,
+            domain: site.d, start, end: start + share * 1000, audio: false,
+          });
         });
       }
     }

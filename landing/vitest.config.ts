@@ -8,8 +8,8 @@ export default defineConfig({
   plugins: [vue()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-      '@ext': path.resolve(__dirname, '../lib'),
+      '@': path.resolve(import.meta.dirname, './src'),
+      '@ext': path.resolve(import.meta.dirname, '../lib'),
     },
   },
   test: {
