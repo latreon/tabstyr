@@ -60,7 +60,7 @@ describe('rematchTabMeta', () => {
     expect(outReverse[0]!.lastActiveAt).toBe(NOW - DAY);
   });
 
-  test('falls back to a same-domain meta when the exact url drifted on restore', () => {
+  test('falls back to a same-page meta when the exact url drifted on restore', () => {
     // Session restore dropped the fragment — exact url no longer matches, but the
     // tab is clearly the same site, so its stable key must survive.
     const m = meta({ tabId: 10, key: 'kKeep', url: 'https://a.com/watch#t=5' });
@@ -70,19 +70,30 @@ describe('rematchTabMeta', () => {
     expect(out[0]!.key).toBe('kKeep');
   });
 
-  test('exact-url match wins over domain fallback; no meta is claimed twice', () => {
-    const exact = meta({ tabId: 10, key: 'kExact', url: 'https://a.com/x' });
-    const other = meta({ tabId: 11, key: 'kOther', url: 'https://a.com/y' });
+  test('an exact match wins whatever the tab order is, and no meta is claimed twice', () => {
+    const exact = meta({ tabId: 10, key: 'kExact', url: 'https://a.com/docs/x' });
     const out = rematchTabMeta(
-      [exact, other],
+      [exact],
       [
-        { id: 5, url: 'https://a.com/x' }, // exact → kExact
-        { id: 6, url: 'https://a.com/z' }, // no exact → domain fallback → kOther
+        { id: 6, url: 'https://a.com/docs' }, // comes first, but only fits loosely
+        { id: 5, url: 'https://a.com/docs/x' },
       ],
     );
-    expect(out).toHaveLength(2);
-    expect(out.find((m) => m.tabId === 5)?.key).toBe('kExact');
-    expect(out.find((m) => m.tabId === 6)?.key).toBe('kOther');
+    expect(out.map((m) => [m.tabId, m.key])).toEqual([[5, 'kExact']]);
+  });
+
+  test.each([
+    ['https://a.com/docs', 'https://a.com/docs/', true],
+    ['https://a.com/docs', 'https://a.com/docs/intro', true],
+    ['https://a.com/app#/inbox', 'https://a.com/app', true],
+    ['https://a.com/x', 'https://a.com/z', false],
+    ['https://a.com/doc', 'https://a.com/docs', false],
+    ['https://a.com/', 'https://a.com/docs', false],
+    ['https://a.com/#/inbox', 'https://a.com/#/settings', false],
+    ['https://a.com/docs', 'https://b.com/docs', false],
+  ])('a drifted url only matches on the same path: %s -> %s is %s', (saved, live, isMatch) => {
+    const out = rematchTabMeta([meta({ tabId: 10, key: 'kKeep', url: saved })], [{ id: 5, url: live }]);
+    expect(out.map((m) => m.key)).toEqual(isMatch ? ['kKeep'] : []);
   });
 
   test('N live tabs sharing a url each claim their own meta (no collapse)', () => {

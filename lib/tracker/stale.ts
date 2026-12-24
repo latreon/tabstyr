@@ -1,5 +1,5 @@
 import type { TabMeta } from '../types';
-import { domainOf } from '../domain';
+import { domainOf, pagePath } from '../domain';
 import { isExcludedDomain } from '../excluded-domains';
 
 const DAY_MS = 86_400_000;
@@ -41,45 +41,29 @@ export function findSleepable<T extends SleepCandidate>(tabs: T[], now: number, 
   );
 }
 
+// Session restore can alter a URL slightly (trailing slash, dropped hash route,
+// redirect to a sub-page). The site root is a prefix of everything, so it never counts.
+function isDriftedUrl(a: string, b: string): boolean {
+  if (domainOf(a) !== domainOf(b)) return false;
+  const [short, long] = [pagePath(a), pagePath(b)].sort((x, y) => x.length - y.length) as [string, string];
+  return short === long || (short !== '/' && long.startsWith(short) && '/#'.includes(long[short.length]!));
+}
+
 export function rematchTabMeta(metas: TabMeta[], liveTabs: Array<{ id: number; url: string }>): TabMeta[] {
-  // Group metas by URL (most-recently-active first) so that N live tabs sharing a
-  // URL each claim their own meta instead of collapsing onto one.
-  const byUrl = new Map<string, TabMeta[]>();
-  for (const m of metas) {
-    const arr = byUrl.get(m.url);
-    if (arr) arr.push(m);
-    else byUrl.set(m.url, [m]);
-  }
-  for (const arr of byUrl.values()) arr.sort((a, b) => b.lastActiveAt - a.lastActiveAt);
-
-  // Domain-level fallback: session restore can alter a URL slightly (dropped
-  // fragment, trailing slash, redirect), which would orphan an exact-URL match
-  // and lose that tab's stable key + history. Match leftovers by domain so the
-  // key survives a cold restart. Exact-URL matches always win first.
-  const byDomain = new Map<string, TabMeta[]>();
-  for (const m of metas) {
-    const domain = domainOf(m.url);
-    const arr = byDomain.get(domain);
-    if (arr) arr.push(m);
-    else byDomain.set(domain, [m]);
-  }
-  for (const arr of byDomain.values()) arr.sort((a, b) => b.lastActiveAt - a.lastActiveAt);
-
-  const claimed = new Set<TabMeta>();
-  const out: TabMeta[] = [];
-  for (const tab of liveTabs) {
-    let m = byUrl.get(tab.url)?.shift();
-    if (m) claimed.add(m);
-    if (!m) {
-      // Take the next unclaimed meta on the same domain, if any.
-      const pool = byDomain.get(domainOf(tab.url));
-      while (pool?.length && claimed.has(pool[0]!)) pool.shift();
-      m = pool?.shift();
-      if (m) claimed.add(m);
+  // Most recently active first, and each meta is claimed once, so N live tabs
+  // sharing a URL each get their own instead of collapsing onto one.
+  const unclaimed = [...metas].sort((a, b) => b.lastActiveAt - a.lastActiveAt);
+  const matched = new Map<number, TabMeta>();
+  // All exact matches go first: a loose one must not take another tab's meta.
+  // A tab that fits nothing gets a new meta the next time it is used.
+  for (const isMatch of [(a: string, b: string) => a === b, isDriftedUrl]) {
+    for (const tab of liveTabs) {
+      if (matched.has(tab.id)) continue;
+      const index = unclaimed.findIndex((m) => isMatch(m.url, tab.url));
+      if (index >= 0) matched.set(tab.id, { ...unclaimed.splice(index, 1)[0]!, tabId: tab.id });
     }
-    if (m) out.push({ ...m, tabId: tab.id });
   }
-  return out;
+  return [...matched.values()];
 }
 
 export function shouldNotify(

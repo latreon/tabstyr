@@ -23,11 +23,13 @@ so they aren't mistaken for defects during review or QA.
   instead of the restored one. At most one session's per-tab attribution is
   affected; daily/domain totals are never wrong.
 
-- **Restart rematch when several tabs share a domain.** `rematchTabMeta`
-  (`lib/tracker/stale.ts`) falls back to a domain-level match when a restored URL
-  drifted (dropped fragment, redirect). With two+ tabs on the same domain the
-  stable per-tab key can be assigned to the wrong one of them. This only scrambles
-  per-tab display attribution after a restart, not totals.
+- **Restart rematch is a best guess.** `rematchTabMeta` (`lib/tracker/stale.ts`)
+  matches saved tabs to restored ones by normalized URL, then by the same path
+  when the URL drifted (trailing slash, dropped hash route, redirect to a
+  sub-page). Tabs with the same normalized URL, such as two YouTube videos, can
+  swap their last active time, which also decides whether a tab is listed as
+  stale. A tab that fits nothing starts a new record the next time it is used.
+  Recorded time and totals are never affected.
 
 ## Privacy controls
 

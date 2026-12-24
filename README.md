@@ -6,7 +6,7 @@
 
 **See how you really use your browser, privately.**
 
-Active time per tab and site, trends, an hourly heatmap, category & focus
+Active time per site and page, trends, an hourly heatmap, category & focus
 breakdowns, and gentle stale-tab nudges. Your browsing data stays on your device.
 
 [Features](#features) · [Privacy](#privacy) · [Browser support](#browser-support) ·
@@ -55,12 +55,13 @@ in your browser's database and never leaves it (see the privacy policy).
 ## Features
 
 ### Tracking
-- **Active-time tracking** per tab and per domain, second-by-second.
+- **Active-time tracking** per domain and page, second-by-second.
 - **Idle-aware**: pauses when you step away (configurable timeout).
 - **Audio-aware**: background audio (music/video in another tab) is tracked and
   reported separately, never inflating your active total.
-- **Restart-safe**: per-tab totals use a stable identifier, so they survive the
-  browser reassigning tab IDs after a restart.
+- **Restart-safe**: totals are kept per site, so they survive the browser
+  reassigning tab IDs after a restart. An open tab's last active time is matched
+  again by its address, which is a best guess when several tabs share one.
 - **Pause tracking**: one click in the popup or Settings stops all tracking until
   you turn it back on. The toolbar icon shows ❚❚ while paused.
 - **Never-track sites**: sites on this list (and their subdomains) never start a
