@@ -1,6 +1,10 @@
 {
+  "extName": {
+    "message": "TabStyr: учёт времени на сайтах",
+    "description": "Store and extension name, at most 45 characters. Keep TabStyr first."
+  },
   "extDescription": {
-    "message": "Приватная статистика: активное время на сайтах, тренды, тепловые карты, фокус и напоминания о старых вкладках. Всё локально.",
+    "message": "Учёт времени на сайтах и вкладках: время по сайтам, фокус и дневные лимиты. Приватно: данные остаются на устройстве.",
     "description": "Store and extension description, at most 132 characters."
   }
 }

@@ -1,6 +1,10 @@
 {
+  "extName": {
+    "message": "TabStyr: Website Time Tracker",
+    "description": "Store and extension name, at most 45 characters. Keep TabStyr first."
+  },
   "extDescription": {
-    "message": "Private browsing-time insights — active time per site, trends, heatmaps, focus, and stale-tab nudges. All local.",
+    "message": "Track the time you spend on websites and tabs. Screen time per site, focus and daily limits. Private: it stays on your device.",
     "description": "Store and extension description, at most 132 characters."
   }
 }

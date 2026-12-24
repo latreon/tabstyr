@@ -1,6 +1,10 @@
 {
+  "extName": {
+    "message": "TabStyr：网站时间追踪",
+    "description": "Store and extension name, at most 45 characters. Keep TabStyr first."
+  },
   "extDescription": {
-    "message": "私密的浏览时间洞察：按网站统计活跃时间、趋势、热力图、专注度，并提醒久未使用的标签页。数据全部保存在本地。",
+    "message": "记录你在网站和标签页上花费的时间：每个网站的使用时长、专注度和每日限额。隐私：数据只保存在你的设备上。",
     "description": "Store and extension description, at most 132 characters."
   }
 }

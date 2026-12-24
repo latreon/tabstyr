@@ -139,6 +139,12 @@ describe('store listing locales (public/_locales)', () => {
   test.each(readdirSync('public/_locales'))('%s extension description fits the 132-character store limit', (folder) => {
     expect(read(folder).extDescription!.message.length).toBeLessThanOrEqual(132);
   });
+
+  test.each(readdirSync('public/_locales'))('%s extension name starts with the brand and fits the 45-character store limit', (folder) => {
+    const name = read(folder).extName!.message;
+    expect(name.startsWith('TabStyr')).toBe(true);
+    expect(name.length).toBeLessThanOrEqual(45);
+  });
 });
 
 describe('russianPluralRule', () => {

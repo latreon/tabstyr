@@ -5,21 +5,21 @@ Adjust lengths per store limits where noted.
 
 ## Name
 
-TabStyr — Local Browsing Time Tracker
+TabStyr: Website Time Tracker
 
 ## Short description (≤132 chars, Chrome)
 
-See where your browser time goes: active time per site, trends, heatmap and focus. Your browsing history stays on your device.
+Track the time you spend on websites and tabs. Screen time per site, focus and daily limits. Private: it stays on your device.
 
 ## Summary (Firefox AMO, ≤250 chars)
 
-TabStyr tracks your active time per tab and site and turns it into trends, an
-hourly heatmap, category and focus breakdowns, and gentle stale-tab nudges.
-Your browsing history stays on your device. No accounts, no ads, nothing sold.
+Website time tracker: see how much screen time each site and tab takes, with
+focus, daily limits, trends and an hourly heatmap. Private: your browsing
+history stays on your device. No accounts, no ads, nothing sold.
 
 ## Detailed description
 
-TabStyr shows where your browser time really goes, and keeps your browsing history on your own device.
+TabStyr is a website time tracker. It shows how much time you spend on each website and tab, and keeps your browsing history on your own device.
 
 It measures the time you actively spend on each tab and site, then shows it in a calm dashboard: today first, then trends, an activity heatmap, categories and focus. No account and no setup.
 

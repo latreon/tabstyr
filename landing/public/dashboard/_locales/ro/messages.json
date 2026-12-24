@@ -1,6 +1,10 @@
 {
+  "extName": {
+    "message": "TabStyr: timpul petrecut pe site-uri",
+    "description": "Store and extension name, at most 45 characters. Keep TabStyr first."
+  },
   "extDescription": {
-    "message": "Statistici private despre timpul tău online: timp activ pe site, tendințe, hărți termice, focalizare și file vechi. Totul local.",
+    "message": "Măsoară timpul petrecut pe site-uri și în file: timp pe site, concentrare și limite zilnice. Privat: rămâne pe dispozitivul tău.",
     "description": "Store and extension description, at most 132 characters."
   }
 }

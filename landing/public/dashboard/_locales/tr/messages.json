@@ -1,6 +1,10 @@
 {
+  "extName": {
+    "message": "TabStyr: Web sitesi süre takibi",
+    "description": "Store and extension name, at most 45 characters. Keep TabStyr first."
+  },
   "extDescription": {
-    "message": "Gizli tarama süresi analizi: site başına aktif süre, eğilimler, ısı haritaları, odak ve eski sekme hatırlatmaları. Her şey yerel.",
+    "message": "Web sitelerinde ve sekmelerde geçen süreni ölç: site başına süre, odak ve günlük sınırlar. Gizli: veriler cihazında kalır.",
     "description": "Store and extension description, at most 132 characters."
   }
 }

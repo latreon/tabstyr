@@ -1,6 +1,10 @@
 {
+  "extName": {
+    "message": "TabStyr: tiempo en sitios web",
+    "description": "Store and extension name, at most 45 characters. Keep TabStyr first."
+  },
   "extDescription": {
-    "message": "Estadísticas privadas de navegación: tiempo activo por sitio, tendencias, mapas de calor, foco y pestañas viejas. Todo local.",
+    "message": "Mide el tiempo que pasas en webs y pestañas: tiempo de pantalla por sitio, foco y límites diarios. Privado: todo queda en tu equipo.",
     "description": "Store and extension description, at most 132 characters."
   }
 }

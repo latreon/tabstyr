@@ -1,6 +1,10 @@
 {
+  "extName": {
+    "message": "TabStyr: 웹사이트 시간 추적",
+    "description": "Store and extension name, at most 45 characters. Keep TabStyr first."
+  },
   "extDescription": {
-    "message": "브라우징 시간을 비공개로 분석합니다. 사이트별 활동 시간, 추세, 히트맵, 집중도, 오래된 탭 알림. 모두 로컬에 저장됩니다.",
+    "message": "웹사이트와 탭에서 보낸 시간을 측정하세요. 사이트별 사용 시간, 집중도, 하루 한도. 기록은 내 기기에만 저장됩니다.",
     "description": "Store and extension description, at most 132 characters."
   }
 }

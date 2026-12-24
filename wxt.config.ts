@@ -25,7 +25,9 @@ export default defineConfig({
     // the privileged `_favicon` API and that take the MV3 CSP object form.
     const chromium = browser !== 'firefox' && browser !== 'safari';
     return {
-      name: 'TabStyr',
+      // The name says what it does: people search a store by that, not by a brand.
+      name: '__MSG_extName__',
+      short_name: 'TabStyr',
       // Translated in public/_locales. The stores list one language per locale folder.
       description: '__MSG_extDescription__',
       default_locale: 'en',
